@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varadi &amp; Kiss Cosulting Kft | Víz-, gáz- és fűtésszerelés</title>
+<meta name="description" content="Varadi & Kiss Cosulting Kft: víz-, gáz- és fűtésszerelés. Hívjon minket a +36 70 773 5464-es számon, és beszéljük meg, miben segíthetünk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.pexels.com/photos/36765718/pexels-photo-36765718.jpeg?auto=compress&cs=tinysrgb&w=1440">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Varadi & Kiss Cosulting Kft",
+  "description": "Víz-, gáz- és fűtésszerelés",
+  "telephone": "+36707735464"
+}
+</script>
+<style>
+:root{
+  --teal:#0e4a4c;
+  --teal-dark:#0a3436;
+  --sun:#ffc83d;
+  --coral:#ff6f59;
+  --mint:#d9f2e9;
+  --sky:#dcecff;
+  --peach:#ffe3d6;
+  --bg:#fcfbf7;
+  --ink:#16292a;
+  --muted:#46595a;
+  --line:#e3e6df;
+  --radius-s:6px;
+  --radius-l:22px;
+  --head:"Bricolage Grotesque",Georgia,serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:var(--body);font-size:1.0625rem;line-height:1.65;color:var(--ink);background:var(--bg);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0 0 .6em;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800}
+h2{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:700}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--sun);color:var(--ink);padding:.6rem 1rem;z-index:100;font-weight:700}
+.skip:focus{left:1rem;top:1rem}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(252,251,247,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--head);font-weight:800;font-size:1.05rem;line-height:1.15}
+.brand-mark{display:grid;place-items:center;width:42px;height:42px;flex:none;background:var(--teal);color:var(--sun);border-radius:12px 12px 12px 2px;font-size:1rem;letter-spacing:-.04em}
+.brand small{display:block;font-family:var(--body);font-weight:500;font-size:.78rem;color:var(--muted)}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:2px solid var(--teal);background:transparent;border-radius:12px;cursor:pointer;color:var(--teal)}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:2px;background:currentColor;position:relative;transition:transform .25s,opacity .25s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+nav ul{list-style:none;margin:0;padding:0}
+#menu{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:1rem 1.25rem 1.5rem;display:none}
+#menu.open{display:block}
+#menu a{display:block;padding:.75rem .25rem;text-decoration:none;font-weight:600;border-bottom:1px dashed var(--line)}
+#menu .call{margin-top:1rem;border:0}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;border:2px solid transparent}
+.btn-sun{background:var(--sun);color:var(--ink);box-shadow:0 4px 0 var(--teal-dark)}
+.btn-sun:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--teal-dark)}
+.btn-line{border-color:var(--teal);color:var(--teal)}
+.btn-line:hover{background:var(--teal);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* Hero */
+.hero{position:relative;padding:3rem 0 4rem;overflow:hidden}
+.hero::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--mint);right:-160px;top:-120px;z-index:-1}
+.hero::after{content:"";position:absolute;width:180px;height:180px;background:var(--peach);left:-60px;bottom:30px;border-radius:40% 60% 55% 45%;z-index:-1}
+.hero-grid{display:grid;gap:2.5rem;align-items:center}
+.tag{display:inline-block;background:var(--teal);color:#fff;font-weight:600;font-size:.85rem;padding:.35rem .8rem;border-radius:var(--radius-s);margin-bottom:1.2rem;letter-spacing:.02em}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--sun) 62%);padding:0 .1em}
+.hero .lead{font-size:1.15rem;color:var(--muted);max-width:34ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.hero-media{position:relative;justify-self:center;width:min(100%,520px)}
+.hero-media .frame{position:relative;border-radius:var(--radius-l) var(--radius-l) var(--radius-l) 4px;overflow:hidden;aspect-ratio:4/5;background:var(--teal);transform:rotate(1.5deg);box-shadow:14px 14px 0 var(--coral)}
+.hero-media img{width:100%;height:100%;object-fit:cover}
+.sticker{position:absolute;left:-10px;bottom:28px;background:var(--sun);color:var(--ink);font-family:var(--head);font-weight:800;padding:.7rem 1rem;border-radius:var(--radius-s);transform:rotate(-4deg);box-shadow:0 6px 18px rgba(0,0,0,.12);max-width:220px;line-height:1.2}
+.sticker a{text-decoration:none}
+
+/* Strip */
+.strip{background:var(--teal);color:#fff;padding:1.1rem 0;overflow:hidden}
+.strip ul{display:flex;flex-wrap:wrap;gap:.6rem 2rem;list-style:none;margin:0;padding:0;font-family:var(--head);font-weight:700;font-size:1.1rem}
+.strip li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sun);margin-right:.6rem;vertical-align:middle}
+.strip li:nth-child(2)::before{background:var(--coral)}
+.strip li:nth-child(3)::before{background:var(--mint)}
+
+/* Sections */
+section{padding:4.5rem 0}
+.eyebrow{font-weight:700;color:var(--coral);text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;margin-bottom:.6rem;display:block}
+.intro{max-width:620px;margin-bottom:2.5rem}
+.intro p{color:var(--muted)}
+
+/* Steps */
+.steps{display:grid;gap:1.2rem;counter-reset:s;list-style:none;padding:0;margin:0}
+.step{position:relative;padding:1.8rem 1.5rem 1.6rem;border:2px solid var(--ink);background:#fff}
+.step:nth-child(1){background:var(--mint);border-radius:var(--radius-l) var(--radius-s) var(--radius-s) var(--radius-s)}
+.step:nth-child(2){background:var(--sky);border-radius:var(--radius-s)}
+.step:nth-child(3){background:var(--peach);border-radius:var(--radius-s) var(--radius-s) var(--radius-l) var(--radius-s)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--head);font-weight:800;font-size:2.6rem;color:var(--teal);display:block;line-height:1;margin-bottom:.8rem}
+.step p{margin:0;color:var(--ink)}
+.step a{font-weight:700}
+.services-media{margin-top:2.5rem;border-radius:var(--radius-s);overflow:hidden;aspect-ratio:16/7;background:var(--sky)}
+.services-media img{width:100%;height:100%;object-fit:cover}
+
+/* About */
+.about{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-grid{display:grid;gap:2.5rem;align-items:center}
+.about-media{position:relative}
+.about-media .ph{border-radius:4px var(--radius-l) 4px var(--radius-l);overflow:hidden;aspect-ratio:1/1;background:var(--mint)}
+.about-media img{width:100%;height:100%;object-fit:cover}
+.about-media::before{content:"";position:absolute;inset:auto auto -16px -16px;width:60%;height:60%;background:var(--sun);border-radius:4px;z-index:0}
+.about-media .ph{position:relative;z-index:1}
+.names{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0 1.6rem}
+.names span{font-family:var(--head);font-weight:700;padding:.4rem .9rem;border-radius:999px;border:2px solid var(--teal);color:var(--teal)}
+.names span:nth-child(2){background:var(--teal);color:#fff}
+.caption{font-size:.8rem;color:var(--muted);margin-top:.6rem}
+
+/* Gallery */
+.gallery-grid{display:grid;gap:1rem;grid-template-columns:1fr}
+.g{overflow:hidden;background:var(--peach);aspect-ratio:4/3;border-radius:var(--radius-s)}
+.g:nth-child(2){background:var(--sky);border-radius:var(--radius-l) var(--radius-s) var(--radius-s) var(--radius-s)}
+.g:nth-child(3){background:var(--mint)}
+.g img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.g:hover img{transform:scale(1.04)}
+
+/* Contact */
+.contact{background:var(--teal);color:#fff;position:relative;overflow:hidden}
+.contact .eyebrow{color:var(--sun)}
+.contact-grid{display:grid;gap:2rem;align-items:start}
+.contact p{color:#e2efee}
+.phone-big{display:inline-block;font-family:var(--head);font-weight:800;font-size:clamp(2rem,7vw,3.4rem);color:var(--sun);text-decoration:none;line-height:1.1;margin:.4rem 0 1.4rem;border-bottom:4px solid transparent;transition:border-color .2s}
+.phone-big:hover{border-color:var(--sun)}
+.contact :focus-visible{outline-color:var(--sun)}
+.info{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.2)}
+.info li{padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.2);display:grid;grid-template-columns:120px 1fr;gap:1rem}
+.info strong{color:var(--sun);font-weight:700}
+.contact .btn-sun{box-shadow:0 4px 0 var(--coral)}
+
+/* Footer */
+footer{background:var(--teal-dark);color:#d6e6e5;padding:2.5rem 0 2rem;font-size:.95rem}
+.foot{display:grid;gap:1.2rem}
+footer strong{font-family:var(--head);color:#fff;font-size:1.1rem}
+footer a{color:#fff}
+.credit{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.15);font-size:.8rem;color:#b9d0ce}
+.credit a{color:var(--sun)}
+
+/* Img fallback */
+.img-fallback{background:var(--teal)!important}
+.img-fallback img{visibility:hidden}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+
+@media (min-width:768px){
+  .hero{padding:4.5rem 0 5.5rem}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step:nth-child(2){transform:translateY(24px)}
+  .gallery-grid{grid-template-columns:repeat(6,1fr)}
+  .g:nth-child(1){grid-column:span 4;aspect-ratio:16/10}
+  .g:nth-child(2){grid-column:span 2;aspect-ratio:auto}
+  .g:nth-child(3){grid-column:2 / span 5;aspect-ratio:21/8}
+  .foot{grid-template-columns:2fr 1fr}
+  .contact-grid{grid-template-columns:1.2fr 1fr;gap:3rem}
+}
+@media (min-width:1000px){
+  .menu-btn{display:none}
+  #menu{display:flex!important;position:static;background:none;border:0;padding:0;align-items:center;gap:1.6rem}
+  #menu a{border:0;padding:.3rem 0}
+  #menu a:not(.btn){position:relative}
+  #menu a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:3px;background:var(--sun);transition:width .25s}
+  #menu a:not(.btn):hover::after{width:100%}
+  #menu .call{margin:0;padding:.65rem 1.1rem}
+  .hero-grid{grid-template-columns:1.1fr .9fr;gap:4rem}
+  .about-grid{grid-template-columns:.9fr 1.1fr;gap:5rem}
+  section{padding:6rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#tartalom">Ugrás a tartalomra</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Varadi &amp; Kiss Cosulting Kft, vissza az oldal tetejére">
+      <span class="brand-mark" aria-hidden="true">V&amp;K</span>
+      <span>Varadi &amp; Kiss<small>Víz · Gáz · Fűtés</small></span>
+    </a>
+    <nav aria-label="Fő navigáció">
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menü megnyitása"><span></span></button>
+      <ul id="menu">
+        <li><a href="#szolgaltatasok">Szolgáltatások</a></li>
+        <li><a href="#rolunk">Rólunk</a></li>
+        <li><a href="#galeria">Galéria</a></li>
+        <li><a href="#kapcsolat">Kapcsolat</a></li>
+        <li><a class="btn btn-sun call" href="tel:+36707735464">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>
+          Hívás</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="tartalom">
+  <section class="hero" id="top" aria-labelledby="hero-cim">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="tag">Varadi &amp; Kiss Cosulting Kft</span>
+        <h1 id="hero-cim">Víz-, gáz- és <span class="hl">fűtésszerelés</span> egy helyen.</h1>
+        <p class="lead">Mondja el, milyen szerelési munkában segíthetünk, és megbeszéljük a részleteket. Az első lépés egy telefonhívás.</p>
+        <div class="hero-actions">
+          <a class="btn btn-sun" href="tel:+36707735464">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>
+            +36 70 773 5464
+          </a>
+          <a class="btn btn-line" href="#szolgaltatasok">Hogyan dolgozunk?</a>
+        </div>
+      </div>
+      <div class="hero-media reveal">
+        <div class="frame">
+          <img src="https://images.pexels.com/photos/36765718/pexels-photo-36765718.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: hangulatkép" width="1440" height="1800" fetchpriority="high" onerror="this.parentElement.classList.add('img-fallback')">
+        </div>
+        <p class="sticker"><a href="tel:+36707735464">Hívjon, és beszéljük meg!</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="wrap">
+      <ul>
+        <li>Vízszerelés</li>
+        <li>Gázszerelés</li>
+        <li>Fűtésszerelés</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="szolgaltatasok" aria-labelledby="szolg-cim">
+    <div class="wrap">
+      <div class="intro reveal">
+        <span class="eyebrow">Szolgáltatások</span>
+        <h2 id="szolg-cim">Három egyszerű lépés</h2>
+        <p>Víz-, gáz- és fűtésszereléssel foglalkozunk. Nem kell szakkifejezésekkel készülnie, elég, ha elmondja, mit tapasztal vagy mit szeretne.</p>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <h3>Felhív minket</h3>
+          <p>Hívjon a <a href="tel:+36707735464">+36 70 773 5464</a>-es számon, és röviden mondja el, milyen víz-, gáz- vagy fűtésszerelési munkában keres segítséget.</p>
+        </li>
+        <li class="step reveal">
+          <h3>Átbeszéljük a feladatot</h3>
+          <p>Meghallgatjuk, mire van szüksége, és tisztázzuk a munka részleteit.</p>
+        </li>
+        <li class="step reveal">
+          <h3>Megállapodunk a folytatásról</h3>
+          <p>Közösen egyeztetjük a következő lépéseket, Önhöz igazítva.</p>
+        </li>
+      </ol>
+      <div class="services-media reveal">
+        <img src="https://images.pexels.com/photos/20752572/pexels-photo-20752572.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: hangulatkép" loading="lazy" width="1440" height="630" onerror="this.parentElement.classList.add('img-fallback')">
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="rolunk" aria-labelledby="rolunk-cim">
+    <div class="wrap about-grid">
+      <div class="about-media reveal">
+        <div class="ph">
+          <img src="https://images.pexels.com/photos/23496863/pexels-photo-23496863.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: hangulatkép" loading="lazy" width="1000" height="1000" onerror="this.parentElement.classList.add('img-fallback')">
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Rólunk</span>
+        <h2 id="rolunk-cim">Két név, egy közös cél</h2>
+        <div class="names" aria-hidden="true"><span>Varadi</span><span>&amp;</span><span>Kiss</span></div>
+        <p>A Varadi &amp; Kiss Cosulting Kft víz-, gáz- és fűtésszereléssel foglalkozik. Fontosnak tartjuk, hogy pontosan értsük a feladatot, mielőtt munkához látunk.</p>
+        <p>Nálunk közvetlenül azokkal beszél, akik a munkát végzik. Kérdéseire érthető, egyenes válaszokat kap.</p>
+        <a class="btn btn-sun" href="tel:+36707735464">Beszéljünk telefonon</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" aria-labelledby="galeria-cim">
+    <div class="wrap">
+      <div class="intro reveal">
+        <span class="eyebrow">Galéria</span>
+        <h2 id="galeria-cim">Hangulatképek</h2>
+        <p class="caption">A képek illusztrációk.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="g reveal" style="margin:0"><img src="https://images.pexels.com/photos/36766001/pexels-photo-36766001.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: hangulatkép" loading="lazy" width="1440" height="900" onerror="this.parentElement.classList.add('img-fallback')"></figure>
+        <figure class="g reveal" style="margin:0"><img src="https://images.pexels.com/photos/23496880/pexels-photo-23496880.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: hangulatkép" loading="lazy" width="900" height="1200" onerror="this.parentElement.classList.add('img-fallback')"></figure>
+        <figure class="g reveal" style="margin:0"><img src="https://images.pexels.com/photos/36733331/pexels-photo-36733331.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: hangulatkép" loading="lazy" width="1440" height="550" onerror="this.parentElement.classList.add('img-fallback')"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="kapcsolat" aria-labelledby="kapcsolat-cim">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Kapcsolat</span>
+        <h2 id="kapcsolat-cim">Hívjon minket bizalommal</h2>
+        <p>Víz-, gáz- vagy fűtésszerelési kérdésével a leggyorsabban telefonon érhet el minket.</p>
+        <a class="phone-big" href="tel:+36707735464">+36 70 773 5464</a>
+        <div><a class="btn btn-sun" href="tel:+36707735464">Hívás most</a></div>
+      </div>
+      <ul class="info reveal">
+        <li><strong>Cégnév</strong><span>Varadi &amp; Kiss Cosulting Kft</span></li>
+        <li><strong>Szolgáltatás</strong><span>Víz-, gáz- és fűtésszerelés</span></li>
+        <li><strong>Telefon</strong><span><a href="tel:+36707735464">+36 70 773 5464</a></span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <strong>Varadi &amp; Kiss Cosulting Kft</strong>
+        <p style="margin:.4rem 0 0">Víz-, gáz- és fűtésszerelés</p>
+      </div>
+      <div>
+        <p style="margin:0">Telefon: <a href="tel:+36707735464">+36 70 773 5464</a></p>
+      </div>
+    </div>
+    <p class="credit">Készítette: <a href="https://auracode.hu" target="_blank" rel="noopener">AuraCode</a></p>
+  </div>
+</footer>
+
+<script>
+document.body.classList.remove('no-js');
+(function(){
+  var btn=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
+  btn.addEventListener('click',function(){
+    var open=btn.getAttribute('aria-expanded')==='true';
+    btn.setAttribute('aria-expanded',String(!open));
+    btn.setAttribute('aria-label',open?'Menü megnyitása':'Menü bezárása');
+    menu.classList.toggle('open',!open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      btn.setAttribute('aria-expanded','false');
+      btn.setAttribute('aria-label','Menü megnyitása');
+      menu.classList.remove('open');
+    });
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&menu.classList.contains('open')){
+      menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus();
+    }
+  });
+  document.querySelectorAll('img').forEach(function(img){
+    if(img.complete&&img.naturalWidth===0){img.parentElement.classList.add('img-fallback');}
+  });
+  var items=document.querySelectorAll('.reveal');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  items.forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
