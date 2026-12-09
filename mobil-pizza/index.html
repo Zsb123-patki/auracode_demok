@@ -2,13 +2,13 @@
 <!--
   MEGJEGYZÉS A MÓDOSÍTÁSHOZ:
   Referencia: https://www.robertaspizza.com/
-  A szabályok szerint a referenciaoldalnak csak a szerkezetét, elrendezését, arányait és hangulatát követtem.
-  Ezek: felső értesítősáv, középre zárt logós fejléc vastag fekete vonallal, teljes szélességű hero-kép
-  nagy, rárakott címmel és matricaszerű kitűzővel, futó szalag, vastag keretes csempe-rács,
-  váltakozó kép–szöveg blokkok és óriás betűs lábléc.
-  A referencia szövegét, képeit, logóját és kódját nem másoltam át.
-  A színek kérés szerint a Mobil Pizza saját színei maradtak: piros, sárga, sötét és papírfehér.
-  Minden adat, kép és a hero-kép változatlan. A vendégvélemény a korábbi, adatvédelmi okból rövidített formában szerepel.
+  A referenciaoldalnak csak a szerkezetét, elrendezését, arányait és hangulatát követtem; szöveget, képet, logót, kódot nem másoltam.
+  Ebben a körben:
+  - A hero-kártya már nem lóg bele a fejlécbe és nem takarja a hero-képet: asztali nézetben kéthasábos, osztott hero (szöveg balra, kép jobbra), mobilon egymás alatt.
+  - A fejléc menüje 1280 px alatt hamburgerbe kerül, így a menüpontok nem csúsznak ki a képernyőről.
+  - Parallax effekt az egész oldalon: minden kép a dobozán belül lassabban mozog görgetéskor, a matrica és a lábléc nagy felirata is enyhén elmozdul. Csökkentett mozgás beállításnál kikapcsol.
+  - Az új hero-kép generálása nem sikerült (Sume: nincs elegendő kredit), ezért a meglévő valódi hero-kép maradt. Új képforrást nem használtam.
+  Minden adat és kép változatlan.
 -->
 <html lang="hu">
 <head>
@@ -69,7 +69,8 @@ p{margin:0 0 1em}
 .skip{position:absolute;left:-999px;top:0;background:var(--yellow);color:var(--ink);padding:.75rem 1rem;z-index:100;font-weight:700}
 .skip:focus{left:1rem;top:1rem}
 .img-box{background:var(--fallback);overflow:hidden;position:relative}
-.img-box img{width:100%;height:100%;object-fit:cover}
+.img-box img{width:100%;height:100%;object-fit:cover;transform-origin:center center}
+.img-box[data-px] img{will-change:transform}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:50px;padding:.8rem 1.5rem;font-family:var(--body);font-weight:800;font-size:1rem;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border:var(--bw) solid var(--ink);border-radius:999px;transition:transform .15s ease, background-color .2s ease, color .2s ease, box-shadow .15s ease}
@@ -82,13 +83,13 @@ p{margin:0 0 1em}
 .btn-ghost:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
 
 /* Announcement */
-.announce{background:var(--red);color:var(--white);text-align:center;font-weight:700;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;padding:.55rem 1rem}
+.announce{background:var(--red);color:var(--white);text-align:center;font-weight:700;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;padding:.55rem 1rem;margin:0}
 .announce a{text-decoration:underline;text-underline-offset:3px}
 
 /* Header */
 .site-header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:var(--bw) solid var(--ink)}
 .nav{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;min-height:70px;gap:.75rem}
-.brand{display:flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none;font-family:var(--display);font-size:1.9rem;letter-spacing:.02em;text-transform:uppercase;min-height:44px;grid-column:2}
+.brand{display:flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none;font-family:var(--display);font-size:1.9rem;letter-spacing:.02em;text-transform:uppercase;min-height:44px;grid-column:2;grid-row:1;white-space:nowrap}
 .brand svg{width:34px;height:34px;flex:none}
 .brand b{color:var(--red);font-weight:400}
 .menu-toggle{grid-column:1;grid-row:1;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;background:var(--paper);border:var(--bw) solid var(--ink);border-radius:50%;color:var(--ink);cursor:pointer}
@@ -97,7 +98,7 @@ p{margin:0 0 1em}
 .head-call{grid-column:3;grid-row:1;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--red);color:var(--white);border:var(--bw) solid var(--ink)}
 .head-call svg{width:20px;height:20px}
 .head-call:active{transform:scale(.95)}
-.menu{position:absolute;left:0;right:0;top:100%;background:var(--paper);padding:.5rem 1.25rem 1.5rem;display:none;border-bottom:var(--bw) solid var(--ink)}
+.menu{position:absolute;left:0;right:0;top:100%;background:var(--paper);padding:.5rem 1.25rem 1.5rem;display:none;border-bottom:var(--bw) solid var(--ink);max-height:calc(100vh - 110px);overflow-y:auto}
 .menu.open{display:block}
 .menu ul{list-style:none;margin:0;padding:0}
 .menu a{display:flex;align-items:center;min-height:52px;text-decoration:none;font-family:var(--display);font-size:1.6rem;text-transform:uppercase;border-bottom:2px solid var(--ink)}
@@ -105,21 +106,21 @@ p{margin:0 0 1em}
 
 /* Hero */
 .hero{position:relative;border-bottom:var(--bw) solid var(--ink);background:var(--ink)}
-.hero-media{position:relative}
+.hero-media{position:relative;overflow:hidden}
 .hero-media .img-box{aspect-ratio:4/3}
-.hero-card{position:relative;background:var(--paper);padding:2rem 1.25rem 2.5rem;border-top:var(--bw) solid var(--ink)}
+.hero-card{position:relative;background:var(--paper);padding:2rem 1.25rem 2.5rem;border-top:var(--bw) solid var(--ink);background-image:radial-gradient(rgba(27,23,20,.07) 1.2px, transparent 1.3px);background-size:18px 18px}
 .status{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;padding:.4rem .85rem;border:2px solid var(--ink);border-radius:999px;margin-bottom:1.25rem;background:var(--white)}
 .status i{width:10px;height:10px;border-radius:50%;background:#8a837d}
 .status.is-open i{background:#1F9D55;box-shadow:0 0 0 4px rgba(31,157,85,.2)}
-.hero h1{font-size:clamp(3.2rem, 15vw, 8.5rem)}
+.hero h1{font-size:clamp(3rem, 14vw, 6.5rem)}
 .hero h1 em{font-style:normal;color:var(--red);display:block}
 .hero-lead{font-size:1.15rem;max-width:38ch;margin:1.25rem 0 1.75rem;color:var(--ink-2);font-weight:500}
 .hero-actions{display:flex;flex-wrap:wrap;gap:1rem}
 .sticker{position:absolute;right:1rem;top:1rem;width:120px;height:120px;border-radius:50%;background:var(--yellow);color:var(--ink);border:var(--bw) solid var(--ink);display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:1.15rem;line-height:1;text-transform:uppercase;transform:rotate(-12deg);padding:.75rem;z-index:2}
-.photo-credit{position:absolute;left:.75rem;bottom:.6rem;font-size:.75rem;color:var(--white);background:rgba(27,23,20,.75);padding:.2rem .5rem;margin:0}
+.photo-credit{position:absolute;left:.75rem;bottom:.6rem;font-size:.75rem;color:var(--white);background:rgba(27,23,20,.75);padding:.2rem .5rem;margin:0;z-index:2}
 
 /* Marquee */
-.marquee{background:var(--yellow);border-bottom:var(--bw) solid var(--ink);overflow:hidden}
+.marquee{background:var(--yellow);border-bottom:var(--bw) solid var(--ink);overflow:hidden;position:relative;z-index:1}
 .marquee-track{display:flex;width:max-content;animation:scroll 32s linear infinite}
 .marquee ul{list-style:none;margin:0;padding:.85rem 0;display:flex;gap:2.25rem;padding-right:2.25rem}
 .marquee li{font-family:var(--display);font-size:1.5rem;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:2.25rem}
@@ -211,7 +212,7 @@ section{scroll-margin-top:80px}
 
 /* Footer */
 .site-footer{background:var(--ink);color:#D9D2CB;padding:3.5rem 0 6.5rem;overflow:hidden}
-.footer-word{font-family:var(--display);text-transform:uppercase;font-size:clamp(4rem,22vw,17rem);line-height:.85;color:var(--paper);margin:0 0 2rem;letter-spacing:-.005em}
+.footer-word{font-family:var(--display);text-transform:uppercase;font-size:clamp(4rem,22vw,17rem);line-height:.85;color:var(--paper);margin:0 0 2rem;letter-spacing:-.005em;white-space:nowrap}
 .footer-word b{color:var(--red);font-weight:400}
 .footer-grid{display:grid;gap:1.5rem;border-top:2px solid rgba(255,255,255,.2);padding-top:1.75rem}
 .footer-grid strong{display:block;color:var(--yellow);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;margin-bottom:.4rem}
@@ -238,6 +239,7 @@ section{scroll-margin-top:80px}
   .sticker.load{transform:rotate(-12deg)}
   .marquee-track{animation:none}
   .btn{transition:none}
+  .img-box[data-px] img{transform:none !important}
 }
 
 /* Tablet */
@@ -258,24 +260,17 @@ section{scroll-margin-top:80px}
   .quote{padding:2.75rem 2.5rem}
   .footer-grid{grid-template-columns:1.2fr 1fr 1fr}
 }
-/* Desktop */
+/* Desktop: osztott hero, a kártya nem lóg rá se a fejlécre, se a képre */
 @media (min-width:1024px){
-  .nav{grid-template-columns:1fr auto 1fr;min-height:84px}
-  .menu-toggle,.head-call{display:none}
-  .brand{grid-column:2;font-size:2.4rem}
+  .nav{min-height:84px}
+  .brand{font-size:2.4rem}
   .brand svg{width:40px;height:40px}
-  .menu{display:contents}
-  .menu ul{display:contents}
-  .menu li{display:flex;align-items:center}
-  .menu .left{grid-column:1;grid-row:1;justify-self:start;display:flex;gap:2rem}
-  .menu .right{grid-column:3;grid-row:1;justify-self:end;display:flex;gap:2rem;align-items:center}
-  .menu a{border:0;font-family:var(--body);font-weight:800;font-size:.95rem;letter-spacing:.08em;min-height:44px}
-  .menu .nav-call{background:var(--red);color:var(--white);padding:0 1.25rem;border:var(--bw) solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink)}
-  .menu .nav-call:hover{color:var(--white);background:var(--red-dark)}
-  .hero-media .img-box{aspect-ratio:auto;height:min(86vh, 860px);min-height:560px}
-  .hero-card{position:absolute;left:2.5rem;bottom:2.5rem;max-width:720px;border:var(--bw) solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--ink);padding:2.75rem 3rem 3rem;z-index:2}
-  .hero h1{font-size:clamp(4rem,7.2vw,7rem)}
-  .sticker{width:180px;height:180px;font-size:1.7rem;right:3rem;top:3rem}
+  .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(calc(100vh - 124px), 860px)}
+  .hero-card{grid-column:1;grid-row:1;border-top:0;border-right:var(--bw) solid var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:3.5rem clamp(2.5rem,5vw,5.5rem)}
+  .hero-media{grid-column:2;grid-row:1;min-height:560px}
+  .hero-media .img-box{aspect-ratio:auto;position:absolute;inset:0;height:100%}
+  .hero h1{font-size:clamp(3.4rem,5.6vw,6.6rem)}
+  .sticker{width:170px;height:170px;font-size:1.6rem;right:2.5rem;top:2.5rem}
   .photo-credit{left:auto;right:1rem}
   .tiles{grid-template-columns:repeat(3,1fr)}
   .tile-feature{grid-column:span 2;grid-row:span 2;grid-template-columns:1fr;grid-template-rows:1fr auto}
@@ -291,6 +286,19 @@ section{scroll-margin-top:80px}
   .callbar{display:none}
   .site-footer{padding-bottom:3rem}
   .section{padding:6.5rem 0}
+}
+/* Széles képernyő: teljes menü a fejlécben */
+@media (min-width:1280px){
+  .nav{grid-template-columns:1fr auto 1fr}
+  .menu-toggle,.head-call{display:none}
+  .menu{display:contents}
+  .menu ul{display:contents}
+  .menu li{display:flex;align-items:center}
+  .menu .left{grid-column:1;grid-row:1;justify-self:start;display:flex;gap:1.75rem}
+  .menu .right{grid-column:3;grid-row:1;justify-self:end;display:flex;gap:1.75rem;align-items:center}
+  .menu a{border:0;font-family:var(--body);font-weight:800;font-size:.95rem;letter-spacing:.08em;min-height:44px;white-space:nowrap}
+  .menu .nav-call{background:var(--red);color:var(--white);padding:0 1.25rem;border:var(--bw) solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink)}
+  .menu .nav-call:hover{color:var(--white);background:var(--red-dark)}
 }
 </style>
 </head>
@@ -330,10 +338,10 @@ section{scroll-margin-top:80px}
 <main id="fo">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-media">
-      <div class="img-box">
+      <div class="img-box" data-px="0.1">
         <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QIj_k5PL1O-37Ra-bw3ccIah3QKNCoNRUK-JHv1GIfJxZSiW5rcrgBDsmUuWQZMV_swNMvSqaZu_QBH--nvZauBBqoNJXIEgFQWJExOOpopWDpIiLjRVPVV_Sr6j5N1tov2qE=w1920-h1080-k-no" alt="Mobil Pizza Miskolc – fotó a Google Térkép adatlapjáról" width="1920" height="1080" fetchpriority="high" onerror="this.parentElement.classList.add('is-fail');this.remove()">
       </div>
-      <span class="sticker load" aria-hidden="true">Házhoz visszük</span>
+      <span class="sticker load" data-px-move="-0.18" aria-hidden="true">Házhoz visszük</span>
       <p class="photo-credit">Fotó: Mobil Pizza Google Térkép adatlapja</p>
     </div>
     <div class="hero-card">
@@ -379,7 +387,7 @@ section{scroll-margin-top:80px}
 
       <div class="tiles">
         <article class="tile tile-feature reveal">
-          <div class="img-box">
+          <div class="img-box" data-px="0.08">
             <img src="https://media.sume.com/artifacts/artf_E2imiwDez9lj9QToL8UD8n13xZYi4jaD/images.jpg" alt="Hangulatkép házhozszállított ételhez" width="800" height="600" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
           </div>
           <div class="txt">
@@ -431,7 +439,7 @@ section{scroll-margin-top:80px}
     <div class="wrap">
       <div class="split reveal">
         <div class="split-media">
-          <div class="img-box">
+          <div class="img-box" data-px="0.08">
             <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RDRtIQ2MPZ3eManFAoM6WhK8PDRSbpZM5xAHoD4LVArIbdpbKtenH5HBtlgDxhAeLUykFHVddX9q6PQfZzf4R71f79yTYiNgN7bS0w_R5H4OkTfy8PE1EoHYOmHZ2OYGhGlUE7X7KJd1Cm=w1920-h1080-k-no" alt="Mobil Pizza Miskolc – második fotó a Google Térkép adatlapjáról" width="1200" height="1500" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
           </div>
           <p class="photo-credit">Fotó: Mobil Pizza Google Térkép adatlapja</p>
@@ -485,19 +493,19 @@ section{scroll-margin-top:80px}
       </div>
       <div class="gallery-grid reveal">
         <figure>
-          <div class="img-box">
+          <div class="img-box" data-px="0.08">
             <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QaqSMX6kTCDU5JVJgEpHJk8WRut-6otZx7LllsAeg0w_k9O_1YtUc7KXcXPSA4-QDQoRo3L2TXz-zBrss4ACfZEMxGsyguiL9DxQX8YAtUVoBXHqpAFalk0Aw5SmWiyxBYjUbF0jropcen=w1920-h1080-k-no" alt="Mobil Pizza Miskolc – harmadik fotó a Google Térkép adatlapjáról" width="1920" height="1080" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
           </div>
           <figcaption>Fotó a Google Térkép adatlapról</figcaption>
         </figure>
         <figure>
-          <div class="img-box">
+          <div class="img-box" data-px="0.07">
             <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SBoblbHoRw0IHWmJTSvEZzqJh3Zh7XSgC_kp3MIhQWlIwISJ-VdCn2RtFFiv3YKtEN3ZwWw5e5S1yLTdjsaoaxVWaFuvF3DALt-iDl05dP4HuggKYcwZRi_vmGUI3pESABCYQvLiI5pLRH=w1920-h1080-k-no" alt="Mobil Pizza Miskolc – negyedik fotó a Google Térkép adatlapjáról" width="1200" height="900" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
           </div>
           <figcaption>Fotó a Google Térkép adatlapról</figcaption>
         </figure>
         <figure>
-          <div class="img-box">
+          <div class="img-box" data-px="0.07">
             <img src="https://media.sume.com/artifacts/artf_dobRi44i60xcNHTvq_nc7h6_vgYY2xUI/images.jpg" alt="Hangulatkép pizzáról" width="1200" height="900" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
           </div>
           <figcaption>Illusztráció</figcaption>
@@ -550,7 +558,7 @@ section{scroll-margin-top:80px}
 
 <footer class="site-footer">
   <div class="wrap">
-    <p class="footer-word" aria-hidden="true">Mobil <b>Pizza</b></p>
+    <p class="footer-word" data-px-move="0.12" aria-hidden="true">Mobil <b>Pizza</b></p>
     <div class="footer-grid">
       <div>
         <strong>Mobil Pizza</strong>
@@ -592,6 +600,7 @@ section{scroll-margin-top:80px}
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'&&menu.classList.contains('open')){closeMenu();btn.focus();}
   });
+  window.addEventListener('resize',function(){if(window.innerWidth>=1280&&menu.classList.contains('open'))closeMenu();});
 
   // Nyitvatartás állapot (Budapest idő)
   try{
@@ -606,9 +615,43 @@ section{scroll-margin-top:80px}
     else{txt.textContent='Holnap 10:30-tól rendelhet';}
   }catch(e){}
 
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Parallax az egész oldalon
+  if(!reduce){
+    var boxes=[].slice.call(document.querySelectorAll('[data-px]'));
+    var movers=[].slice.call(document.querySelectorAll('[data-px-move]'));
+    var ticking=false;
+    function update(){
+      ticking=false;
+      var vh=window.innerHeight;
+      boxes.forEach(function(el){
+        var img=el.querySelector('img');if(!img)return;
+        var r=el.getBoundingClientRect();
+        if(r.bottom<-50||r.top>vh+50)return;
+        var s=parseFloat(el.getAttribute('data-px'))||.08;
+        var p=(r.top+r.height/2-vh/2)/(vh/2+r.height/2);
+        p=Math.max(-1,Math.min(1,p));
+        img.style.transform='translate3d(0,'+(-p*s*r.height).toFixed(1)+'px,0) scale('+(1+s*2.4).toFixed(3)+')';
+      });
+      movers.forEach(function(el){
+        var r=el.getBoundingClientRect();
+        if(r.bottom<-200||r.top>vh+200)return;
+        var s=parseFloat(el.getAttribute('data-px-move'))||.1;
+        var off=(r.top+r.height/2-vh/2);
+        el.style.translate='0 '+(off*s).toFixed(1)+'px';
+      });
+    }
+    function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',onScroll);
+    window.addEventListener('load',update);
+    update();
+  }
+
   // Görgetéses megjelenés
   var els=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(!('IntersectionObserver' in window)||reduce){
     els.forEach(function(el){el.classList.add('in');});return;
   }
   var io=new IntersectionObserver(function(entries){
