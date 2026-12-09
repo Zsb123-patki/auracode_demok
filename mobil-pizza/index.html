@@ -4,11 +4,9 @@
   Referencia: https://www.robertaspizza.com/
   A referenciaoldalnak csak a szerkezetét, elrendezését, arányait és hangulatát követtem; szöveget, képet, logót, kódot nem másoltam.
   Ebben a körben:
-  - A hero-kártya már nem lóg bele a fejlécbe és nem takarja a hero-képet: asztali nézetben kéthasábos, osztott hero (szöveg balra, kép jobbra), mobilon egymás alatt.
-  - A fejléc menüje 1280 px alatt hamburgerbe kerül, így a menüpontok nem csúsznak ki a képernyőről.
-  - Parallax effekt az egész oldalon: minden kép a dobozán belül lassabban mozog görgetéskor, a matrica és a lábléc nagy felirata is enyhén elmozdul. Csökkentett mozgás beállításnál kikapcsol.
-  - Az új hero-kép generálása nem sikerült (Sume: nincs elegendő kredit), ezért a meglévő valódi hero-kép maradt. Új képforrást nem használtam.
-  Minden adat és kép változatlan.
+  - A hero-szekcióba a cég saját fotója került (kepek/sajat-01.svg): szalámis-gombás, bazsalikomos pizza fa pizzalapáton.
+  - A korábbi valódi hero-kép (Google Térkép adatlap) nem veszett el: átkerült a galériába, a galéria rácsa ehhez igazodik (asztalon 1 nagy + 3 kisebb kép, tableten 1 széles + 3 kép egy sorban).
+  Minden adat változatlan, új adatot nem írtam.
 -->
 <html lang="hu">
 <head>
@@ -108,6 +106,7 @@ p{margin:0 0 1em}
 .hero{position:relative;border-bottom:var(--bw) solid var(--ink);background:var(--ink)}
 .hero-media{position:relative;overflow:hidden}
 .hero-media .img-box{aspect-ratio:4/3}
+.hero-media .img-box img{object-position:62% 50%}
 .hero-card{position:relative;background:var(--paper);padding:2rem 1.25rem 2.5rem;border-top:var(--bw) solid var(--ink);background-image:radial-gradient(rgba(27,23,20,.07) 1.2px, transparent 1.3px);background-size:18px 18px}
 .status{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;padding:.4rem .85rem;border:2px solid var(--ink);border-radius:999px;margin-bottom:1.25rem;background:var(--white)}
 .status i{width:10px;height:10px;border-radius:50%;background:#8a837d}
@@ -188,9 +187,9 @@ section{scroll-margin-top:80px}
 
 /* Gallery */
 .gallery-grid{display:grid;gap:var(--bw);background:var(--ink);border:var(--bw) solid var(--ink);margin-top:2.5rem}
-.gallery-grid figure{margin:0;background:var(--paper)}
+.gallery-grid figure{margin:0;background:var(--paper);display:flex;flex-direction:column}
 .gallery-grid .img-box{aspect-ratio:4/3}
-.gallery-grid figcaption{font-size:.85rem;color:var(--muted);padding:.6rem .9rem;border-top:var(--bw) solid var(--ink);font-weight:600}
+.gallery-grid figcaption{font-size:.85rem;color:var(--muted);padding:.6rem .9rem;border-top:var(--bw) solid var(--ink);font-weight:600;margin-top:auto}
 
 /* Contact */
 .contact{border-top:var(--bw) solid var(--ink)}
@@ -246,6 +245,7 @@ section{scroll-margin-top:80px}
 @media (min-width:768px){
   .sticker{width:150px;height:150px;font-size:1.4rem;right:2rem;top:2rem}
   .hero-card{padding:2.75rem 2.5rem 3rem}
+  .hero-media .img-box{aspect-ratio:16/9}
   .tiles{grid-template-columns:1fr 1fr}
   .tile{padding:2.5rem 2.25rem}
   .tile-feature{grid-column:1 / -1;grid-template-columns:1.1fr 1fr;align-items:stretch}
@@ -254,7 +254,7 @@ section{scroll-margin-top:80px}
   .steps{grid-template-columns:repeat(3,1fr)}
   .split{grid-template-columns:1fr 1fr}
   .split-text{padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:center}
-  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(3,1fr)}
   .gallery-grid figure:first-child{grid-column:1 / -1}
   .gallery-grid figure:first-child .img-box{aspect-ratio:16/9}
   .quote{padding:2.75rem 2.5rem}
@@ -281,7 +281,7 @@ section{scroll-margin-top:80px}
   .map,.map iframe{min-height:520px}
   .contact-list{padding:2.75rem 2.5rem}
   .gallery-grid{grid-template-columns:2fr 1fr}
-  .gallery-grid figure:first-child{grid-column:1;grid-row:1 / span 2;display:flex;flex-direction:column}
+  .gallery-grid figure:first-child{grid-column:1;grid-row:1 / span 3}
   .gallery-grid figure:first-child .img-box{aspect-ratio:auto;flex:1}
   .callbar{display:none}
   .site-footer{padding-bottom:3rem}
@@ -339,10 +339,10 @@ section{scroll-margin-top:80px}
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-media">
       <div class="img-box" data-px="0.1">
-        <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QIj_k5PL1O-37Ra-bw3ccIah3QKNCoNRUK-JHv1GIfJxZSiW5rcrgBDsmUuWQZMV_swNMvSqaZu_QBH--nvZauBBqoNJXIEgFQWJExOOpopWDpIiLjRVPVV_Sr6j5N1tov2qE=w1920-h1080-k-no" alt="Mobil Pizza Miskolc – fotó a Google Térkép adatlapjáról" width="1920" height="1080" fetchpriority="high" onerror="this.parentElement.classList.add('is-fail');this.remove()">
+        <img src="kepek/sajat-01.svg" alt="Frissen sült pizza szalámival, gombával, mozzarellával és friss bazsalikomlevelekkel, fa pizzalapáton" width="1448" height="815" fetchpriority="high" onerror="this.parentElement.classList.add('is-fail');this.remove()">
       </div>
       <span class="sticker load" data-px-move="-0.18" aria-hidden="true">Házhoz visszük</span>
-      <p class="photo-credit">Fotó: Mobil Pizza Google Térkép adatlapja</p>
+      <p class="photo-credit">Fotó: Mobil Pizza</p>
     </div>
     <div class="hero-card">
       <p class="status load d1" id="status" aria-live="polite"><i aria-hidden="true"></i><span>Minden nap 10:30-tól</span></p>
@@ -494,6 +494,12 @@ section{scroll-margin-top:80px}
       <div class="gallery-grid reveal">
         <figure>
           <div class="img-box" data-px="0.08">
+            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QIj_k5PL1O-37Ra-bw3ccIah3QKNCoNRUK-JHv1GIfJxZSiW5rcrgBDsmUuWQZMV_swNMvSqaZu_QBH--nvZauBBqoNJXIEgFQWJExOOpopWDpIiLjRVPVV_Sr6j5N1tov2qE=w1920-h1080-k-no" alt="Mobil Pizza Miskolc – fotó a Google Térkép adatlapjáról" width="1920" height="1080" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
+          </div>
+          <figcaption>Fotó a Google Térkép adatlapról</figcaption>
+        </figure>
+        <figure>
+          <div class="img-box" data-px="0.07">
             <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QaqSMX6kTCDU5JVJgEpHJk8WRut-6otZx7LllsAeg0w_k9O_1YtUc7KXcXPSA4-QDQoRo3L2TXz-zBrss4ACfZEMxGsyguiL9DxQX8YAtUVoBXHqpAFalk0Aw5SmWiyxBYjUbF0jropcen=w1920-h1080-k-no" alt="Mobil Pizza Miskolc – harmadik fotó a Google Térkép adatlapjáról" width="1920" height="1080" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
           </div>
           <figcaption>Fotó a Google Térkép adatlapról</figcaption>
