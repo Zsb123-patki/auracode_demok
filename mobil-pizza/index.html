@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobil Pizza Miskolc – Pizza-házhozszállítás | +36 30 411 4113</title>
+<meta name="description" content="Mobil Pizza, Miskolc, Zamenhof u. 1. Pizza-házhozszállítás minden nap 10:30-tól, pénteken és szombaton 23:30-ig. Extra 52 cm-es pizza, H-Mobil box. Rendelés: +36 30 411 4113.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Mobil Pizza",
+  "servesCuisine": "Pizza",
+  "telephone": "+36 30 411 4113",
+  "sameAs": ["https://pizzamobil.hu/"],
+  "image": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QIj_k5PL1O-37Ra-bw3ccIah3QKNCoNRUK-JHv1GIfJxZSiW5rcrgBDsmUuWQZMV_swNMvSqaZu_QBH--nvZauBBqoNJXIEgFQWJExOOpopWDpIiLjRVPVV_Sr6j5N1tov2qE=w1920-h1080-k-no",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Zamenhof u. 1",
+    "addressLocality": "Miskolc",
+    "postalCode": "3530",
+    "addressCountry": "HU"
+  },
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification","dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Sunday"],"opens": "10:30","closes": "22:30"},
+    {"@type": "OpeningHoursSpecification","dayOfWeek": ["Friday","Saturday"],"opens": "10:30","closes": "23:30"}
+  ]
+}
+</script>
+<style>
+:root{
+  --red:#B3261E;
+  --red-dark:#8E1C16;
+  --yellow:#F2B630;
+  --ink:#1B1714;
+  --ink-2:#2A2420;
+  --paper:#F4F2EF;
+  --white:#FFFFFF;
+  --muted:#5A524C;
+  --line:#DAD5CF;
+  --fallback:#3A2F29;
+  --display:"Anton", Impact, "Arial Narrow", sans-serif;
+  --body:"Barlow", "Segoe UI", system-ui, sans-serif;
+  --wrap:min(1200px, 100% - 2.5rem);
+  --radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);font-size:1rem;line-height:1.55;color:var(--ink);background:var(--paper);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;letter-spacing:.01em;margin:0;text-transform:uppercase}
+p{margin:0 0 1em}
+.wrap{width:var(--wrap);margin-inline:auto}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--yellow);color:var(--ink);padding:.75rem 1rem;z-index:100;font-weight:700}
+.skip:focus{left:1rem;top:1rem}
+.img-box{background:var(--fallback);overflow:hidden;position:relative}
+.img-box img{width:100%;height:100%;object-fit:cover}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:.8rem 1.4rem;font-family:var(--body);font-weight:700;font-size:1.05rem;text-decoration:none;border-radius:var(--radius);border:2px solid transparent;transition:transform .15s ease, background-color .2s ease, color .2s ease}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:var(--red);color:var(--white)}
+.btn-primary:hover{background:var(--red-dark)}
+.btn-primary:active{transform:translateY(1px) scale(.98)}
+.btn-ghost{border-color:currentColor;color:var(--white)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-ghost:active{transform:translateY(1px)}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--white);border-bottom:4px solid var(--red)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:1rem}
+.brand{display:flex;align-items:center;gap:.55rem;text-decoration:none;font-family:var(--display);font-size:1.6rem;letter-spacing:.03em;text-transform:uppercase;min-height:44px}
+.brand svg{width:30px;height:30px}
+.brand span b{color:var(--yellow);font-weight:400}
+.menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;background:transparent;border:2px solid rgba(255,255,255,.35);border-radius:var(--radius);color:var(--white);cursor:pointer}
+.menu-toggle svg{width:24px;height:24px}
+.menu{position:absolute;left:0;right:0;top:100%;background:var(--ink);padding:.5rem 1.25rem 1.25rem;display:none;border-bottom:4px solid var(--red)}
+.menu.open{display:block}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-weight:600;font-size:1.1rem;border-bottom:1px solid rgba(255,255,255,.12)}
+.menu a:hover{color:var(--yellow)}
+.menu .nav-call{margin-top:1rem;border:0;justify-content:center;background:var(--red);border-radius:var(--radius)}
+.menu .nav-call:hover{color:var(--white);background:var(--red-dark)}
+
+/* Hero */
+.hero{background:var(--ink);color:var(--white);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);background-size:14px 14px;pointer-events:none}
+.hero-grid{display:grid;gap:2rem;padding:2.25rem 0 3rem;position:relative}
+.status{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem;padding:.35rem .75rem;border:1px solid rgba(255,255,255,.3);border-radius:999px;margin-bottom:1.25rem}
+.status i{width:10px;height:10px;border-radius:50%;background:#9a948f}
+.status.is-open i{background:#3DD07A;box-shadow:0 0 0 4px rgba(61,208,122,.2)}
+.hero h1{font-size:clamp(3rem, 13vw, 6.4rem)}
+.hero h1 em{font-style:normal;color:var(--yellow);display:block}
+.hero-lead{font-size:1.15rem;max-width:34ch;margin:1.25rem 0 1.75rem;color:#E9E4DF}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.hero-phone{font-family:var(--display);font-size:clamp(1.6rem,6vw,2.2rem);letter-spacing:.02em;text-decoration:none;display:inline-block;margin-top:1.5rem;min-height:44px}
+.hero-phone:hover{color:var(--yellow)}
+.hero-media{position:relative}
+.hero-media .img-box{aspect-ratio:16/9;border-radius:var(--radius)}
+.hero-media::after{content:"";position:absolute;right:-12px;bottom:-12px;width:55%;height:55%;background:var(--red);z-index:-1;border-radius:var(--radius)}
+.hero-media{z-index:0}
+.tag{position:absolute;left:-6px;top:16px;background:var(--yellow);color:var(--ink);font-family:var(--display);font-size:1.15rem;padding:.4rem .9rem;text-transform:uppercase;transform:rotate(-3deg)}
+.photo-credit{font-size:.8rem;color:#BDB6AF;margin-top:.75rem}
+
+/* Ticker */
+.strip{background:var(--red);color:var(--white);overflow:hidden}
+.strip ul{list-style:none;margin:0;padding:.9rem 0;display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:flex-start}
+.strip li{font-family:var(--display);font-size:1.15rem;text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center;gap:.6rem}
+.strip li::before{content:"";width:8px;height:8px;background:var(--yellow);transform:rotate(45deg)}
+
+/* Sections */
+section{scroll-margin-top:72px}
+.section{padding:4.5rem 0}
+.eyebrow{font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;color:var(--red);margin-bottom:.75rem;display:flex;align-items:center;gap:.6rem}
+.eyebrow::before{content:"";width:28px;height:3px;background:currentColor}
+.section h2{font-size:clamp(2.3rem, 8vw, 4.2rem);margin-bottom:1rem}
+.section-intro{max-width:52ch;color:var(--muted);font-size:1.1rem}
+
+/* Services */
+.menu-grid{display:grid;gap:0;margin-top:2.5rem;border-top:2px solid var(--ink)}
+.item{display:grid;gap:1rem;padding:1.75rem 0;border-bottom:1px solid var(--line)}
+.item-num{font-family:var(--display);font-size:1rem;color:var(--red)}
+.item h3{font-size:clamp(1.6rem,5vw,2.2rem);margin:.2rem 0 .6rem}
+.item p{color:var(--muted);max-width:48ch;margin:0}
+.item .badge{display:inline-block;margin-top:.9rem;font-weight:700;font-size:.9rem;background:var(--ink);color:var(--yellow);padding:.3rem .65rem;border-radius:2px}
+.item-feature{background:var(--ink);color:var(--white);padding:0;border:0;margin:1.5rem 0;display:grid;border-radius:var(--radius);overflow:hidden}
+.item-feature .img-box{aspect-ratio:4/3}
+.item-feature .txt{padding:1.75rem 1.5rem 2rem}
+.item-feature p{color:#E2DCD6}
+.item-feature .item-num{color:var(--yellow)}
+.ai-note{font-size:.8rem;color:#BDB6AF;margin-top:1rem}
+
+/* How */
+.how{background:var(--white);border-block:1px solid var(--line)}
+.steps{list-style:none;margin:2.25rem 0 0;padding:0;display:grid;gap:1.5rem;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-left:4.25rem;min-height:3.5rem}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:3.25rem;height:3.25rem;display:grid;place-items:center;background:var(--red);color:var(--white);font-family:var(--display);font-size:1.6rem;border-radius:2px}
+.steps strong{display:block;font-size:1.2rem;margin-bottom:.15rem}
+.steps span{color:var(--muted)}
+
+/* About */
+.about-grid{display:grid;gap:2.5rem;align-items:center}
+.about-media .img-box{aspect-ratio:4/5;border-radius:var(--radius)}
+.about-media{position:relative}
+.about-media .photo-credit{color:var(--muted)}
+.facts{display:grid;gap:0;margin-top:1.75rem;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:600}
+.facts dd{margin:0;text-align:right;color:var(--muted)}
+
+/* Review */
+.review{background:var(--ink);color:var(--white)}
+.review .eyebrow{color:var(--yellow)}
+.review-grid{display:grid;gap:2rem}
+.quote{margin:0;position:relative;background:var(--ink-2);border-left:6px solid var(--red);padding:2rem 1.5rem}
+.stars{display:flex;gap:4px;margin-bottom:1.25rem}
+.stars svg{width:22px;height:22px;fill:var(--yellow)}
+.quote h3{font-family:var(--body);text-transform:none;font-weight:700;font-size:1.05rem;color:var(--yellow);margin:1.25rem 0 .35rem;letter-spacing:0;line-height:1.3}
+.quote h3:first-of-type{margin-top:0}
+.quote p{color:#ECE7E2;max-width:65ch}
+.quote footer{margin-top:1.5rem;font-weight:700;display:flex;align-items:center;gap:.75rem}
+.quote footer span{width:44px;height:44px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-family:var(--display);font-size:1rem}
+.review-side p{color:#D9D2CB;font-size:1.1rem;max-width:36ch}
+
+/* Gallery */
+.gallery-grid{display:grid;gap:.75rem;margin-top:2.25rem;grid-template-columns:1fr}
+.gallery-grid figure{margin:0}
+.gallery-grid .img-box{aspect-ratio:4/3;border-radius:var(--radius)}
+.gallery-grid figcaption{font-size:.85rem;color:var(--muted);margin-top:.45rem}
+
+/* Contact */
+.contact{background:var(--white);border-top:1px solid var(--line)}
+.contact-grid{display:grid;gap:2.5rem;margin-top:2rem}
+.contact-list{list-style:none;margin:0;padding:0;display:grid;gap:1.5rem}
+.contact-list li{display:grid;grid-template-columns:44px 1fr;gap:1rem;align-items:start}
+.ico{width:44px;height:44px;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);border-radius:2px;color:var(--red)}
+.ico svg{width:22px;height:22px}
+.contact-list strong{display:block;text-transform:uppercase;font-size:.85rem;letter-spacing:.12em;color:var(--muted)}
+.contact-list a{font-weight:700;font-size:1.25rem;text-decoration-thickness:2px;text-underline-offset:3px}
+.contact-list a:hover{color:var(--red)}
+.hours{width:100%;border-collapse:collapse;margin-top:.35rem;font-size:1rem}
+.hours td{padding:.4rem 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today td{font-weight:700;color:var(--red)}
+.map{border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden;min-height:340px;background:var(--paper)}
+.map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+
+/* Footer */
+.site-footer{background:var(--ink);color:#D9D2CB;padding:3rem 0 6.5rem}
+.footer-grid{display:grid;gap:1.5rem}
+.site-footer .brand{color:var(--white)}
+.site-footer p{margin:0}
+.site-footer a:hover{color:var(--yellow)}
+.credit{margin-top:2rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.12);font-size:.8rem;color:#A9A19A}
+.credit a{color:#D9D2CB}
+
+/* Mobile call bar */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom));background:var(--ink);border-top:1px solid rgba(255,255,255,.15)}
+.callbar .btn{width:100%;justify-content:center}
+
+/* Motion */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.load{opacity:0;transform:translateY(16px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+.load.d1{animation-delay:.05s}.load.d2{animation-delay:.18s}.load.d3{animation-delay:.31s}.load.d4{animation-delay:.44s}
+@keyframes up{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal,.load{opacity:1;transform:none;animation:none;transition:none}
+  .btn{transition:none}
+}
+
+/* Tablet */
+@media (min-width:768px){
+  .hero-grid{padding:3.5rem 0 4.5rem}
+  .menu-grid{grid-template-columns:1fr 1fr;column-gap:3rem}
+  .item-feature{grid-column:1 / -1;grid-template-columns:1.1fr 1fr;align-items:center}
+  .item-feature .txt{padding:2.5rem}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .steps li{padding-left:0;padding-top:4.5rem}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid figure:first-child{grid-column:1 / -1}
+  .gallery-grid figure:first-child .img-box{aspect-ratio:16/9}
+  .review-grid{grid-template-columns:1fr 2fr;align-items:start}
+  .footer-grid{grid-template-columns:1.2fr 1fr 1fr}
+}
+/* Desktop */
+@media (min-width:1024px){
+  .menu-toggle{display:none}
+  .menu{display:block;position:static;padding:0;background:none;border:0}
+  .menu ul{display:flex;align-items:center;gap:1.75rem}
+  .menu a{border:0;font-size:1rem}
+  .menu .nav-call{margin:0;padding:0 1.1rem}
+  .hero-grid{grid-template-columns:1fr 1.15fr;align-items:center;gap:3.5rem;padding:5rem 0 6rem}
+  .hero-media::after{right:-24px;bottom:-24px}
+  .about-grid{grid-template-columns:1fr 1.1fr;gap:5rem}
+  .about-media{order:-1}
+  .contact-grid{grid-template-columns:1fr 1.3fr;gap:4rem}
+  .map,.map iframe{min-height:460px}
+  .gallery-grid{grid-template-columns:2fr 1fr;grid-template-rows:auto auto}
+  .gallery-grid figure:first-child{grid-column:1;grid-row:1 / span 2}
+  .gallery-grid figure:first-child .img-box{aspect-ratio:auto;height:calc(100% - 1.8rem)}
+  .callbar{display:none}
+  .site-footer{padding-bottom:3rem}
+  .section{padding:6rem 0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#fo">Ugrás a tartalomra</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#fo" aria-label="Mobil Pizza – kezdőlap">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L29 27 Q16 31 3 27 Z" fill="#F2B630"/><path d="M5.2 23.5 Q16 27 26.8 23.5 L29 27 Q16 31 3 27 Z" fill="#B3261E"/><circle cx="16" cy="13" r="2" fill="#B3261E"/><circle cx="12" cy="20" r="2.2" fill="#B3261E"/><circle cx="19.5" cy="20.5" r="1.8" fill="#B3261E"/></svg>
+      <span>Mobil <b>Pizza</b></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü megnyitása">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="menu" id="menu" aria-label="Fő menü">
+      <ul>
+        <li><a href="#kinalat">Kínálat</a></li>
+        <li><a href="#rendeles">Rendelés</a></li>
+        <li><a href="#rolunk">Rólunk</a></li>
+        <li><a href="#velemeny">Vélemény</a></li>
+        <li><a href="#galeria">Galéria</a></li>
+        <li><a href="#kapcsolat">Kapcsolat</a></li>
+        <li><a class="nav-call" href="tel:+36304114113">Hívás: 30 411 4113</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="fo">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="status load d1" id="status" aria-live="polite"><i aria-hidden="true"></i><span>Minden nap 10:30-tól</span></p>
+        <h1 id="hero-title" class="load d2">Forró pizza Miskolcon <em>egy hívásra.</em></h1>
+        <p class="hero-lead load d3">Pizza-házhozszállítás a Zamenhof utcából, a hét minden napján. Pénteken és szombaton 23:30-ig rendelhet.</p>
+        <div class="hero-actions load d4">
+          <a class="btn btn-primary" href="tel:+36304114113">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            Rendelek telefonon
+          </a>
+          <a class="btn btn-ghost" href="#kinalat">Mit rendelhetek?</a>
+        </div>
+        <a class="hero-phone load d4" href="tel:+36304114113">+36 30 411 4113</a>
+      </div>
+      <div class="hero-media load d3">
+        <div class="img-box">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QIj_k5PL1O-37Ra-bw3ccIah3QKNCoNRUK-JHv1GIfJxZSiW5rcrgBDsmUuWQZMV_swNMvSqaZu_QBH--nvZauBBqoNJXIEgFQWJExOOpopWDpIiLjRVPVV_Sr6j5N1tov2qE=w1920-h1080-k-no" alt="Mobil Pizza Miskolc – fotó a Google Térkép adatlapjáról" width="1920" height="1080" fetchpriority="high" onerror="this.parentElement.classList.add('is-fail');this.remove()">
+        </div>
+        <span class="tag">Házhoz visszük</span>
+        <p class="photo-credit">Fotó: Mobil Pizza Google Térkép adatlapja</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-label="Röviden">
+    <ul class="wrap">
+      <li>Extra pizza 52 cm</li>
+      <li>H-Mobil box</li>
+      <li>Saját feltétválasztás</li>
+      <li>Kiszállítás Miskolcon</li>
+    </ul>
+  </div>
+
+  <section class="section" id="kinalat" aria-labelledby="kinalat-title">
+    <div class="wrap">
+      <p class="eyebrow reveal">Kínálat</p>
+      <h2 id="kinalat-title" class="reveal">Amit az ajtajához viszünk</h2>
+      <p class="section-intro reveal">Pizza egy főre vagy az egész társaságnak, mellé hamburgeres box. A pontos választékról telefonon tájékoztatjuk.</p>
+
+      <div class="menu-grid">
+        <article class="item reveal">
+          <div>
+            <span class="item-num">01</span>
+            <h3>Pizzák több méretben</h3>
+            <p>Hétköznapi vacsorához és nagyobb asztaltársaságnak is. A legnagyobb méretünk az Extra pizza.</p>
+            <span class="badge">Extra méret: 52 cm</span>
+          </div>
+        </article>
+        <article class="item reveal">
+          <div>
+            <span class="item-num">02</span>
+            <h3>Állítsa össze a sajátját</h3>
+            <p>Válassza ki a feltéteket a saját ízlése szerint. Ha a rendeléssel kapcsolatban kérdés merül fel, telefonon egyeztetünk Önnel.</p>
+          </div>
+        </article>
+
+        <article class="item item-feature reveal">
+          <div class="img-box">
+            <img src="https://media.sume.com/artifacts/artf_E2imiwDez9lj9QToL8UD8n13xZYi4jaD/images.jpg" alt="Hangulatkép házhozszállított ételhez" width="800" height="600" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
+          </div>
+          <div class="txt">
+            <span class="item-num">03</span>
+            <h3>H-Mobil box</h3>
+            <p>Hamburger bőven pakolt feltétekkel, mellé sült krumpli. Jó választás, ha ma nem pizzára vágyik.</p>
+            <p class="ai-note">Illusztráció</p>
+          </div>
+        </article>
+
+        <article class="item reveal">
+          <div>
+            <span class="item-num">04</span>
+            <h3>Italok a rendelés mellé</h3>
+            <p>Kérjen italt is a pizza mellé, és egy szállítással mindent megkap.</p>
+          </div>
+        </article>
+        <article class="item reveal">
+          <div>
+            <span class="item-num">05</span>
+            <h3>Kiszállítás Miskolcon</h3>
+            <p>Késő este is rendelhet: hétköznap 22:30-ig, pénteken és szombaton 23:30-ig.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how" id="rendeles" aria-labelledby="rendeles-title">
+    <div class="wrap">
+      <p class="eyebrow reveal">Rendelés</p>
+      <h2 id="rendeles-title" class="reveal">Három lépés a vacsoráig</h2>
+      <ol class="steps">
+        <li class="reveal"><strong>Hívjon minket</strong><span>A +36 30 411 4113-as számon, minden nap 10:30-tól.</span></li>
+        <li class="reveal"><strong>Mondja el, mit kér</strong><span>Pizza, méret, feltétek, box, ital, és a szállítási cím.</span></li>
+        <li class="reveal"><strong>Mi visszük</strong><span>A futár Miskolcon az Ön címére szállítja a rendelést.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="rolunk" aria-labelledby="rolunk-title">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <p class="eyebrow">Rólunk</p>
+        <h2 id="rolunk-title">Miskolci pizza, házhoz</h2>
+        <p class="section-intro">A Mobil Pizza Miskolcon, a Zamenhof utcában működik. A dolgunk egyszerű: a rendelése pontosan, gyorsan és melegen érkezzen meg.</p>
+        <p class="section-intro">Ha valami nem egyértelmű a rendelésnél, inkább visszahívjuk, hogy azt kapja, amit szeretne.</p>
+        <dl class="facts">
+          <div><dt>Cím</dt><dd>3530 Miskolc, Zamenhof u. 1.</dd></div>
+          <div><dt>Nyitva</dt><dd>Minden nap 10:30-tól</dd></div>
+          <div><dt>Hétvégén</dt><dd>Péntek, szombat 23:30-ig</dd></div>
+        </dl>
+      </div>
+      <div class="about-media reveal">
+        <div class="img-box">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RDRtIQ2MPZ3eManFAoM6WhK8PDRSbpZM5xAHoD4LVArIbdpbKtenH5HBtlgDxhAeLUykFHVddX9q6PQfZzf4R71f79yTYiNgN7bS0w_R5H4OkTfy8PE1EoHYOmHZ2OYGhGlUE7X7KJd1Cm=w1920-h1080-k-no" alt="Mobil Pizza Miskolc – második fotó a Google Térkép adatlapjáról" width="1200" height="1500" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
+        </div>
+        <p class="photo-credit">Fotó: Mobil Pizza Google Térkép adatlapja</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section review" id="velemeny" aria-labelledby="velemeny-title">
+    <div class="wrap review-grid">
+      <div class="review-side reveal">
+        <p class="eyebrow">Vendégeink mondták</p>
+        <h2 id="velemeny-title">Egy esti rendelés, részletesen</h2>
+        <p>Egy vendégünk Google-értékelése az Extra pizzáról, a H-Mobil boxról és a kiszállításról.</p>
+      </div>
+      <figure class="quote reveal">
+        <div class="stars" role="img" aria-label="5 csillagból 5">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"/></svg>
+        </div>
+        <blockquote style="margin:0">
+          <p>Extra pizzát(52cm) és H-mobil box-ot rendeltünk, Felsőruzsin krt.19</p>
+          <p>Extra pizza: Feltétek hozzáadásakor nem figyeltem hogy a csirkemell 3 feltétnek számít, így a csirkemellen kívül hozzáadtam 4+feltétet. Rendelésem után pár perccel a pizzamobiltól egy kedves hölgy felhívott, hogy a csirkemell 3 feltét, így vagy fizetek 1300ft pluszt, vagy választok másik feltétet, amiben segítséget nyújtott volna. Maradtam a csirkemellnél. A pizza maga nagyon finom volt, nem volt olajos, nem volt égett, nem volt nagy a széle. Teljesen megvagyok vele elégedve.</p>
+          <p>H-Mobil box: Minden szuper volt a mobil box-al, azonban a hús kicsit vékony volt, széle ropogott. Ezen kívül jó sok feltét volt a hamburgerben, illetve kifejezetten jó volt, hogy alig(vagy semennyire) volt megsózva a sültkrumpli, így saját ízlésünk szerint sózhattuk.</p>
+          <p>Kiszállítás: Késői órákban rendeltünk (21:56).Napjából egy óra alatt szállították ki az ételeket, szerintem teljesen elfogadható időintervallum. A futár nagyon kedves volt, hatalmas pacsi neki. Étel meleg maradt, az ital pedig hideg.</p>
+        </blockquote>
+        <footer><span aria-hidden="true">MT</span> M. T. – Google-értékelés</footer>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="galeria" aria-labelledby="galeria-title">
+    <div class="wrap">
+      <p class="eyebrow reveal">Galéria</p>
+      <h2 id="galeria-title" class="reveal">Képek</h2>
+      <div class="gallery-grid">
+        <figure class="reveal">
+          <div class="img-box">
+            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QaqSMX6kTCDU5JVJgEpHJk8WRut-6otZx7LllsAeg0w_k9O_1YtUc7KXcXPSA4-QDQoRo3L2TXz-zBrss4ACfZEMxGsyguiL9DxQX8YAtUVoBXHqpAFalk0Aw5SmWiyxBYjUbF0jropcen=w1920-h1080-k-no" alt="Mobil Pizza Miskolc – harmadik fotó a Google Térkép adatlapjáról" width="1920" height="1080" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
+          </div>
+          <figcaption>Fotó a Google Térkép adatlapról</figcaption>
+        </figure>
+        <figure class="reveal">
+          <div class="img-box">
+            <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SBoblbHoRw0IHWmJTSvEZzqJh3Zh7XSgC_kp3MIhQWlIwISJ-VdCn2RtFFiv3YKtEN3ZwWw5e5S1yLTdjsaoaxVWaFuvF3DALt-iDl05dP4HuggKYcwZRi_vmGUI3pESABCYQvLiI5pLRH=w1920-h1080-k-no" alt="Mobil Pizza Miskolc – negyedik fotó a Google Térkép adatlapjáról" width="1200" height="900" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
+          </div>
+          <figcaption>Fotó a Google Térkép adatlapról</figcaption>
+        </figure>
+        <figure class="reveal">
+          <div class="img-box">
+            <img src="https://media.sume.com/artifacts/artf_dobRi44i60xcNHTvq_nc7h6_vgYY2xUI/images.jpg" alt="Hangulatkép pizzáról" width="1200" height="900" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
+          </div>
+          <figcaption>Illusztráció</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="kapcsolat" aria-labelledby="kapcsolat-title">
+    <div class="wrap">
+      <p class="eyebrow reveal">Kapcsolat</p>
+      <h2 id="kapcsolat-title" class="reveal">Éhes? Hívjon most.</h2>
+      <div class="contact-grid">
+        <ul class="contact-list reveal">
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <div><strong>Telefon</strong><a href="tel:+36304114113">+36 30 411 4113</a></div>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div><strong>Cím</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Miskolc%2C%20Zamenhof%20u.%201%2C%203530%20Magyarorsz%C3%A1g" target="_blank" rel="noopener">3530 Miskolc, Zamenhof u. 1.</a></div>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div style="width:100%">
+              <strong>Nyitvatartás</strong>
+              <table class="hours" aria-label="Nyitvatartás">
+                <tbody>
+                  <tr data-d="1"><td>Hétfő</td><td>10:30–22:30</td></tr>
+                  <tr data-d="2"><td>Kedd</td><td>10:30–22:30</td></tr>
+                  <tr data-d="3"><td>Szerda</td><td>10:30–22:30</td></tr>
+                  <tr data-d="4"><td>Csütörtök</td><td>10:30–22:30</td></tr>
+                  <tr data-d="5"><td>Péntek</td><td>10:30–23:30</td></tr>
+                  <tr data-d="6"><td>Szombat</td><td>10:30–23:30</td></tr>
+                  <tr data-d="0"><td>Vasárnap</td><td>10:30–22:30</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+        </ul>
+        <div class="map reveal">
+          <iframe title="Mobil Pizza helye a térképen – Miskolc, Zamenhof u. 1." src="https://www.google.com/maps?q=Miskolc%2C%20Zamenhof%20u.%201%2C%203530%20Magyarorsz%C3%A1g&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#fo"><span>Mobil <b>Pizza</b></span></a>
+        <p>Pizza-házhozszállítás Miskolcon</p>
+      </div>
+      <div>
+        <p>3530 Miskolc, Zamenhof u. 1.</p>
+        <p><a href="tel:+36304114113">+36 30 411 4113</a></p>
+      </div>
+      <div>
+        <p>H–Cs, V: 10:30–22:30</p>
+        <p>P–Szo: 10:30–23:30</p>
+      </div>
+    </div>
+    <p class="credit">Készítette: <a href="https://auracode.hu" target="_blank" rel="noopener">AuraCode</a></p>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-primary" href="tel:+36304114113">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+    Rendelés: +36 30 411 4113
+  </a>
+</div>
+
+<script>
+(function(){
+  // Hamburger
+  var btn=document.querySelector('.menu-toggle'),menu=document.getElementById('menu');
+  btn.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open);
+    btn.setAttribute('aria-label',open?'Menü bezárása':'Menü megnyitása');
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Menü megnyitása');
+    });
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&menu.classList.contains('open')){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus();}
+  });
+
+  // Nyitvatartás állapot (Budapest idő)
+  try{
+    var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Budapest',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    var map={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6},d,h,m;
+    parts.forEach(function(p){if(p.type==='weekday')d=map[p.value];if(p.type==='hour')h=parseInt(p.value,10)%24;if(p.type==='minute')m=parseInt(p.value,10);});
+    var now=h*60+m,open=630,close=(d===5||d===6)?1410:1350;
+    var row=document.querySelector('.hours tr[data-d="'+d+'"]');if(row)row.classList.add('today');
+    var st=document.getElementById('status'),txt=st.querySelector('span');
+    if(now>=open&&now<close){st.classList.add('is-open');txt.textContent='Most nyitva – ma '+(close===1410?'23:30':'22:30')+'-ig';}
+    else if(now<open){txt.textContent='Ma 10:30-tól rendelhet';}
+    else{txt.textContent='Holnap 10:30-tól rendelhet';}
+  }catch(e){}
+
+  // Görgetéses megjelenés
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(el){el.classList.add('in');});return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
