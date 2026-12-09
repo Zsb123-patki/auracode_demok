@@ -2,8 +2,8 @@
 <html lang="hu"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Duguláselhárítás | Hívjon: +36 30 362 1087</title>
-<meta name="description" content="Duguláselhárítás: konyhai lefolyó, WC, kád, zuhany, mosdó és csatorna dugulása. Hívjon a +36 30 362 1087-es számon, és egyeztetjük a teendőket.">
+<title>Duguláselhárítás – Laller Lukács | Hívjon: +36 30 362 1087</title>
+<meta name="description" content="Duguláselhárítás – Laller Lukács: konyhai lefolyó, WC, kád, zuhany, mosdó és csatorna dugulása. Hívjon a +36 30 362 1087-es számon, és egyeztetjük a teendőket.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="preload" as="image" href="https://media.sume.com/artifacts/artf_Hpd211RkhgF269MyPIALDEaKguZn18nI/images.jpg">
@@ -12,8 +12,12 @@
 {
   "@context": "https://schema.org",
   "@type": "Plumber",
-  "name": "Duguláselhárítás",
-  "telephone": "+36303621087"
+  "name": "Duguláselhárítás – Laller Lukács",
+  "telephone": "+36303621087",
+  "employee": {
+    "@type": "Person",
+    "name": "Laller Lukács"
+  }
 }
 </script>
 <style>
@@ -63,6 +67,8 @@ p{margin:0}
 .site-head{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
 .head-in{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-text small{font-family:var(--body);font-weight:500;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--signal);margin-top:3px}
 .brand-mark{width:28px;height:28px;border:3px solid var(--signal);border-radius:50%;position:relative;flex:none}
 .brand-mark::after{content:"";position:absolute;inset:6px;background:var(--signal);border-radius:50%}
 .nav{display:none}
@@ -103,6 +109,8 @@ p{margin:0}
 
 .hero-grid{display:grid;gap:56px;align-items:center}
 .hero-text{position:relative}
+.hero-name{display:inline-flex;align-items:center;gap:10px;font-size:.875rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);margin-bottom:18px}
+.hero-name::before{content:"";width:28px;height:2px;background:currentColor}
 .hero h1{font-size:clamp(2.7rem,10.5vw,5.2rem);font-weight:800;margin:0 0 24px;line-height:.98;letter-spacing:-.035em}
 .hero h1 .soft{display:block;color:#e6eef0}
 .hero h1 em{font-style:normal;color:var(--signal);position:relative;display:inline-block;padding-bottom:.08em}
@@ -174,6 +182,7 @@ section{scroll-margin-top:68px}
 .about-media .frame{position:relative;z-index:1}
 .about-text p{margin-top:18px;color:var(--muted)}
 .about-text p.big{font-size:1.25rem;color:var(--text);font-weight:500}
+.about-text strong{color:var(--text)}
 .checks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
 .checks li{display:flex;gap:12px;align-items:flex-start}
 .checks li::before{content:"";width:18px;height:10px;border-left:3px solid var(--teal);border-bottom:3px solid var(--teal);transform:rotate(-45deg);margin-top:6px;flex:none}
@@ -199,6 +208,7 @@ section{scroll-margin-top:68px}
 .contact-grid{display:grid;gap:40px;margin-top:40px}
 .contact-card{background:var(--ink);color:#fff;padding:32px 24px;border-radius:var(--radius)}
 .contact-card .label{font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);font-weight:600}
+.contact-card .person{display:block;font-family:var(--head);font-weight:700;font-size:1.5rem;margin:8px 0 24px;letter-spacing:-.01em}
 .contact-card a.tel{display:block;font-family:var(--head);font-weight:800;font-size:clamp(2rem,8vw,3.2rem);text-decoration:none;margin:10px 0 24px;letter-spacing:-.02em;word-break:break-word}
 .contact-card a.tel:hover{color:var(--signal)}
 .contact-info{display:grid;gap:22px;align-content:start}
@@ -224,6 +234,7 @@ section{scroll-margin-top:68px}
 @media (max-width:380px){
   .hero-card strong{font-size:1.2rem}
   .hero-bar{font-size:.8rem;padding:8px 12px}
+  .brand{font-size:1.05rem}
 }
 @media (min-width:768px){
   .wrap{padding:0 40px}
@@ -270,7 +281,7 @@ section{scroll-margin-top:68px}
 
 <header class="site-head">
   <div class="wrap head-in">
-    <a class="brand" href="#top" aria-label="Duguláselhárítás, főoldal"><span class="brand-mark" aria-hidden="true"></span>Duguláselhárítás</a>
+    <a class="brand" href="#top" aria-label="Duguláselhárítás – Laller Lukács, főoldal"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">Duguláselhárítás<small>Laller Lukács</small></span></a>
     <nav class="nav" aria-label="Fő navigáció">
       <ul>
         <li><a href="#szolgaltatasok">Szolgáltatások</a></li>
@@ -305,6 +316,7 @@ section{scroll-margin-top:68px}
     </div>
     <div class="wrap hero-grid">
       <div class="hero-text">
+        <span class="hero-name h-in d1">Duguláselhárítás – Laller Lukács</span>
         <h1 class="h-in d2"><span class="soft">Eldugult</span> a lefolyó? <em>Hívjon.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C60 4, 120 4, 170 10 S260 16, 296 6"></path></svg></em></h1>
         <p class="hero-lead h-in d3">Konyha, fürdőszoba, WC vagy csatorna. Mondja el, mit tapasztal, és egyeztetjük a megoldást.</p>
         <div class="hero-actions h-in d4">
@@ -322,9 +334,9 @@ section{scroll-margin-top:68px}
           <img src="https://media.sume.com/artifacts/artf_Hpd211RkhgF269MyPIALDEaKguZn18nI/images.jpg" alt="Duguláselhárítás: vízvezeték és lefolyó" loading="eager" fetchpriority="high" decoding="async" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://images.pexels.com/photos/33699773/pexels-photo-33699773.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440';}else{this.parentNode.classList.add('img-fail');this.remove();}">
         </div>
         <div class="hero-bar"><b>Egy hívás</b> és elindul a megoldás</div>
-        <a class="hero-card" href="tel:+36303621087" aria-label="Hívás: +36 30 362 1087">
+        <a class="hero-card" href="tel:+36303621087" aria-label="Laller Lukács hívása: +36 30 362 1087">
           <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></span>
-          <span><small>Telefonszám</small><strong>+36 30 362 1087</strong></span>
+          <span><small>Laller Lukács</small><strong>+36 30 362 1087</strong></span>
         </a>
       </div>
     </div>
@@ -371,7 +383,7 @@ section{scroll-margin-top:68px}
         <span class="eyebrow">Rólunk</span>
         <h2 class="sec-head" style="font-size:clamp(2rem,6vw,3.2rem);font-weight:800;margin-top:14px;max-width:16ch">Egy célunk van: hogy újra folyjon a víz.</h2>
         <p class="big">A dugulás kellemetlen, és sosem jókor jön. Mi erre szakosodtunk.</p>
-        <p>Telefonon elmondhatja, mi történt. Együtt átbeszéljük a helyzetet, és egyeztetjük a következő lépést.</p>
+        <p>Kapcsolattartó: <strong>Laller Lukács</strong>. Telefonon elmondhatja, mi történt. Együtt átbeszéljük a helyzetet, és egyeztetjük a következő lépést.</p>
         <ul class="checks">
           <li>Közvetlen telefonos elérhetőség</li>
           <li>Konyhai, fürdőszobai és csatornadugulás</li>
@@ -399,7 +411,7 @@ section{scroll-margin-top:68px}
     <div class="cta-bg"><img src="https://media.sume.com/artifacts/artf_Hpd211RkhgF269MyPIALDEaKguZn18nI/images.jpg" alt="Hangulatkép: vízvezeték és lefolyó" loading="lazy" onerror="this.parentNode.classList.add('img-fail');this.remove()"></div>
     <div class="wrap cta-in reveal">
       <h2 id="cta-cim">Ne várja meg, amíg rosszabb lesz.</h2>
-      <p>A lassan folyó lefolyó idővel teljesen eldugulhat. Hívjon, és beszéljük meg.</p>
+      <p>A lassan folyó lefolyó idővel teljesen eldugulhat. Hívja Laller Lukácsot, és beszéljék meg.</p>
       <a class="btn btn-signal" href="tel:+36303621087">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
         +36 30 362 1087
@@ -415,6 +427,8 @@ section{scroll-margin-top:68px}
       </div>
       <div class="contact-grid">
         <div class="contact-card reveal">
+          <span class="label">Kapcsolattartó</span>
+          <span class="person">Laller Lukács</span>
           <span class="label">Telefon</span>
           <a class="tel" href="tel:+36303621087">+36 30 362 1087</a>
           <a class="btn btn-signal" href="tel:+36303621087">Hívás indítása</a>
@@ -437,8 +451,8 @@ section{scroll-margin-top:68px}
 <footer class="foot">
   <div class="wrap">
     <div class="foot-top">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Duguláselhárítás</a>
-      <p>Telefon: <a href="tel:+36303621087">+36 30 362 1087</a></p>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">Duguláselhárítás<small>Laller Lukács</small></span></a>
+      <p>Laller Lukács · Telefon: <a href="tel:+36303621087">+36 30 362 1087</a></p>
     </div>
     <div class="foot-bottom">
       <p>Az oldalon látható fotók illusztrációk.</p>
