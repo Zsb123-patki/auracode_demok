@@ -6,6 +6,7 @@
 <meta name="description" content="Duguláselhárítás: konyhai lefolyó, WC, kád, zuhany, mosdó és csatorna dugulása. Hívjon a +36 30 362 1087-es számon, és egyeztetjük a teendőket.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="preload" as="image" href="https://media.sume.com/artifacts/artf_Hpd211RkhgF269MyPIALDEaKguZn18nI/images.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
@@ -91,10 +92,10 @@ p{margin:0}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .hero-phone{margin-top:28px;font-size:.9rem;color:#a9b8bc}
 .hero-phone a{display:block;font-family:var(--head);font-weight:700;font-size:1.75rem;color:#fff;text-decoration:none;letter-spacing:-.01em;margin-top:2px}
-.hero-media{position:relative;margin:0 -20px}
-.hero-media .frame{position:relative;aspect-ratio:4/3;background:var(--ink-2);overflow:hidden}
-.hero-media img{width:100%;height:100%;object-fit:cover}
-.hero-bar{position:absolute;left:0;bottom:0;background:var(--signal);color:var(--ink);padding:14px 20px;font-weight:600;font-size:.95rem;display:flex;gap:10px;align-items:center}
+.hero-media{position:relative;margin:0 -20px;min-height:260px}
+.hero-media .frame{position:relative;width:100%;aspect-ratio:4/3;background:var(--ink-2);overflow:hidden}
+.hero-media .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero-bar{position:absolute;left:0;bottom:0;z-index:2;background:var(--signal);color:var(--ink);padding:14px 20px;font-weight:600;font-size:.95rem;display:flex;gap:10px;align-items:center}
 .hero-bar b{font-family:var(--head);font-size:1.1rem}
 
 /* Ticker strip */
@@ -262,7 +263,9 @@ section{scroll-margin-top:68px}
         <p class="hero-phone">Telefonszám<a href="tel:+36303621087">+36 30 362 1087</a></p>
       </div>
       <div class="hero-media">
-        
+        <div class="frame">
+          <img src="https://media.sume.com/artifacts/artf_Hpd211RkhgF269MyPIALDEaKguZn18nI/images.jpg" alt="Duguláselhárítás: vízvezeték és lefolyó" loading="eager" fetchpriority="high" decoding="async" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://images.pexels.com/photos/33699773/pexels-photo-33699773.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440';}else{this.parentNode.classList.add('img-fail');this.remove();}">
+        </div>
         <div class="hero-bar"><b>Egy hívás</b> és elindul a megoldás</div>
       </div>
     </div>
