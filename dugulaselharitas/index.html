@@ -27,6 +27,7 @@
   --line:#d5dcdb;
   --teal:#0b5d6b;
   --teal-dark:#084550;
+  --teal-glow:#13a3b8;
   --signal:#f5b800;
   --signal-dark:#d99f00;
   --fail:#c9d3d2;
@@ -51,7 +52,7 @@ p{margin:0}
 .eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--body);font-weight:600;font-size:1.0625rem;text-decoration:none;padding:16px 24px;border-radius:var(--radius);transition:background .2s,transform .2s,color .2s;border:2px solid transparent}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--body);font-weight:600;font-size:1.0625rem;text-decoration:none;padding:16px 24px;border-radius:var(--radius);transition:background .2s,transform .2s,color .2s,border-color .2s,box-shadow .2s;border:2px solid transparent}
 .btn svg{width:20px;height:20px;flex:none}
 .btn-signal{background:var(--signal);color:var(--ink)}
 .btn-signal:hover{background:var(--signal-dark)}
@@ -82,21 +83,65 @@ p{margin:0}
 .mobile-nav li a{display:block;padding:14px 0;font-family:var(--head);font-size:1.5rem;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08)}
 .mobile-nav .btn{margin-top:20px;width:100%;justify-content:center}
 
-/* Hero */
-.hero{background:var(--ink);color:#fff;padding:48px 0 0;overflow:hidden}
-.hero-grid{display:grid;gap:40px}
-.hero .eyebrow{color:var(--signal)}
-.hero h1{font-size:clamp(2.6rem,10vw,5.4rem);font-weight:800;margin:18px 0 22px}
-.hero h1 em{font-style:normal;color:var(--signal)}
-.hero-lead{color:#c9d4d7;font-size:1.125rem;max-width:34ch}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.hero-phone{margin-top:28px;font-size:.9rem;color:#a9b8bc}
-.hero-phone a{display:block;font-family:var(--head);font-weight:700;font-size:1.75rem;color:#fff;text-decoration:none;letter-spacing:-.01em;margin-top:2px}
-.hero-media{position:relative;margin:0 -20px;min-height:260px}
-.hero-media .frame{position:relative;width:100%;aspect-ratio:4/3;background:var(--ink-2);overflow:hidden}
-.hero-media .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.hero-bar{position:absolute;left:0;bottom:0;z-index:2;background:var(--signal);color:var(--ink);padding:14px 20px;font-weight:600;font-size:.95rem;display:flex;gap:10px;align-items:center}
-.hero-bar b{font-family:var(--head);font-size:1.1rem}
+/* ================= HERO ================= */
+.hero{position:relative;isolation:isolate;background:var(--ink);color:#fff;padding:52px 0 64px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-bg::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 70% 40%,#000 20%,transparent 75%);
+  mask-image:radial-gradient(ellipse 80% 70% at 70% 40%,#000 20%,transparent 75%)}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(600px 420px at 85% 15%,rgba(19,163,184,.28),transparent 70%),
+    radial-gradient(500px 380px at 5% 95%,rgba(245,184,0,.10),transparent 70%)}
+.hero-pipes{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero-pipes .pipe{fill:none;stroke:rgba(19,163,184,.22);stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+.hero-pipes .flow{fill:none;stroke:var(--signal);stroke-width:3;stroke-linecap:round;stroke-dasharray:60 520;animation:flow 7s linear infinite;opacity:.8}
+.hero-pipes .flow.f2{animation-duration:9s;animation-delay:-3s;stroke:var(--teal-glow)}
+@keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-1160}}
+
+.hero-grid{display:grid;gap:56px;align-items:center}
+.hero-text{position:relative}
+.hero .eyebrow{color:var(--signal);background:rgba(245,184,0,.08);border:1px solid rgba(245,184,0,.25);padding:8px 14px 8px 12px;border-radius:100px;letter-spacing:.16em}
+.hero .eyebrow::before{width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px rgba(245,184,0,.18)}
+.hero h1{font-size:clamp(2.7rem,10.5vw,5.2rem);font-weight:800;margin:24px 0 24px;line-height:.98;letter-spacing:-.035em}
+.hero h1 .soft{display:block;color:#e6eef0}
+.hero h1 em{font-style:normal;color:var(--signal);position:relative;display:inline-block;padding-bottom:.08em}
+.hero h1 em svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.3em;overflow:visible}
+.hero h1 em svg path{fill:none;stroke:var(--signal);stroke-width:6;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;animation:draw 1.1s .9s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero-lead{color:#c3d0d4;font-size:1.1875rem;max-width:36ch;line-height:1.55}
+.hero-chips{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hero-chips li{font-size:.875rem;font-weight:500;color:#dbe5e7;padding:7px 14px;border:1px solid rgba(255,255,255,.14);border-radius:100px;background:rgba(255,255,255,.03);display:flex;align-items:center;gap:8px}
+.hero-chips li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal-glow)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero .btn-signal{box-shadow:0 10px 30px -8px rgba(245,184,0,.55)}
+.hero .btn-signal:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(245,184,0,.65)}
+.hero .btn-ghost svg{transition:transform .2s}
+.hero .btn-ghost:hover svg{transform:translateY(3px)}
+
+.hero-media{position:relative}
+.hero-media::before{content:"";position:absolute;inset:0;transform:translate(14px,14px);border:2px solid var(--signal);border-radius:6px 6px 6px 96px;z-index:0;opacity:.85}
+.hero-media .frame{position:relative;z-index:1;width:100%;aspect-ratio:4/3;background:var(--ink-2);overflow:hidden;border-radius:6px 6px 6px 96px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.hero-media .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:kenburns 18s ease-out both}
+.hero-media .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,34,0) 45%,rgba(14,26,34,.55) 100%),linear-gradient(120deg,rgba(11,93,107,.25),transparent 50%);pointer-events:none}
+@keyframes kenburns{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero-bar{position:absolute;top:16px;right:16px;z-index:3;background:var(--signal);color:var(--ink);padding:10px 16px;font-weight:600;font-size:.875rem;display:flex;gap:8px;align-items:center;border-radius:100px;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+.hero-bar b{font-family:var(--head);font-size:1rem}
+.hero-card{position:relative;z-index:3;margin:-44px 16px 0 28px;background:var(--paper);color:var(--ink);border-radius:8px;padding:16px 18px;display:flex;align-items:center;gap:14px;text-decoration:none;box-shadow:0 24px 50px -18px rgba(0,0,0,.6);transition:transform .25s}
+.hero-card:hover{transform:translateY(-3px)}
+.hero-card .ic{width:48px;height:48px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;position:relative}
+.hero-card .ic::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--teal);opacity:0;animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(.85);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+.hero-card .ic svg{width:22px;height:22px}
+.hero-card small{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.hero-card strong{display:block;font-family:var(--head);font-weight:800;font-size:1.45rem;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
+
+/* hero entrance */
+.h-in{animation:heroIn .8s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.28s}.d4{animation-delay:.4s}.d5{animation-delay:.52s}.d6{animation-delay:.3s}
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
 /* Ticker strip */
 .strip{background:var(--signal);color:var(--ink);overflow:hidden;white-space:nowrap;border-top:1px solid rgba(0,0,0,.1)}
@@ -182,10 +227,16 @@ section{scroll-margin-top:68px}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 
+@media (max-width:380px){
+  .hero-card strong{font-size:1.2rem}
+  .hero-bar{font-size:.8rem;padding:8px 12px}
+}
 @media (min-width:768px){
   .wrap{padding:0 40px}
-  .hero{padding-top:72px}
-  .hero-media{margin:0}
+  .hero{padding:80px 0 96px}
+  .hero-media .frame,.hero-media::before{border-radius:6px 6px 6px 140px}
+  .hero-card{position:absolute;left:-28px;bottom:40px;margin:0}
+  .hero-bar{top:24px;right:24px}
   .sec{padding:110px 0}
   .steps{grid-template-columns:repeat(3,1fr);gap:32px}
   .contact-grid{grid-template-columns:1.2fr 1fr}
@@ -199,9 +250,10 @@ section{scroll-margin-top:68px}
   .head-call{padding:10px 18px;font-size:.95rem}
   .burger{display:none}
   .mobile-nav{display:none!important}
-  .hero-grid{grid-template-columns:1.05fr 1fr;align-items:end;gap:56px}
-  .hero-text{padding-bottom:72px}
-  .hero-media .frame{aspect-ratio:4/5}
+  .hero{padding:96px 0 112px}
+  .hero-grid{grid-template-columns:1.1fr .9fr;gap:72px}
+  .hero-media .frame{aspect-ratio:5/6}
+  .hero-card{left:-56px;bottom:56px}
   .services-grid{grid-template-columns:1fr 1fr;gap:72px;align-items:start}
   .mosaic{position:sticky;top:96px}
   .about-grid{grid-template-columns:.9fr 1.1fr;gap:96px}
@@ -209,12 +261,13 @@ section{scroll-margin-top:68px}
   .sec-head.split p{margin-top:0}
 }
 @media (min-width:1440px){
-  .hero h1{font-size:6rem}
+  .hero h1{font-size:5.8rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
+  .hero h1 em svg path{stroke-dashoffset:0}
 }
 </style>
 </head>
@@ -248,25 +301,44 @@ section{scroll-margin-top:68px}
 
 <main id="fo">
   <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <svg class="hero-pipes" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">
+        <path class="pipe" d="M-40 640 H260 Q320 640 320 580 V420 Q320 360 380 360 H760 Q820 360 820 300 V-40"></path>
+        <path class="flow" d="M-40 640 H260 Q320 640 320 580 V420 Q320 360 380 360 H760 Q820 360 820 300 V-40"></path>
+        <path class="pipe" d="M1240 520 H1040 Q980 520 980 580 V800"></path>
+        <path class="flow f2" d="M1240 520 H1040 Q980 520 980 580 V800"></path>
+      </svg>
+    </div>
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <span class="eyebrow">Duguláselhárítás</span>
-        <h1>Eldugult a lefolyó? <em>Hívjon.</em></h1>
-        <p class="hero-lead">Konyha, fürdőszoba, WC vagy csatorna. Mondja el, mit tapasztal, és egyeztetjük a megoldást.</p>
-        <div class="hero-actions">
+        <span class="eyebrow h-in d1">Duguláselhárítás</span>
+        <h1 class="h-in d2"><span class="soft">Eldugult</span> a lefolyó? <em>Hívjon.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C60 4, 120 4, 170 10 S260 16, 296 6"></path></svg></em></h1>
+        <p class="hero-lead h-in d3">Konyha, fürdőszoba, WC vagy csatorna. Mondja el, mit tapasztal, és egyeztetjük a megoldást.</p>
+        <ul class="hero-chips h-in d4" aria-label="Területek">
+          <li>Konyhai lefolyó</li>
+          <li>WC-dugulás</li>
+          <li>Kád és zuhany</li>
+          <li>Csatorna</li>
+        </ul>
+        <div class="hero-actions h-in d5">
           <a class="btn btn-signal" href="tel:+36303621087">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
             Hívjon most
           </a>
-          <a class="btn btn-ghost" href="#szolgaltatasok">Miben segítünk?</a>
+          <a class="btn btn-ghost" href="#szolgaltatasok">Miben segítünk?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>
+          </a>
         </div>
-        <p class="hero-phone">Telefonszám<a href="tel:+36303621087">+36 30 362 1087</a></p>
       </div>
-      <div class="hero-media">
+      <div class="hero-media h-in d6">
         <div class="frame">
           <img src="https://media.sume.com/artifacts/artf_Hpd211RkhgF269MyPIALDEaKguZn18nI/images.jpg" alt="Duguláselhárítás: vízvezeték és lefolyó" loading="eager" fetchpriority="high" decoding="async" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://images.pexels.com/photos/33699773/pexels-photo-33699773.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440';}else{this.parentNode.classList.add('img-fail');this.remove();}">
         </div>
         <div class="hero-bar"><b>Egy hívás</b> és elindul a megoldás</div>
+        <a class="hero-card" href="tel:+36303621087" aria-label="Hívás: +36 30 362 1087">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></span>
+          <span><small>Telefonszám</small><strong>+36 30 362 1087</strong></span>
+        </a>
       </div>
     </div>
   </section>
