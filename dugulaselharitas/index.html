@@ -83,10 +83,8 @@ p{margin:0}
 /* ================= NAV (floating pill) ================= */
 .site-head{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:center;padding:14px 12px;pointer-events:none;transition:background-color .25s,box-shadow .25s}
 .site-head.scrolled{background:#121f36;box-shadow:0 10px 30px -12px rgba(0,0,0,.45);pointer-events:auto}
-.pill{pointer-events:auto;display:flex;align-items:center;gap:8px;background:#f1f1eb;border-radius:14px;padding:7px 7px 7px 8px;box-shadow:0 12px 40px -16px rgba(10,20,40,.35);width:100%;max-width:640px;justify-content:space-between;transition:box-shadow .3s}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:8px;background:#f1f1eb;border-radius:14px;padding:7px 7px 7px 16px;box-shadow:0 12px 40px -16px rgba(10,20,40,.35);width:100%;max-width:640px;justify-content:space-between;transition:box-shadow .3s}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);white-space:nowrap}
-.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;flex:none}
-.brand-mark svg{width:17px;height:17px}
 .brand-text{display:flex;flex-direction:column;font-family:var(--head);font-weight:600;font-size:1.08rem;letter-spacing:-.035em;line-height:1.05}
 .brand small{font-family:var(--body);font-size:.78rem;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:2px}
 .nav{display:none}
@@ -222,7 +220,6 @@ p{margin:0}
 .foot-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .foot-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,26,46,.55) 0%,rgba(15,26,46,.05) 40%,rgba(15,26,46,.85) 100%)}
 .foot-card .brand{color:#fff}
-.foot-card .brand-mark{background:var(--yellow);color:var(--navy)}
 .foot-card .brand small{color:rgba(255,255,255,.7)}
 .foot-card h2{font-size:clamp(2rem,4.4vw,2.6rem);letter-spacing:-.04em;line-height:1.1}
 .foot-card .btn{margin-top:22px}
@@ -341,7 +338,6 @@ p{margin:0}
   .brand-text{font-size:.98rem}
 }
 @media (max-width:359px){
-  .brand-mark{width:30px;height:30px}
   .brand{gap:8px}
 }
 @media (min-width:560px){
@@ -369,7 +365,7 @@ p{margin:0}
   .foot-bottom{grid-template-columns:1fr auto;align-items:end}
 }
 @media (min-width:1024px){
-  .pill{max-width:none;width:auto;gap:18px;padding:7px 7px 7px 8px}
+  .pill{max-width:none;width:auto;gap:18px;padding:7px 7px 7px 20px}
   .nav{display:block}
   .foot{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
   .burger{display:none}
@@ -394,7 +390,7 @@ p{margin:0}
 
 <header class="site-head">
   <div class="pill">
-    <a class="brand" href="#top" aria-label="Duguláselhárítás – Laller Lukács, főoldal"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c3.4 3.9 6.3 7.4 6.3 10.9a6.3 6.3 0 0 1-12.6 0c0-3.5 2.9-7 6.3-10.9z"/></svg></span><span class="brand-text">Duguláselhárítás<small>Laller Lukács</small></span></a>
+    <a class="brand" href="#top" aria-label="Duguláselhárítás – Laller Lukács, főoldal"><span class="brand-text">Duguláselhárítás<small>Laller Lukács</small></span></a>
     <nav class="nav" aria-label="Fő navigáció">
       <ul>
         <li><a href="#szolgaltatasok">Szolgáltatások</a></li>
@@ -603,7 +599,7 @@ p{margin:0}
 <footer class="foot">
   <div class="foot-card">
     <img src="img/szerelo.jpg" alt="" loading="lazy" onerror="this.remove()">
-    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c3.4 3.9 6.3 7.4 6.3 10.9a6.3 6.3 0 0 1-12.6 0c0-3.5 2.9-7 6.3-10.9z"/></svg></span><span class="brand-text">Duguláselhárítás<small>Laller Lukács</small></span></a>
+    <a class="brand" href="#top"><span class="brand-text">Duguláselhárítás<small>Laller Lukács</small></span></a>
     <div>
       <h2>Dugulás van?<br>Hívjon még ma.</h2>
       <a class="btn btn-glass" href="tel:+36303621087">+36 30 362 1087<span class="sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
