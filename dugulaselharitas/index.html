@@ -217,27 +217,9 @@ p{margin:0}
 .tip a svg{width:16px;height:16px;transition:transform .25s}
 .tip a:hover svg{transform:translateX(3px)}
 
-/* ================= CTA + CONTACT ================= */
-.cta{background:linear-gradient(180deg,var(--cream) 0%,var(--mist-2) 45%,var(--mist) 100%);padding:100px 0 110px;text-align:center}
-.cta h2{font-size:clamp(2.4rem,7vw,5rem);line-height:.98}
-.cta h2 .l2{display:block;color:#6f7f9c}
-.cta p{color:var(--muted);margin:22px auto 0;max-width:46ch}
-.cta .btn{margin-top:34px}
-.contact{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:980px;margin:70px auto 0;text-align:left}
-.contact-card{background:var(--navy);color:#fff;border-radius:22px;padding:32px 28px;display:flex;flex-direction:column;gap:6px}
-.contact-card .label{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#aab6ca;font-weight:500;display:flex;align-items:center;gap:10px}
-.contact-card .label::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--yellow)}
-.contact-card .person{font-family:var(--head);font-weight:500;font-size:1.7rem;letter-spacing:-.035em;margin-bottom:20px}
-.contact-card a.tel{font-family:var(--head);font-weight:500;font-size:clamp(2.1rem,7vw,3.4rem);letter-spacing:-.05em;text-decoration:none;line-height:1.05;margin:6px 0 26px;word-break:break-word;transition:color .2s}
-.contact-card a.tel:hover{color:var(--yellow)}
-.contact-card .btn{align-self:flex-start}
-.contact-info{display:grid;gap:14px}
-.info{background:var(--card);border-radius:22px;padding:26px 28px}
-.info h3{font-size:1.4rem;letter-spacing:-.03em}
-.info p{color:var(--muted);margin-top:8px}
 
 /* ================= FOOTER ================= */
-.foot-wrap{background:var(--mist);padding:0 10px 10px}
+.foot-wrap{background:var(--cream);padding:0 10px 10px;scroll-margin-top:84px}
 .foot{background:var(--navy);color:#c9d2e0;border-radius:var(--r-lg);padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
 .foot-card{position:relative;border-radius:20px;overflow:hidden;min-height:440px;display:flex;flex-direction:column;justify-content:space-between;padding:24px;color:#fff;isolation:isolate;background:var(--navy-2)}
 .foot-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
@@ -254,7 +236,7 @@ p{margin:0}
 .foot-cols a{color:#fff;text-decoration:none;font-weight:500;transition:color .2s}
 .foot-cols a:hover{color:var(--yellow)}
 .foot-cols li{color:#fff;font-weight:500}
-.foot-cols a[href^="tel"],.contact-card a.tel{white-space:nowrap}
+.foot-cols a[href^="tel"]{white-space:nowrap}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;display:grid;gap:10px;font-size:.86rem;color:#9fadc3}
 .foot-bottom a{color:#fff}
 .foot-bottom a:hover{color:var(--yellow)}
@@ -268,7 +250,6 @@ p{margin:0}
 .snap-ctrl{display:none}
 @media (max-width:767px){
   .sec,.services,.process{padding:72px 0}
-  .cta{padding:72px 0 64px}
   .center-head{text-align:left}
   .center-head p{margin-left:0}
 
@@ -342,15 +323,6 @@ p{margin:0}
   .tip p{font-size:.92rem;margin-top:8px;line-height:1.5}
   .tip a{margin-top:10px;font-size:.95rem}
 
-  /* contact: big tap targets */
-  .cta .btn{width:100%;justify-content:space-between}
-  .contact{margin-top:40px}
-  .contact-card{padding:26px 22px}
-  .contact-card .btn{align-self:stretch;justify-content:space-between}
-  .contact-info{grid-template-columns:1fr 1fr;gap:10px}
-  .info{padding:18px 16px;border-radius:18px}
-  .info h3{font-size:1.1rem}
-  .info p{font-size:.9rem}
 
   /* footer: shorter card, compact columns */
   .foot-card{min-height:300px;padding:20px}
@@ -360,12 +332,10 @@ p{margin:0}
   .foot-cols>div:nth-child(2){display:none}
 }
 @media (max-width:359px){
-  .contact-info{grid-template-columns:1fr}
   .cta-num{display:none}
   .stat{padding:14px 10px 12px}
   .stat b{font-size:2rem}
   .stat span{font-size:.74rem}
-  .contact-card a.tel{font-size:1.85rem}
   .tip{grid-template-columns:88px minmax(0,1fr)}
 }
 
@@ -395,8 +365,6 @@ p{margin:0}
   .steps{grid-template-columns:repeat(3,1fr)}
   .process{margin:0 12px}
   .tips{grid-template-columns:1fr 1fr}
-  .contact{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
-  .contact-card{padding:42px 40px}
   .foot-wrap{padding:0 12px 12px}
   .foot{padding:16px}
   .foot-main{padding:24px 24px 14px 30px}
@@ -633,32 +601,9 @@ p{margin:0}
     </div>
   </section>
 
-  <!-- CTA + CONTACT -->
-  <section class="cta" id="kapcsolat" aria-labelledby="cta-cim">
-    <div class="wrap">
-      <span class="eyebrow">Kapcsolat</span>
-      <h2 id="cta-cim" style="margin-top:22px">Ne várja meg, amíg rosszabb lesz. <span class="l2">Hívjon minket.</span></h2>
-      <p >A lassan folyó lefolyó idővel teljesen eldugulhat. Hívja Laller Lukácsot, és beszéljék meg.</p>
-      <a class="btn btn-cream" href="tel:+36303621087">Hívás: +36 30 362 1087<span class="sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-
-      <div class="contact">
-        <div class="contact-card">
-          <span class="label">Kapcsolattartó</span>
-          <span class="person">Laller Lukács</span>
-          <span class="label">Telefon</span>
-          <a class="tel" href="tel:+36303621087">+36 30 362 1087</a>
-          <a class="btn btn-blue" href="tel:+36303621087">Hívás indítása<span class="sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        </div>
-        <div class="contact-info">
-          <div class="info"><h3>Mit érdemes elmondani?</h3><p>Hol jelentkezik a dugulás, mióta tart, és hogy egy vagy több lefolyót érint.</p></div>
-          <div class="info"><h3>Időpont</h3><p>A részleteket és az időpontot a hívás során egyeztetjük.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
-<div class="foot-wrap">
+<div class="foot-wrap" id="kapcsolat">
 <footer class="foot">
   <div class="foot-card">
     <img src="img/szerelo.jpg" alt="" loading="lazy" onerror="this.remove()">
