@@ -149,7 +149,7 @@ section{scroll-margin-top:80px}
 
 /* Tiles */
 .tiles{display:grid;gap:var(--bw);background:var(--ink);border:var(--bw) solid var(--ink);margin-top:2.5rem}
-.tile{background:var(--paper);padding:2rem 1.5rem;display:flex;flex-direction:column;gap:.75rem;transition:background-color .2s ease}
+.tile{--pad-y:2rem;--pad-x:1.5rem;background:var(--paper);padding:var(--pad-y) var(--pad-x);display:flex;flex-direction:column;gap:.75rem;transition:background-color .2s ease}
 .tile:hover{background:var(--white)}
 .tile-ico{width:56px;height:56px;border-radius:50%;background:var(--blue);color:var(--white);display:grid;place-items:center;border:var(--bw) solid var(--ink)}
 .tile-ico svg{width:26px;height:26px}
@@ -163,6 +163,8 @@ section{scroll-margin-top:80px}
 .tile-feature h3{color:var(--yellow)}
 .tile-feature p{color:#F1E6F2}
 .ai-note{font-size:.8rem;color:#E2CDE4 !important}
+.tile-media{flex:none;aspect-ratio:4/3;margin:calc(-1 * var(--pad-y)) calc(-1 * var(--pad-x)) .75rem;border-bottom:var(--bw) solid var(--ink)}
+.tile:not(.tile-feature) .ai-note{color:var(--muted) !important;margin-top:auto}
 
 /* Steps */
 .how{background:var(--blue);color:var(--white);border-block:var(--bw) solid var(--ink)}
@@ -265,9 +267,9 @@ section{scroll-margin-top:80px}
   .hero-card{padding:2.75rem 2.5rem 3rem}
   .hero-media .img-box{aspect-ratio:16/9}
   .tiles{grid-template-columns:1fr 1fr}
-  .tile{padding:2.5rem 2.25rem}
+  .tile{--pad-y:2.5rem;--pad-x:2.25rem}
   .tile-feature{grid-column:1 / -1;grid-template-columns:1.1fr 1fr;align-items:stretch}
-  .tile-feature .img-box{aspect-ratio:auto;min-height:360px}
+  .tile-feature .img-box{align-self:center;height:100%}
   .tile-feature .txt{padding:2.75rem 2.5rem;justify-content:center}
   .steps{grid-template-columns:repeat(3,1fr)}
   .split{grid-template-columns:1fr 1fr}
@@ -290,9 +292,6 @@ section{scroll-margin-top:80px}
   .hero h1{font-size:clamp(3.4rem,5.6vw,6.6rem)}
   .sticker{width:170px;height:170px;font-size:1.6rem;right:2.5rem;top:2.5rem}
   .photo-credit{left:auto;right:1rem}
-  .tiles{grid-template-columns:repeat(3,1fr)}
-  .tile-feature{grid-column:span 2;grid-row:span 2;grid-template-columns:1fr;grid-template-rows:1fr auto}
-  .tile-feature .img-box{min-height:380px}
   .split{grid-template-columns:1fr 1.1fr}
   .split-text{padding:4rem 4rem}
   .contact-grid{grid-template-columns:1fr 1.3fr}
@@ -307,6 +306,8 @@ section{scroll-margin-top:80px}
 }
 /* Széles képernyő: teljes menü a fejlécben */
 @media (min-width:1280px){
+  .tiles{grid-template-columns:repeat(4,1fr)}
+  .tile:not(.tile-feature){--pad-x:1.5rem}
   .nav{grid-template-columns:1fr auto 1fr}
   .menu-toggle,.head-call{display:none}
   .menu{display:contents}
@@ -408,7 +409,7 @@ section{scroll-margin-top:80px}
       <div class="tiles">
         <article class="tile tile-feature reveal">
           <div class="img-box" data-px="0.08">
-            <img src="https://media.sume.com/artifacts/artf_E2imiwDez9lj9QToL8UD8n13xZYi4jaD/images.jpg" alt="Hangulatkép házhozszállított ételhez" width="800" height="600" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
+            <img src="kepek/hmobil-box.webp" alt="Dupla sajtburger sült krumplival kartondobozban" width="1200" height="900" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
           </div>
           <div class="txt">
             <h3>H-Mobil box</h3>
@@ -417,25 +418,41 @@ section{scroll-margin-top:80px}
           </div>
         </article>
         <article class="tile reveal">
+          <div class="img-box tile-media">
+            <img src="kepek/pizzak-meretek.webp" alt="Három különböző méretű pizza nyitott dobozban" width="1200" height="900" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
+          </div>
           <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="10" cy="10" r=".8" fill="currentColor"/><circle cx="14" cy="13.5" r=".8" fill="currentColor"/></svg></span>
           <h3>Pizzák több méretben</h3>
           <p>Hétköznapi vacsorához és nagyobb asztaltársaságnak is. A legnagyobb méretünk az Extra pizza.</p>
           <span class="badge">Extra méret: 52 cm</span>
+          <p class="ai-note">Illusztráció</p>
         </article>
         <article class="tile reveal">
+          <div class="img-box tile-media">
+            <img src="kepek/sajat-pizza.webp" alt="Pizza összeállítása kézzel, mellette tálkákban a feltétek" width="1200" height="900" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
+          </div>
           <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15v6M14 18h6"/></svg></span>
           <h3>Állítsa össze a sajátját</h3>
           <p>Válassza ki a feltéteket a saját ízlése szerint. Ha a rendeléssel kapcsolatban kérdés merül fel, telefonon egyeztetünk Önnel.</p>
+          <p class="ai-note">Illusztráció</p>
         </article>
         <article class="tile reveal">
+          <div class="img-box tile-media">
+            <img src="kepek/italok.webp" alt="Pizzásdoboz hideg üdítőkkel és jeges italokkal" width="1200" height="900" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
+          </div>
           <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h10l-1.5 18h-7z"/><path d="M7.5 8h9"/></svg></span>
           <h3>Italok a rendelés mellé</h3>
           <p>Kérjen italt is a pizza mellé, és egy szállítással mindent megkap.</p>
+          <p class="ai-note">Illusztráció</p>
         </article>
         <article class="tile reveal">
+          <div class="img-box tile-media">
+            <img src="kepek/kiszallitas.webp" alt="Futár este átad egy pizzát és egy papírtáskát a bejáratnál" width="1200" height="900" loading="lazy" onerror="this.parentElement.classList.add('is-fail');this.remove()">
+          </div>
           <span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h3l3-7h4l2 7M12 10l-2-4H7"/></svg></span>
           <h3>Kiszállítás Miskolcon</h3>
           <p>Késő este is rendelhet: hétköznap 22:30-ig, pénteken és szombaton 23:30-ig.</p>
+          <p class="ai-note">Illusztráció</p>
         </article>
       </div>
     </div>
