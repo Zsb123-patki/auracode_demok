@@ -35,8 +35,9 @@
   --wrap:1240px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--sans);font-size:1rem;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--paper)}
+body{margin:0;font-family:var(--sans);font-size:1rem;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@supports not (overflow:clip){body{overflow-x:hidden}}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.01em}
@@ -50,7 +51,7 @@ p{margin:0}
 .media{position:relative;overflow:hidden;background:var(--green-700)}
 .media.img-fail{background:linear-gradient(135deg,var(--green-700),#3a4f47)}
 .media img{width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;left:12px;bottom:12px;font-size:.72rem;letter-spacing:.04em;background:rgba(24,36,31,.72);color:var(--on-dark);padding:4px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+.tag{position:absolute;left:12px;bottom:12px;font-size:.72rem;letter-spacing:.04em;background:rgba(24,36,31,.8);color:var(--on-dark);padding:4px 9px;border-radius:999px}
 
 /* Header */
 .site-header{position:absolute;top:0;left:0;right:0;z-index:20;color:#fff}
@@ -83,19 +84,20 @@ p{margin:0}
   .btn-outline:hover{background:var(--ink);color:var(--paper)}
 }
 
-/* Hero */
-.hero{position:relative;min-height:92vh;min-height:92svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+/* Hero – mobilon fix magasság, hogy a címsor ki-/behúzódása ne ugráltassa az oldalt */
+.hero{position:relative;min-height:620px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--green-800)}
+@supports (min-height:100svh){.hero{min-height:max(620px,92svh)}}
 .hero .media{position:absolute;inset:0}
 .hero .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,36,31,.45) 0%,rgba(24,36,31,.15) 35%,rgba(24,36,31,.78) 100%)}
 .hero-inner{position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:40px;display:grid;gap:32px}
 .hero h1{font-size:clamp(2.7rem,8.6vw,5.4rem);font-weight:400;max-width:11ch}
 .hero-text{max-width:46ch;margin-top:18px;font-size:1.02rem;color:#f1eee8}
 .hero .btn{margin-top:26px}
-.hero-card{align-self:end;justify-self:start;max-width:300px;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:rgba(24,36,31,.55);backdrop-filter:blur(8px);padding:18px 20px;text-decoration:none;display:block;transition:transform .2s var(--ease),background-color .2s var(--ease)}
+.hero-card{align-self:end;justify-self:start;max-width:300px;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:rgba(24,36,31,.78);padding:18px 20px;text-decoration:none;display:block;transition:transform .2s var(--ease),background-color .2s var(--ease)}
 .hero-card small{display:flex;justify-content:space-between;font-size:.75rem;letter-spacing:.04em;color:var(--on-dark-soft)}
 .hero-card strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.2;margin-top:8px}
 .hero-card span.sub{display:block;margin-top:6px;font-size:.88rem;color:var(--on-dark)}
-@media (hover:hover) and (pointer:fine){.hero-card:hover{transform:translateY(-3px);background:rgba(24,36,31,.72)}}
+@media (hover:hover) and (pointer:fine){.hero-card:hover{transform:translateY(-3px);background:rgba(24,36,31,.86)}}
 .hero-credit{position:absolute;right:20px;bottom:12px;z-index:2;font-size:.7rem;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 10px;background:rgba(24,36,31,.4)}
 
 /* Load reveal */
@@ -113,22 +115,22 @@ p{margin:0}
 .intro p + p{margin-top:12px}
 
 /* USPs */
-.usps{padding:72px 0 40px}
+.usps{padding:72px 0 40px;overflow:hidden}
 .usp{display:grid;gap:34px;align-items:center;padding:30px 0 70px}
 .usp-copy{position:relative;text-align:center;padding:40px 0 0}
-.ghost{position:absolute;left:50%;top:0;transform:translateX(-50%);font-family:var(--serif);font-size:clamp(4.4rem,17vw,7.6rem);line-height:1;color:rgba(236,231,221,.13);white-space:nowrap;pointer-events:none;user-select:none;font-weight:400}
+.ghost{position:absolute;left:50%;top:0;transform:translateX(-50%);font-family:var(--serif);font-size:clamp(3.6rem,15vw,7.6rem);line-height:1;color:rgba(236,231,221,.13);white-space:nowrap;pointer-events:none;user-select:none;font-weight:400}
 .usp-copy h2{position:relative;font-size:clamp(1.8rem,5vw,2.4rem);color:#fff;margin-top:18px}
 .usp-copy p{position:relative;font-family:var(--serif);font-weight:300;font-size:1.08rem;line-height:1.5;color:var(--on-dark);max-width:40ch;margin:14px auto 0}
 .usp .media{aspect-ratio:1/1;border-radius:6px}
 
-/* Band (patterned, no photo) */
-.band{position:relative;min-height:60vh;display:flex;align-items:center;text-align:center;overflow:hidden;background:var(--green-900)}
+/* Band (patterned, no photo) – mobilon fix magasság */
+.band{position:relative;min-height:420px;display:flex;align-items:center;text-align:center;overflow:hidden;background:var(--green-900)}
 .band .pattern{position:absolute;inset:0;background:
   repeating-linear-gradient(118deg,rgba(201,138,70,.10) 0 2px,transparent 2px 46px),
   repeating-linear-gradient(118deg,rgba(226,178,122,.05) 0 1px,transparent 1px 13px),
   radial-gradient(120% 80% at 50% 110%,rgba(201,138,70,.22),transparent 60%)}
 .band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--green-800) 0%,rgba(30,45,41,.2) 40%,rgba(24,36,31,.7) 100%)}
-.band .wrap{position:relative;z-index:2}
+.band .wrap{position:relative;z-index:2;padding-top:60px;padding-bottom:60px}
 .band h2{font-size:clamp(2.3rem,7vw,4rem);color:#fff;max-width:14ch;margin:0 auto}
 .band p{margin:16px auto 0;color:var(--on-dark);max-width:44ch}
 
@@ -196,17 +198,16 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
 .credits{margin-top:26px;padding-top:18px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:.76rem}
 .credits a{text-decoration:underline}
 
-/* Scroll reveal */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-.reveal-img img{clip-path:inset(8% 8% 8% 8%);transform:scale(1.05);transition:clip-path .9s var(--ease),transform .9s var(--ease)}
-.reveal-img.in img{clip-path:inset(0 0 0 0);transform:none}
+/* Scroll reveal – mobilon csak finom áttűnés, mozgás nélkül */
+.reveal{opacity:0;transition:opacity .5s var(--ease)}
+.reveal.in{opacity:1}
 
 /* Tablet */
 @media (min-width:768px){
   .wrap{padding:0 36px}
   .hero-inner{grid-template-columns:1fr auto;align-items:end;padding-bottom:64px}
-  .hero-card{justify-self:end}
+  .hero-card{justify-self:end;background:rgba(24,36,31,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .tag{background:rgba(24,36,31,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
   .section{padding:110px 0}
   .usp{grid-template-columns:1fr 1fr;gap:30px;padding:60px 0 110px}
   .usp.flip .usp-copy{order:2}
@@ -216,6 +217,12 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
   .contact-grid{grid-template-columns:1fr 1fr;align-items:start}
   .info div{grid-template-columns:150px 1fr;align-items:baseline}
   .foot{grid-template-columns:2fr 1fr 1fr}
+  .band{min-height:60vh}
+
+  .reveal{transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{transform:none}
+  .reveal-img img{clip-path:inset(8% 8% 8% 8%);transform:scale(1.05);transition:clip-path .9s var(--ease),transform .9s var(--ease)}
+  .reveal-img.in img{clip-path:inset(0 0 0 0);transform:none}
 }
 /* Desktop */
 @media (min-width:1100px){
@@ -272,7 +279,7 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
 <main id="tartalom">
   <section class="hero" aria-labelledby="hero-title">
     <div class="media">
-      <img src="https://media.sume.com/artifacts/artf_c35mqkQ-wdcqoAQ3antarm_KV2jH2SoX/images.jpg" alt="Hangulatkép: fából készült tetőszerkezet és faburkolat" width="1600" height="900" fetchpriority="high" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
+      <img src="https://media.sume.com/artifacts/artf_c35mqkQ-wdcqoAQ3antarm_KV2jH2SoX/images.jpg" alt="Hangulatkép: fából készült tetőszerkezet és faburkolat" width="1600" height="900" fetchpriority="high" decoding="async" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
     </div>
     <div class="wrap hero-inner">
       <div>
@@ -306,7 +313,7 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
           <p>Minden gerenda és szarufa a helyszíni felmérés alapján kerül a helyére, hogy a tető egyenes és stabil legyen.</p>
         </div>
         <div class="media reveal-img">
-          <img src="https://images.pexels.com/photos/8491084/pexels-photo-8491084.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: fa szerkezet és ácsmunka részlete" loading="lazy" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
+          <img src="https://images.pexels.com/photos/8491084/pexels-photo-8491084.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: fa szerkezet és ácsmunka részlete" loading="lazy" decoding="async" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
           <span class="tag">Illusztráció</span>
         </div>
       </article>
@@ -318,7 +325,7 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
           <p>Szél, hó és eső ellen is ellenálló szerkezetet építünk, megfelelő anyagokkal és gondos illesztéssel.</p>
         </div>
         <div class="media reveal-img">
-          <img src="https://images.pexels.com/photos/5484744/pexels-photo-5484744.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: fából készült szerkezet" loading="lazy" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
+          <img src="https://images.pexels.com/photos/5484744/pexels-photo-5484744.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: fából készült szerkezet" loading="lazy" decoding="async" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
           <span class="tag">Illusztráció</span>
         </div>
       </article>
@@ -330,7 +337,7 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
           <p>Dolgozunk, de nem hagyunk magunk után káoszt. A munka végén a hulladékot összeszedjük, a környezetet rendben hagyjuk.</p>
         </div>
         <div class="media reveal-img">
-          <img src="https://images.pexels.com/photos/4457372/pexels-photo-4457372.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: faanyag és szerszámok" loading="lazy" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
+          <img src="https://images.pexels.com/photos/4457372/pexels-photo-4457372.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: faanyag és szerszámok" loading="lazy" decoding="async" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
           <span class="tag">Illusztráció</span>
         </div>
       </article>
@@ -342,7 +349,7 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
           <p>Nemcsak tetőt építünk: előtető, kocsibeálló, pergola vagy fa terasz is készülhet ugyanabból a kézből.</p>
         </div>
         <div class="media reveal-img">
-          <img src="https://images.pexels.com/photos/8491085/pexels-photo-8491085.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: fa szerkezet részlete" loading="lazy" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
+          <img src="https://images.pexels.com/photos/8491085/pexels-photo-8491085.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: fa szerkezet részlete" loading="lazy" decoding="async" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
           <span class="tag">Illusztráció</span>
         </div>
       </article>
@@ -537,7 +544,7 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
   if(reduce||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in');});return;}
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
-  },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  },{threshold:0,rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(el){io.observe(el);});
 })();
 </script>
