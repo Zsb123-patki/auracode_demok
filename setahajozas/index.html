@@ -8,14 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Karla:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="kepek/sajat-01.svg">
+<link rel="preload" as="image" href="kepek/sajat-02.svg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Sétahajózás",
   "telephone": "+36707785413",
-  "image": "kepek/sajat-01.svg"
+  "image": ["kepek/sajat-02.svg", "kepek/sajat-01.svg"]
 }
 </script>
 <style>
@@ -84,22 +84,22 @@ p{margin:0}
 .nav-mobile ul{list-style:none;margin:0;padding:8px var(--pad) 18px}
 .nav-mobile a{display:block;padding:12px 0;border-bottom:1px solid var(--mist);font-family:var(--head);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
 
-/* Hero – saját fotó, finomított megjelenítéssel */
+/* Hero – saját fotó */
 .hero{position:relative;color:#fff;min-height:min(88vh,740px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:#1f2b2d}
 .hero .img-box{position:absolute;inset:0}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:saturate(1.15) contrast(1.06) brightness(1.05);transform:scale(1.08);animation:heroZoom 3s var(--ease) forwards}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 72% 52% at 50% 44%,rgba(10,14,15,.42),rgba(10,14,15,0) 72%)}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:46% 62%;filter:saturate(1.08) contrast(1.04);transform:scale(1.08);animation:heroZoom 3s var(--ease) forwards}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 72% 52% at 50% 40%,rgba(10,14,15,.46),rgba(10,14,15,0) 72%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
-  linear-gradient(180deg,rgba(10,14,15,.30) 0%,rgba(10,14,15,.12) 32%,rgba(10,14,15,.28) 62%,rgba(10,14,15,.84) 100%),
-  linear-gradient(100deg,rgba(47,125,116,.22) 0%,rgba(47,125,116,0) 45%,rgba(255,196,140,.08) 100%)}
+  linear-gradient(180deg,rgba(10,14,15,.40) 0%,rgba(10,14,15,.16) 32%,rgba(10,14,15,.26) 62%,rgba(10,14,15,.84) 100%),
+  linear-gradient(100deg,rgba(47,125,116,.20) 0%,rgba(47,125,116,0) 45%,rgba(255,196,140,.06) 100%)}
 .hero-in{position:relative;z-index:2;text-align:center;padding:80px var(--pad) 40px;max-width:900px;margin:0 auto}
-.hero h1{font-weight:300;font-size:clamp(1.75rem,4.6vw,3.15rem);letter-spacing:.1em;text-shadow:0 2px 22px rgba(0,0,0,.45)}
+.hero h1{font-weight:300;font-size:clamp(1.75rem,4.6vw,3.15rem);letter-spacing:.1em;text-shadow:0 2px 22px rgba(0,0,0,.5)}
 .hero h1 span{display:block}
-.hero-lead{margin:18px auto 0;max-width:520px;color:#eef2f2;font-size:1rem;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+.hero-lead{margin:18px auto 0;max-width:520px;color:#eef2f2;font-size:1rem;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .hero-btns{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .hero-btns .btn--accent{background:var(--accent);border-color:var(--accent);color:var(--ink)}
 .hero-btns .btn--accent:hover{background:#fff;border-color:#fff}
-.hero-btns .btn--light{background:rgba(10,14,15,.18);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.hero-btns .btn--light{background:rgba(10,14,15,.22);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .hero-btns .btn--light:hover{background:#fff}
 .hero-icons{position:relative;z-index:2;list-style:none;margin:0 auto;padding:0 var(--pad) 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:640px;width:100%}
 .hero-icons a{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;padding:8px 2px;transition:color .25s}
@@ -117,6 +117,10 @@ p{margin:0}
 .intro h2{font-size:clamp(1.35rem,2.4vw,1.75rem);margin-top:12px}
 .intro p{color:var(--muted);font-weight:300;font-size:1.02rem;max-width:520px}
 .intro .ulink{margin-top:22px}
+.intro-photo{margin:16px 0 0;grid-column:1/-1}
+.intro-photo .img-box{aspect-ratio:4/3}
+.intro-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.intro-photo figcaption{margin-top:12px;font-family:var(--head);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 
 /* Banded sections */
 .band{padding-top:0}
@@ -236,6 +240,8 @@ p{margin:0}
   .head-cta .num{display:inline}
   .intro{padding:84px 0}
   .intro-grid{grid-template-columns:1fr 1fr;gap:48px}
+  .intro-photo{margin-top:0}
+  .intro-photo .img-box{aspect-ratio:16/9}
   .band-media{height:300px}
   .band-head .box{padding:40px 44px 34px;margin:-90px 0 0}
   .card{flex:0 0 calc(50% - 8px)}
@@ -262,7 +268,8 @@ p{margin:0}
   .head-in{height:76px}
   .brand b{font-size:1.45rem}
   .hero{min-height:min(86vh,780px)}
-  .hero img{object-position:50% 58%}
+  .hero img{object-position:50% 64%}
+  .intro-photo .img-box{aspect-ratio:21/9}
   .band-media{height:360px}
   .band-head .box{margin:-110px var(--pad) 0;padding:44px 48px 36px}
   .backdrop{background:linear-gradient(var(--ink) 0 160px,var(--paper) 160px)}
@@ -318,7 +325,7 @@ p{margin:0}
   <!-- HERO -->
   <section class="hero" id="top" aria-labelledby="hero-cim">
     <div class="img-box">
-      <img src="kepek/sajat-01.svg" alt="A Sétahajózás fehér hajója a folyón, narancssárga mentőmellényes utasokkal a fedélzeten, a háttérben zöld, fás part" fetchpriority="high" onerror="this.parentElement.classList.add('img-fail');this.remove()">
+      <img src="kepek/sajat-02.svg" alt="A „Nyugi” nevű fehér sétahajó a Dunán, a fedélzeten utasokkal, köztük narancssárga mentőmellényesekkel, a háttérben a Lánchíd és a budapesti rakpart épületei meleg délutáni fényben" fetchpriority="high" onerror="this.parentElement.classList.add('img-fail');this.remove()">
     </div>
     <div class="hero-in">
       <h1 id="hero-cim"><span class="load d1">Lassítson le,</span><span class="load d2">a víz vár</span></h1>
@@ -347,6 +354,12 @@ p{margin:0}
         <p>A vízről minden másnak látszik: a part, a fények, a város vagy a táj. Hajóútjainkon kényelmesen hátradőlhet, beszélgethet, fotózhat, és egyszerűen élvezheti a kilátást. Kérdéseire telefonon szívesen válaszolunk.</p>
         <a class="ulink" href="#hajoutak">Hajóutak megtekintése</a>
       </div>
+      <figure class="intro-photo rv">
+        <div class="img-box">
+          <img src="kepek/sajat-01.svg" alt="A Sétahajózás fehér hajója a folyón, narancssárga mentőmellényes utasokkal a fedélzeten, a háttérben zöld, fás part" loading="lazy" onerror="this.parentElement.classList.add('img-fail');this.remove()">
+        </div>
+        <figcaption>Úton a vízen – saját fotó</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -598,7 +611,7 @@ p{margin:0}
       </ul>
     </div>
     <div class="foot-bottom">
-      <span>© <span id="ev">2025</span> Sétahajózás · A nyitókép saját fotó, a többi kép illusztráció (Pexels).</span>
+      <span>© <span id="ev">2025</span> Sétahajózás · A nyitókép és a bemutatkozó fotó saját kép, a többi kép illusztráció (Pexels).</span>
       <span>Készítette: <a href="https://auracode.hu" target="_blank" rel="noopener">AuraCode</a></span>
     </div>
   </div>
