@@ -22,7 +22,7 @@
     "addressLocality": "Budapest",
     "addressCountry": "HU"
   },
-  "image": ["kepek/sajat-02.svg","kepek/sajat-03.svg"]
+  "image": ["kepek/sajat-03.svg"]
 }
 </script>
 <style>
@@ -160,17 +160,22 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 }
 @media(min-width:1440px){.hero{min-height:640px}}
 
-/* Section: full-bleed photo w/ overlay text */
-.photo-band{position:relative;min-height:460px;display:flex;align-items:flex-end;background:var(--blue-deep);overflow:hidden;color:#fff}
-.photo-band .bg{position:absolute;inset:0}
-.photo-band .bg img{width:100%;height:100%;object-fit:cover}
-.photo-band .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,20,28,.82) 0%,rgba(13,20,28,.35) 55%,rgba(13,20,28,.1) 100%)}
-.photo-band .txt{position:relative;padding:3rem 0}
+/* Section: patterned band (kép nélkül) */
+.photo-band{position:relative;min-height:400px;display:flex;align-items:center;overflow:hidden;color:#fff;background:
+  repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px),
+  radial-gradient(ellipse 55% 80% at 88% 55%,rgba(245,196,69,.32),transparent 70%),
+  radial-gradient(ellipse 50% 70% at 8% 15%,rgba(123,46,82,.4),transparent 70%),
+  var(--blue-deep)}
+.photo-band .rings{position:absolute;right:-140px;top:50%;transform:translateY(-50%);width:420px;height:420px;border-radius:50%;border:2px solid rgba(245,196,69,.4);pointer-events:none}
+.photo-band .rings::before{content:"";position:absolute;inset:44px;border-radius:50%;border:2px dashed rgba(255,255,255,.25)}
+.photo-band .rings::after{content:"";position:absolute;inset:110px;border-radius:50%;background:rgba(245,196,69,.18)}
+.photo-band .txt{position:relative;padding:4rem 0}
 .photo-band h2{font-size:clamp(1.9rem,4.5vw,2.6rem);max-width:14ch;margin-bottom:1.4rem}
-.photo-band p{max-width:32ch;font-family:var(--serif);font-size:1.1rem;margin-bottom:1.4rem}
+.photo-band p{max-width:32ch;font-family:var(--serif);font-size:1.1rem;margin-bottom:1.4rem;color:#eef4f7}
+@media(max-width:767px){.photo-band .rings{width:300px;height:300px;right:-150px;top:-40px;transform:none;opacity:.6}}
 @media(min-width:768px){
-  .photo-band{min-height:560px;align-items:center}
-  .photo-band .bg::after{background:linear-gradient(90deg,rgba(13,20,28,.75) 0%,rgba(13,20,28,.3) 45%,transparent 75%)}
+  .photo-band{min-height:480px}
+  .photo-band .rings{right:4%;width:440px;height:440px}
 }
 
 /* Split: image left, panel right */
@@ -531,13 +536,13 @@ footer a{color:#fff}
     </div>
   </section>
 
-  <!-- 2. Full photo band -->
+  <!-- 2. Mintás sáv (kép nélkül) -->
   <section class="photo-band" aria-labelledby="h-elv">
-    <div class="bg"><img src="kepek/sajat-02.svg" alt="Az alapítvány saját fotója" loading="lazy" onerror="this.parentNode.classList.add('img-fail')"></div>
+    <div class="rings" aria-hidden="true"></div>
     <div class="wrap txt reveal">
       <h2 id="h-elv">Meseszerű tanulás, egészséges gyerekkor</h2>
       <p>Játékos, mesés oktatással segítjük, hogy a gyerekek egészségesen, biztonságban és felelősségteljesen nőjenek fel.</p>
-      <a class="btn btn-blue" href="#celjaink">Céljaink</a>
+      <a class="btn btn-sun" href="#celjaink">Céljaink</a>
     </div>
   </section>
 
