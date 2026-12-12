@@ -53,17 +53,19 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;o
 
 /* Header */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(12,11,14,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);height:68px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
-.site-header .wrap{width:100%;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
-.brand-mark{display:flex;align-items:flex-end;gap:2px;height:18px}
+.site-header .wrap{width:100%;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;min-width:0;flex:1 1 auto}
+.brand-mark{display:flex;align-items:flex-end;gap:2px;height:18px;flex-shrink:0}
 .brand-mark i{display:block;width:3px;background:var(--amber);border-radius:1px}
 .brand-mark i:nth-child(1){height:8px}.brand-mark i:nth-child(2){height:18px}.brand-mark i:nth-child(3){height:12px}.brand-mark i:nth-child(4){height:15px}
-.brand-text{font-family:var(--display);font-size:.82rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand-text small{display:block;font-family:var(--sans);font-size:.68rem;letter-spacing:.14em;color:var(--muted);font-weight:500}
+.brand-text{font-family:var(--display);font-size:.7rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brand-text small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.1em;color:var(--muted);font-weight:500;overflow:hidden;text-overflow:ellipsis}
 .nav{display:none}
 .nav a{font-size:.88rem;text-decoration:none;color:var(--muted);padding:6px 2px;transition:color .2s var(--ease)}
-.header-cta{display:none}
-.burger{background:none;border:0;color:var(--text);width:44px;height:44px;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+/* Telefonszám a fejlécben – mobilon is egy sorban látszik */
+.header-cta{display:inline-flex;flex-shrink:0;white-space:nowrap;margin-left:auto;padding:8px 12px;font-size:.8rem;font-variant-numeric:tabular-nums;letter-spacing:0;gap:6px}
+.header-cta svg{width:13px;height:13px;flex-shrink:0;color:var(--amber)}
+.burger{background:none;border:0;color:var(--text);width:40px;height:44px;display:grid;place-items:center;cursor:pointer;flex-shrink:0;margin-right:-8px}
 .burger span{display:block;width:22px;height:1px;background:currentColor;position:relative}
 .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:22px;height:1px;background:currentColor;transition:transform .2s var(--ease)}
 .burger span::before{top:-7px}.burger span::after{top:7px}
@@ -74,9 +76,21 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;o
 .mobile-menu.open{opacity:1;transform:none;pointer-events:auto}
 .mobile-menu a{font-family:var(--display);font-size:1.3rem;font-weight:500;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
 .mobile-menu .pill{margin-top:20px;align-self:flex-start;font-family:var(--sans);font-size:.95rem;border-bottom:1px solid currentColor;padding:11px 20px}
+@media (max-width:359px){
+  .header-cta svg{display:none}
+  .header-cta{padding:7px 10px;font-size:.74rem}
+  .brand-mark{display:none}
+}
+@media (min-width:480px){
+  .brand-text{font-size:.82rem;letter-spacing:.06em}
+  .brand-text small{font-size:.68rem;letter-spacing:.14em}
+  .header-cta{padding:10px 16px;font-size:.86rem}
+}
 @media (min-width:900px){
+  .site-header .wrap{gap:20px}
+  .brand{flex:0 1 auto}
   .nav{display:flex;gap:30px}
-  .header-cta{display:inline-flex}
+  .header-cta{margin-left:0;padding:12px 22px;font-size:.92rem}
   .burger,.mobile-menu{display:none}
 }
 
@@ -97,7 +111,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;o
 .hero{position:relative;min-height:calc(100svh - 68px);display:flex;align-items:flex-end;overflow:hidden;background:#0a0809}
 .hero .media{position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 20%,#3a1a0c 0%,#140a0b 50%,#050505 100%)}
 .hero .media img{width:100%;height:100%;object-fit:cover;object-position:center}
-/* Olvashatósági átmenet: sötétebb bal oldal és felső harmad, alul a szöveg alatt erősebb */
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:
   linear-gradient(90deg,rgba(8,6,8,.82) 0%,rgba(8,6,8,.55) 38%,rgba(8,6,8,.12) 75%,rgba(8,6,8,0) 100%),
   linear-gradient(180deg,rgba(8,6,8,.6) 0%,rgba(8,6,8,.22) 34%,rgba(8,6,8,.3) 60%,rgba(8,6,8,.92) 100%),
@@ -160,7 +173,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;o
 .about{padding:0 var(--pad)}
 .about-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr;background:var(--panel-2);border:1px solid var(--line);overflow:hidden}
 .about-media{position:relative;min-height:280px;aspect-ratio:4/3;background:radial-gradient(80% 80% at 50% 50%,#24140c 0%,#0f0d11 75%);overflow:hidden}
-.about-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .about-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,14,0) 50%,rgba(12,11,14,.55) 100%);pointer-events:none}
 .vinyl{position:absolute;z-index:2;right:16px;bottom:16px;width:clamp(78px,12vw,120px);aspect-ratio:1;animation:spin 14s linear infinite;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -258,7 +271,10 @@ footer a:hover{text-decoration:underline;color:var(--text)}
       <a href="#kapcsolat">Kapcsolat</a>
       <a href="#terkep">Térkép</a>
     </nav>
-    <a class="pill ghost header-cta" href="tel:+36202750818">+36 20 275 0818</a>
+    <a class="pill ghost header-cta" href="tel:+36202750818" aria-label="Hívás: +36 20 275 0818">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+      +36 20 275 0818
+    </a>
     <button class="burger" aria-expanded="false" aria-controls="mobilmenu" aria-label="Menü megnyitása"><span></span></button>
   </div>
 </header>
@@ -273,10 +289,9 @@ footer a:hover{text-decoration:underline;color:var(--text)}
 
 <main id="tartalom">
   <!-- Hero: DJ-zés, rendezvények, hangosítás -->
-  <!-- Megjegyzés: új hero-kép generálására nincs lehetőség, és új kép URL nem lett megadva, ezért a meglévő valódi hero-kép maradt. Egy elkészült 16:9-es kép az alábbi img src cseréjével beilleszthető. -->
   <section class="hero" id="top" aria-labelledby="hero-cim">
     <div class="media">
-      <img src="https://media.sume.com/artifacts/artf_C8jNAeOgyhPJdy10XfWIUFVEexEUuZ90/images.jpg" alt="Rendezvényes hangulatkép DJ-pulttal, hangtechnikával és színpadi fényekkel (illusztráció)" fetchpriority="high" onerror="this.remove()">
+      <img src="https://images.pexels.com/photos/13601355/pexels-photo-13601355.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440" alt="Rendezvényes hangulatkép DJ-pulttal, hangtechnikával és színpadi fényekkel (illusztráció)" fetchpriority="high" onerror="this.remove()">
     </div>
 
     <!-- Színpadi fénycsóvák -->
@@ -354,7 +369,7 @@ footer a:hover{text-decoration:underline;color:var(--text)}
   <section class="about" id="rolunk" aria-labelledby="rolunk-cim">
     <div class="about-grid">
       <div class="about-media clip">
-        <img src="https://images.pexels.com/photos/13601355/pexels-photo-13601355.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440" alt="Hangulatkép zenés rendezvényről (illusztráció)" loading="lazy" onerror="this.remove()">
+        <img src="https://media.sume.com/artifacts/artf_20UEw_6QMjBji4SNrKQSI6n4ZFutdNHc/images.jpg" alt="DJ-s hangulatkép keverőpulttal és rendezvényfényekkel (illusztráció)" loading="lazy" onerror="this.remove()">
         <svg class="vinyl" viewBox="0 0 200 200" aria-hidden="true">
           <defs>
             <radialGradient id="vg" cx="50%" cy="50%" r="50%">
