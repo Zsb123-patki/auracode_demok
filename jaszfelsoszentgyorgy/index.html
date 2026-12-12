@@ -123,7 +123,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;o
 .hero-inner{position:relative;z-index:2;width:100%;padding:0 var(--pad) clamp(90px,12vw,130px)}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:600}
 .kicker::before{content:"";width:28px;height:1px;background:currentColor}
-.hero h1{margin-top:18px;font-size:clamp(1.7rem,8.2vw,6.4rem);font-weight:700;text-transform:uppercase;line-height:.98;max-width:none;overflow-wrap:normal;word-break:normal;hyphens:none}
+.hero h1{margin-top:0;font-size:clamp(1.7rem,8.2vw,6.4rem);font-weight:700;text-transform:uppercase;line-height:.98;max-width:none;overflow-wrap:normal;word-break:normal;hyphens:none}
 .hero h1 .nowrap{white-space:nowrap;display:inline-block}
 .hero h1 em{font-style:normal;font-weight:300;color:var(--amber);display:block}
 .hero p{margin-top:22px;font-size:clamp(1rem,1.4vw,1.15rem);color:#e4ddd4;max-width:44ch}
@@ -138,7 +138,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;o
 .hero .stagger:nth-child(2){animation-delay:.1s}
 .hero .stagger:nth-child(3){animation-delay:.2s}
 .hero .stagger:nth-child(4){animation-delay:.3s}
-.hero .stagger:nth-child(5){animation-delay:.4s}
 @keyframes rise{to{opacity:1;transform:none}}
 
 /* Ticker band */
@@ -286,7 +285,7 @@ footer a:hover{text-decoration:underline;color:var(--text)}
   <!-- Hero: DJ-zés, rendezvények, hangosítás -->
   <section class="hero" id="top" aria-labelledby="hero-cim">
     <div class="media">
-      <img src="https://media.sume.com/artifacts/artf_DvC2VH5gL8Pil9XGqTx1Aq0NlC3Ye9R/images.jpg" alt="Rendezvényes hangulatkép DJ-pulttal és színpadi fényekkel (illusztráció)" fetchpriority="high" onerror="this.remove()">
+      <img src="https://media.sume.com/artifacts/artf_C8jNAeOgyhPJdy10XfWIUFVEexEUuZ90/images.jpg" alt="Rendezvényes hangulatkép DJ-pulttal, hangtechnikával és színpadi fényekkel (illusztráció)" fetchpriority="high" onerror="this.remove()">
     </div>
 
     <!-- Színpadi fénycsóvák -->
@@ -382,7 +381,6 @@ footer a:hover{text-decoration:underline;color:var(--text)}
     </div>
 
     <div class="hero-inner">
-      <span class="kicker stagger">Jászfelsőszentgyörgy és környéke</span>
       <h1 id="hero-cim" class="stagger"><span class="nowrap">Rendezvény</span> DJ <em>&amp; hangosítás</em></h1>
       <p class="stagger">DJ-zés és hangtechnika rendezvényére – zene és tiszta hang egy kézből, egy telefonhívással, közvetlenül egyeztetve.</p>
       <ul class="hero-tags stagger" aria-label="Témáink">
