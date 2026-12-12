@@ -111,14 +111,14 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;o
 .hero .media{position:absolute;inset:0;background:
   radial-gradient(70% 70% at 72% 28%,rgba(196,128,52,.55) 0%,rgba(92,52,22,.35) 40%,transparent 75%),
   radial-gradient(120% 90% at 70% 30%,#3a2412 0%,#150d08 55%,#060504 100%)}
-.hero .media img{width:100%;height:100%;object-fit:cover;object-position:70% center;filter:sepia(.35) saturate(1.15) brightness(.88) contrast(1.05)}
+.hero .media img{width:100%;height:100%;object-fit:cover;object-position:70% center;filter:saturate(1.05) brightness(.95) contrast(1.03)}
 /* meleg, borostyán színátmenet a képen */
-.hero .media::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(120deg,rgba(40,22,8,.4) 0%,rgba(232,168,62,.45) 70%,rgba(255,196,110,.35) 100%)}
+.hero .media::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(120deg,rgba(40,22,8,.3) 0%,rgba(232,168,62,.22) 70%,rgba(255,196,110,.18) 100%)}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:
   linear-gradient(90deg,rgba(7,5,4,.94) 0%,rgba(7,5,4,.78) 26%,rgba(7,5,4,.32) 52%,rgba(7,5,4,.05) 78%,rgba(7,5,4,0) 100%),
   linear-gradient(180deg,rgba(7,5,4,.35) 0%,rgba(7,5,4,0) 30%,rgba(7,5,4,.1) 62%,rgba(7,5,4,.9) 100%)}
 @media (max-width:767px){
-  .hero .media img{object-position:78% center}
+  .hero .media img{object-position:82% center}
   .hero::after{background:
     linear-gradient(180deg,rgba(7,5,4,.25) 0%,rgba(7,5,4,.15) 30%,rgba(7,5,4,.7) 62%,rgba(7,5,4,.95) 100%),
     linear-gradient(90deg,rgba(7,5,4,.55) 0%,rgba(7,5,4,0) 80%)}
@@ -303,29 +303,12 @@ footer a:hover{text-decoration:underline;color:var(--text)}
   <!-- Hero: a mellékelt minta hangulata szerint – sötét bal oldal a szövegnek, meleg borostyán fények, fényfüzérek, köd -->
   <section class="hero" id="top" aria-labelledby="hero-cim">
     <div class="media">
-      <img src="https://images.pexels.com/photos/13601355/pexels-photo-13601355.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440" alt="Rendezvényes hangulatkép DJ-pulttal, hangtechnikával és meleg fényekkel (illusztráció)" fetchpriority="high" onerror="this.remove()">
+      <img src="kepek/sajat-01.svg" alt="Fejhallgatós DJ a keverőpult mögött, mellette állványos hangfal, a háttérben táncoló vendégek egy fényfüzérekkel díszített, meleg fényű teremben" fetchpriority="high" onerror="this.remove()">
     </div>
 
     <div class="haze" aria-hidden="true"></div>
 
-    <!-- Fényfüzérek -->
-    <svg class="lights" viewBox="0 0 1100 320" preserveAspectRatio="xMaxYMin meet" aria-hidden="true">
-      <g>
-        <path class="wire" d="M180 20 Q 620 250 1100 18"></path>
-        <path class="halo" d="M180 20 Q 620 250 1100 18"></path>
-        <path class="bulb" d="M180 20 Q 620 250 1100 18"></path>
-      </g>
-      <g>
-        <path class="wire" d="M420 110 Q 780 300 1100 110"></path>
-        <path class="halo" d="M420 110 Q 780 300 1100 110"></path>
-        <path class="bulb" d="M420 110 Q 780 300 1100 110"></path>
-      </g>
-      <g>
-        <path class="wire" d="M640 0 Q 900 190 1100 200"></path>
-        <path class="halo" d="M640 0 Q 900 190 1100 200"></path>
-        <path class="bulb" d="M640 0 Q 900 190 1100 200"></path>
-      </g>
-    </svg>
+
 
     <div class="hero-inner">
       <h1 id="hero-cim" class="stagger"><span class="nowrap">Rendezvény</span> DJ <em>&amp; hangosítás</em></h1>
