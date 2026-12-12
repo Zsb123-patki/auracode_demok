@@ -62,7 +62,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;o
 .brand-text small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.1em;color:var(--muted);font-weight:500;overflow:hidden;text-overflow:ellipsis}
 .nav{display:none}
 .nav a{font-size:.88rem;text-decoration:none;color:var(--muted);padding:6px 2px;transition:color .2s var(--ease)}
-/* Telefonszám a fejlécben – mobilon is egy sorban látszik */
 .header-cta{display:inline-flex;flex-shrink:0;white-space:nowrap;margin-left:auto;padding:8px 12px;font-size:.8rem;font-variant-numeric:tabular-nums;letter-spacing:0;gap:6px}
 .header-cta svg{width:13px;height:13px;flex-shrink:0;color:var(--amber)}
 .burger{background:none;border:0;color:var(--text);width:40px;height:44px;display:grid;place-items:center;cursor:pointer;flex-shrink:0;margin-right:-8px}
@@ -107,36 +106,49 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;o
   .pill.ghost:hover{background:var(--text);color:#111;border-color:var(--text)}
 }
 
-/* Hero */
-.hero{position:relative;min-height:calc(100svh - 68px);display:flex;align-items:flex-end;overflow:hidden;background:#0a0809}
-.hero .media{position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 20%,#3a1a0c 0%,#140a0b 50%,#050505 100%)}
-.hero .media img{width:100%;height:100%;object-fit:cover;object-position:center}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:
-  linear-gradient(90deg,rgba(8,6,8,.82) 0%,rgba(8,6,8,.55) 38%,rgba(8,6,8,.12) 75%,rgba(8,6,8,0) 100%),
-  linear-gradient(180deg,rgba(8,6,8,.6) 0%,rgba(8,6,8,.22) 34%,rgba(8,6,8,.3) 60%,rgba(8,6,8,.92) 100%),
-  radial-gradient(60% 50% at 85% 10%,rgba(232,168,62,.18),transparent 70%)}
+/* Hero – meleg, ködös bálterem-hangulat: sötét bal oldal a szövegnek, fényfüzérek jobbra fent */
+.hero{position:relative;min-height:calc(100svh - 68px);display:flex;align-items:flex-end;overflow:hidden;background:#0a0807}
+.hero .media{position:absolute;inset:0;background:
+  radial-gradient(70% 70% at 72% 28%,rgba(196,128,52,.55) 0%,rgba(92,52,22,.35) 40%,transparent 75%),
+  radial-gradient(120% 90% at 70% 30%,#3a2412 0%,#150d08 55%,#060504 100%)}
+.hero .media img{width:100%;height:100%;object-fit:cover;object-position:70% center;filter:sepia(.35) saturate(1.15) brightness(.88) contrast(1.05)}
+/* meleg, borostyán színátmenet a képen */
+.hero .media::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(120deg,rgba(40,22,8,.4) 0%,rgba(232,168,62,.45) 70%,rgba(255,196,110,.35) 100%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:
+  linear-gradient(90deg,rgba(7,5,4,.94) 0%,rgba(7,5,4,.78) 26%,rgba(7,5,4,.32) 52%,rgba(7,5,4,.05) 78%,rgba(7,5,4,0) 100%),
+  linear-gradient(180deg,rgba(7,5,4,.35) 0%,rgba(7,5,4,0) 30%,rgba(7,5,4,.1) 62%,rgba(7,5,4,.9) 100%)}
+@media (max-width:767px){
+  .hero .media img{object-position:78% center}
+  .hero::after{background:
+    linear-gradient(180deg,rgba(7,5,4,.25) 0%,rgba(7,5,4,.15) 30%,rgba(7,5,4,.7) 62%,rgba(7,5,4,.95) 100%),
+    linear-gradient(90deg,rgba(7,5,4,.55) 0%,rgba(7,5,4,0) 80%)}
+}
 
-/* Hero – színpadi fénycsóvák */
-.beams{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
-.beams i{position:absolute;top:-10%;width:clamp(90px,12vw,190px);height:120%;transform-origin:50% 0;background:linear-gradient(180deg,rgba(232,168,62,.38) 0%,rgba(232,168,62,.08) 55%,transparent 85%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(2px);opacity:.75;animation:sway 7s ease-in-out infinite alternate}
-.beams i:nth-child(1){left:8%;transform:rotate(-16deg);--r1:-16deg;--r2:-6deg}
-.beams i:nth-child(2){left:34%;transform:rotate(10deg);--r1:10deg;--r2:-2deg;animation-delay:-2s;background:linear-gradient(180deg,rgba(122,26,31,.55) 0%,rgba(122,26,31,.12) 55%,transparent 85%)}
-.beams i:nth-child(3){left:62%;transform:rotate(-8deg);--r1:-8deg;--r2:8deg;animation-delay:-4s}
-.beams i:nth-child(4){left:84%;transform:rotate(18deg);--r1:18deg;--r2:6deg;animation-delay:-1s;background:linear-gradient(180deg,rgba(122,26,31,.5) 0%,rgba(122,26,31,.1) 55%,transparent 85%)}
-@keyframes sway{0%{transform:rotate(var(--r1))}100%{transform:rotate(var(--r2))}}
+/* Hero – fényfüzérek (dekoráció) */
+.lights{position:absolute;top:0;right:0;width:min(100%,1100px);height:auto;z-index:1;pointer-events:none;mix-blend-mode:screen}
+.lights .wire{fill:none;stroke:rgba(40,26,14,.9);stroke-width:1.4}
+.lights .bulb{fill:none;stroke:#ffd79a;stroke-width:7;stroke-linecap:round;stroke-dasharray:0 38}
+.lights .halo{fill:none;stroke:rgba(255,190,100,.55);stroke-width:22;stroke-linecap:round;stroke-dasharray:0 38;filter:blur(6px);animation:glow 3.6s ease-in-out infinite alternate}
+.lights g:nth-of-type(2) .halo{animation-delay:-1.2s}
+.lights g:nth-of-type(3) .halo{animation-delay:-2.4s}
+@keyframes glow{0%{opacity:.55}100%{opacity:1}}
+/* finom köd */
+.haze{position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  radial-gradient(45% 35% at 70% 22%,rgba(255,200,120,.22),transparent 70%),
+  radial-gradient(60% 40% at 60% 70%,rgba(232,168,62,.08),transparent 70%)}
 
 .hero-inner{position:relative;z-index:2;width:100%;padding:0 var(--pad) clamp(90px,12vw,130px)}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:600}
 .kicker::before{content:"";width:28px;height:1px;background:currentColor}
-.hero h1{margin-top:0;font-size:clamp(1.7rem,8.2vw,6.4rem);font-weight:700;text-transform:uppercase;line-height:.98;max-width:none;overflow-wrap:normal;word-break:normal;hyphens:none}
+.hero h1{margin-top:0;font-size:clamp(1.7rem,8.2vw,6.4rem);font-weight:700;text-transform:uppercase;line-height:.98;max-width:none;overflow-wrap:normal;word-break:normal;hyphens:none;text-shadow:0 2px 30px rgba(0,0,0,.45)}
 .hero h1 .nowrap{white-space:nowrap;display:inline-block}
 .hero h1 em{font-style:normal;font-weight:300;color:var(--amber);display:block}
-.hero p{margin-top:22px;font-size:clamp(1rem,1.4vw,1.15rem);color:#e4ddd4;max-width:44ch}
+.hero p{margin-top:22px;font-size:clamp(1rem,1.4vw,1.15rem);color:#e8e1d7;max-width:44ch;text-shadow:0 1px 14px rgba(0,0,0,.5)}
 .hero-tags{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .hero-tags li{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid rgba(232,168,62,.45);border-radius:999px;background:rgba(12,11,14,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text)}
 .hero-tags svg{width:16px;height:16px;color:var(--amber);flex-shrink:0}
 .hero-ctas{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
-.eq{position:absolute;left:0;right:0;bottom:0;height:64px;z-index:2;display:flex;align-items:flex-end;gap:4px;padding:0 var(--pad);opacity:.55;pointer-events:none}
+.eq{position:absolute;left:0;right:0;bottom:0;height:64px;z-index:2;display:flex;align-items:flex-end;gap:4px;padding:0 var(--pad);opacity:.5;pointer-events:none}
 .eq i{flex:1;height:100%;background:linear-gradient(0deg,var(--amber),rgba(232,168,62,0));transform-origin:bottom;transform:scaleY(.2);animation:eq 1.6s var(--ease) infinite alternate}
 @keyframes eq{0%{transform:scaleY(.12)}100%{transform:scaleY(var(--h,.6))}}
 .hero .stagger{opacity:0;transform:translateY(14px);animation:rise .9s var(--ease) forwards}
@@ -250,7 +262,7 @@ footer a:hover{text-decoration:underline;color:var(--text)}
   .reveal,.clip,.hero .stagger{opacity:1;transform:none;clip-path:none;animation:none;transition:none}
   .eq i{animation:none;transform:scaleY(var(--h,.6))}
   .vinyl{animation:none}
-  .beams i{animation:none}
+  .lights .halo{animation:none;opacity:.8}
   .mobile-menu,.burger span::before,.burger span::after{transition:none}
 }
 </style>
@@ -288,14 +300,32 @@ footer a:hover{text-decoration:underline;color:var(--text)}
 </nav>
 
 <main id="tartalom">
-  <!-- Hero: DJ-zés, rendezvények, hangosítás -->
+  <!-- Hero: a mellékelt minta hangulata szerint – sötét bal oldal a szövegnek, meleg borostyán fények, fényfüzérek, köd -->
   <section class="hero" id="top" aria-labelledby="hero-cim">
     <div class="media">
-      <img src="https://images.pexels.com/photos/13601355/pexels-photo-13601355.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440" alt="Rendezvényes hangulatkép DJ-pulttal, hangtechnikával és színpadi fényekkel (illusztráció)" fetchpriority="high" onerror="this.remove()">
+      <img src="https://images.pexels.com/photos/13601355/pexels-photo-13601355.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440" alt="Rendezvényes hangulatkép DJ-pulttal, hangtechnikával és meleg fényekkel (illusztráció)" fetchpriority="high" onerror="this.remove()">
     </div>
 
-    <!-- Színpadi fénycsóvák -->
-    <div class="beams" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="haze" aria-hidden="true"></div>
+
+    <!-- Fényfüzérek -->
+    <svg class="lights" viewBox="0 0 1100 320" preserveAspectRatio="xMaxYMin meet" aria-hidden="true">
+      <g>
+        <path class="wire" d="M180 20 Q 620 250 1100 18"></path>
+        <path class="halo" d="M180 20 Q 620 250 1100 18"></path>
+        <path class="bulb" d="M180 20 Q 620 250 1100 18"></path>
+      </g>
+      <g>
+        <path class="wire" d="M420 110 Q 780 300 1100 110"></path>
+        <path class="halo" d="M420 110 Q 780 300 1100 110"></path>
+        <path class="bulb" d="M420 110 Q 780 300 1100 110"></path>
+      </g>
+      <g>
+        <path class="wire" d="M640 0 Q 900 190 1100 200"></path>
+        <path class="halo" d="M640 0 Q 900 190 1100 200"></path>
+        <path class="bulb" d="M640 0 Q 900 190 1100 200"></path>
+      </g>
+    </svg>
 
     <div class="hero-inner">
       <h1 id="hero-cim" class="stagger"><span class="nowrap">Rendezvény</span> DJ <em>&amp; hangosítás</em></h1>
