@@ -96,16 +96,44 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 .hero-line{position:absolute;left:0;right:0;bottom:46px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 18px,transparent 18px 26px);pointer-events:none}
 .hero-inner{position:relative;padding:0 0 2.5rem}
 .call-card{position:relative;margin-top:-60px;background:#fff;border-radius:14px;border:2px solid #d9d4cb;box-shadow:0 18px 40px rgba(10,53,80,.22);padding:1.4rem;max-width:400px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:1rem}
-.tabs span{text-align:center;font-size:.85rem;padding:.45rem;border-radius:999px;border:1px solid #d9d4cb;color:var(--ink-soft)}
-.tabs span.on{background:#e3eef3;border-color:var(--blue);color:var(--blue-deep);font-weight:600}
+
+/* Interactive tabs */
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:1rem}
+.tab-ind{position:absolute;top:0;left:0;width:calc(50% - .2rem);height:100%;border-radius:999px;background:#e3eef3;transition:transform .25s var(--ease);z-index:0;pointer-events:none}
+.tabs[data-active="1"] .tab-ind{transform:translateX(calc(100% + .4rem))}
+.tab{position:relative;z-index:1;font-family:var(--sans);font-size:.85rem;padding:.45rem;border-radius:999px;border:1px solid #d9d4cb;background:transparent;color:var(--ink-soft);cursor:pointer;transition:color .2s var(--ease),border-color .2s var(--ease),transform .16s var(--ease)}
+.tab:active{transform:scale(.97)}
+.tab[aria-selected="true"]{border-color:var(--blue);color:var(--blue-deep);font-weight:600}
+@media (hover:hover) and (pointer:fine){.tab[aria-selected="false"]:hover{border-color:#b9b2a6;color:var(--ink)}}
+
+.swap{transition:opacity .18s var(--ease),transform .18s var(--ease)}
+.swap.out{opacity:0;transform:translateY(4px)}
 .call-card h1{font-size:1.55rem;margin-bottom:.5rem;color:var(--ink)}
-.call-card p{font-size:.95rem;color:var(--ink-soft);margin-bottom:1rem}
-.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-bottom:1rem}
-.chips span{font-size:.8rem;text-align:center;padding:.45rem .3rem;border:1px solid #d9d4cb;border-radius:999px;color:var(--ink-soft)}
-.phone-field{display:flex;align-items:center;justify-content:space-between;border:1px solid #c9c3b8;border-radius:999px;padding:.6rem 1rem;margin-bottom:1rem;text-decoration:none}
-.phone-field strong{font-family:var(--serif);font-size:1.35rem;color:var(--blue);font-weight:600}
-.phone-field small{font-size:.75rem;color:var(--ink-soft);letter-spacing:.06em}
+.call-card .lead-txt{font-size:.95rem;color:var(--ink-soft);margin-bottom:1rem}
+
+/* Interactive chips */
+.chips-label{display:block;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--plum);margin-bottom:.45rem}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-bottom:.7rem}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;font-family:var(--sans);font-size:.8rem;padding:.45rem .3rem;border:1px solid #d9d4cb;border-radius:999px;background:#fff;color:var(--ink-soft);cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .16s var(--ease)}
+.chip:active{transform:scale(.97)}
+.chip svg{display:none;flex:none}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip[aria-pressed="true"] svg{display:block;animation:tick .2s var(--ease) both}
+@keyframes tick{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (hover:hover) and (pointer:fine){.chip[aria-pressed="false"]:hover{border-color:var(--blue);color:var(--blue-deep)}}
+
+.call-card .pick{font-size:.82rem;line-height:1.45;color:var(--ink-soft);background:#f6f2ea;border-left:3px solid var(--sun);border-radius:0 6px 6px 0;padding:.5rem .7rem;margin-bottom:1rem;min-height:2.4rem}
+.pick b{color:var(--blue-deep);font-weight:600}
+
+.phone-field{display:flex;align-items:center;justify-content:space-between;gap:.6rem;border:1px solid #c9c3b8;border-radius:999px;padding:.6rem 1rem;margin-bottom:1rem;text-decoration:none;transition:border-color .2s var(--ease),background-color .2s var(--ease),transform .16s var(--ease)}
+.phone-field:active{transform:scale(.98)}
+.phone-field strong{font-family:var(--serif);font-size:1.35rem;color:var(--blue);font-weight:600;white-space:nowrap}
+.phone-field small{display:inline-flex;align-items:center;gap:.35rem;font-size:.75rem;color:var(--ink-soft);letter-spacing:.06em}
+.phone-field small svg{transition:transform .2s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .phone-field:hover{border-color:var(--blue);background:#f3f8fa}
+  .phone-field:hover small svg{transform:rotate(-12deg) scale(1.1)}
+}
 .call-card .btn{width:100%}
 @media(min-width:768px){
   .hero{min-height:560px;display:flex;align-items:center}
@@ -274,7 +302,8 @@ footer a{color:#fff}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
   .call-card{animation:none}
-  .btn,.burger span,.burger span::before,.burger span::after{transition:none}
+  .btn,.burger span,.burger span::before,.burger span::after,.tab,.tab-ind,.chip,.swap,.phone-field,.phone-field small svg{transition:none}
+  .chip[aria-pressed="true"] svg{animation:none}
 }
 </style>
 </head>
@@ -319,12 +348,25 @@ footer a{color:#fff}
     <div class="hero-line" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <div class="call-card">
-        <div class="tabs" aria-hidden="true"><span class="on">Egyszeri</span><span>Rendszeres</span></div>
-        <h1>Gyors válasz, személyes egyeztetés</h1>
-        <p>Mondja el, miben segíthetünk. Telefonon mindent átbeszélünk, és közösen megtaláljuk a megfelelő megoldást.</p>
-        <div class="chips" aria-hidden="true"><span>Tanácsadás</span><span>Felmérés</span><span>Egyeztetés</span></div>
-        <a class="phone-field" href="tel:+36702185053" aria-label="Telefonszám: +36 70 218 5053">
-          <strong>+36 70 218 5053</strong><small>HÍVÁS</small>
+        <div class="tabs" role="tablist" aria-label="Igény típusa" data-active="0">
+          <span class="tab-ind" aria-hidden="true"></span>
+          <button class="tab" role="tab" id="tab-egyszeri" aria-selected="true" aria-controls="call-panel" data-i="0">Egyszeri</button>
+          <button class="tab" role="tab" id="tab-rendszeres" aria-selected="false" aria-controls="call-panel" tabindex="-1" data-i="1">Rendszeres</button>
+        </div>
+        <div id="call-panel" role="tabpanel" aria-labelledby="tab-egyszeri" class="swap">
+          <h1 id="call-title">Gyors válasz, személyes egyeztetés</h1>
+          <p class="lead-txt" id="call-text">Mondja el, miben segíthetünk. Telefonon mindent átbeszélünk, és közösen megtaláljuk a megfelelő megoldást.</p>
+        </div>
+        <span class="chips-label" id="chips-label">Miben segíthetünk?</span>
+        <div class="chips" role="group" aria-labelledby="chips-label">
+          <button class="chip" type="button" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>Tanácsadás</span></button>
+          <button class="chip" type="button" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>Felmérés</span></button>
+          <button class="chip" type="button" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>Egyeztetés</span></button>
+        </div>
+        <p class="pick" id="pick" aria-live="polite">Válasszon témát, így a hívásnál rögtön a lényegre térhetünk.</p>
+        <a class="phone-field" href="tel:+36702185053" aria-label="Telefonszám: +36 70 218 5053, hívás indítása">
+          <strong>+36 70 218 5053</strong>
+          <small><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>HÍVÁS</small>
         </a>
         <a class="btn btn-sun" href="tel:+36702185053">Hívjon most</a>
       </div>
@@ -355,7 +397,6 @@ footer a{color:#fff}
   <section class="svc" id="szolgaltatasok" aria-labelledby="h-svc">
     <div class="wrap svc-grid">
       <div class="svc-intro reveal">
-        
         <h2 id="h-svc">Amiben számíthat ránk</h2>
         <p>A munka minden lépésében Önnel egyeztetünk, a kérdésektől az átadásig.</p>
         <a class="btn btn-green" href="tel:+36702185053">Kérdezzen telefonon</a>
@@ -512,8 +553,71 @@ footer a{color:#fff}
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'&&d.classList.contains('open')){d.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}
   });
+
+  /* Interaktív hívókártya */
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tablist=document.querySelector('.tabs'),
+      tabs=[].slice.call(document.querySelectorAll('.tab')),
+      panel=document.getElementById('call-panel'),
+      title=document.getElementById('call-title'),
+      text=document.getElementById('call-text'),
+      chips=[].slice.call(document.querySelectorAll('.chip')),
+      pick=document.getElementById('pick');
+  var content=[
+    {name:'Egyszeri',t:'Gyors válasz, személyes egyeztetés',p:'Mondja el, miben segíthetünk. Telefonon mindent átbeszélünk, és közösen megtaláljuk a megfelelő megoldást.'},
+    {name:'Rendszeres',t:'Hosszú távon is számíthat ránk',p:'Ha rendszeresen van szüksége segítségre, telefonon egyeztetjük a menetet és az időpontokat, hogy Önnek kényelmes legyen.'}
+  ];
+  var active=0,timer=null;
+
+  function updatePick(){
+    var sel=chips.filter(function(c){return c.getAttribute('aria-pressed')==='true'}).map(function(c){return c.textContent.trim()});
+    if(!sel.length){
+      pick.textContent='Válasszon témát, így a hívásnál rögtön a lényegre térhetünk.';
+    }else{
+      pick.innerHTML='Hívásnál említse: <b>'+content[active].name+' · '+sel.join(', ')+'</b>';
+    }
+  }
+
+  function setTab(i,focus){
+    if(i===active){if(focus)tabs[i].focus();return;}
+    active=i;
+    tablist.setAttribute('data-active',String(i));
+    tabs.forEach(function(t,k){
+      var on=k===i;
+      t.setAttribute('aria-selected',String(on));
+      t.tabIndex=on?0:-1;
+    });
+    panel.setAttribute('aria-labelledby',tabs[i].id);
+    if(focus)tabs[i].focus();
+    var apply=function(){title.textContent=content[i].t;text.textContent=content[i].p;updatePick();};
+    if(reduce){apply();return;}
+    clearTimeout(timer);
+    panel.classList.add('out');
+    timer=setTimeout(function(){apply();panel.classList.remove('out');},170);
+  }
+
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){setTab(i,false)});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        e.preventDefault();
+        setTab((active+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length,true);
+      }else if(e.key==='Home'){e.preventDefault();setTab(0,true);}
+      else if(e.key==='End'){e.preventDefault();setTab(tabs.length-1,true);}
+    });
+  });
+
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      var on=c.getAttribute('aria-pressed')==='true';
+      c.setAttribute('aria-pressed',String(!on));
+      updatePick();
+    });
+  });
+
+  /* Görgetéses megjelenés */
   var els=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(!('IntersectionObserver' in window)||reduce){
     els.forEach(function(el){el.classList.add('in')});return;
   }
   var io=new IntersectionObserver(function(en){
