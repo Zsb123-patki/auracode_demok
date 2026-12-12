@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ács munkákkal – tetőszerkezetek, fa teraszok, előtetők | +36 30 375 2323</title>
+<title>Ács munkák – tetőszerkezetek, fa teraszok, előtetők | +36 30 375 2323</title>
 <meta name="description" content="Ácsmunkák egy kézből: tetőszerkezet építése és felújítása, előtetők, pergolák, kocsibeállók, fa teraszok. Hívjon: +36 30 375 2323.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "name": "Ács munkákkal",
+  "name": "Ács munkák",
   "telephone": "+36303752323"
 }
 </script>
@@ -121,15 +121,16 @@ p{margin:0}
 .usp-copy p{position:relative;font-family:var(--serif);font-weight:300;font-size:1.08rem;line-height:1.5;color:var(--on-dark);max-width:40ch;margin:14px auto 0}
 .usp .media{aspect-ratio:1/1;border-radius:6px}
 
-/* Science band */
-.band{position:relative;min-height:70vh;display:flex;align-items:center;text-align:center;overflow:hidden}
-.band .media{position:absolute;inset:0;background:var(--green-900)}
-.band .media img{opacity:.42}
-.band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--green-800) 0%,rgba(30,45,41,.35) 40%,rgba(24,36,31,.85) 100%)}
+/* Band (patterned, no photo) */
+.band{position:relative;min-height:60vh;display:flex;align-items:center;text-align:center;overflow:hidden;background:var(--green-900)}
+.band .pattern{position:absolute;inset:0;background:
+  repeating-linear-gradient(118deg,rgba(201,138,70,.10) 0 2px,transparent 2px 46px),
+  repeating-linear-gradient(118deg,rgba(226,178,122,.05) 0 1px,transparent 1px 13px),
+  radial-gradient(120% 80% at 50% 110%,rgba(201,138,70,.22),transparent 60%)}
+.band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--green-800) 0%,rgba(30,45,41,.2) 40%,rgba(24,36,31,.7) 100%)}
 .band .wrap{position:relative;z-index:2}
 .band h2{font-size:clamp(2.3rem,7vw,4rem);color:#fff;max-width:14ch;margin:0 auto}
 .band p{margin:16px auto 0;color:var(--on-dark);max-width:44ch}
-.band .tag{left:auto;right:16px;z-index:3}
 
 /* Services */
 .sec-head{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:40px}
@@ -145,10 +146,11 @@ p{margin:0}
 .svc li{padding:9px 0;border-bottom:1px solid var(--line-dark);font-size:.95rem;color:var(--on-dark);display:flex;gap:10px}
 .svc li::before{content:"";width:6px;height:6px;margin-top:.55em;background:var(--wood);flex:none;transform:rotate(45deg)}
 
-/* Process (featured) */
+/* Process */
 .process{background:var(--green-900)}
 .process-grid{display:grid;gap:28px}
-.process .media{aspect-ratio:4/3;border-radius:6px}
+.process-lead{color:var(--on-dark-soft);max-width:40ch;margin-top:16px;font-family:var(--serif);font-weight:300;font-size:1.12rem;line-height:1.5}
+.process-mark{margin-top:34px;color:var(--wood);opacity:.8}
 .steps{display:grid;gap:14px;counter-reset:s}
 .step{background:var(--green-700);border-radius:6px;padding:24px 22px;position:relative}
 .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:2.2rem;color:var(--wood-light);line-height:1;display:block;margin-bottom:12px}
@@ -230,12 +232,10 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
   .hero-text{font-size:1.06rem}
   .usp{gap:60px}
   .cards.three{grid-template-columns:repeat(3,1fr);gap:28px}
-  .process-grid{grid-template-columns:5fr 7fr;align-items:center;gap:56px}
+  .process-grid{grid-template-columns:5fr 7fr;align-items:start;gap:56px}
+  .process-side{position:sticky;top:40px}
   .steps{grid-template-columns:1fr}
-  .band{min-height:78vh}
-}
-@media (min-width:1440px){
-  .steps{grid-template-columns:1fr}
+  .band{min-height:66vh}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -251,9 +251,9 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
 
 <header class="site-header" id="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Ács munkákkal – főoldal">
+    <a class="brand" href="#top" aria-label="Ács munkák – főoldal">
       <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 17 16 5l13 12" stroke="currentColor" stroke-width="1.8"/><path d="M8 13v14h16V13" stroke="currentColor" stroke-width="1.8"/><path d="M12 27v-8h8v8" stroke="#e2b27a" stroke-width="1.8"/></svg>
-      Ács munkákkal
+      Ács munkák
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menü megnyitása"><span></span></button>
     <nav class="main-nav" id="menu" aria-label="Fő navigáció">
@@ -306,7 +306,7 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
           <p>Minden gerenda és szarufa a helyszíni felmérés alapján kerül a helyére, hogy a tető egyenes és stabil legyen.</p>
         </div>
         <div class="media reveal-img">
-          <img src="https://images.pexels.com/photos/37178416/pexels-photo-37178416.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: fa építőanyag és ácsmunka részlete" loading="lazy" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
+          <img src="https://images.pexels.com/photos/8491084/pexels-photo-8491084.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: fa szerkezet és ácsmunka részlete" loading="lazy" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
           <span class="tag">Illusztráció</span>
         </div>
       </article>
@@ -318,7 +318,7 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
           <p>Szél, hó és eső ellen is ellenálló szerkezetet építünk, megfelelő anyagokkal és gondos illesztéssel.</p>
         </div>
         <div class="media reveal-img">
-          <img src="https://images.pexels.com/photos/32357250/pexels-photo-32357250.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: fából készült tetőszerkezet" loading="lazy" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
+          <img src="https://images.pexels.com/photos/5484744/pexels-photo-5484744.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: fából készült szerkezet" loading="lazy" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
           <span class="tag">Illusztráció</span>
         </div>
       </article>
@@ -330,7 +330,7 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
           <p>Dolgozunk, de nem hagyunk magunk után káoszt. A munka végén a hulladékot összeszedjük, a környezetet rendben hagyjuk.</p>
         </div>
         <div class="media reveal-img">
-          <img src="https://images.pexels.com/photos/11127339/pexels-photo-11127339.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: faanyag megmunkálása" loading="lazy" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
+          <img src="https://images.pexels.com/photos/4457372/pexels-photo-4457372.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: faanyag és szerszámok" loading="lazy" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
           <span class="tag">Illusztráció</span>
         </div>
       </article>
@@ -342,22 +342,19 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
           <p>Nemcsak tetőt építünk: előtető, kocsibeálló, pergola vagy fa terasz is készülhet ugyanabból a kézből.</p>
         </div>
         <div class="media reveal-img">
-          <img src="https://images.pexels.com/photos/32831080/pexels-photo-32831080.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: fából készült kültéri szerkezet" loading="lazy" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
+          <img src="https://images.pexels.com/photos/8491085/pexels-photo-8491085.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: fa szerkezet részlete" loading="lazy" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
           <span class="tag">Illusztráció</span>
         </div>
       </article>
     </div>
   </div>
 
-  <section class="band bg-dark" aria-labelledby="band-title">
-    <div class="media">
-      <img src="https://images.pexels.com/photos/5466146/pexels-photo-5466146.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: faanyag közelről" loading="lazy" width="1440" height="900" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
-    </div>
+  <section class="band" aria-labelledby="band-title">
+    <div class="pattern" aria-hidden="true"></div>
     <div class="wrap reveal">
       <h2 id="band-title">Mit építhetünk Önnek?</h2>
       <p>A válasz a terveiben rejlik. Nézze meg, milyen munkákat vállalunk.</p>
     </div>
-    <span class="tag">Illusztráció</span>
   </section>
 
   <section class="section bg-dark" id="szolgaltatasok" aria-labelledby="szolg-title">
@@ -403,14 +400,12 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
 
   <section class="section process" id="folyamat" aria-labelledby="folyamat-title">
     <div class="wrap process-grid">
-      <div class="reveal">
-        <div class="sec-head" style="margin-bottom:28px">
+      <div class="process-side reveal">
+        <div class="sec-head" style="margin-bottom:0">
           <h2 id="folyamat-title" style="color:#fff">Hogyan dolgozunk</h2>
         </div>
-        <div class="media reveal-img">
-          <img src="https://images.pexels.com/photos/5691541/pexels-photo-5691541.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: ácsmunka szerszámokkal" loading="lazy" width="1200" height="900" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
-          <span class="tag">Illusztráció</span>
-        </div>
+        <p class="process-lead">Három egyszerű lépés az első telefontól a kész szerkezetig.</p>
+        <svg class="process-mark" width="120" height="70" viewBox="0 0 120 70" fill="none" aria-hidden="true"><path d="M4 50 60 8l56 42" stroke="currentColor" stroke-width="1.6"/><path d="M18 40v26M102 40v26M32 30v36M88 30v36M46 20v46M74 20v46M60 10v56" stroke="currentColor" stroke-width="1"/><path d="M4 66h112" stroke="currentColor" stroke-width="1.6"/></svg>
       </div>
       <div>
         <div class="steps">
@@ -503,7 +498,7 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
   <div class="wrap">
     <div class="foot">
       <div>
-        <strong>Ács munkákkal</strong>
+        <strong>Ács munkák</strong>
         <p style="margin-top:8px">Tetőszerkezetek, előtetők, pergolák, fa teraszok.</p>
       </div>
       <div>
@@ -517,7 +512,7 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
       </div>
     </div>
     <div class="credits">
-      <span>© <span id="year"></span> Ács munkákkal · A fotók illusztrációk.</span>
+      <span>© <span id="year"></span> Ács munkák · A fotók illusztrációk (Pexels).</span>
       <span>Készítette: <a href="https://auracode.hu" target="_blank" rel="noopener">AuraCode</a></span>
     </div>
   </div>
