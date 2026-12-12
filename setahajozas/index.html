@@ -41,8 +41,9 @@
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--body);font-weight:400;font-size:16px;line-height:1.65;color:var(--text);background:var(--paper);overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
 img{display:block;max-width:100%}
-a{color:inherit}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:var(--head);font-weight:400;text-transform:uppercase;letter-spacing:.08em;line-height:1.2;margin:0}
 p{margin:0}
 :focus-visible{outline:2px solid var(--accent-deep);outline-offset:3px}
@@ -56,20 +57,17 @@ p{margin:0}
 
 /* Links & buttons */
 .ulink{display:inline-block;font-family:var(--head);font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding-bottom:5px;background:linear-gradient(var(--accent),var(--accent)) left bottom/42px 2px no-repeat;transition:background-size .35s var(--ease)}
-.ulink:hover{background-size:100% 2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--head);font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border:1px solid currentColor;transition:background .25s,color .25s,border-color .25s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--head);font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border:1px solid currentColor;transition:background .25s,color .25s,border-color .25s,transform .15s var(--ease)}
+.btn:active{transform:scale(.97)}
 .btn--solid{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn--solid:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
 .btn--ghost{color:var(--ink);background:transparent}
-.btn--ghost:hover{background:var(--ink);color:#fff}
 .btn--light{color:#fff;background:transparent}
-.btn--light:hover{background:#fff;color:var(--ink)}
 
 /* Header */
-.site-head{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.05)}
+.site-head{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08)}
 .head-in{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:16px;height:64px;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
 .burger{justify-self:start;width:44px;height:44px;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:10px}
-.burger span{display:block;height:1.5px;background:var(--ink);transition:transform .3s,opacity .3s}
+.burger span{display:block;height:1.5px;background:var(--ink);transition:transform .25s var(--ease),opacity .2s}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
 .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
@@ -80,15 +78,16 @@ p{margin:0}
 .head-cta .btn{padding:9px 14px;white-space:nowrap}
 .head-cta .num{display:none}
 .nav-desk{display:none}
-.nav-mobile{display:none;border-top:1px solid var(--line);background:#fff}
+.nav-mobile{display:none;border-top:1px solid var(--line);background:#fff;max-height:calc(100vh - 64px);overflow-y:auto;overscroll-behavior:contain}
 .nav-mobile.open{display:block}
 .nav-mobile ul{list-style:none;margin:0;padding:8px var(--pad) 18px}
 .nav-mobile a{display:block;padding:12px 0;border-bottom:1px solid var(--mist);font-family:var(--head);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
 
 /* Hero – saját fotó */
 .hero{position:relative;color:#fff;min-height:min(88vh,740px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:#1f2b2d}
+@supports (height:100svh){.hero{min-height:min(88svh,740px)}}
 .hero .img-box{position:absolute;inset:0}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:46% 62%;filter:saturate(1.08) contrast(1.04);transform:scale(1.08);animation:heroZoom 3s var(--ease) forwards}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:46% 62%}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 72% 52% at 50% 40%,rgba(10,14,15,.46),rgba(10,14,15,0) 72%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
   linear-gradient(180deg,rgba(10,14,15,.40) 0%,rgba(10,14,15,.16) 32%,rgba(10,14,15,.26) 62%,rgba(10,14,15,.84) 100%),
@@ -99,14 +98,10 @@ p{margin:0}
 .hero-lead{margin:18px auto 0;max-width:520px;color:#eef2f2;font-size:1rem;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .hero-btns{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .hero-btns .btn--accent{background:var(--accent);border-color:var(--accent);color:var(--ink)}
-.hero-btns .btn--accent:hover{background:#fff;border-color:#fff}
-.hero-btns .btn--light{background:rgba(10,14,15,.22);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-.hero-btns .btn--light:hover{background:#fff}
+.hero-btns .btn--light{background:rgba(10,14,15,.4)}
 .hero-icons{position:relative;z-index:2;list-style:none;margin:0 auto;padding:0 var(--pad) 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:640px;width:100%}
 .hero-icons a{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;padding:8px 2px;transition:color .25s}
-.hero-icons svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.2;transition:transform .35s var(--ease),stroke .25s}
-.hero-icons a:hover{color:var(--accent)}
-.hero-icons a:hover svg{stroke:var(--accent);transform:translateY(-3px)}
+.hero-icons svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.2;transition:transform .25s var(--ease),stroke .25s}
 .load{opacity:0;transform:translateY(18px);animation:rise .9s var(--ease) forwards}
 .d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.55s}.d4{animation-delay:.75s}.d5{animation-delay:.95s}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -136,18 +131,16 @@ p{margin:0}
 
 /* Carousel */
 .carousel{position:relative}
-.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:0 var(--pad) 8px;scrollbar-width:none}
+.track{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:0 var(--pad) 8px;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
 .card{flex:0 0 82%;scroll-snap-align:start;min-width:0}
 .card .img-box{aspect-ratio:16/10}
-.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.card:hover img{transform:scale(1.04)}
+.card img{width:100%;height:100%;object-fit:cover}
 .card h3{font-size:.98rem;font-weight:500;margin-top:16px}
 .card .meta{font-size:.84rem;color:var(--muted);margin-top:6px;line-height:1.5}
 .card .ulink{margin-top:14px}
-.arrow{position:absolute;top:calc(50% - 60px);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer;display:none;align-items:center;justify-content:center;transition:opacity .25s,transform .25s}
+.arrow{position:absolute;top:calc(50% - 60px);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer;display:none;align-items:center;justify-content:center;transition:opacity .2s,transform .2s var(--ease)}
 .arrow svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.6}
-.arrow:hover{transform:scale(1.06)}
 .arrow[disabled]{opacity:0;pointer-events:none}
 .arrow--prev{left:12px}.arrow--next{right:12px}
 
@@ -170,7 +163,7 @@ p{margin:0}
 /* Reviews slider */
 .reviews{margin-top:80px}
 .rv-slider{position:relative;overflow:hidden}
-.rv-track{display:flex;transition:transform .7s var(--ease)}
+.rv-track{display:flex;transition:transform .5s var(--ease)}
 .rv-slide{flex:0 0 100%;display:grid;grid-template-columns:1fr}
 .rv-text{background:var(--ink);color:var(--on-dark);padding:48px 28px 80px}
 .rv-text .eyebrow{color:var(--on-dark-muted)}
@@ -183,8 +176,8 @@ p{margin:0}
 .rv-art .frame{width:min(70%,260px);aspect-ratio:3/4;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center}
 .rv-art .frame span{font-family:var(--head);font-weight:300;font-size:7rem;line-height:1;color:var(--ink)}
 .rv-nav{position:absolute;left:28px;bottom:24px;display:flex;gap:10px;align-items:center;z-index:2}
-.rv-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .25s}
-.rv-nav button:hover{background:rgba(255,255,255,.12)}
+.rv-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .15s var(--ease)}
+.rv-nav button:active{transform:scale(.95)}
 .rv-nav svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.6}
 .rv-count{font-family:var(--head);font-size:.75rem;letter-spacing:.18em;color:var(--on-dark-muted);margin-left:8px}
 .sample-note{font-size:.75rem;color:var(--muted);margin-top:12px;padding:0 var(--pad);max-width:var(--wrap);margin-left:auto;margin-right:auto}
@@ -213,7 +206,6 @@ p{margin:0}
 .contact h3{font-size:.95rem;font-weight:500}
 .contact p{margin-top:12px;color:var(--muted);font-size:.95rem}
 .tel-big{display:inline-block;margin-top:20px;font-family:var(--head);font-weight:300;font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:.04em;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--accent);transition:color .25s}
-.tel-big:hover{color:var(--accent-deep)}
 .hours{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:.95rem}
 .hours dt{font-family:var(--head);letter-spacing:.06em}
 .hours dd{margin:0;color:var(--muted)}
@@ -226,14 +218,33 @@ p{margin:0}
 .foot .brand{text-align:left;display:inline-block}
 .foot .brand small{color:var(--on-dark-muted)}
 .foot a{color:#fff;text-decoration:none}
-.foot a:hover{color:var(--accent)}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .foot-bottom{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.76rem}
 .foot-bottom a{color:var(--on-dark-muted);text-decoration:underline;text-underline-offset:3px}
 
-/* Reveal */
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.js .rv.in{opacity:1;transform:none}
+/* Reveal – csak egérrel használt, nagyobb kijelzőn (telefonon nincs görgetés közbeni animáció) */
+@media (min-width:768px) and (hover:hover) and (pointer:fine){
+  .js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .rv.in{opacity:1;transform:none}
+}
+
+/* Hover hatások csak egeres eszközökön */
+@media (hover:hover) and (pointer:fine){
+  .ulink:hover{background-size:100% 2px}
+  .btn--solid:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+  .btn--ghost:hover{background:var(--ink);color:#fff}
+  .btn--light:hover{background:#fff;color:var(--ink)}
+  .hero-btns .btn--accent:hover{background:#fff;border-color:#fff}
+  .hero-btns .btn--light:hover{background:#fff;color:var(--ink)}
+  .hero-icons a:hover{color:var(--accent)}
+  .hero-icons a:hover svg{stroke:var(--accent);transform:translateY(-3px)}
+  .card img{transition:transform .8s var(--ease)}
+  .card:hover img{transform:scale(1.04)}
+  .arrow:hover{transform:scale(1.06)}
+  .rv-nav button:hover{background:rgba(255,255,255,.12)}
+  .tel-big:hover{color:var(--accent-deep)}
+  .foot a:hover{color:var(--accent)}
+}
 
 /* Tablet */
 @media (min-width:768px){
@@ -261,10 +272,9 @@ p{margin:0}
 }
 /* Desktop */
 @media (min-width:1100px){
+  .site-head{box-shadow:0 1px 0 rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.05)}
   .burger{display:none}
   .nav-mobile{display:none!important}
-  /* Fejléc: alaphelyzetben logó balra, menü középen, hívás gomb jobbra.
-     Görgetéskor a logó a fejléc közepére úszik, a menü középen helyet nyit neki. */
   .head-in{grid-template-columns:1fr auto 1fr;column-gap:clamp(32px,4vw,64px);height:84px;transition:height .5s var(--ease)}
   .site-head .brand{position:absolute;top:50%;left:var(--pad);transform:translate(0,-50%);text-align:center;z-index:2;transition:left .75s var(--glide),transform .75s var(--glide)}
   .brand b{font-size:1.35rem}
@@ -298,7 +308,11 @@ p{margin:0}
   .rv-text{padding:80px 56px 110px}
   .rv-nav{left:56px;bottom:40px}
 }
-/* Keskenebb asztali nézet: a telefonszám helyett csak ikon, hogy a menünek legyen helye */
+/* Asztali, egeres eszközön: a nyitókép finom ráközelítése és színkorrekciója */
+@media (min-width:1100px) and (hover:hover) and (pointer:fine){
+  .hero img{filter:saturate(1.08) contrast(1.04);transform:scale(1.08);animation:heroZoom 3s var(--ease) forwards}
+  .hero-btns .btn--light{background:rgba(10,14,15,.22);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+}
 @media (min-width:1100px) and (max-width:1279px){
   .head-cta .num{display:none}
   .head-cta .btn{padding:11px 14px;gap:0}
@@ -348,7 +362,7 @@ p{margin:0}
   <!-- HERO -->
   <section class="hero" id="top" aria-labelledby="hero-cim">
     <div class="img-box">
-      <img src="kepek/sajat-02.svg" alt="A „Nyugi” nevű fehér sétahajó a Dunán, a fedélzeten utasokkal, köztük narancssárga mentőmellényesekkel, a háttérben a Lánchíd és a budapesti rakpart épületei meleg délutáni fényben" fetchpriority="high" onerror="this.parentElement.classList.add('img-fail');this.remove()">
+      <img src="kepek/sajat-02.svg" alt="A „Nyugi” nevű fehér sétahajó a Dunán, a fedélzeten utasokkal, köztük narancssárga mentőmellényesekkel, a háttérben a Lánchíd és a budapesti rakpart épületei meleg délutáni fényben" fetchpriority="high" decoding="async" onerror="this.parentElement.classList.add('img-fail');this.remove()">
     </div>
     <div class="hero-in">
       <h1 id="hero-cim"><span class="load d1">Lassítson le,</span><span class="load d2">a víz vár</span></h1>
@@ -379,7 +393,7 @@ p{margin:0}
       </div>
       <figure class="intro-photo rv">
         <div class="img-box">
-          <img src="kepek/sajat-01.svg" alt="A Sétahajózás fehér hajója a folyón, narancssárga mentőmellényes utasokkal a fedélzeten, a háttérben zöld, fás part" loading="lazy" onerror="this.parentElement.classList.add('img-fail');this.remove()">
+          <img src="kepek/sajat-01.svg" alt="A Sétahajózás fehér hajója a folyón, narancssárga mentőmellényes utasokkal a fedélzeten, a háttérben zöld, fás part" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('img-fail');this.remove()">
         </div>
         <figcaption>Úton a vízen – saját fotó</figcaption>
       </figure>
@@ -389,7 +403,7 @@ p{margin:0}
   <!-- HAJÓUTAK -->
   <section class="band" id="hajoutak" aria-labelledby="hajoutak-cim">
     <div class="band-media img-box">
-      <img src="https://images.pexels.com/photos/33973507/pexels-photo-33973507.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: hajó fedélzete és a víz" loading="lazy" onerror="this.parentElement.classList.add('img-fail');this.remove()">
+      <img src="https://images.pexels.com/photos/33973507/pexels-photo-33973507.jpeg?auto=compress&cs=tinysrgb&w=1440" srcset="https://images.pexels.com/photos/33973507/pexels-photo-33973507.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/33973507/pexels-photo-33973507.jpeg?auto=compress&cs=tinysrgb&w=960 960w, https://images.pexels.com/photos/33973507/pexels-photo-33973507.jpeg?auto=compress&cs=tinysrgb&w=1440 1440w" sizes="100vw" alt="Illusztráció: hajó fedélzete és a víz" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('img-fail');this.remove()">
     </div>
     <div class="band-head t-dark">
       <div class="wrap" style="padding:0">
@@ -404,19 +418,19 @@ p{margin:0}
         <button class="arrow arrow--prev" aria-label="Előző hajóút"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <div class="track" tabindex="0" aria-label="Hajóutak listája">
           <article class="card rv">
-            <div class="img-box"><img src="https://images.pexels.com/photos/32147741/pexels-photo-32147741.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: nappali hajózás napsütésben" loading="lazy" onerror="this.parentElement.classList.add('img-fail');this.remove()"></div>
+            <div class="img-box"><img src="https://images.pexels.com/photos/32147741/pexels-photo-32147741.jpeg?auto=compress&cs=tinysrgb&w=1440" srcset="https://images.pexels.com/photos/32147741/pexels-photo-32147741.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/32147741/pexels-photo-32147741.jpeg?auto=compress&cs=tinysrgb&w=960 960w, https://images.pexels.com/photos/32147741/pexels-photo-32147741.jpeg?auto=compress&cs=tinysrgb&w=1440 1440w" sizes="(min-width:1100px) 31vw, (min-width:768px) 50vw, 82vw" alt="Illusztráció: nappali hajózás napsütésben" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('img-fail');this.remove()"></div>
             <h3>Nappali sétahajózás</h3>
             <p class="meta">Kényelmes körút a vízen · családoknak, baráti társaságoknak</p>
             <a class="ulink" href="tel:+36707785413">Időpont egyeztetése</a>
           </article>
           <article class="card rv">
-            <div class="img-box"><img src="https://images.pexels.com/photos/38762867/pexels-photo-38762867.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: hajó a víz felett, meleg esti fényben" loading="lazy" onerror="this.parentElement.classList.add('img-fail');this.remove()"></div>
+            <div class="img-box"><img src="https://images.pexels.com/photos/38762867/pexels-photo-38762867.jpeg?auto=compress&cs=tinysrgb&w=1440" srcset="https://images.pexels.com/photos/38762867/pexels-photo-38762867.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/38762867/pexels-photo-38762867.jpeg?auto=compress&cs=tinysrgb&w=960 960w, https://images.pexels.com/photos/38762867/pexels-photo-38762867.jpeg?auto=compress&cs=tinysrgb&w=1440 1440w" sizes="(min-width:1100px) 31vw, (min-width:768px) 50vw, 82vw" alt="Illusztráció: hajó a víz felett, meleg esti fényben" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('img-fail');this.remove()"></div>
             <h3>Naplementés hajóút</h3>
             <p class="meta">A nap utolsó fényei a vízről · párok és kisebb társaságok kedvence</p>
             <a class="ulink" href="tel:+36707785413">Időpont egyeztetése</a>
           </article>
           <article class="card rv">
-            <div class="img-box"><img src="https://images.pexels.com/photos/37742121/pexels-photo-37742121.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: hajózás a vízen, nyugodt hangulatban" loading="lazy" onerror="this.parentElement.classList.add('img-fail');this.remove()"></div>
+            <div class="img-box"><img src="https://images.pexels.com/photos/37742121/pexels-photo-37742121.jpeg?auto=compress&cs=tinysrgb&w=1440" srcset="https://images.pexels.com/photos/37742121/pexels-photo-37742121.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/37742121/pexels-photo-37742121.jpeg?auto=compress&cs=tinysrgb&w=960 960w, https://images.pexels.com/photos/37742121/pexels-photo-37742121.jpeg?auto=compress&cs=tinysrgb&w=1440 1440w" sizes="(min-width:1100px) 31vw, (min-width:768px) 50vw, 82vw" alt="Illusztráció: hajózás a vízen, nyugodt hangulatban" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('img-fail');this.remove()"></div>
             <h3>Esti hajózás</h3>
             <p class="meta">Kivilágított part, csendes víz · emlékezetes esti program</p>
             <a class="ulink" href="tel:+36707785413">Időpont egyeztetése</a>
@@ -432,7 +446,7 @@ p{margin:0}
   <!-- PRIVÁT BÉRLÉS -->
   <section class="band" id="berles" aria-labelledby="berles-cim">
     <div class="band-media img-box">
-      <img src="https://images.pexels.com/photos/14045435/pexels-photo-14045435.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: hajó a vízen, privát hajóbérlés hangulata" loading="lazy" onerror="this.parentElement.classList.add('img-fail');this.remove()">
+      <img src="https://images.pexels.com/photos/14045435/pexels-photo-14045435.jpeg?auto=compress&cs=tinysrgb&w=1440" srcset="https://images.pexels.com/photos/14045435/pexels-photo-14045435.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/14045435/pexels-photo-14045435.jpeg?auto=compress&cs=tinysrgb&w=960 960w, https://images.pexels.com/photos/14045435/pexels-photo-14045435.jpeg?auto=compress&cs=tinysrgb&w=1440 1440w" sizes="100vw" alt="Illusztráció: hajó a vízen, privát hajóbérlés hangulata" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('img-fail');this.remove()">
     </div>
     <div class="band-head t-dark">
       <div class="wrap" style="padding:0">
@@ -644,6 +658,20 @@ p{margin:0}
 document.documentElement.classList.add('js');
 document.getElementById('ev').textContent=new Date().getFullYear();
 
+/* Csak szélesség-változásra reagáló, rAF-fel fojtott resize (telefonon a címsor eltűnése görgetéskor nem vált ki újraszámolást) */
+var onWidthChange=(function(){
+  var fns=[],lastW=window.innerWidth,pending=false;
+  window.addEventListener('resize',function(){
+    if(pending)return;pending=true;
+    requestAnimationFrame(function(){
+      pending=false;
+      var w=window.innerWidth;if(w===lastW)return;lastW=w;
+      fns.forEach(function(f){f();});
+    });
+  },{passive:true});
+  return function(f){fns.push(f);};
+})();
+
 /* Hamburger */
 (function(){
   var b=document.querySelector('.burger'),m=document.getElementById('mobilmenu');
@@ -658,17 +686,18 @@ document.getElementById('ev').textContent=new Date().getFullYear();
   });});
 })();
 
-/* Fejléc: görgetéskor a logó a navbar közepére úszik */
+/* Fejléc: görgetéskor a logó a navbar közepére úszik (csak asztali nézetben számol) */
 (function(){
   var h=document.querySelector('.site-head');if(!h)return;
   var hi=h.querySelector('.head-in'),br=h.querySelector('.brand'),nav=h.querySelector('.nav-desk');
+  var desk=window.matchMedia('(min-width:1100px)');
   function measure(){
+    if(!desk.matches)return;
     hi.style.setProperty('--bw',br.offsetWidth+'px');
     var li=nav.querySelectorAll('li:not(.nav-gap)');
     if(li.length<5)return;
     var r=function(e){return e.getBoundingClientRect();};
     var L=r(li[2]).right-r(li[0]).left,R=r(li[4]).right-r(li[3]).left;
-    /* a menü eltolása, hogy a logónak nyitott rés pontosan a fejléc közepére essen */
     hi.style.setProperty('--nav-shift',((R-L)/2)+'px');
   }
   var on=null,tick=false;
@@ -678,7 +707,7 @@ document.getElementById('ev').textContent=new Date().getFullYear();
     if(s!==on){on=s;h.classList.toggle('is-scrolled',s);}
   }
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
-  window.addEventListener('resize',measure);
+  onWidthChange(measure);
   if(document.fonts&&document.fonts.ready){document.fonts.ready.then(measure);}
   window.addEventListener('load',measure);
   measure();upd();
@@ -686,12 +715,13 @@ document.getElementById('ev').textContent=new Date().getFullYear();
 
 /* Carousels */
 document.querySelectorAll('[data-carousel]').forEach(function(c){
-  var t=c.querySelector('.track'),p=c.querySelector('.arrow--prev'),n=c.querySelector('.arrow--next');
+  var t=c.querySelector('.track'),p=c.querySelector('.arrow--prev'),n=c.querySelector('.arrow--next'),tick=false;
   function step(){var card=t.querySelector('.card');return card?card.getBoundingClientRect().width+16:300;}
-  function upd(){p.disabled=t.scrollLeft<5;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-5;}
+  function upd(){tick=false;var pd=t.scrollLeft<5,nd=t.scrollLeft+t.clientWidth>=t.scrollWidth-5;if(p.disabled!==pd)p.disabled=pd;if(n.disabled!==nd)n.disabled=nd;}
   p.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:'smooth'});});
   n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smooth'});});
-  t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+  t.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+  onWidthChange(upd);upd();
 });
 
 /* Reviews slider */
@@ -705,12 +735,13 @@ document.querySelectorAll('[data-carousel]').forEach(function(c){
   go(0);
 })();
 
-/* Reveal */
+/* Reveal – csak asztali, egeres eszközön; telefonon minden elem azonnal látszik */
 (function(){
   var els=document.querySelectorAll('.rv');
-  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in');});return;}
+  var ok=('IntersectionObserver' in window)&&window.matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!ok){els.forEach(function(e){e.classList.add('in');});return;}
   var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-  els.forEach(function(e,k){e.style.transitionDelay=((k%4)*90)+'ms';io.observe(e);});
+  els.forEach(function(e,k){e.style.transitionDelay=((k%4)*80)+'ms';io.observe(e);});
 })();
 </script>
 </body>
