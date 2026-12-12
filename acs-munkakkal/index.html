@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ács munkákkal – tetőszerkezetek, fa teraszok, előtetők | +36 30 375 2323</title>
+<meta name="description" content="Ácsmunkák egy kézből: tetőszerkezet építése és felújítása, előtetők, pergolák, kocsibeállók, fa teraszok. Hívjon: +36 30 375 2323.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Ács munkákkal",
+  "telephone": "+36303752323"
+}
+</script>
+<style>
+:root{
+  --green-900:#18241f;
+  --green-800:#1e2d29;
+  --green-700:#2a3d38;
+  --wood:#c98a46;
+  --wood-light:#e2b27a;
+  --paper:#fbfaf7;
+  --ink:#1e2d29;
+  --ink-soft:#44524e;
+  --on-dark:#ece7dd;
+  --on-dark-soft:#c3c9c3;
+  --line-dark:rgba(236,231,221,.16);
+  --ease:cubic-bezier(0.23,1,0.32,1);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:1rem;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--wood);color:var(--green-900);padding:10px 14px;z-index:100;text-decoration:none;font-weight:700}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--wood);outline-offset:3px}
+
+/* Image fallback */
+.media{position:relative;overflow:hidden;background:var(--green-700)}
+.media.img-fail{background:linear-gradient(135deg,var(--green-700),#3a4f47)}
+.media img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:12px;bottom:12px;font-size:.72rem;letter-spacing:.04em;background:rgba(24,36,31,.72);color:var(--on-dark);padding:4px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+
+/* Header */
+.site-header{position:absolute;top:0;left:0;right:0;z-index:20;color:#fff}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{font-family:var(--serif);font-size:1.35rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+.nav-toggle{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;width:46px;height:46px;border-radius:4px;display:grid;place-items:center;cursor:pointer}
+.nav-toggle span{display:block;width:20px;height:1.5px;background:currentColor;position:relative}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:20px;height:1.5px;background:currentColor;transition:transform .2s var(--ease)}
+.nav-toggle span::before{top:-6px}.nav-toggle span::after{top:6px}
+.nav-open .nav-toggle span{background:transparent}
+.nav-open .nav-toggle span::before{transform:translateY(6px) rotate(45deg)}
+.nav-open .nav-toggle span::after{transform:translateY(-6px) rotate(-45deg)}
+.main-nav{position:fixed;inset:76px 0 auto 0;background:var(--green-900);padding:12px 20px 28px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s var(--ease),transform .2s var(--ease),visibility 0s linear .2s}
+.nav-open .main-nav{opacity:1;visibility:visible;transform:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.main-nav ul{list-style:none;margin:0;padding:0}
+.main-nav li a{display:block;padding:14px 0;border-bottom:1px solid var(--line-dark);text-decoration:none;font-size:1.05rem}
+.main-nav .nav-call{margin-top:18px;display:inline-flex}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:3px;font-family:var(--sans);font-weight:600;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .16s var(--ease),background-color .2s var(--ease),color .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn-light{background:#fff;color:var(--green-900)}
+.btn-wood{background:var(--wood);color:var(--green-900)}
+.btn-outline{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn .arr{font-size:1rem;line-height:1}
+@media (hover:hover) and (pointer:fine){
+  .btn-light:hover{background:var(--wood-light)}
+  .btn-wood:hover{background:var(--wood-light)}
+  .btn-outline:hover{background:var(--ink);color:var(--paper)}
+}
+
+/* Hero */
+.hero{position:relative;min-height:92vh;min-height:92svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero .media{position:absolute;inset:0}
+.hero .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,36,31,.45) 0%,rgba(24,36,31,.15) 35%,rgba(24,36,31,.78) 100%)}
+.hero-inner{position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:40px;display:grid;gap:32px}
+.hero h1{font-size:clamp(2.7rem,8.6vw,5.4rem);font-weight:400;max-width:11ch}
+.hero-text{max-width:46ch;margin-top:18px;font-size:1.02rem;color:#f1eee8}
+.hero .btn{margin-top:26px}
+.hero-card{align-self:end;justify-self:start;max-width:300px;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:rgba(24,36,31,.55);backdrop-filter:blur(8px);padding:18px 20px;text-decoration:none;display:block;transition:transform .2s var(--ease),background-color .2s var(--ease)}
+.hero-card small{display:flex;justify-content:space-between;font-size:.75rem;letter-spacing:.04em;color:var(--on-dark-soft)}
+.hero-card strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.2;margin-top:8px}
+.hero-card span.sub{display:block;margin-top:6px;font-size:.88rem;color:var(--on-dark)}
+@media (hover:hover) and (pointer:fine){.hero-card:hover{transform:translateY(-3px);background:rgba(24,36,31,.72)}}
+.hero-credit{position:absolute;right:20px;bottom:12px;z-index:2;font-size:.7rem;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 10px;background:rgba(24,36,31,.4)}
+
+/* Load reveal */
+.load{opacity:0;transform:translateY(14px);animation:rise .8s var(--ease) forwards}
+.load.d1{animation-delay:.08s}.load.d2{animation-delay:.18s}.load.d3{animation-delay:.28s}.load.d4{animation-delay:.42s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* Sections */
+.section{padding:84px 0}
+.bg-light{background:var(--paper);color:var(--ink)}
+.bg-dark{background:var(--green-800);color:var(--on-dark)}
+.intro{text-align:center}
+.intro h2{font-size:clamp(2rem,5.4vw,3.3rem);max-width:16ch;margin:0 auto;color:var(--green-800)}
+.intro p{max-width:60ch;margin:22px auto 0;color:var(--ink-soft);font-size:1.02rem}
+.intro p + p{margin-top:12px}
+
+/* USPs */
+.usps{padding:72px 0 40px}
+.usp{display:grid;gap:34px;align-items:center;padding:30px 0 70px}
+.usp-copy{position:relative;text-align:center;padding:40px 0 0}
+.ghost{position:absolute;left:50%;top:0;transform:translateX(-50%);font-family:var(--serif);font-size:clamp(4.4rem,17vw,7.6rem);line-height:1;color:rgba(236,231,221,.13);white-space:nowrap;pointer-events:none;user-select:none;font-weight:400}
+.usp-copy h2{position:relative;font-size:clamp(1.8rem,5vw,2.4rem);color:#fff;margin-top:18px}
+.usp-copy p{position:relative;font-family:var(--serif);font-weight:300;font-size:1.08rem;line-height:1.5;color:var(--on-dark);max-width:40ch;margin:14px auto 0}
+.usp .media{aspect-ratio:1/1;border-radius:6px}
+
+/* Science band */
+.band{position:relative;min-height:70vh;display:flex;align-items:center;text-align:center;overflow:hidden}
+.band .media{position:absolute;inset:0;background:var(--green-900)}
+.band .media img{opacity:.42}
+.band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--green-800) 0%,rgba(30,45,41,.35) 40%,rgba(24,36,31,.85) 100%)}
+.band .wrap{position:relative;z-index:2}
+.band h2{font-size:clamp(2.3rem,7vw,4rem);color:#fff;max-width:14ch;margin:0 auto}
+.band p{margin:16px auto 0;color:var(--on-dark);max-width:44ch}
+.band .tag{left:auto;right:16px;z-index:3}
+
+/* Services */
+.sec-head{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:40px}
+.sec-head h2{font-size:clamp(2rem,5vw,3rem)}
+.sec-head p{max-width:46ch;color:var(--on-dark-soft)}
+.bg-light .sec-head p{color:var(--ink-soft)}
+.cards{display:grid;gap:18px}
+.svc{border-top:1px solid var(--wood);padding:28px 4px 8px}
+.svc svg{color:var(--wood);margin-bottom:22px}
+.svc h3{font-size:1.65rem;color:#fff}
+.svc p{margin-top:10px;color:var(--on-dark-soft)}
+.svc ul{list-style:none;padding:0;margin:18px 0 0}
+.svc li{padding:9px 0;border-bottom:1px solid var(--line-dark);font-size:.95rem;color:var(--on-dark);display:flex;gap:10px}
+.svc li::before{content:"";width:6px;height:6px;margin-top:.55em;background:var(--wood);flex:none;transform:rotate(45deg)}
+
+/* Process (featured) */
+.process{background:var(--green-900)}
+.process-grid{display:grid;gap:28px}
+.process .media{aspect-ratio:4/3;border-radius:6px}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{background:var(--green-700);border-radius:6px;padding:24px 22px;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:2.2rem;color:var(--wood-light);line-height:1;display:block;margin-bottom:12px}
+.step h3{font-size:1.35rem;color:#fff}
+.step p{margin-top:8px;color:var(--on-dark-soft);font-size:.96rem}
+.process .btn{margin-top:28px}
+
+/* Reviews */
+.reviews .sec-head h2{color:var(--green-800)}
+.review{background:#fff;border:1px solid #e4e0d7;padding:28px 24px;display:flex;flex-direction:column;gap:18px}
+.review:nth-child(2){background:var(--green-800);color:var(--on-dark);border-color:var(--green-800)}
+.review:nth-child(2) blockquote{color:#fff}
+.review:nth-child(2) .who{color:var(--on-dark-soft)}
+.stars{color:var(--wood);letter-spacing:3px;font-size:1rem}
+.review:nth-child(2) .stars{color:var(--wood-light)}
+.review blockquote{margin:0;font-family:var(--serif);font-size:1.2rem;line-height:1.4;color:var(--green-800);flex:1}
+.who{font-size:.9rem;font-weight:600;color:var(--ink-soft)}
+.note{margin-top:18px;font-size:.8rem;color:var(--ink-soft)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+
+/* Contact */
+.contact{background:var(--green-800);color:var(--on-dark)}
+.contact-grid{display:grid;gap:36px}
+.contact h2{font-size:clamp(2rem,5vw,3rem);color:#fff}
+.contact .lead{margin-top:14px;color:var(--on-dark-soft);max-width:44ch}
+.big-phone{display:inline-block;margin-top:26px;font-family:var(--serif);font-size:clamp(2rem,7vw,3.4rem);color:var(--wood-light);text-decoration:none;line-height:1.1}
+@media (hover:hover) and (pointer:fine){.big-phone:hover{color:#fff}}
+.info dl{margin:0}
+.info div{display:grid;grid-template-columns:1fr;gap:4px;padding:16px 0;border-bottom:1px solid var(--line-dark)}
+.info dt{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-soft)}
+.info dd{margin:0;color:#fff}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:3px 0}
+.hours td:last-child{text-align:right}
+.hint{font-size:.8rem;color:var(--on-dark-soft);margin-top:6px}
+
+/* Footer */
+footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px;font-size:.92rem}
+.foot{display:grid;gap:18px}
+.foot strong{font-family:var(--serif);font-weight:400;font-size:1.4rem;color:#fff}
+.foot a{color:var(--on-dark);text-decoration:none}
+.foot a:hover{color:var(--wood-light)}
+.credits{margin-top:26px;padding-top:18px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:.76rem}
+.credits a{text-decoration:underline}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal-img img{clip-path:inset(8% 8% 8% 8%);transform:scale(1.05);transition:clip-path .9s var(--ease),transform .9s var(--ease)}
+.reveal-img.in img{clip-path:inset(0 0 0 0);transform:none}
+
+/* Tablet */
+@media (min-width:768px){
+  .wrap{padding:0 36px}
+  .hero-inner{grid-template-columns:1fr auto;align-items:end;padding-bottom:64px}
+  .hero-card{justify-self:end}
+  .section{padding:110px 0}
+  .usp{grid-template-columns:1fr 1fr;gap:30px;padding:60px 0 110px}
+  .usp.flip .usp-copy{order:2}
+  .usp-copy{padding-top:40px}
+  .cards.three{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .contact-grid{grid-template-columns:1fr 1fr;align-items:start}
+  .info div{grid-template-columns:150px 1fr;align-items:baseline}
+  .foot{grid-template-columns:2fr 1fr 1fr}
+}
+/* Desktop */
+@media (min-width:1100px){
+  .nav-toggle{display:none}
+  .main-nav{position:static;opacity:1;visibility:visible;transform:none;background:none;padding:0;transition:none}
+  .main-nav{display:flex;align-items:center;gap:34px}
+  .main-nav ul{display:flex;gap:30px}
+  .main-nav li a{border:0;padding:6px 0;font-size:.95rem;position:relative}
+  .main-nav li a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+  .main-nav li a:hover::after{transform:scaleX(1)}
+  .main-nav .nav-call{margin-top:0}
+  .site-header .wrap{height:92px}
+  .hero-inner{padding-bottom:80px}
+  .hero-text{font-size:1.06rem}
+  .usp{gap:60px}
+  .cards.three{grid-template-columns:repeat(3,1fr);gap:28px}
+  .process-grid{grid-template-columns:5fr 7fr;align-items:center;gap:56px}
+  .steps{grid-template-columns:1fr}
+  .band{min-height:78vh}
+}
+@media (min-width:1440px){
+  .steps{grid-template-columns:1fr}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .load,.reveal{opacity:1;transform:none}
+  .reveal-img img{clip-path:none;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#tartalom">Ugrás a tartalomra</a>
+
+<header class="site-header" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Ács munkákkal – főoldal">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 17 16 5l13 12" stroke="currentColor" stroke-width="1.8"/><path d="M8 13v14h16V13" stroke="currentColor" stroke-width="1.8"/><path d="M12 27v-8h8v8" stroke="#e2b27a" stroke-width="1.8"/></svg>
+      Ács munkákkal
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menü megnyitása"><span></span></button>
+    <nav class="main-nav" id="menu" aria-label="Fő navigáció">
+      <ul>
+        <li><a href="#rolunk">Rólunk</a></li>
+        <li><a href="#szolgaltatasok">Szolgáltatások</a></li>
+        <li><a href="#folyamat">Hogyan dolgozunk</a></li>
+        <li><a href="#velemenyek">Vélemények</a></li>
+        <li><a href="#kapcsolat">Kapcsolat</a></li>
+      </ul>
+      <a class="btn btn-light nav-call" href="tel:+36303752323"><span class="arr" aria-hidden="true">↳</span> Hívás</a>
+    </nav>
+  </div>
+</header>
+
+<main id="tartalom">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="media">
+      <img src="https://media.sume.com/artifacts/artf_c35mqkQ-wdcqoAQ3antarm_KV2jH2SoX/images.jpg" alt="Hangulatkép: fából készült tetőszerkezet és faburkolat" width="1600" height="900" fetchpriority="high" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
+    </div>
+    <div class="wrap hero-inner">
+      <div>
+        <h1 id="hero-title" class="load d1">Fa. Szerkezet. Tető.</h1>
+        <p class="hero-text load d2">Ácsmunkák egy kézből: új tetőszerkezet, tetőfelújítás, előtető, pergola, kocsibeálló és fa terasz. Pontos méretre, gondos kivitelezéssel, hogy a szerkezet évtizedekig megbízhatóan tartson.</p>
+        <a class="btn btn-light load d3" href="tel:+36303752323"><span class="arr" aria-hidden="true">↳</span> Hívjon: +36 30 375 2323</a>
+      </div>
+      <a class="hero-card load d4" href="#kapcsolat">
+        <small><span>Egyeztetés</span><span aria-hidden="true">↗</span></small>
+        <strong>Helyszíni felmérés időpontja</strong>
+        <span class="sub">Hívjon, és megbeszéljük, mire van szüksége.</span>
+      </a>
+    </div>
+    <span class="hero-credit">Illusztráció</span>
+  </section>
+
+  <section class="section bg-light" id="rolunk" aria-labelledby="rolunk-title">
+    <div class="wrap intro reveal">
+      <h2 id="rolunk-title">Ácsmunka, ami a házat összetartja</h2>
+      <p>Családi házak tetőszerkezetétől a kerti pergoláig vállalunk ácsmunkát. Felmérjük a helyszínt, megbeszéljük az elképzeléseit, majd tisztán és határidőre dolgozunk.</p>
+      <p>A tetőnél nincs helye a kapkodásnak. Ezért minden munkát alaposan előkészítünk.</p>
+    </div>
+  </section>
+
+  <div class="bg-dark usps">
+    <div class="wrap">
+      <article class="usp">
+        <div class="usp-copy reveal">
+          <span class="ghost" aria-hidden="true">Pontos</span>
+          <h2>Mérésre szabott szerkezet</h2>
+          <p>Minden gerenda és szarufa a helyszíni felmérés alapján kerül a helyére, hogy a tető egyenes és stabil legyen.</p>
+        </div>
+        <div class="media reveal-img">
+          <img src="https://images.pexels.com/photos/37178416/pexels-photo-37178416.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: fa építőanyag és ácsmunka részlete" loading="lazy" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
+          <span class="tag">Illusztráció</span>
+        </div>
+      </article>
+
+      <article class="usp flip">
+        <div class="usp-copy reveal">
+          <span class="ghost" aria-hidden="true">Tartós</span>
+          <h2>Tető, ami kibírja az időjárást</h2>
+          <p>Szél, hó és eső ellen is ellenálló szerkezetet építünk, megfelelő anyagokkal és gondos illesztéssel.</p>
+        </div>
+        <div class="media reveal-img">
+          <img src="https://images.pexels.com/photos/32357250/pexels-photo-32357250.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: fából készült tetőszerkezet" loading="lazy" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
+          <span class="tag">Illusztráció</span>
+        </div>
+      </article>
+
+      <article class="usp">
+        <div class="usp-copy reveal">
+          <span class="ghost" aria-hidden="true">Gondos</span>
+          <h2>Rend a munkaterületen</h2>
+          <p>Dolgozunk, de nem hagyunk magunk után káoszt. A munka végén a hulladékot összeszedjük, a környezetet rendben hagyjuk.</p>
+        </div>
+        <div class="media reveal-img">
+          <img src="https://images.pexels.com/photos/11127339/pexels-photo-11127339.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: faanyag megmunkálása" loading="lazy" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
+          <span class="tag">Illusztráció</span>
+        </div>
+      </article>
+
+      <article class="usp flip">
+        <div class="usp-copy reveal">
+          <span class="ghost" aria-hidden="true">Sokoldalú</span>
+          <h2>Tetőtől teraszig</h2>
+          <p>Nemcsak tetőt építünk: előtető, kocsibeálló, pergola vagy fa terasz is készülhet ugyanabból a kézből.</p>
+        </div>
+        <div class="media reveal-img">
+          <img src="https://images.pexels.com/photos/32831080/pexels-photo-32831080.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: fából készült kültéri szerkezet" loading="lazy" width="1000" height="1000" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
+          <span class="tag">Illusztráció</span>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <section class="band bg-dark" aria-labelledby="band-title">
+    <div class="media">
+      <img src="https://images.pexels.com/photos/5466146/pexels-photo-5466146.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: faanyag közelről" loading="lazy" width="1440" height="900" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
+    </div>
+    <div class="wrap reveal">
+      <h2 id="band-title">Mit építhetünk Önnek?</h2>
+      <p>A válasz a terveiben rejlik. Nézze meg, milyen munkákat vállalunk.</p>
+    </div>
+    <span class="tag">Illusztráció</span>
+  </section>
+
+  <section class="section bg-dark" id="szolgaltatasok" aria-labelledby="szolg-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="szolg-title">Szolgáltatások</h2>
+        <p>Ácsmunkák új építésnél és felújításnál. Ha nem biztos benne, hogy a feladata ide tartozik, hívjon, és megbeszéljük.</p>
+      </div>
+      <div class="cards three">
+        <article class="svc reveal">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M4 24 22 8l18 16" stroke="currentColor" stroke-width="1.6"/><path d="M10 19v19M34 19v19M16 14v24M28 14v24" stroke="currentColor" stroke-width="1.2"/></svg>
+          <h3>Tetőszerkezetek</h3>
+          <p>Új tető építése és a régi szerkezet felújítása.</p>
+          <ul>
+            <li>Tetőszerkezet építése</li>
+            <li>Tetőfelújítás, tetőcsere</li>
+            <li>Lécezés, fóliázás</li>
+          </ul>
+        </article>
+        <article class="svc reveal">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M4 14h36" stroke="currentColor" stroke-width="1.6"/><path d="M8 14v24M36 14v24" stroke="currentColor" stroke-width="1.6"/><path d="M12 10h20M14 6h16" stroke="currentColor" stroke-width="1.2"/></svg>
+          <h3>Előtetők és pergolák</h3>
+          <p>Árnyék és védelem a ház körül.</p>
+          <ul>
+            <li>Bejárati és teraszelőtető</li>
+            <li>Pergola</li>
+            <li>Kocsibeálló</li>
+          </ul>
+        </article>
+        <article class="svc reveal">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M4 30h36M4 36h36M4 24h36" stroke="currentColor" stroke-width="1.6"/><path d="M10 36v4M34 36v4" stroke="currentColor" stroke-width="1.2"/></svg>
+          <h3>Fa teraszok és egyéb munkák</h3>
+          <p>Kültéri fa szerkezetek és kiegészítő ácsmunkák.</p>
+          <ul>
+            <li>Fa terasz építése</li>
+            <li>Kerti tároló, fészer</li>
+            <li>Zsaluzás</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section process" id="folyamat" aria-labelledby="folyamat-title">
+    <div class="wrap process-grid">
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom:28px">
+          <h2 id="folyamat-title" style="color:#fff">Hogyan dolgozunk</h2>
+        </div>
+        <div class="media reveal-img">
+          <img src="https://images.pexels.com/photos/5691541/pexels-photo-5691541.jpeg?auto=compress&cs=tinysrgb&w=1440" alt="Illusztráció: ácsmunka szerszámokkal" loading="lazy" width="1200" height="900" onerror="this.parentNode.classList.add('img-fail');this.style.display='none'">
+          <span class="tag">Illusztráció</span>
+        </div>
+      </div>
+      <div>
+        <div class="steps">
+          <article class="step reveal">
+            <h3>Egyeztetés és felmérés</h3>
+            <p>Telefonon megbeszéljük a feladatot, majd a helyszínen felmérjük a szerkezetet és a méreteket.</p>
+          </article>
+          <article class="step reveal">
+            <h3>Árajánlat</h3>
+            <p>A felmérés alapján ajánlatot adunk az anyagokra és a munkára, érthető bontásban.</p>
+          </article>
+          <article class="step reveal">
+            <h3>Kivitelezés</h3>
+            <p>Az egyeztetett időpontban kezdünk, és a munka végén rendet hagyunk magunk után.</p>
+          </article>
+        </div>
+        <a class="btn btn-wood" href="tel:+36303752323"><span class="arr" aria-hidden="true">↳</span> Időpontot kérek</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light reviews" id="velemenyek" aria-labelledby="vel-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="vel-title">Ügyfeleink mondták</h2>
+        <p>Rövid visszajelzések olyanoktól, akiknek dolgoztunk.</p>
+      </div>
+      <div class="cards three">
+        <article class="review reveal">
+          <div class="stars" aria-label="5 csillag">★★★★★</div>
+          <blockquote>„Pontosan érkeztek, gyorsan és tisztán dolgoztak. A tetőfelújítás után nincs több beázás.”</blockquote>
+          <div class="who">Kovács P.</div>
+        </article>
+        <article class="review reveal">
+          <div class="stars" aria-label="5 csillag">★★★★★</div>
+          <blockquote>„A pergola pont olyan lett, amilyet elképzeltünk. Mindent előre megbeszéltünk, nem volt meglepetés.”</blockquote>
+          <div class="who">Szabó A.</div>
+        </article>
+        <article class="review reveal">
+          <div class="stars" aria-label="5 csillag">★★★★★</div>
+          <blockquote>„Korrekt ajánlat, megbízható munka. A kocsibeálló stabil és szép lett, csak ajánlani tudom.”</blockquote>
+          <div class="who">Tóth G.</div>
+        </article>
+      </div>
+      <p class="note">Minta vélemények – a végleges oldalon a valódi értékelések szerepelnek.</p>
+      <div class="cta-row">
+        <a class="btn btn-outline" href="tel:+36303752323"><span class="arr" aria-hidden="true">↳</span> Hívás most</a>
+        <a class="btn btn-outline" href="#kapcsolat">Kapcsolat <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="kapcsolat" aria-labelledby="kapcs-title">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <h2 id="kapcs-title">Beszéljük meg a munkát</h2>
+        <p class="lead">A leggyorsabban telefonon érhet el minket. Elmondja, mire van szüksége, és egyeztetünk időpontot a helyszíni felmérésre.</p>
+        <a class="big-phone" href="tel:+36303752323">+36 30 375 2323</a>
+      </div>
+      <div class="info reveal">
+        <dl>
+          <div>
+            <dt>Telefon</dt>
+            <dd><a href="tel:+36303752323">+36 30 375 2323</a></dd>
+          </div>
+          <div>
+            <dt>Helyszín</dt>
+            <dd>A munkavégzés helyét telefonon egyeztetjük.</dd>
+          </div>
+          <div>
+            <dt>Elérhetőség</dt>
+            <dd>
+              <table class="hours">
+                <tbody>
+                  <tr><td>Hétfő – Péntek</td><td>7:00 – 17:00</td></tr>
+                  <tr><td>Szombat</td><td>8:00 – 12:00</td></tr>
+                  <tr><td>Vasárnap</td><td>Zárva</td></tr>
+                </tbody>
+              </table>
+              <p class="hint">Tájékoztató jellegű, a pontos időpontot egyeztetjük.</p>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <strong>Ács munkákkal</strong>
+        <p style="margin-top:8px">Tetőszerkezetek, előtetők, pergolák, fa teraszok.</p>
+      </div>
+      <div>
+        <p>Telefon</p>
+        <a href="tel:+36303752323">+36 30 375 2323</a>
+      </div>
+      <div>
+        <p>Oldalak</p>
+        <a href="#szolgaltatasok">Szolgáltatások</a><br>
+        <a href="#kapcsolat">Kapcsolat</a>
+      </div>
+    </div>
+    <div class="credits">
+      <span>© <span id="year"></span> Ács munkákkal · A fotók illusztrációk.</span>
+      <span>Készítette: <a href="https://auracode.hu" target="_blank" rel="noopener">AuraCode</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var body=document.body,btn=document.querySelector('.nav-toggle'),nav=document.getElementById('menu');
+  function close(){body.classList.remove('nav-open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Menü megnyitása');}
+  btn.addEventListener('click',function(){
+    var open=body.classList.toggle('nav-open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'Menü bezárása':'Menü megnyitása');
+  });
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&body.classList.contains('nav-open')){close();btn.focus();}});
+
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  var els=document.querySelectorAll('.reveal,.reveal-img');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
