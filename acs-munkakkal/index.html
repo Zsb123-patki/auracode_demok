@@ -202,8 +202,8 @@ footer{background:var(--green-900);color:var(--on-dark-soft);padding:46px 0 30px
 .reveal{opacity:0;transition:opacity .5s var(--ease)}
 .reveal.in{opacity:1}
 
-/* Képek előtűnése (clip-path + enyhe nagyítás) – minden képernyőméreten, telefonon is */
-.reveal-img img{clip-path:inset(8% 8% 8% 8%);transform:scale(1.05);transition:clip-path .9s var(--ease),transform .9s var(--ease)}
+/* Képek előtűnése (clip-path + enyhe nagyítás) – minden képernyőméreten, telefonon is; 100%-kal lassabb (0.9s → 1.8s) */
+.reveal-img img{clip-path:inset(8% 8% 8% 8%);transform:scale(1.05);transition:clip-path 1.8s var(--ease),transform 1.8s var(--ease)}
 .reveal-img.in img{clip-path:inset(0 0 0 0);transform:none}
 
 /* Tablet */
