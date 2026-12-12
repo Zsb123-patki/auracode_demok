@@ -66,17 +66,17 @@ p{margin:0}
 
 /* Header */
 .site-head{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.05)}
-.head-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.head-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:16px;height:64px;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
 .burger{justify-self:start;width:44px;height:44px;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:10px}
 .burger span{display:block;height:1.5px;background:var(--ink);transition:transform .3s,opacity .3s}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
 .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-.brand{text-decoration:none;text-align:center;line-height:1}
+.brand{text-decoration:none;text-align:center;line-height:1;white-space:nowrap}
 .brand b{display:block;font-family:var(--head);font-weight:500;font-size:1.25rem;letter-spacing:.12em;text-transform:uppercase}
 .brand small{display:block;font-family:var(--head);font-size:.56rem;letter-spacing:.32em;text-transform:uppercase;margin-top:5px;color:var(--muted)}
 .head-cta{justify-self:end;display:flex;align-items:center;gap:8px}
-.head-cta .btn{padding:9px 14px}
+.head-cta .btn{padding:9px 14px;white-space:nowrap}
 .head-cta .num{display:none}
 .nav-desk{display:none}
 .nav-mobile{display:none;border-top:1px solid var(--line);background:#fff}
@@ -262,11 +262,15 @@ p{margin:0}
 @media (min-width:1100px){
   .burger{display:none}
   .nav-mobile{display:none!important}
-  .nav-desk{display:flex;gap:26px;list-style:none;margin:0;padding:0;justify-self:start}
-  .nav-desk a{font-family:var(--head);font-size:.74rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:6px 0;background:linear-gradient(var(--accent),var(--accent)) left bottom/0 2px no-repeat;transition:background-size .3s var(--ease)}
-  .nav-desk a:hover{background-size:100% 2px}
-  .head-in{height:76px}
-  .brand b{font-size:1.45rem}
+  /* Fejléc: logó balra, menü középen, hívás gomb jobbra – külön oszlopokban, bőséges térközzel */
+  .head-in{grid-template-columns:auto 1fr auto;column-gap:clamp(32px,4vw,64px);height:84px}
+  .brand{grid-column:1;grid-row:1;text-align:left;justify-self:start}
+  .brand b{font-size:1.35rem}
+  .nav-desk{grid-column:2;grid-row:1;justify-self:center;display:flex;align-items:center;gap:clamp(22px,2.4vw,40px);list-style:none;margin:0;padding:0}
+  .nav-desk a{font-family:var(--head);font-size:.74rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:8px 0;background:linear-gradient(var(--accent),var(--accent)) left bottom/0 2px no-repeat;transition:background-size .3s var(--ease),color .25s}
+  .nav-desk a:hover{background-size:100% 2px;color:var(--accent-deep)}
+  .head-cta{grid-column:3;grid-row:1}
+  .head-cta .btn{padding:11px 18px}
   .hero{min-height:min(86vh,780px)}
   .hero img{object-position:50% 64%}
   .intro-photo .img-box{aspect-ratio:21/9}
@@ -280,6 +284,11 @@ p{margin:0}
   .rv-slide::after{content:"";background:var(--ink-2)}
   .rv-text{padding:80px 56px 110px}
   .rv-nav{left:56px;bottom:40px}
+}
+/* Keskenebb asztali nézet: a telefonszám helyett csak ikon, hogy a menünek legyen helye */
+@media (min-width:1100px) and (max-width:1279px){
+  .head-cta .num{display:none}
+  .head-cta .btn{padding:11px 14px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
