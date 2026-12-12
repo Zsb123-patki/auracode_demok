@@ -13,7 +13,8 @@
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "telephone": "+36702185053",
-  "image": ["kepek/sajat-01.svg","kepek/sajat-02.svg","kepek/sajat-03.svg","kepek/sajat-04.svg"]
+  "logo": "kepek/sajat-04.svg",
+  "image": ["kepek/sajat-01.svg","kepek/sajat-02.svg","kepek/sajat-03.svg"]
 }
 </script>
 <style>
@@ -64,6 +65,7 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:1.15rem;line-height:1.05;color:var(--ink)}
 .brand svg{flex:none}
+.brand-logo{flex:none;height:48px;width:auto;max-width:120px;object-fit:cover;object-position:center;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .menu{display:none}
 .menu a{text-decoration:none;font-family:var(--serif);font-weight:600;color:var(--ink);font-size:1.02rem;padding:.4rem 0;border-bottom:2px solid transparent;transition:border-color .2s var(--ease)}
 @media (hover:hover) and (pointer:fine){.menu a:hover{border-color:var(--blue)}}
@@ -85,6 +87,7 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
   .nav-cta{display:inline-flex}
   .burger,.drawer{display:none!important}
   .nav{height:84px}
+  .brand-logo{height:58px;max-width:140px}
 }
 
 /* Hero */
@@ -162,18 +165,22 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
   .svc-list{grid-template-columns:1fr 1fr}
 }
 
-/* Dark photo band, text right */
-.dark-band{position:relative;background:#1f2a33;color:#fff;overflow:hidden}
-.dark-band .bg{position:relative;height:320px}
-.dark-band .bg img{width:100%;height:100%;object-fit:cover}
-.dark-band .txt{padding:2.5rem 0 3rem}
+/* Dark band (no photo, patterned background) */
+.dark-band{position:relative;color:#fff;overflow:hidden;background:
+  repeating-linear-gradient(135deg,rgba(245,196,69,.07) 0 2px,transparent 2px 24px),
+  radial-gradient(ellipse 70% 90% at 12% 50%,rgba(15,76,110,.6),transparent 70%),
+  radial-gradient(ellipse 50% 70% at 90% 20%,rgba(123,46,82,.35),transparent 70%),
+  #1f2a33}
+.dark-band .deco{position:absolute;left:-40px;top:50%;transform:translateY(-50%);width:260px;height:260px;border-radius:50%;border:2px solid rgba(245,196,69,.35);pointer-events:none}
+.dark-band .deco::after{content:"";position:absolute;inset:36px;border-radius:50%;border:2px dashed rgba(255,255,255,.22)}
+.dark-band .txt{position:relative;padding:4rem 0}
 .dark-band h2{font-size:clamp(1.7rem,3.4vw,2.2rem);max-width:15ch;margin-bottom:1.4rem}
 .dark-band p{font-family:var(--serif);max-width:30ch;margin-bottom:1.3rem;font-size:1.05rem}
+@media(max-width:767px){.dark-band .deco{left:auto;right:-120px;top:-60px;transform:none;opacity:.6}}
 @media(min-width:768px){
-  .dark-band{min-height:540px;display:flex;align-items:center}
-  .dark-band .bg{position:absolute;inset:0;height:auto}
-  .dark-band .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(15,24,32,.85) 0%,rgba(15,24,32,.45) 40%,rgba(15,24,32,.05) 70%)}
-  .dark-band .txt{position:relative;margin-left:auto;width:min(360px,40%);padding:3rem 0}
+  .dark-band{min-height:480px;display:flex;align-items:center}
+  .dark-band .deco{width:380px;height:380px;left:6%}
+  .dark-band .txt{margin-left:auto;width:min(420px,45%);padding:4rem 0}
 }
 
 /* About, soft watercolor */
@@ -259,7 +266,7 @@ footer a{color:#fff}
 <header>
   <div class="wrap nav">
     <a class="brand" href="#" aria-label="Kezdőlap">
-      <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><path d="M3 15 19 5l16 10" fill="none" stroke="#0f4c6e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="18" width="20" height="15" rx="2" fill="#f5c445"/><path d="M15 33v-7h8v7" fill="#0f4c6e"/></svg>
+      <img class="brand-logo" src="kepek/sajat-04.svg" alt="" width="120" height="48" onerror="this.style.display='none'">
       <span>Helyben,<br>személyesen</span>
     </a>
     <nav aria-label="Fő navigáció">
@@ -355,14 +362,14 @@ footer a{color:#fff}
     </div>
   </section>
 
-  <!-- 5. Dark photo band, text right -->
+  <!-- 5. Dark band, text right (no photo) -->
   <section class="dark-band" aria-labelledby="h-szem">
-    <div class="bg"><img src="kepek/sajat-04.svg" alt="Saját fotó a vállalkozásunk munkájáról" loading="lazy" onerror="this.parentNode.classList.add('img-fail')"></div>
+    <div class="deco" aria-hidden="true"></div>
     <div class="wrap">
       <div class="txt reveal">
         <h2 id="h-szem">Közvetlen kapcsolat, kerülőutak nélkül</h2>
         <p>Nálunk nem ügyfélszolgálat veszi fel a telefont. Azzal beszél, aki a munkát végzi.</p>
-        <a class="btn btn-blue" href="tel:+36702185053">+36 70 218 5053</a>
+        <a class="btn btn-sun" href="tel:+36702185053">+36 70 218 5053</a>
       </div>
     </div>
   </section>
