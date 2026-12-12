@@ -36,6 +36,7 @@
   --head:'Jost',system-ui,sans-serif;
   --body:'Karla',system-ui,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
+  --glide:cubic-bezier(.65,0,.25,1);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -66,7 +67,7 @@ p{margin:0}
 
 /* Header */
 .site-head{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.05)}
-.head-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:16px;height:64px;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.head-in{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:16px;height:64px;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
 .burger{justify-self:start;width:44px;height:44px;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:10px}
 .burger span{display:block;height:1.5px;background:var(--ink);transition:transform .3s,opacity .3s}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
@@ -262,15 +263,27 @@ p{margin:0}
 @media (min-width:1100px){
   .burger{display:none}
   .nav-mobile{display:none!important}
-  /* Fejléc: logó balra, menü középen, hívás gomb jobbra – külön oszlopokban, bőséges térközzel */
-  .head-in{grid-template-columns:auto 1fr auto;column-gap:clamp(32px,4vw,64px);height:84px}
-  .brand{grid-column:1;grid-row:1;text-align:left;justify-self:start}
+  /* Fejléc: alaphelyzetben logó balra, menü középen, hívás gomb jobbra.
+     Görgetéskor a logó a fejléc közepére úszik, a menü középen helyet nyit neki. */
+  .head-in{grid-template-columns:1fr auto 1fr;column-gap:clamp(32px,4vw,64px);height:84px;transition:height .5s var(--ease)}
+  .site-head .brand{position:absolute;top:50%;left:var(--pad);transform:translate(0,-50%);text-align:center;z-index:2;transition:left .75s var(--glide),transform .75s var(--glide)}
   .brand b{font-size:1.35rem}
-  .nav-desk{grid-column:2;grid-row:1;justify-self:center;display:flex;align-items:center;gap:clamp(22px,2.4vw,40px);list-style:none;margin:0;padding:0}
+  .nav-desk{--ng:clamp(22px,2.4vw,40px);grid-column:2;grid-row:1;justify-self:center;display:flex;align-items:center;gap:var(--ng);list-style:none;margin:0;padding:0;transition:transform .75s var(--glide)}
   .nav-desk a{font-family:var(--head);font-size:.74rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:8px 0;background:linear-gradient(var(--accent),var(--accent)) left bottom/0 2px no-repeat;transition:background-size .3s var(--ease),color .25s}
   .nav-desk a:hover{background-size:100% 2px;color:var(--accent-deep)}
+  .nav-desk .nav-gap{display:block;width:0;height:1px;margin-left:calc(var(--ng) * -1);transition:width .75s var(--glide),margin-left .75s var(--glide)}
   .head-cta{grid-column:3;grid-row:1}
-  .head-cta .btn{padding:11px 18px}
+  .head-cta .btn{padding:11px 18px;transition:background .25s,color .25s,border-color .25s,gap .5s var(--ease),padding .5s var(--ease)}
+  .head-cta .num{display:inline-block;max-width:12em;overflow:hidden;white-space:nowrap;transition:max-width .5s var(--ease),opacity .35s}
+
+  /* Görgetett állapot */
+  .site-head.is-scrolled .head-in{height:70px}
+  .site-head.is-scrolled .brand{left:50%;transform:translate(-50%,-50%)}
+  .site-head.is-scrolled .nav-desk{transform:translateX(var(--nav-shift,0px))}
+  .site-head.is-scrolled .nav-desk .nav-gap{width:var(--bw,180px);margin-left:0}
+  .site-head.is-scrolled .head-cta .btn{gap:0;padding:11px 14px}
+  .site-head.is-scrolled .head-cta .num{max-width:0;opacity:0}
+
   .hero{min-height:min(86vh,780px)}
   .hero img{object-position:50% 64%}
   .intro-photo .img-box{aspect-ratio:21/9}
@@ -288,7 +301,7 @@ p{margin:0}
 /* Keskenebb asztali nézet: a telefonszám helyett csak ikon, hogy a menünek legyen helye */
 @media (min-width:1100px) and (max-width:1279px){
   .head-cta .num{display:none}
-  .head-cta .btn{padding:11px 14px}
+  .head-cta .btn{padding:11px 14px;gap:0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -308,6 +321,7 @@ p{margin:0}
       <li><a href="#hajoutak">Hajóutak</a></li>
       <li><a href="#berles">Bérlés</a></li>
       <li><a href="#tudnivalok">Tudnivalók</a></li>
+      <li class="nav-gap" role="presentation" aria-hidden="true"></li>
       <li><a href="#velemenyek">Vélemények</a></li>
       <li><a href="#kapcsolat">Kapcsolat</a></li>
     </ul>
@@ -642,6 +656,32 @@ document.getElementById('ev').textContent=new Date().getFullYear();
   m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){
     b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Menü megnyitása');m.classList.remove('open');
   });});
+})();
+
+/* Fejléc: görgetéskor a logó a navbar közepére úszik */
+(function(){
+  var h=document.querySelector('.site-head');if(!h)return;
+  var hi=h.querySelector('.head-in'),br=h.querySelector('.brand'),nav=h.querySelector('.nav-desk');
+  function measure(){
+    hi.style.setProperty('--bw',br.offsetWidth+'px');
+    var li=nav.querySelectorAll('li:not(.nav-gap)');
+    if(li.length<5)return;
+    var r=function(e){return e.getBoundingClientRect();};
+    var L=r(li[2]).right-r(li[0]).left,R=r(li[4]).right-r(li[3]).left;
+    /* a menü eltolása, hogy a logónak nyitott rés pontosan a fejléc közepére essen */
+    hi.style.setProperty('--nav-shift',((R-L)/2)+'px');
+  }
+  var on=null,tick=false;
+  function upd(){
+    tick=false;
+    var s=(window.scrollY||window.pageYOffset)>8;
+    if(s!==on){on=s;h.classList.toggle('is-scrolled',s);}
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+  window.addEventListener('resize',measure);
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(measure);}
+  window.addEventListener('load',measure);
+  measure();upd();
 })();
 
 /* Carousels */
