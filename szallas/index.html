@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="hu"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerka Vendégház | Nyugodt szállás, közvetlen foglalás telefonon</title>
+<meta name="description" content="Kerka Vendégház: csendes, otthonos szállás pihenni vágyóknak. Foglaljon közvetlenül telefonon: +36 70 361 7576.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Karla:wght@400;500;700&amp;display=swap&amp;subset=latin-ext" rel="stylesheet">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LodgingBusiness",
+ "name": "Kerka Vendégház",
+ "telephone": "+36703617576",
+ "url": "http://www.kerkavendeghaz.hu/",
+ "image": "http://www.kerkavendeghaz.hu/hu/bemutatkozas/oldal/feltoltes/images/udv.jpg"
+}
+</script>
+<style>
+:root{
+  --green:#1d3a2f;
+  --green-2:#2c5243;
+  --ochre:#b8862b;
+  --ochre-soft:#e9d9b4;
+  --bg:#f1f2ee;
+  --paper:#ffffff;
+  --ink:#18201c;
+  --muted:#4a554f;
+  --line:#d5d9d1;
+  --ease:cubic-bezier(0.23,1,0.32,1);
+  --display:'Fraunces',Georgia,serif;
+  --body:'Karla',system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+  --space:clamp(72px,11vw,150px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;margin:0;letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:3px;border-radius:2px}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.section{padding:var(--space) 0}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green-2)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--green);color:#fff;padding:10px 16px;z-index:100}
+.skip:focus{left:8px}
+
+/* Image frames */
+.frame{position:relative;overflow:hidden;background:var(--green-2)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame.broken img{display:none}
+.frame.broken{background:linear-gradient(135deg,var(--green-2),var(--green))}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:700;font-size:1rem;text-decoration:none;padding:16px 26px;border:0;cursor:pointer;transition:transform .16s var(--ease),background-color .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--green);color:#fff}
+.btn-ochre{background:var(--ochre-soft);color:var(--green)}
+.btn svg{width:18px;height:18px;flex:none}
+@media (hover:hover) and (pointer:fine){
+  .btn-primary:hover{background:var(--green-2)}
+  .btn-ochre:hover{background:#f2e6c9}
+}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(241,242,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-family:var(--display);font-size:1.35rem;font-weight:700;text-decoration:none;color:var(--green)}
+.brand span{font-weight:400;font-style:italic;color:var(--ochre)}
+.menu{display:none}
+.menu a{text-decoration:none;font-weight:500;padding:6px 2px;border-bottom:2px solid transparent;transition:border-color .2s var(--ease)}
+@media (hover:hover) and (pointer:fine){.menu a:hover{border-color:var(--ochre)}}
+.nav-call{display:none}
+.burger{width:46px;height:46px;border:1px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);transition:transform .2s var(--ease)}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+.mobile-menu{display:none;border-top:1px solid var(--line);padding:12px var(--pad) 24px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:14px 0;text-decoration:none;font-size:1.1rem;border-bottom:1px solid var(--line)}
+.mobile-menu .btn{margin-top:18px;width:100%;justify-content:center}
+@media (min-width:900px){
+  .menu{display:flex;gap:32px}
+  .nav-call{display:inline-flex;padding:12px 20px}
+  .burger,.mobile-menu,.mobile-menu.open{display:none}
+}
+
+/* 1. Hero */
+.hero{padding:clamp(36px,6vw,80px) 0 var(--space);position:relative;isolation:isolate}
+.hero-grid{display:grid;gap:36px}
+.hero h1{font-size:clamp(2.6rem,8vw,5.6rem);color:var(--green)}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--ochre)}
+.hero-lead{margin-top:22px;font-size:1.15rem;color:var(--muted);max-width:34ch}
+.planner{margin-top:32px;background:var(--paper);border:1px solid var(--line);padding:24px}
+.planner h3{font-size:1.3rem;margin-bottom:16px}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.chip{font:inherit;font-weight:500;padding:14px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .16s var(--ease)}
+.chip:active{transform:scale(.97)}
+.chip small{display:block;font-size:.8rem;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.chip[aria-pressed="true"] small{color:#d9e3dd}
+.planner-foot{margin-top:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.planner-note{font-size:.92rem;color:var(--muted)}
+.hero-img{aspect-ratio:4/5}
+@media (min-width:768px){
+  .chips{grid-template-columns:repeat(4,1fr)}
+  .hero-img{aspect-ratio:16/10}
+}
+@media (min-width:1100px){
+  .hero-grid{grid-template-columns:1.05fr 1fr;align-items:end;gap:56px}
+  .hero-img{aspect-ratio:4/5;margin-bottom:-40px}
+}
+
+/* 2. Intro */
+.intro-head{display:grid;gap:24px;margin-bottom:56px}
+.intro-head h2{font-size:clamp(2.2rem,6vw,4.4rem);color:var(--green);max-width:12ch}
+.intro-head p{color:var(--muted);font-size:1.1rem;max-width:52ch}
+.intro-grid{display:grid;gap:28px}
+.intro-img{aspect-ratio:3/2}
+.facts{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+.fact{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:16px}
+.fact svg{width:30px;height:30px;color:var(--ochre)}
+.fact h3{font-size:1.25rem;margin-bottom:6px}
+.fact p{color:var(--muted)}
+@media (min-width:768px){
+  .intro-head{grid-template-columns:1fr 1fr;align-items:end}
+  .facts{grid-template-columns:1fr 1fr;column-gap:40px}
+}
+@media (min-width:1100px){.intro-grid{grid-template-columns:1.2fr 1fr;gap:64px;align-items:center}}
+
+/* 3. Story */
+.story{background:var(--green);color:#f3f1ea}
+.story h2{font-size:clamp(2.2rem,6vw,4.4rem);max-width:16ch}
+.story h2 em{color:var(--ochre-soft);font-weight:400}
+.story-grid{display:grid;gap:22px;margin-top:48px}
+.story-card .frame{aspect-ratio:4/3}
+.story-card h3{font-size:1.5rem;margin:20px 0 8px}
+.story-card p{color:#d3ddd7;max-width:44ch}
+@media (min-width:768px){
+  .story-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .story-card:nth-child(2){margin-top:80px}
+}
+
+/* 4. Reviews */
+.reviews-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:44px}
+.reviews-head h2{font-size:clamp(2.2rem,6vw,4.4rem);color:var(--green)}
+.review-grid{display:grid;gap:18px}
+.review{background:var(--paper);padding:30px 26px;border-left:4px solid var(--ochre);display:flex;flex-direction:column;gap:18px}
+.stars{display:flex;gap:3px;color:var(--ochre)}
+.stars svg{width:18px;height:18px}
+.review blockquote{margin:0;font-family:var(--display);font-size:1.25rem;line-height:1.35}
+.review cite{font-style:normal;font-weight:700;color:var(--muted);margin-top:auto}
+.sample-note{margin-top:20px;font-size:.82rem;color:var(--muted)}
+@media (min-width:900px){.review-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* 5. Gallery */
+.gallery{display:grid;gap:12px}
+.gallery .frame{aspect-ratio:4/3}
+@media (min-width:768px){
+  .gallery{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}
+  .gallery .frame:first-child{grid-row:1/3;aspect-ratio:auto;min-height:520px}
+  .gallery .frame{aspect-ratio:auto}
+}
+.gallery-cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:28px;align-items:end}
+.gallery-cap h2{font-size:clamp(1.9rem,4.5vw,3.2rem);color:var(--green)}
+
+/* 6. Services */
+.services-head{margin-bottom:44px;max-width:720px}
+.services-head h2{font-size:clamp(2.2rem,6vw,4.4rem);color:var(--green);margin-bottom:16px}
+.services-head p{color:var(--muted);font-size:1.1rem}
+.service-grid{display:grid;gap:0;border-top:2px solid var(--green)}
+.service{padding:26px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.service .num{font-family:var(--display);font-style:italic;color:var(--ochre);font-size:1.1rem}
+.service h3{font-size:1.4rem}
+.service p{color:var(--muted)}
+@media (min-width:768px){.service-grid{grid-template-columns:repeat(2,1fr);column-gap:40px}}
+@media (min-width:1200px){.service-grid{grid-template-columns:repeat(5,1fr);column-gap:28px}.service{border-bottom:0;padding-right:8px}}
+
+/* 8. Promise */
+.promise{background:var(--paper)}
+.promise-grid{display:grid;gap:40px}
+.promise h2{font-size:clamp(2.2rem,6vw,4.4rem);color:var(--green)}
+.promise-list{display:grid;gap:18px}
+.promise-item{padding:24px;background:var(--bg);display:grid;gap:8px}
+.promise-item h3{font-size:1.3rem;display:flex;gap:12px;align-items:center}
+.promise-item h3 svg{width:22px;height:22px;color:var(--ochre);flex:none}
+.promise-item p{color:var(--muted)}
+@media (min-width:768px){.promise-list{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.promise-grid{grid-template-columns:.8fr 1.2fr;gap:72px}}
+
+/* 9. CTA band */
+.cta-band{background:var(--green);color:#fff;padding:clamp(56px,8vw,96px) 0;position:relative;overflow:hidden}
+.cta-band::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(184,134,43,.28),transparent 55%);pointer-events:none}
+.cta-inner{position:relative;z-index:1;display:grid;gap:28px}
+.cta-band h2{font-size:clamp(2rem,5.5vw,3.8rem);max-width:16ch}
+.cta-band p{color:#d3ddd7;max-width:46ch}
+.cta-phone{font-family:var(--display);font-size:clamp(1.6rem,4vw,2.4rem);color:var(--ochre-soft);text-decoration:none}
+@media (min-width:900px){.cta-inner{grid-template-columns:1.3fr 1fr;align-items:end}}
+
+/* Contact */
+.contact-grid{display:grid;gap:40px}
+.contact h2{font-size:clamp(2.2rem,6vw,4rem);color:var(--green);margin-bottom:24px}
+.contact dl{margin:0;display:grid;gap:22px}
+.contact dt{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-2);margin-bottom:4px}
+.contact dd{margin:0;font-size:1.1rem}
+.contact dd a{text-decoration-color:var(--ochre);text-underline-offset:4px}
+.hours-note{font-size:.85rem;color:var(--muted);margin-top:4px}
+.contact-box{background:var(--paper);padding:clamp(24px,4vw,44px);border-top:4px solid var(--ochre)}
+.contact-box h3{font-size:1.6rem;margin-bottom:12px}
+.contact-box p{color:var(--muted);margin-bottom:22px}
+@media (min-width:900px){.contact-grid{grid-template-columns:1fr 1fr;gap:72px}}
+
+/* Footer */
+footer{background:#132820;color:#cfd8d2;padding:56px 0 32px}
+.foot-grid{display:grid;gap:20px}
+.foot-brand{font-family:var(--display);font-size:1.5rem;color:#fff}
+footer a{color:#fff}
+.credit{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:.82rem;color:#a9b6ae}
+@media (min-width:768px){.foot-grid{grid-template-columns:2fr 1fr 1fr}}
+
+/* Motion */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal-img{clip-path:inset(8% 8% 8% 8%);transition:clip-path 1s var(--ease)}
+.reveal-img.in{clip-path:inset(0 0 0 0)}
+.load{opacity:0;transform:translateY(14px);animation:rise .8s var(--ease) forwards}
+.load.d1{animation-delay:.08s}.load.d2{animation-delay:.18s}.load.d3{animation-delay:.28s}.load.d4{animation-delay:.38s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal,.reveal-img,.load{opacity:1;transform:none;clip-path:none;animation:none;transition:none}
+  .btn,.chip{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#tartalom">Ugrás a tartalomra</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Kerka <span>Vendégház</span></a>
+    <nav class="menu" aria-label="Fő menü">
+      <a href="#rolunk">A ház</a>
+      <a href="#pihenes">Pihenés</a>
+      <a href="#szolgaltatasok">Szolgáltatások</a>
+      <a href="#kapcsolat">Kapcsolat</a>
+    </nav>
+    <a class="btn btn-primary nav-call" href="tel:+36703617576">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+      Hívás
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="mobilmenu" aria-label="Menü megnyitása"><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobilmenu">
+    <a href="#rolunk">A ház</a>
+    <a href="#pihenes">Pihenés</a>
+    <a href="#szolgaltatasok">Szolgáltatások</a>
+    <a href="#kapcsolat">Kapcsolat</a>
+    <a class="btn btn-primary" href="tel:+36703617576">Hívás: +36 70 361 7576</a>
+  </div>
+</header>
+
+<main id="tartalom">
+<!-- 1. Hero -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow load d1">Kerka Vendégház</p>
+      <h1 class="load d2" style="margin-top:14px">Lassítson le. <em>Itt van ideje</em> pihenni.</h1>
+      <p class="hero-lead load d3">Otthonos vendégház csendes környezetben. Foglaljon közvetlenül, egy telefonhívással.</p>
+      <div class="planner load d4">
+        <h3 id="planner-title">Hányan érkeznek?</h3>
+        <div class="chips" role="group" aria-labelledby="planner-title">
+          <button class="chip" type="button" aria-pressed="false" data-text="1–2 fő">1–2 fő<small>pár, egyedül</small></button>
+          <button class="chip" type="button" aria-pressed="false" data-text="3–4 fő">3–4 fő<small>család</small></button>
+          <button class="chip" type="button" aria-pressed="false" data-text="5 fő vagy több">5+ fő<small>baráti társaság</small></button>
+          <button class="chip" type="button" aria-pressed="false" data-text="még nem tudjuk pontosan">Még nyitott<small>egyeztetnénk</small></button>
+        </div>
+        <div class="planner-foot">
+          <a class="btn btn-primary" href="tel:+36703617576">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+            Szabad időpont egyeztetése
+          </a>
+          <p class="planner-note" id="planner-note" aria-live="polite">Válassza ki a létszámot, majd hívjon minket.</p>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- 2. Intro -->
+<section class="section" id="rolunk">
+  <div class="wrap">
+    <div class="intro-head reveal">
+      <h2>Nem átlagos szállás. Otthon, egy időre.</h2>
+      <p>A Kerka Vendégház azoknak készült, akik néhány napra kiszakadnának a hétköznapokból. Tiszta, rendezett szobák, nyugodt környezet és személyes vendéglátás várja Önöket.</p>
+    </div>
+    <div class="intro-grid">
+      
+      <div class="facts">
+        <div class="fact reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>
+          <div><h3>Otthonos tér</h3><p>Barátságos berendezés, ahol jó megérkezni.</p></div>
+        </div>
+        <div class="fact reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 22c4-3 7-7 7-11a7 7 0 1 0-14 0c0 4 3 8 7 11z"></path><path d="M12 8v6M9 11h6"></path></svg>
+          <div><h3>Csend és nyugalom</h3><p>Pihenésre szabott, nyugodt környezet.</p></div>
+        </div>
+        <div class="fact reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.4"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.5 1.2-4.4 3-5"></path></svg>
+          <div><h3>Pároknak, családoknak</h3><p>Rövid kiruccanáshoz és hosszabb pihenéshez is.</p></div>
+        </div>
+        <div class="fact reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6"></path></svg>
+          <div><h3>Közvetlen foglalás</h3><p>Közvetítő nélkül, személyesen egyeztetünk.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Story -->
+<section class="section story" id="pihenes">
+  <div class="wrap">
+    <p class="eyebrow reveal" style="color:var(--ochre-soft)">Pihenés</p>
+    <h2 class="reveal" style="margin-top:14px">Legyen a hétvége <em>egy jó történet</em>.</h2>
+    <div class="story-grid">
+      <article class="story-card reveal">
+        
+        <h3>Lassú reggelek</h3>
+        <p>Nincs rohanás. Egy kávé, egy kis csend, és a nap úgy indul, ahogy Ön szeretné.</p>
+      </article>
+      <article class="story-card reveal">
+        
+        <h3>Esték együtt</h3>
+        <p>Közös vacsora, beszélgetés, pihenés. Amire otthon sosem jut elég idő.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Reviews -->
+<section class="section">
+  <div class="wrap">
+    <div class="reviews-head reveal">
+      <h2>Vendégeink mondták.</h2>
+      <p class="eyebrow">Értékelések</p>
+    </div>
+    <div class="review-grid">
+      <figure class="review reveal" style="margin:0">
+        <div class="stars" aria-label="5 csillag">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"></path></svg>
+        </div>
+        <blockquote>„Tiszta, rendezett szállás, kedves fogadtatás. Pont olyan nyugodt hétvégét töltöttünk itt, amilyenre vágytunk.”</blockquote>
+        <cite>Katalin B.</cite>
+      </figure>
+      <figure class="review reveal" style="margin:0">
+        <div class="stars" aria-label="5 csillag">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"></path></svg>
+        </div>
+        <blockquote>„A gyerekekkel is kényelmesen elfértünk. A házigazda minden kérdésünkre gyorsan válaszolt.”</blockquote>
+        <cite>Gábor T.</cite>
+      </figure>
+      <figure class="review reveal" style="margin:0">
+        <div class="stars" aria-label="5 csillag">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"></path></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"></path></svg>
+        </div>
+        <blockquote>„Csendes, otthonos hely, ahol tényleg ki lehet kapcsolni. Biztosan visszajövünk.”</blockquote>
+        <cite>Eszter N.</cite>
+      </figure>
+    </div>
+    <p class="sample-note">Minta vélemények – a végleges oldalon a valódi értékelések szerepelnek.</p>
+  </div>
+</section>
+
+<!-- 5. Gallery -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="gallery-cap reveal">
+      <h2>Körülnézne?</h2>
+      <p class="eyebrow">Képek a házról</p>
+    </div>
+    
+  </div>
+</section>
+
+<!-- 6. Services -->
+<section class="section" id="szolgaltatasok" style="padding-top:0">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <h2>Amire számíthat.</h2>
+      <p>Minden, ami egy kényelmes, gondtalan ott-tartózkodáshoz kell. A részletekről telefonon szívesen tájékoztatjuk.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service reveal"><span class="num">01</span><h3>Kényelmes szobák</h3><p>Tiszta ágyneművel, pihentető alváshoz.</p></div>
+      <div class="service reveal"><span class="num">02</span><h3>Felszerelt konyha</h3><p>Saját étkezésekhez, kötöttségek nélkül.</p></div>
+      <div class="service reveal"><span class="num">03</span><h3>Közös tér</h3><p>Hely a beszélgetéshez és a közös estékhez.</p></div>
+      <div class="service reveal"><span class="num">04</span><h3>Kert, szabad levegő</h3><p>Egy kis zöld, ahol jólesik kint lenni.</p></div>
+      <div class="service reveal"><span class="num">05</span><h3>Személyes egyeztetés</h3><p>Igényeit közvetlenül beszéljük meg Önnel.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Promise -->
+<section class="section promise">
+  <div class="wrap promise-grid">
+    <div class="reveal">
+      <p class="eyebrow">Ígéretünk</p>
+      <h2 style="margin-top:14px">Amit minden vendégünknek vállalunk.</h2>
+    </div>
+    <div class="promise-list">
+      <div class="promise-item reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Tisztaság</h3><p>Minden érkezés előtt gondosan előkészített ház.</p></div>
+      <div class="promise-item reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Egyenes válaszok</h3><p>Világos információk a foglalás minden lépésénél.</p></div>
+      <div class="promise-item reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Elérhetőség</h3><p>Kérdés esetén egy hívással elér minket.</p></div>
+      <div class="promise-item reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Nyugalom</h3><p>Olyan környezet, ahol valóban kipihenheti magát.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. CTA -->
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div class="reveal">
+      <h2>Tervezze meg a következő pihenését.</h2>
+      <p style="margin-top:16px">Hívjon minket, és egyeztetjük a szabad időpontokat.</p>
+    </div>
+    <div class="reveal">
+      <a class="cta-phone" href="tel:+36703617576">+36 70 361 7576</a>
+      <div style="margin-top:18px"><a class="btn btn-ochre" href="tel:+36703617576">Hívás most</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section contact" id="kapcsolat">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="eyebrow">Kapcsolat</p>
+      <h2 style="margin-top:14px">Várjuk hívását.</h2>
+      <dl>
+        <div><dt>Telefon</dt><dd><a href="tel:+36703617576">+36 70 361 7576</a></dd></div>
+        <div><dt>Érkezés és foglalás</dt><dd>Bejelentkezés: 14:00-tól<br>Kijelentkezés: 10:00-ig<br>Telefonos foglalás: minden nap 8:00–20:00</dd><p class="hours-note">Tájékoztató jellegű időpontok, egyeztetés alapján.</p></div>
+        <div><dt>Weboldal</dt><dd><a href="http://www.kerkavendeghaz.hu/" rel="noopener" target="_blank">kerkavendeghaz.hu</a></dd></div>
+      </dl>
+    </div>
+    <div class="contact-box reveal">
+      <h3>Pontos cím és útvonal</h3>
+      <p>A vendégház pontos címét és a megközelítés részleteit foglaláskor telefonon adjuk meg.</p>
+      <a class="btn btn-primary" href="tel:+36703617576">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6"></path></svg>
+        Hívás: +36 70 361 7576
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><p class="foot-brand">Kerka Vendégház</p><p style="margin-top:8px">Otthonos szállás, közvetlen foglalással.</p></div>
+      <div><p><a href="tel:+36703617576">+36 70 361 7576</a></p></div>
+      <div><p><a href="http://www.kerkavendeghaz.hu/" rel="noopener" target="_blank">kerkavendeghaz.hu</a></p></div>
+    </div>
+    <p class="credit">Készítette: <a href="https://auracode.hu" rel="noopener" target="_blank">AuraCode</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var burger=document.querySelector('.burger');
+  var menu=document.getElementById('mobilmenu');
+  burger.addEventListener('click',function(){
+    var open=burger.getAttribute('aria-expanded')==='true';
+    burger.setAttribute('aria-expanded',String(!open));
+    burger.setAttribute('aria-label',open?'Menü megnyitása':'Menü bezárása');
+    menu.classList.toggle('open',!open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      menu.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.setAttribute('aria-label','Menü megnyitása');
+    });
+  });
+
+  var chips=document.querySelectorAll('.chip');
+  var note=document.getElementById('planner-note');
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(o){o.setAttribute('aria-pressed','false')});
+      c.setAttribute('aria-pressed','true');
+      note.textContent='Létszám: '+c.dataset.text+'. Hívjon, és egyeztetjük a részleteket.';
+    });
+  });
+
+  var els=document.querySelectorAll('.reveal,.reveal-img');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+
+</body></html>
