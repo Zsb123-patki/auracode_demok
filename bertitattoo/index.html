@@ -142,13 +142,18 @@ svg.ig .dot{fill:currentColor;stroke:none}
 /* ---------- About ---------- */
 .about{padding:70px 0 100px}
 .about__lead{max-width:860px;margin:28px auto 34px;text-align:center;color:var(--muted);font-style:italic}
-.feats{display:grid;grid-template-columns:1fr 300px 1fr;gap:28px 56px;align-items:center;margin-top:70px}
-.feats__col{display:grid;gap:44px}
-.feat h3{font-size:24px;font-weight:400;margin-bottom:10px}
+.feats{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 80px;align-items:center;margin-top:80px}
+.feats__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(0,0,0,.12)}
+.feat{position:relative;padding:30px 30px 32px 0;border-bottom:1px solid rgba(0,0,0,.12)}
+.feat:nth-child(even){padding:30px 0 32px 30px;border-left:1px solid rgba(0,0,0,.12)}
+.feat::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-out)}
+.feat.in::before{transform:scaleX(.18)}
+@media (hover:hover) and (pointer:fine){.feat:hover::before{transform:scaleX(1)}}
+.feat__n{display:block;font:300 15px/1 var(--head);letter-spacing:.24em;color:var(--gold);margin-bottom:16px}
+.feat h3{font-size:26px;font-weight:400;margin-bottom:10px}
 .feat p{color:var(--muted);font-size:15px;margin:0}
-.feats__col--l .feat{text-align:right}
 .feats__art{display:grid;place-items:center}
-.feats__art svg{width:100%;max-width:300px;height:auto;overflow:visible}
+.feats__art svg{width:100%;max-width:380px;height:auto;overflow:visible}
 .feats__art path{stroke-dasharray:var(--dash,1 1);stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.65,0,.35,1)}
 .feats__art.in path{stroke-dashoffset:0}
 .feats__art path.dots{stroke-dashoffset:0;opacity:0;transition:opacity 1.2s ease}
@@ -243,10 +248,8 @@ svg.ig .dot{fill:currentColor;stroke:none}
 /* ---------- Responsive ---------- */
 @media (max-width:1024px){
   .nav{gap:26px}
-  .feats{grid-template-columns:1fr 1fr}
-  .feats__art{grid-column:1/-1;grid-row:1}
-  .feats__art svg{max-width:190px}
-  .feats__col--l .feat{text-align:left}
+  .feats{grid-template-columns:1fr;gap:48px}
+  .feats__art svg{max-width:260px}
   .grid{grid-template-columns:repeat(3,1fr)}
   .grid .tall{grid-row:auto}.grid .tall button{aspect-ratio:3/4;height:auto}
   .artist__grid{gap:48px}
@@ -276,9 +279,10 @@ svg.ig .dot{fill:currentColor;stroke:none}
   .hero__ctas .btn{width:100%}
   .intro{padding:70px 0 20px}
   .about{padding:50px 0 76px}
-  .feats{grid-template-columns:1fr;gap:34px;margin-top:46px}
-  .feats__col{gap:30px}
-  .feat{text-align:center!important}
+  .feats{margin-top:46px;gap:36px}
+  .feats__art svg{max-width:230px}
+  .feats__list{grid-template-columns:1fr}
+  .feat,.feat:nth-child(even){padding:24px 0 26px;border-left:0}
   .grid{grid-template-columns:1fr 1fr;gap:6px}
   .grid .tall{grid-row:span 2}.grid .tall button{aspect-ratio:auto;height:100%}
   .works,.artist,.book{padding:76px 0}
@@ -361,11 +365,6 @@ svg.ig .dot{fill:currentColor;stroke:none}
       <div class="center rv"><a class="btn btn--dark" href="#munkaim">Mutasd a munkákat</a></div>
 
       <div class="feats">
-        <div class="feats__col feats__col--l">
-          <div class="feat rv"><h3>Realisztikus</h3><p>Portrék, arcok és élethű részletek, aprólékos árnyalással.</p></div>
-          <div class="feat rv"><h3>Színes munkák</h3><p>Telt, élénk színek, amelyek gyógyulás után is kitartanak.</p></div>
-          <div class="feat rv"><h3>Black &amp; Grey</h3><p>Klasszikus fekete-szürke tónusok, mély kontrasztokkal.</p></div>
-        </div>
         <div class="feats__art rv" aria-hidden="true">
           <svg viewBox="0 0 300 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
             <g class="ink-gold" stroke="#cfa06a">
@@ -423,11 +422,14 @@ svg.ig .dot{fill:currentColor;stroke:none}
             </g>
           </svg>
         </div>
-        <div class="feats__col">
-          <div class="feat rv"><h3>Cover up</h3><p>Régi, elhalványult vagy megunt minták átgondolt takarása.</p></div>
-          <div class="feat rv"><h3>Két stúdió</h3><p>Megtalálsz Unnában (Kattoo Tattookollektiv) és Lünenben (Goldpalm Atelier).</p></div>
-          <div class="feat rv"><h3>Egyszerű foglalás</h3><p>Írj Instagramon vagy WhatsAppon, és egyeztetünk tervet, időpontot.</p></div>
-        </div>
+        <ol class="feats__list">
+          <li class="feat rv"><span class="feat__n">01</span><h3>Realisztikus</h3><p>Portrék, arcok és élethű részletek, aprólékos árnyalással.</p></li>
+          <li class="feat rv"><span class="feat__n">02</span><h3>Színes munkák</h3><p>Telt, élénk színek, amelyek gyógyulás után is kitartanak.</p></li>
+          <li class="feat rv"><span class="feat__n">03</span><h3>Black &amp; Grey</h3><p>Klasszikus fekete-szürke tónusok, mély kontrasztokkal.</p></li>
+          <li class="feat rv"><span class="feat__n">04</span><h3>Cover up</h3><p>Régi, elhalványult vagy megunt minták átgondolt takarása.</p></li>
+          <li class="feat rv"><span class="feat__n">05</span><h3>Két stúdió</h3><p>Megtalálsz Unnában (Kattoo Tattookollektiv) és Lünenben (Goldpalm Atelier).</p></li>
+          <li class="feat rv"><span class="feat__n">06</span><h3>Egyszerű foglalás</h3><p>Írj Instagramon vagy WhatsAppon, és egyeztetünk tervet, időpontot.</p></li>
+        </ol>
       </div>
     </div>
   </section>
