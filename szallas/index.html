@@ -115,7 +115,7 @@ p{margin:0}
 
 /* hero */
 .hero{position:relative;background:var(--forest-deep);color:#fff;min-height:560px;display:flex;align-items:flex-end;isolation:isolate}
-.hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;z-index:-2}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(18,50,39,.85) 0%,rgba(18,50,39,.35) 55%,rgba(18,50,39,.1) 100%)}
 .hero .wrap{padding-top:120px;padding-bottom:110px}
 .hero h1{font-size:clamp(2.6rem,8vw,5.4rem);max-width:14ch}
@@ -351,9 +351,11 @@ html{scroll-padding-top:84px}
 <!-- HERO -->
 <section class="hero" id="top">
  
- <!-- A kért Google Maps-fotók linkjei nem álltak rendelkezésre. Az élmény-kártyák Pexels képeit a cég Maps-profiljának fotóira kell cserélni, amint megvannak. -->
+ <img src="https://images.pexels.com/photos/40756978/pexels-photo-40756978.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440" onerror="this.onerror=null;this.src='http://www.kerkavendeghaz.hu/hu/bemutatkozas/oldal/feltoltes/images/udv.jpg'" alt="A Mézeskalács Házikó, a felújított parasztház Csesztreg–Kerkaújfaluban" width="1920" height="1080" fetchpriority="high" decoding="async">
+ <!-- Az élmény-kártyák Pexels képeit a cég Maps-profiljának fotóira kell cserélni, amint megvannak.
 =======
  
+ -->
  <div class="wrap">
   <h1 class="hero-anim">Lassuljon le egy mézeskalács házikóban.</h1>
   <p class="hero-sub hero-anim d2">Több mint 110 éves, gondosan felújított parasztház Csesztreg–Kerkaújfaluban, ahol az Őrség, a Göcsej és a Hetés találkozik. Az egész ház csak az Önöké.</p>
