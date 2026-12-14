@@ -118,9 +118,13 @@ a{color:inherit}
 @media (min-width:1500px){.hnav ul{gap:28px}}
 
 /* hero */
-.hero{position:relative;height:100svh;min-height:600px;max-height:1100px;color:#fff;overflow:hidden;background:#2a2a28}
+.hero{position:relative;height:100vh;height:var(--hero-h,100svh);min-height:560px;max-height:1100px;color:#fff;overflow:hidden;background:#2a2a28}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.2s ease,transform 6s linear}
 .hero img.on{opacity:1;transform:scale(1)}
+.slides{position:absolute;inset:0;contain:strict}
+.hero img{backface-visibility:hidden;will-change:opacity}
+/* telefonon nincs ráközelítés: görgetés közben ne kattogjon */
+@media (hover:none),(max-width:1024px){.hero img,.hero img.on{transform:none!important;transition:opacity 1s ease}}
 .dots{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}
 .dots i{display:block;width:22px;height:2px;background:rgba(255,255,255,.35);transition:background-color .4s ease}
 .dots i.on{background:#fff}
@@ -707,14 +711,19 @@ a{color:inherit}
  var hdr=document.getElementById('hdr'),mbar=document.getElementById('mbar'),bk=document.getElementById('foglalas');
  var heroH=function(){return Math.max(80,window.innerHeight*0.85-72);};
  var bkVisible=false;
- function onScroll(){
+ /* stabil hero magasság: csak szélesség-változásra számoljuk újra (a mobil címsor ne rángassa) */
+ var hw=0;function lockHero(){if(window.innerWidth===hw)return;hw=window.innerWidth;document.documentElement.style.setProperty('--hero-h',window.innerHeight+'px');}
+ lockHero();window.addEventListener("resize",lockHero);
+ var ticking=false;
+ function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;update();});}
+ function update(){
   var y=window.scrollY;
   hdr.classList.toggle('solid',y>heroH());
   mbar.classList.toggle('show',y>window.innerHeight*0.6&&!bkVisible);
  }
- window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+ window.addEventListener('scroll',onScroll,{passive:true});update();
  if('IntersectionObserver' in window){
-  new IntersectionObserver(function(e){bkVisible=e[0].isIntersecting;onScroll();},{threshold:0.05}).observe(bk);
+  new IntersectionObserver(function(e){bkVisible=e[0].isIntersecting;update();},{threshold:0.05}).observe(bk);
  }
 
  /* menü */

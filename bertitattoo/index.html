@@ -71,6 +71,12 @@ p{margin:0 0 1em}
 }
 
 
+/* telefonon: nincs ráközelítés és nincs blur a fejlécen, hogy görgetéskor ne kattogjon a hero */
+@media (hover:none),(max-width:1024px){
+  .hero__slide img,.hero__slide.is-on img{transform:none!important;transition:none}
+  .site-head{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#141414!important}
+}
+
 /* ---------- Header ---------- */
 .site-head{position:sticky;top:0;z-index:50;background:rgba(20,20,20,.94);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
 .site-head .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:86px}
@@ -100,8 +106,8 @@ svg.ig .dot{fill:currentColor;stroke:none}
 .mnav{display:none}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;min-height:min(88vh,860px);display:grid;place-items:center;text-align:center;color:#fff;background:var(--ink);overflow:hidden;isolation:isolate}
-.hero__slide{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity 1.4s ease}
+.hero{position:relative;min-height:min(88vh,860px);min-height:min(calc(var(--hero-h,100svh) * .88),860px);display:grid;place-items:center;text-align:center;color:#fff;background:var(--ink);overflow:hidden;isolation:isolate}
+.hero__slide{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity 1.4s ease;backface-visibility:hidden;will-change:opacity;contain:strict}
 .hero__slide.is-on{opacity:1}
 .hero__slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s linear}
 .hero__slide.is-on img{transform:scale(1)}
@@ -273,7 +279,7 @@ svg.ig .dot{fill:currentColor;stroke:none}
   .form{grid-template-columns:1fr}
 }
 @media (max-width:600px){
-  .hero{min-height:calc(100svh - 72px)}
+  .hero{min-height:calc(100svh - 72px);min-height:calc(var(--hero-h,100svh) - 72px)}
   .hero__inner{padding:90px 20px 100px}
   .hero__eyebrow{letter-spacing:.22em;font-size:12px}
   .hero__ctas .btn{width:100%}
@@ -568,6 +574,8 @@ svg.ig .dot{fill:currentColor;stroke:none}
     var d=p.getAttribute('stroke-dasharray'); if(d){p.style.setProperty('--dash',d);p.removeAttribute('stroke-dasharray');p.classList.add('dots');}
     p.style.transitionDelay=(i*0.07).toFixed(2)+'s';
   });
+  /* Stabil hero magasság: csak szélesség-változáskor számoljuk újra (a mobil címsor ne rángassa) */
+  (function(){var w=0;function lock(){if(window.innerWidth===w)return;w=window.innerWidth;document.documentElement.style.setProperty('--hero-h',window.innerHeight+'px')}lock();window.addEventListener('resize',lock)})();
   /* Reveal on scroll */
   var els=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window && !reduce){
