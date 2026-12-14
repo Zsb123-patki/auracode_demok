@@ -7,12 +7,12 @@
 <meta property="og:title" content="Mézeskalács Házikó – Kerka Vendégház">
 <meta property="og:description" content="Teljes ház bérlése az Őrség szélén, jakuzzival, finn szaunával és fedett pergolás kiülővel.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://media.sume.com/assets/asset_49fd2e40aea0497188b6f8fe8574a4f0/source.jpg">
+<meta property="og:image" content="kepek/hero.jpg">
 <meta name="theme-color" content="#1f3d30">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="https://media.sume.com/assets/asset_49fd2e40aea0497188b6f8fe8574a4f0/source.jpg">
+<link rel="preload" as="image" href="kepek/hero.webp">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -118,7 +118,7 @@ a{color:inherit}
 /* hero */
 .hero{position:relative;height:100svh;min-height:600px;max-height:1100px;color:#fff;overflow:hidden;background:#2a2a28}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.5) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 24%,rgba(0,0,0,.08) 42%,rgba(0,0,0,.72) 100%),linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 60%)}
 .hero-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,7vh,72px)}
 .hero h1{font-size:clamp(2.4rem,5.4vw,4.6rem);font-weight:500;max-width:17ch;letter-spacing:-.03em;line-height:1.02}
 .hero-foot{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-between;align-items:flex-end;margin-top:32px}
@@ -337,6 +337,42 @@ a{color:inherit}
 @media (min-width:1080px){.mbar{display:none}}
 @media (max-width:1079px){.footer{padding-bottom:110px}}
 
+
+/* galéria */
+.gal{padding-top:0}
+.gal-grid{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+.gal-grid li{margin:0}
+.gal-grid button{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:var(--panel);cursor:zoom-in;overflow:hidden;transition:transform .16s var(--ease)}
+.gal-grid button:active{transform:scale(.985)}
+.gal-grid img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1s var(--ease)}
+.gal-grid span{position:absolute;left:12px;bottom:12px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.78rem;font-weight:500;opacity:0;transform:translateY(4px);transition:opacity .2s ease,transform .2s var(--ease)}
+.gal-grid .g0{grid-column:1/-1}
+@media (hover:hover) and (pointer:fine){.gal-grid button:hover img{transform:scale(1.03)}.gal-grid button:hover span{opacity:1;transform:none}}
+@media (hover:none){.gal-grid span{opacity:1;transform:none}}
+@media (min-width:900px){
+ .gal-grid{grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px}
+ .gal-grid img{aspect-ratio:auto}
+ .gal-grid .g0{grid-column:span 2;grid-row:span 2}
+ .gal-grid .g1{grid-column:span 2}
+ .gal-grid{grid-auto-flow:dense}
+ .gal-grid .g4{grid-column:1;grid-row:3}
+ .gal-grid .g5{grid-column:2/span 2;grid-row:3/span 2}
+ .gal-grid .g6{grid-column:4;grid-row:3/span 2}
+ .gal-grid .g7{grid-column:1;grid-row:4}
+}
+.lb{padding:0;border:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;background:rgba(14,20,17,.94);color:#fff}
+.lb[open]{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;animation:lbIn .22s var(--ease)}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+.lb::backdrop{background:transparent}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.lb img{max-width:100%;max-height:82vh;object-fit:contain}
+.lb figcaption{font-size:.9rem;color:rgba(255,255,255,.8)}
+.lb-x{position:absolute;top:12px;right:12px;width:48px;height:48px;border:0;background:none;color:#fff;font-size:2rem;cursor:pointer}
+.lb-nav{width:48px;height:48px;justify-self:center;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:none;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;transition:transform .16s var(--ease),background-color .2s ease}
+.lb-nav:active{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){.lb-nav:hover{background:rgba(255,255,255,.12)}}
+@media (max-width:600px){.lb[open]{grid-template-columns:44px 1fr 44px}.lb-nav{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.lb[open]{animation:none}.gal-grid img{transition:none}}
 /* megjelenés görgetéskor */
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.in{opacity:1;transform:none}
@@ -362,6 +398,7 @@ a{color:inherit}
     <li><a href="#hazniko">A házikó</a></li>
     <li><a href="#wellness">Wellness</a></li>
     <li><a href="#elmenyek">Élmények</a></li>
+    <li><a href="#galeria">Galéria</a></li>
     <li><a href="#kapcsolat">Kapcsolat</a></li>
    </ul>
    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü megnyitása"><span></span></button>
@@ -379,6 +416,7 @@ a{color:inherit}
   <li><a href="#kivel">Kivel érkezik?</a></li>
   <li><a href="#wellness">Wellness</a></li>
   <li><a href="#elmenyek">Élmények</a></li>
+  <li><a href="#galeria">Galéria</a></li>
   <li><a href="#felszereltseg">Felszereltség</a></li>
   <li><a href="#kapcsolat">Kapcsolat</a></li>
  </ul>
@@ -388,7 +426,7 @@ a{color:inherit}
 
 <main id="tartalom">
 <section class="hero" id="top" aria-labelledby="hero-cim">
- <img src="https://media.sume.com/assets/asset_49fd2e40aea0497188b6f8fe8574a4f0/source.jpg" alt="A fehérre meszelt, több mint 110 éves parasztház alkonyatkor, diófák alatt" fetchpriority="high">
+ <img src="kepek/hero.webp" alt="A Kerka Vendégház fehérre meszelt utcai homlokzata, faragott táblával, virágokkal és tökökkel a kapu előtt" fetchpriority="high" style="object-position:40% 30%">
  <div class="wrap hero-in">
   <h1 id="hero-cim">Egy egész parasztház az Őrség szélén. Csak az Önöké.</h1>
   <div class="hero-foot">
@@ -499,6 +537,25 @@ a{color:inherit}
   <article class="story"><img src="https://media.sume.com/assets/asset_be99560756d04b5495e7893494eb4638/source.jpg" alt="Meszelt falú hálószoba gerendás mennyezettel" loading="lazy"><span class="label">Éjjel</span><h3>Csillagos éjszakák</h3><p>Nincs városi fény. Csak a tiszta égbolt, és reggel madárdal.</p></article>
  </div>
 </section>
+
+<section class="section gal" id="galeria" aria-labelledby="gal-cim">
+ <div class="wrap">
+  <div class="rail-head reveal">
+   <div>
+    <p class="label">Galéria</p>
+    <h2 class="h2" id="gal-cim" style="margin-top:10px">Így néz ki valójában.</h2>
+   </div>
+   <a class="arrow-link" href="https://www.google.com/maps/search/?api=1&amp;query=Kerka%20Vend%C3%A9gh%C3%A1z%20Kerka%C3%BAjfalu%20Csesztreg" target="_blank" rel="noopener">Még több fotó a Google Térképen ↗</a>
+  </div>
+  <ul class="gal-grid reveal"><li class="g0"><button type="button" data-full="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6YBf-FqUm6_X2oakmuRLTgVWDOC2FwelwGLXNYPZIwoo9Y1O6_Z_FMX4YgIGOmXf98IfoyEEqGy4jLStaNvwspcSnrsAnl7jECnkALHa3xfVcUzcfYngUq-C1OwER6zVv7YGPP=w1800-h1350-k-no" data-cap="A tisztaszoba"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6YBf-FqUm6_X2oakmuRLTgVWDOC2FwelwGLXNYPZIwoo9Y1O6_Z_FMX4YgIGOmXf98IfoyEEqGy4jLStaNvwspcSnrsAnl7jECnkALHa3xfVcUzcfYngUq-C1OwER6zVv7YGPP=w900-h675-k-no" alt="Tisztaszoba régi bútorokkal, hímzett terítőkkel" loading="lazy" referrerpolicy="no-referrer"><span>A tisztaszoba</span></button></li><li class="g1"><button type="button" data-full="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4ym9CvUZcSwbm6yjV6zoOoYw7Hzk4WS066mY9a_k7iRkvr8hJDeZVTv3KYXmFUmG1uWxW1Pq5VT6x_thpAuWQCtxR-Wd7T02nasxB2XQc6e_CNtwQD68cT8cWtzohTcr59GD38=w1800-h1350-k-no" data-cap="A pergola"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4ym9CvUZcSwbm6yjV6zoOoYw7Hzk4WS066mY9a_k7iRkvr8hJDeZVTv3KYXmFUmG1uWxW1Pq5VT6x_thpAuWQCtxR-Wd7T02nasxB2XQc6e_CNtwQD68cT8cWtzohTcr59GD38=w900-h675-k-no" alt="A fedett pergola hosszú asztallal és televízióval" loading="lazy" referrerpolicy="no-referrer"><span>A pergola</span></button></li><li class="g2"><button type="button" data-full="https://lh3.googleusercontent.com/grass-cs/AABkmLeP9CvWT3-gyjGsnw1wjb3mtFlcbWWTnhkt2ezC8uOWL9GgrHAYadILT1aipewgHGQll0SwzPfs_tE45B0BsFqh-S0IzyBB2qlOY2vwryMidqyKEKOQ9v4m7uLCEZcCIkg-1F6ItA=w1800-h1350-k-no" data-cap="Az udvar és a hordószauna"><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLeP9CvWT3-gyjGsnw1wjb3mtFlcbWWTnhkt2ezC8uOWL9GgrHAYadILT1aipewgHGQll0SwzPfs_tE45B0BsFqh-S0IzyBB2qlOY2vwryMidqyKEKOQ9v4m7uLCEZcCIkg-1F6ItA=w900-h675-k-no" alt="Hordószauna és faház az udvaron" loading="lazy" referrerpolicy="no-referrer"><span>Az udvar és a hordószauna</span></button></li><li class="g3"><button type="button" data-full="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb414ngYt2wjQ9qI0x5i60vbNggcxk1bzGExCR7c-RKiySU_jhrS5tIe2gWW4RwsUXP227sJKvZ3-xlkZDKsA2EfKiBD3Axwoz1AxZ1QCRANw1P8sa_SyWyGeKZWmbBfh2Hfs2FQ=w1800-h1350-k-no" data-cap="Hálószoba"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb414ngYt2wjQ9qI0x5i60vbNggcxk1bzGExCR7c-RKiySU_jhrS5tIe2gWW4RwsUXP227sJKvZ3-xlkZDKsA2EfKiBD3Axwoz1AxZ1QCRANw1P8sa_SyWyGeKZWmbBfh2Hfs2FQ=w900-h675-k-no" alt="Hálószoba két ággyal" loading="lazy" referrerpolicy="no-referrer"><span>Hálószoba</span></button></li><li class="g4"><button type="button" data-full="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5RJc4UcMfLgJ4KMv21Gpxp15Llq_8-8-4M-R7ERyZQzUJxGQdlUQ8FF6ynkAhLRaz2tshi9rXOCvGVqttbmiTaMoHbeAkESwapKhYs8rrzm26U1E5XjYNKmxX7vfzQI9fKr425LQ=w1800-h1350-k-no" data-cap="A szauna"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5RJc4UcMfLgJ4KMv21Gpxp15Llq_8-8-4M-R7ERyZQzUJxGQdlUQ8FF6ynkAhLRaz2tshi9rXOCvGVqttbmiTaMoHbeAkESwapKhYs8rrzm26U1E5XjYNKmxX7vfzQI9fKr425LQ=w900-h675-k-no" alt="A szauna belseje égő kályhával" loading="lazy" referrerpolicy="no-referrer"><span>A szauna</span></button></li><li class="g5"><button type="button" data-full="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4wFdH6MnF3JWjz7nGOBcKjrJ3R94qXxStFbeiM8XOA6ZqSScOzRbnOUDgYpFg2E6qnnxnf9IQbgH2dNoWbIR7CS4jlBw0dJKmOwiddvicTuzkcrVUrHXYuf7bszcFwRsohYpvTQw=w1800-h1350-k-no" data-cap="A tornác"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4wFdH6MnF3JWjz7nGOBcKjrJ3R94qXxStFbeiM8XOA6ZqSScOzRbnOUDgYpFg2E6qnnxnf9IQbgH2dNoWbIR7CS4jlBw0dJKmOwiddvicTuzkcrVUrHXYuf7bszcFwRsohYpvTQw=w900-h675-k-no" alt="Faragott tornác muskátlikkal" loading="lazy" referrerpolicy="no-referrer"><span>A tornác</span></button></li><li class="g6"><button type="button" data-full="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4PHJZF17fcLTdlBDZsagtv-2MwV6KQAtNeg6k50qbVsX-oQPlbrTihJQVmoJC2cecf6zzMPtsrqBOUbx2CFxEplJZn5vNUpY358YWz20GfGQYbEN9QPP66SmN_wEE3h0OZU544vA=w1800-h1350-k-no" data-cap="Régi eszközök"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4PHJZF17fcLTdlBDZsagtv-2MwV6KQAtNeg6k50qbVsX-oQPlbrTihJQVmoJC2cecf6zzMPtsrqBOUbx2CFxEplJZn5vNUpY358YWz20GfGQYbEN9QPP66SmN_wEE3h0OZU544vA=w900-h675-k-no" alt="Régi paraszti eszközök a gyűjteményben" loading="lazy" referrerpolicy="no-referrer"><span>Régi eszközök</span></button></li><li class="g7"><button type="button" data-full="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6Al76tQWGetMqaA0SjzsKwU5SONvRT9PMAADUw8Nmz6RZBDJ_Mbic_rZpCM7N8xewl5B2zPb1ttUzT1z0DWWWO4Waj9YeahQ1qo5fWB14NyL0oH6SUC06j7Vh3EPPvjPYY7Mh6rTHJQt60=w1800-h1350-k-no" data-cap="Bográcsozás a kertben"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6Al76tQWGetMqaA0SjzsKwU5SONvRT9PMAADUw8Nmz6RZBDJ_Mbic_rZpCM7N8xewl5B2zPb1ttUzT1z0DWWWO4Waj9YeahQ1qo5fWB14NyL0oH6SUC06j7Vh3EPPvjPYY7Mh6rTHJQt60=w900-h675-k-no" alt="Bogrács tűz felett a kertben" loading="lazy" referrerpolicy="no-referrer"><span>Bográcsozás a kertben</span></button></li></ul>
+ </div>
+</section>
+<dialog class="lb" id="lb" aria-label="Fotó nagyítva">
+ <button type="button" class="lb-x" aria-label="Bezárás">×</button>
+ <button type="button" class="lb-nav lb-p" aria-label="Előző fotó">‹</button>
+ <figure><img alt="" referrerpolicy="no-referrer"><figcaption></figcaption></figure>
+ <button type="button" class="lb-nav lb-n" aria-label="Következő fotó">›</button>
+</dialog>
 
 <section class="section" id="felszereltseg" aria-labelledby="fel-cim" style="background:var(--sage)">
  <div class="wrap equip">
@@ -623,9 +680,9 @@ a{color:inherit}
    <div class="brand"><b>Mézeskalács Házikó</b><small>Kerka Vendégház · az Őrség, a Göcsej és a Hetés találkozásánál</small></div>
    <div><h4>Elérhetőség</h4><ul><li>Csesztreg–Kerkaújfalu</li><li><a href="tel:+36703617576">+36 70 361 7576</a></li><li><a href="http://www.kerkavendeghaz.hu/" rel="noopener">kerkavendeghaz.hu</a></li></ul></div>
    <div><h4>A ház</h4><ul><li><a href="#hazniko">A házikó</a></li><li><a href="#wellness">Wellness</a></li><li><a href="#felszereltseg">Felszereltség</a></li></ul></div>
-   <div><h4>Látogatás</h4><ul><li><a href="#elmenyek">Élmények</a></li><li><a href="#foglalas">Időpontfoglalás</a></li><li><a href="#kapcsolat">Kapcsolat</a></li></ul></div>
+   <div><h4>Látogatás</h4><ul><li><a href="#elmenyek">Élmények</a></li><li><a href="#galeria">Galéria</a></li><li><a href="#foglalas">Időpontfoglalás</a></li><li><a href="#kapcsolat">Kapcsolat</a></li></ul></div>
   </div>
-  <div class="f-legal"><span>© Mézeskalács Házikó – Kerka Vendégház</span><span>A fotók AI-generált illusztrációk, nem a vendégházban készültek.</span></div>
+  <div class="f-legal"><span>© Mézeskalács Házikó – Kerka Vendégház</span><span>A nyitókép és a galéria fotói a vendégház Google Térkép-profiljáról származnak. A többi kép AI-generált illusztráció.</span></div>
  </div>
 </footer>
 
@@ -683,6 +740,18 @@ a{color:inherit}
  rp.addEventListener('click',function(){rail.scrollBy({left:-step(),behavior:'smooth'});});
  rn.addEventListener('click',function(){rail.scrollBy({left:step(),behavior:'smooth'});});
  rail.addEventListener('scroll',rstate,{passive:true});window.addEventListener('resize',rstate);rstate();
+
+ /* galéria nagyító */
+ var lb=document.getElementById('lb'),gb=[].slice.call(document.querySelectorAll('.gal-grid button')),li=0,last=null;
+ var lbImg=lb.querySelector('img'),lbCap=lb.querySelector('figcaption');
+ function show(i){li=(i+gb.length)%gb.length;var b=gb[li];lbImg.src=b.getAttribute('data-full');lbImg.alt=b.querySelector('img').alt;lbCap.textContent=b.getAttribute('data-cap')+' · '+(li+1)+'/'+gb.length;}
+ gb.forEach(function(b,i){b.addEventListener('click',function(){last=b;show(i);if(lb.showModal)lb.showModal();else lb.setAttribute('open','');});});
+ lb.querySelector('.lb-x').addEventListener('click',function(){lb.close();});
+ lb.querySelector('.lb-p').addEventListener('click',function(){show(li-1);});
+ lb.querySelector('.lb-n').addEventListener('click',function(){show(li+1);});
+ lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
+ lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1);});
+ lb.addEventListener('close',function(){if(last)last.focus();});
 
  /* megjelenés */
  var els=document.querySelectorAll('.reveal');
