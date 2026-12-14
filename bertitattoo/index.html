@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bertitattoo – Realisztikus, színes és black &amp; grey tetoválás</title>
+<meta name="description" content="Bertitattoo: realisztikus, színes, black &amp; grey tetoválások és cover up. Egyedi tervezés, foglalás Instagramon vagy WhatsAppon. Unna és Lünen.">
+<meta property="og:title" content="Bertitattoo – ahol a bőröd művészetté válik">
+<meta property="og:description" content="Realisztikus, színes, black &amp; grey tetoválás és cover up. Egyedi tervek, prémium kivitelezés.">
+<meta property="og:image" content="kepek/hero-muhely.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#141414">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TattooParlor",
+  "name": "Bertitattoo",
+  "image": "kepek/hero-muhely.webp",
+  "telephone": "+36209954809",
+  "sameAs": ["https://www.instagram.com/bertitattoo/"],
+  "areaServed": ["Unna", "Lünen"]
+}
+</script>
+<style>
+:root{
+  --ink:#141414;
+  --ink-2:#1d1e20;
+  --ink-3:#26272a;
+  --gold:#cfa06a;
+  --gold-d:#b8874f;
+  --oxblood:#6e1d29;
+  --paper:#ffffff;
+  --paper-2:#f6f3ee;
+  --text:#1a1a1a;
+  --muted:#5a5a5a;
+  --muted-l:#b9b5ae;
+  --line:rgba(207,160,106,.35);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-io:cubic-bezier(.77,0,.175,1);
+  --wrap:1180px;
+  --head:"Oswald",Impact,"Arial Narrow",sans-serif;
+  --body:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:16px/1.7 var(--body);color:var(--text);background:var(--paper);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);text-transform:uppercase;line-height:1.08;margin:0;letter-spacing:.01em}
+p{margin:0 0 1em}
+.wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:48px;padding:.85em 1.9em;
+  font:500 15px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  background:var(--gold);color:#141414;border:1px solid var(--gold);border-radius:0;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .16s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn--dark{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{background:var(--gold-d);border-color:var(--gold-d)}
+  .btn--ghost:hover{background:#fff;color:#141414;border-color:#fff}
+  .btn--dark:hover{background:var(--gold);border-color:var(--gold);color:#141414}
+}
+
+/* ---------- Top bar ---------- */
+.topbar{background:var(--oxblood);color:#f3e7e2;font-size:13.5px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px}
+.topbar a{text-decoration:none}
+.topbar span,.topbar a{display:inline-flex;align-items:center;gap:8px}
+.topbar svg{width:14px;height:14px;fill:currentColor;flex:none}
+
+/* ---------- Header ---------- */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(20,20,20,.94);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.site-head .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:86px}
+.nav{display:flex;gap:42px}
+.nav--r{justify-content:flex-end}
+.nav a{font:500 16px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:#fff;text-decoration:none;position:relative;padding:8px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease-out)}
+.nav a.is-active{color:var(--gold)}
+@media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--gold)}.nav a:hover::after{transform:scaleX(1)}}
+.logo{display:grid;justify-items:center;text-decoration:none;color:var(--gold);font-family:var(--head);text-transform:uppercase;line-height:.95}
+.logo b{font-weight:600;font-size:30px;letter-spacing:.2em;margin-right:-.2em}
+.logo small{font-weight:300;font-size:13px;letter-spacing:.62em;margin-right:-.62em;color:#e9dccb;margin-top:6px}
+.burger{display:none;width:48px;height:48px;border:0;background:none;color:#fff;cursor:pointer;justify-self:start;padding:12px}
+.burger span{display:block;height:2px;background:currentColor;margin:5px 0;transition:transform .25s var(--ease-out),opacity .2s ease}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{display:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:min(88vh,860px);display:grid;place-items:center;text-align:center;color:#fff;background:var(--ink);overflow:hidden;isolation:isolate}
+.hero__slide{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity 1.4s ease}
+.hero__slide.is-on{opacity:1}
+.hero__slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s linear}
+.hero__slide.is-on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.42) 45%,rgba(10,10,10,.82) 100%)}
+.hero__inner{padding:120px 20px 110px;max-width:980px}
+.hero__eyebrow{text-wrap:balance;font:400 15px/1.6 var(--head);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.hero h1{font-size:clamp(46px,8.4vw,104px);font-weight:700;letter-spacing:.02em}
+.hero__sub{font:300 clamp(19px,2.4vw,30px)/1.3 var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--gold);margin:18px 0 40px;min-height:1.3em}
+.hero__sub span{display:inline-block;transition:opacity .45s ease,transform .45s var(--ease-out)}
+.hero__sub span.is-out{opacity:0;transform:translateY(8px)}
+.hero__ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero__dots{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.hero__dots button{width:34px;height:24px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.hero__dots button::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:rgba(255,255,255,.35);transition:background-color .2s ease}
+.hero__dots button[aria-current=true]::before{background:var(--gold)}
+
+/* ---------- Split cards ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr}
+.split a{position:relative;display:grid;place-items:center;min-height:440px;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate;text-align:center;padding:40px}
+.split img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-out)}
+.split a::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(12,12,12,.58);transition:background-color .4s ease}
+.split h2{font-size:clamp(30px,3.4vw,44px);font-weight:700}
+.split p{max-width:400px;margin:14px auto 0;color:#ece6de;font-style:italic;opacity:.92}
+.split .more{display:inline-block;margin-top:22px;font:500 14px/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:6px}
+@media (hover:hover) and (pointer:fine){.split a:hover img{transform:scale(1.05)}.split a:hover::after{background:rgba(12,12,12,.42)}}
+
+/* ---------- Intro ---------- */
+.intro{padding:96px 0 40px;text-align:center}
+.intro h2{font-size:20px;font-weight:500;letter-spacing:.14em;margin-bottom:28px}
+.intro p{max-width:780px;margin:0 auto 1.1em;color:var(--muted);font-style:italic}
+.intro strong{color:var(--text);font-style:italic}
+
+/* ---------- Section titles ---------- */
+.eyebrow{display:block;font:300 clamp(24px,2.6vw,34px)/1 var(--head);text-transform:uppercase;color:var(--gold);letter-spacing:.04em}
+.h-xl{font-size:clamp(38px,4.6vw,58px);font-weight:500}
+.center{text-align:center}
+
+/* ---------- About ---------- */
+.about{padding:70px 0 100px}
+.about__lead{max-width:860px;margin:28px auto 34px;text-align:center;color:var(--muted);font-style:italic}
+.feats{display:grid;grid-template-columns:1fr 280px 1fr;gap:28px 56px;align-items:center;margin-top:70px}
+.feats__col{display:grid;gap:44px}
+.feat h3{font-size:24px;font-weight:400;margin-bottom:10px}
+.feat p{color:var(--muted);font-size:15px;margin:0}
+.feats__col--l .feat{text-align:right}
+.feats__art{display:grid;place-items:center}
+.feats__art svg{width:100%;max-width:260px;height:auto}
+
+/* ---------- CTA band ---------- */
+.band{position:relative;isolation:isolate;color:#fff;text-align:center;padding:96px 20px;overflow:hidden;background:#111}
+.band img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,10,10,.82),rgba(10,10,10,.55))}
+.band__icon{width:30px;height:30px;margin:0 auto 18px;color:var(--gold)}
+.band h2{font-size:clamp(30px,3.6vw,46px);font-weight:500;margin-bottom:28px}
+
+/* ---------- Gallery ---------- */
+.works{padding:100px 0 110px}
+.works .h-xl{margin-bottom:54px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid button{position:relative;display:block;width:100%;border:0;padding:0;margin:0;cursor:zoom-in;background:#ddd;overflow:hidden;aspect-ratio:3/4}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-out),filter .4s ease}
+.grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;text-align:left;color:#fff;font:400 15px/1.2 var(--head);letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(transparent,rgba(0,0,0,.72));opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.grid button:hover img{transform:scale(1.04)}.grid button:hover figcaption{opacity:1;transform:none}}
+.grid .tall{grid-row:span 2}
+.grid .tall button{aspect-ratio:auto;height:100%}
+.works__more{margin-top:44px;text-align:center}
+
+/* ---------- Artist ---------- */
+.artist{background:var(--paper-2);padding:110px 0}
+.artist__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:center}
+.artist__img{position:relative}
+.artist__img img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.artist__img::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold);z-index:-1}
+.artist__img{isolation:isolate}
+.artist h2{font-size:clamp(40px,4.4vw,56px);font-weight:500;margin:6px 0 24px}
+.artist p{color:var(--muted);font-style:italic}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 34px;padding:0;list-style:none}
+.tags li{font:400 14px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border:1px solid rgba(0,0,0,.18)}
+
+/* ---------- Form ---------- */
+.book{background:var(--ink-2);color:#fff;padding:100px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.book .band__icon{margin-bottom:14px}
+.book h2{font-size:22px;font-weight:500;letter-spacing:.14em}
+.book__lead{max-width:560px;margin:24px auto 44px;color:#d8d3cc;font-style:italic;text-align:center}
+.form{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.form .full{grid-column:1/-1}
+.form label{display:block;font:400 13px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--muted-l);margin-bottom:8px}
+.form input,.form select,.form textarea{width:100%;font:15px/1.4 var(--body);color:#141414;background:#fff;border:1px solid transparent;border-radius:0;padding:13px 14px;min-height:48px;transition:border-color .2s ease,box-shadow .2s ease}
+.form textarea{min-height:120px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(207,160,106,.35)}
+.form .check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#cfc9c1}
+.form .check input{width:18px;height:18px;min-height:0;margin-top:3px;flex:none;accent-color:var(--gold)}
+.form .actions{text-align:center;margin-top:10px}
+.form__note{grid-column:1/-1;text-align:center;font-size:13px;color:var(--muted-l);margin:4px 0 0}
+.form__msg{grid-column:1/-1;text-align:center;color:var(--gold);min-height:1.5em;margin:0}
+
+/* ---------- Footer ---------- */
+.foot{background:var(--ink);color:#d8d3cc;padding:80px 0 34px;text-align:center}
+.foot .logo{margin-bottom:46px;color:var(--gold)}
+.foot .logo small{color:#e9dccb}
+.foot__cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;text-align:center}
+.foot h3{font-size:20px;font-weight:500;color:#fff;letter-spacing:.1em;margin-bottom:14px}
+.foot p{margin:0 0 .4em;color:#bdb8b0}
+.foot a{text-decoration:none;color:#bdb8b0;transition:color .2s ease}
+@media (hover:hover) and (pointer:fine){.foot a:hover{color:var(--gold)}}
+.socials{display:flex;gap:12px;justify-content:center;margin:54px 0 30px}
+.socials a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#141414;transition:background-color .2s ease,transform .16s var(--ease-out)}
+.socials a:active{transform:scale(.95)}
+@media (hover:hover) and (pointer:fine){.socials a:hover{background:#fff;color:#141414}}
+.socials svg{width:20px;height:20px;fill:currentColor}
+.foot small{display:block;font-size:13px;color:#8a857e;border-top:1px solid rgba(255,255,255,.08);padding-top:26px}
+
+/* ---------- Lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(8,8,8,.94);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s;padding:60px 70px}
+.lb.is-open{opacity:1;visibility:visible;transition:opacity .25s ease}
+.lb img{max-height:84vh;width:auto;max-width:100%;transform:scale(.96);transition:transform .3s var(--ease-out)}
+.lb.is-open img{transform:none}
+.lb p{color:#d8d3cc;font:400 15px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;margin:16px 0 0;text-align:center}
+.lb button{position:absolute;border:0;background:none;color:#fff;cursor:pointer;width:52px;height:52px;font-size:28px;line-height:1}
+.lb .x{top:14px;right:14px}
+.lb .prev{left:10px;top:50%;transform:translateY(-50%)}
+.lb .next{right:10px;top:50%;transform:translateY(-50%)}
+
+/* ---------- Reveal ---------- */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .hero__slide img,.hero__slide.is-on img{transform:none;transition:none}
+  .hero__slide{transition:opacity .3s ease}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .nav{gap:26px}
+  .feats{grid-template-columns:1fr 1fr}
+  .feats__art{grid-column:1/-1;grid-row:1}
+  .feats__art svg{max-width:190px}
+  .feats__col--l .feat{text-align:left}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .grid .tall{grid-row:auto}.grid .tall button{aspect-ratio:3/4;height:auto}
+  .artist__grid{gap:48px}
+}
+@media (max-width:860px){
+  .site-head .wrap{grid-template-columns:48px 1fr 48px;min-height:72px}
+  .nav{display:none}
+  .burger{display:block}
+  .logo b{font-size:24px}.logo small{font-size:11px}
+  .mnav{display:block;position:fixed;inset:72px 0 auto 0;background:var(--ink);border-top:1px solid rgba(255,255,255,.06);padding:12px 20px 26px;opacity:0;transform:translateY(-8px);visibility:hidden;transition:opacity .22s ease,transform .22s var(--ease-out),visibility 0s linear .22s}
+  .mnav.is-open{opacity:1;transform:none;visibility:visible;transition:opacity .22s ease,transform .22s var(--ease-out)}
+  .mnav a{display:block;padding:16px 0;color:#fff;text-decoration:none;font:500 18px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.07)}
+  .mnav .btn{margin-top:18px;width:100%}
+  .split{grid-template-columns:1fr}
+  .split a{min-height:320px}
+  .artist__grid{grid-template-columns:1fr}
+  .artist__img{max-width:460px;margin-right:18px}
+  .foot__cols{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .topbar .hide-s{display:none}
+  .topbar .wrap{justify-content:center}
+  .hero{min-height:calc(100svh - 112px)}
+  .hero__inner{padding:90px 20px 100px}
+  .hero__eyebrow{letter-spacing:.22em;font-size:12px}
+  .hero__ctas .btn{width:100%}
+  .intro{padding:70px 0 20px}
+  .about{padding:50px 0 76px}
+  .feats{grid-template-columns:1fr;gap:34px;margin-top:46px}
+  .feats__col{gap:30px}
+  .feat{text-align:center!important}
+  .grid{grid-template-columns:1fr 1fr;gap:6px}
+  .grid .tall{grid-row:span 2}.grid .tall button{aspect-ratio:auto;height:100%}
+  .works,.artist,.book{padding:76px 0}
+  .lb{padding:56px 12px}
+  .lb .prev,.lb .next{top:auto;bottom:8px;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="hide-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Unna &amp; Lünen</span>
+    <a href="https://wa.me/36209954809" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>Foglalás: WhatsApp &amp; Instagram DM</a>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap">
+    <button class="burger" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+    <nav class="nav" aria-label="Fő menü (bal)">
+      <a href="#fooldal" class="is-active">Főoldal</a>
+      <a href="#rolam">Rólam</a>
+    </nav>
+    <a class="logo" href="#fooldal" aria-label="Bertitattoo – főoldal"><b>Berti</b><small>Tattoo</small></a>
+    <nav class="nav nav--r" aria-label="Fő menü (jobb)">
+      <a href="#munkaim">Munkáim</a>
+      <a href="#kapcsolat">Kapcsolat</a>
+    </nav>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobil menü">
+    <a href="#fooldal">Főoldal</a>
+    <a href="#rolam">Rólam</a>
+    <a href="#munkaim">Munkáim</a>
+    <a href="#kapcsolat">Kapcsolat</a>
+    <a class="btn" href="#foglalas">Időpontot foglalok</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="fooldal" aria-label="Bertitattoo">
+    <div class="hero__slide is-on"><img src="kepek/hero-muhely.webp" alt="Berti tetoválás közben a stúdióban" width="1600" height="1126" fetchpriority="high"></div>
+    <div class="hero__slide"><img src="kepek/studio-belso.webp" alt="Elegáns, sötét tónusú tetováló stúdió belső tere" width="1280" height="720" onerror="this.closest('.hero__slide').remove()"></div>
+    <div class="hero__inner">
+      <p class="hero__eyebrow">Realistic · Color · Black &amp; Grey · Cover up</p>
+      <h1>Bertitattoo</h1>
+      <p class="hero__sub" aria-live="polite"><span>Ahol az elképzelésed bőrre kerül</span></p>
+      <div class="hero__ctas">
+        <a class="btn" href="#foglalas">Időpontot foglalok</a>
+        <a class="btn btn--ghost" href="#munkaim">Munkáim megtekintése</a>
+      </div>
+    </div>
+    <div class="hero__dots" role="group" aria-label="Kiemelt képek"></div>
+  </section>
+
+  <div class="split">
+    <a href="#foglalas">
+      <img src="kepek/szines-portre.webp" alt="Színes, realisztikus portré tetoválás alkaron" width="900" height="1200" loading="lazy">
+      <div><h2>Egyedi tetoválás</h2><p>Mondd el az ötleted, és megtervezzük együtt a következő darabodat.</p><span class="more">Időpontot kérek</span></div>
+    </a>
+    <a href="#foglalas">
+      <img src="kepek/cover-up-tervezes.webp" alt="Cover up tetoválás előrajza egy meglévő minta fölött" width="900" height="1600" loading="lazy">
+      <div><h2>Cover up</h2><p>Egy régi, megunt minta is kaphat új életet: alaposan átgondolt, takaró tervvel.</p><span class="more">Konzultációt kérek</span></div>
+    </a>
+  </div>
+
+  <section class="intro wrap">
+    <h2 class="rv">Bertitattoo – egyedi tetoválások</h2>
+    <p class="rv">Üdv a <strong>Bertitattoo</strong> világában, ahol a tetoválás nem egy minta a falról, hanem rád szabott alkotás. A specialitásom a <strong>realisztikus</strong>, a <strong>színes</strong> és a <strong>black &amp; grey</strong> stílus, valamint a régi tetoválások igényes <strong>cover up</strong> átdolgozása.</p>
+    <p class="rv">Minden munka egyedi tervvel, steril, higiénikus környezetben és gondos odafigyeléssel készül.</p>
+    <p class="rv">Írj nekem még ma, és valósítsuk meg együtt az álmaid <strong>tetoválását</strong>!</p>
+  </section>
+
+  <section class="about" id="rolam" aria-labelledby="about-t">
+    <div class="wrap">
+      <div class="center rv">
+        <span class="eyebrow">Rólam</span>
+        <h2 class="h-xl" id="about-t">A tűn túl: Berti</h2>
+      </div>
+      <p class="about__lead rv">A tetoválás számomra a részletekről szól: a fények és árnyékok játékáról, a bőrön is élő színekről és arról, hogy a kész munka évek múlva is ugyanolyan jól nézzen ki. Jelenleg Németországban, az unnai <em>Kattoo Tattookollektiv</em> és a lüneni <em>Goldpalm Atelier</em> stúdióban dolgozom, de magyarul is bátran keress.</p>
+      <div class="center rv"><a class="btn btn--dark" href="#munkaim">Mutasd a munkákat</a></div>
+
+      <div class="feats">
+        <div class="feats__col feats__col--l">
+          <div class="feat rv"><h3>Realisztikus</h3><p>Portrék, arcok és élethű részletek, aprólékos árnyalással.</p></div>
+          <div class="feat rv"><h3>Színes munkák</h3><p>Telt, élénk színek, amelyek gyógyulás után is kitartanak.</p></div>
+          <div class="feat rv"><h3>Black &amp; Grey</h3><p>Klasszikus fekete-szürke tónusok, mély kontrasztokkal.</p></div>
+        </div>
+        <div class="feats__art rv" aria-hidden="true">
+          <svg viewBox="0 0 260 260" fill="none" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="130" cy="130" r="118" stroke="#cfa06a" stroke-width="1"/>
+            <circle cx="130" cy="130" r="108" stroke="#cfa06a" stroke-width=".6" stroke-dasharray="2 5"/>
+            <!-- rose -->
+            <path d="M130 92c-14 0-24 10-24 22 0 13 11 22 24 22s24-9 24-22c0-12-10-22-24-22Z"/>
+            <path d="M130 100c-8 0-14 6-14 13s6 13 14 13 14-6 14-13"/>
+            <path d="M130 108c-4 0-7 3-7 6s3 6 7 6 7-3 7-6-3-6-7-6"/>
+            <path d="M106 114c-12-4-24 2-26 14 10 6 22 4 30-4M154 114c12-4 24 2 26 14-10 6-22 4-30-4"/>
+            <path d="M112 132c-8 8-8 20 0 28 8-4 14-14 14-24M148 132c8 8 8 20 0 28-8-4-14-14-14-24"/>
+            <!-- stem & leaves -->
+            <path d="M130 136v70"/>
+            <path d="M130 170c-10-10-26-10-34-2 10 10 24 10 34 2ZM130 186c10-10 26-10 34-2-10 10-24 10-34 2Z"/>
+            <path d="M96 168c10 0 22 1 34 2M164 184c-10 0-22 1-34 2" stroke-width=".8"/>
+            <!-- needle -->
+            <path d="M188 52l-34 44" stroke="#cfa06a" stroke-width="1.6"/>
+            <path d="M196 44l-6 6M182 58l6 6"/>
+            <path d="M72 52l34 44" stroke="#cfa06a" stroke-width="1.6"/>
+            <path d="M64 44l6 6M78 58l-6 6"/>
+          </svg>
+        </div>
+        <div class="feats__col">
+          <div class="feat rv"><h3>Cover up</h3><p>Régi, elhalványult vagy megunt minták átgondolt takarása.</p></div>
+          <div class="feat rv"><h3>Két stúdió</h3><p>Megtalálsz Unnában (Kattoo Tattookollektiv) és Lünenben (Goldpalm Atelier).</p></div>
+          <div class="feat rv"><h3>Egyszerű foglalás</h3><p>Írj Instagramon vagy WhatsAppon, és egyeztetünk tervet, időpontot.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="band-t">
+    <img src="kepek/tetovalo-gep.webp" alt="" width="1280" height="720" loading="lazy" onerror="this.src='kepek/black-grey-alkar.webp'">
+    <svg class="band__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a2.5 2.5 0 0 1 1 4.8V9h3v2h-3v8.9c2.9-.4 5.2-2.4 5.8-5.1L17 16l2-4 2 4-1.2-.5A8.3 8.3 0 0 1 12 22a8.3 8.3 0 0 1-7.8-6.5L3 16l2-4 2 4-1.8-1.2c.6 2.7 2.9 4.7 5.8 5.1V11H8V9h3V6.8A2.5 2.5 0 0 1 12 2Zm0 1.6a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8Z"/></svg>
+    <h2 id="band-t" class="rv">Felkeltettem az érdeklődésed?</h2>
+    <a class="btn rv" href="https://wa.me/36209954809" target="_blank" rel="noopener">Írj nekem</a>
+  </section>
+
+  <section class="works" id="munkaim" aria-labelledby="works-t">
+    <div class="wrap">
+      <h2 class="h-xl center rv" id="works-t">Munkáim</h2>
+      <div class="grid" id="gallery">
+        <figure style="margin:0" class="tall rv"><button type="button" data-i="0"><img src="kepek/realisztikus-kar.webp" alt="Black and grey realisztikus kar tetoválás" width="900" height="1200" loading="lazy"><figcaption>Realisztikus kar</figcaption></button></figure>
+        <figure style="margin:0" class="rv"><button type="button" data-i="1"><img src="kepek/szines-portre.webp" alt="Színes portré tetoválás alkaron" width="900" height="1200" loading="lazy"><figcaption>Színes portré</figcaption></button></figure>
+        <figure style="margin:0" class="rv"><button type="button" data-i="2"><img src="kepek/black-grey-alkar.webp" alt="Sötét hangulatú black and grey alkar tetoválás" width="900" height="1600" loading="lazy"><figcaption>Black &amp; Grey</figcaption></button></figure>
+        <figure style="margin:0" class="tall rv"><button type="button" data-i="3"><img src="kepek/liliom-hat.webp" alt="Finom vonalas liliom tetoválás a háton" width="900" height="1600" loading="lazy"><figcaption>Liliom a háton</figcaption></button></figure>
+        <figure style="margin:0" class="rv"><button type="button" data-i="4"><img src="kepek/szines-alkar.webp" alt="Színes alkar tetoválás kalappal, betűkkel és lángokkal" width="900" height="1194" loading="lazy"><figcaption>Színes alkar</figcaption></button></figure>
+        <figure style="margin:0" class="rv"><button type="button" data-i="5"><img src="kepek/cover-up-tervezes.webp" alt="Cover up tetoválás tervezése, előrajz a bőrön" width="900" height="1600" loading="lazy"><figcaption>Cover up – tervezés</figcaption></button></figure>
+      </div>
+      <div class="works__more rv"><a class="btn btn--dark" href="https://www.instagram.com/bertitattoo/" target="_blank" rel="noopener">További munkák az Instagramon</a></div>
+    </div>
+  </section>
+
+  <section class="artist" aria-labelledby="artist-t">
+    <div class="wrap artist__grid">
+      <div class="artist__img rv"><img src="kepek/berti-munka-kozben.webp" alt="Berti munka közben a tetováló pultnál" width="1000" height="1199" loading="lazy"></div>
+      <div class="rv">
+        <span class="eyebrow">Ismerj meg</span>
+        <h2 id="artist-t">Berti</h2>
+        <p>Minden új vendég egy új történet. Az első üzenettől a kész tetoválásig végig veled dolgozom: meghallgatom az ötleted, javaslatot teszek a méretre és az elhelyezésre, majd egyedi tervet készítek, amely a testedre és a stílusodra szabott.</p>
+        <p>Ha már van egy régi tetoválásod, amit szívesen eltüntetnél, cover up munkával abból is lehet olyan darab, amire újra büszke leszel.</p>
+        <ul class="tags" aria-label="Stílusok">
+          <li>Realistic</li><li>Color</li><li>Black &amp; Grey</li><li>Cover up</li>
+        </ul>
+        <a class="btn" href="https://www.instagram.com/bertitattoo/" target="_blank" rel="noopener">Kövess Instagramon</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="foglalas" aria-labelledby="book-t">
+    <div class="wrap">
+      <div class="center">
+        <svg class="band__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a2.5 2.5 0 0 1 1 4.8V9h3v2h-3v8.9c2.9-.4 5.2-2.4 5.8-5.1L17 16l2-4 2 4-1.2-.5A8.3 8.3 0 0 1 12 22a8.3 8.3 0 0 1-7.8-6.5L3 16l2-4 2 4-1.8-1.2c.6 2.7 2.9 4.7 5.8 5.1V11H8V9h3V6.8A2.5 2.5 0 0 1 12 2Zm0 1.6a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8Z"/></svg>
+        <h2 id="book-t">Kitöltöm az űrlapot</h2>
+      </div>
+      <p class="book__lead">Írd le röviden az elképzelésed: a küldés gomb egy előre kitöltött WhatsApp-üzenetet nyit meg, így pár perc alatt egyeztethetünk.</p>
+      <form class="form" id="bookForm" novalidate>
+        <div><label for="f-name">Név</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div><label for="f-style">Stílus</label>
+          <select id="f-style" name="style">
+            <option>Realisztikus</option><option>Színes</option><option>Black &amp; Grey</option><option>Cover up</option><option>Még nem tudom</option>
+          </select></div>
+        <div><label for="f-phone">Telefonszám</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div><label for="f-place">Testrész és méret</label><input id="f-place" name="place" placeholder="pl. alkar, kb. 15 cm"></div>
+        <div class="full"><label for="f-msg">Írd le nekem a részleteket</label><textarea id="f-msg" name="msg" required></textarea></div>
+        <div class="full check"><input id="f-ok" type="checkbox" required><label for="f-ok" style="all:unset;cursor:pointer">Elfogadom, hogy az adataimat a kapcsolatfelvételhez felhasználod.</label></div>
+        <p class="form__msg" id="formMsg" role="status"></p>
+        <div class="full actions"><button class="btn" type="submit">Küldés WhatsAppon</button></div>
+        <p class="form__note">Inkább Instagramon írnál? <a href="https://www.instagram.com/bertitattoo/" target="_blank" rel="noopener" style="color:var(--gold)">Küldj DM-et @bertitattoo</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="kapcsolat">
+  <div class="wrap">
+    <a class="logo" href="#fooldal" aria-label="Bertitattoo – vissza a tetejére"><b>Berti</b><small>Tattoo</small></a>
+    <div class="foot__cols">
+      <div>
+        <h3>Stúdiók</h3>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Kattoo+Tattookollektiv+Unna" target="_blank" rel="noopener">Kattoo Tattookollektiv – Unna</a></p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Goldpalm+Atelier+L%C3%BCnen" target="_blank" rel="noopener">Goldpalm Atelier – Lünen</a></p>
+      </div>
+      <div>
+        <h3>Foglalás</h3>
+        <p><a href="https://wa.me/36209954809" target="_blank" rel="noopener">WhatsApp: +36 20 995 4809</a></p>
+        <p><a href="https://www.instagram.com/bertitattoo/" target="_blank" rel="noopener">Instagram DM: @bertitattoo</a></p>
+      </div>
+      <div>
+        <h3>Stílusok</h3>
+        <p>Realisztikus · Színes</p>
+        <p>Black &amp; Grey · Cover up</p>
+      </div>
+    </div>
+    <div class="socials">
+      <a href="https://www.instagram.com/bertitattoo/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21 7.1c-.1-1.6-.4-3-1.6-4.2S16.8 1.4 15.2 1.3C13.5 1.2 10.5 1.2 8.8 1.3 7.2 1.4 5.8 1.7 4.6 2.9S3.1 5.5 3 7.1c-.1 1.7-.1 6.7 0 8.4.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.7.1 8.4 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.7 0-8.4Zm-2.2 10.2a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.1.4s-4 .1-5.1-.4a3 3 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.1s-.1-4 .4-5.1a3 3 0 0 1 1.7-1.7c1.2-.5 4-.4 5.1-.4s4-.1 5.1.4a3 3 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.1s.1 4-.4 5.1Z"/></svg></a>
+      <a href="https://wa.me/36209954809" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.8L.3 23.7l6-1.6a11.8 11.8 0 0 0 5.7 1.5A11.8 11.8 0 0 0 20.5 3.5ZM12 21.6a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.6.9 1-3.5-.2-.4A9.8 9.8 0 1 1 12 21.6Zm5.4-7.3c-.3-.2-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4Z"/></svg></a>
+    </div>
+    <small>© <span id="yr">2026</span> Bertitattoo · Minden jog fenntartva</small>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Kép nagyítva" hidden>
+  <button class="x" type="button" aria-label="Bezárás">×</button>
+  <button class="prev" type="button" aria-label="Előző kép">‹</button>
+  <figure style="margin:0"><img alt=""><p></p></figure>
+  <button class="next" type="button" aria-label="Következő kép">›</button>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* Mobile menu */
+  var burger=document.querySelector('.burger'), mnav=document.getElementById('mnav');
+  function setMenu(open){burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Menü bezárása':'Menü megnyitása');mnav.classList.toggle('is-open',open);}
+  burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true')});
+  mnav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+
+  /* Hero slider + rotating subtitle */
+  var slides=[].slice.call(document.querySelectorAll('.hero__slide'));
+  var subs=['Ahol az elképzelésed bőrre kerül','Realisztikus, színes és black & grey munkák','Cover up, ami új életet ad a régi mintának'];
+  var sub=document.querySelector('.hero__sub span'), dots=document.querySelector('.hero__dots'), cur=0, timer;
+  function go(n){
+    slides=[].slice.call(document.querySelectorAll('.hero__slide'));
+    var count=Math.max(slides.length,subs.length);
+    cur=(n+count)%count;
+    slides.forEach(function(s,i){s.classList.toggle('is-on',i===cur%slides.length)});
+    [].forEach.call(dots.children,function(d,i){d.setAttribute('aria-current',i===cur)});
+    sub.classList.add('is-out');
+    setTimeout(function(){sub.textContent=subs[cur%subs.length];sub.classList.remove('is-out')},reduce?0:420);
+  }
+  subs.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(i+1)+'. kiemelés');b.setAttribute('aria-current',i===0);b.addEventListener('click',function(){go(i);restart()});dots.appendChild(b)});
+  function restart(){clearInterval(timer);if(!reduce)timer=setInterval(function(){go(cur+1)},6000)}
+  restart();
+  document.addEventListener('visibilitychange',function(){document.hidden?clearInterval(timer):restart()});
+
+  /* Reveal on scroll */
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(el,i){el.style.transitionDelay=((i%3)*60)+'ms';io.observe(el)});
+  } else { els.forEach(function(el){el.classList.add('in')}) }
+
+  /* Active nav link */
+  var links=document.querySelectorAll('.nav a');
+  var secs=['fooldal','rolam','munkaim','kapcsolat'].map(function(id){return document.getElementById(id)});
+  if('IntersectionObserver' in window){
+    var nio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(s){s&&nio.observe(s)});
+  }
+
+  /* Lightbox */
+  var lb=document.getElementById('lb'), lbImg=lb.querySelector('img'), lbCap=lb.querySelector('p');
+  var items=[].slice.call(document.querySelectorAll('#gallery button')), idx=0, lastFocus;
+  function show(i){idx=(i+items.length)%items.length;var im=items[idx].querySelector('img');lbImg.src=im.src;lbImg.alt=im.alt;lbCap.textContent=items[idx].querySelector('figcaption').textContent}
+  function open(i){lastFocus=document.activeElement;show(i);lb.hidden=false;requestAnimationFrame(function(){lb.classList.add('is-open')});lb.querySelector('.x').focus()}
+  function close(){lb.classList.remove('is-open');setTimeout(function(){lb.hidden=true},250);lastFocus&&lastFocus.focus()}
+  items.forEach(function(b,i){b.addEventListener('click',function(){open(i)})});
+  lb.querySelector('.x').addEventListener('click',close);
+  lb.querySelector('.prev').addEventListener('click',function(){show(idx-1)});
+  lb.querySelector('.next').addEventListener('click',function(){show(idx+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+
+  /* Booking form -> WhatsApp */
+  var form=document.getElementById('bookForm'), msg=document.getElementById('formMsg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=form.elements;
+    if(!f.name.value.trim()||!f.msg.value.trim()){msg.textContent='Kérlek, add meg a neved és írd le röviden az elképzelésed.';return}
+    if(!document.getElementById('f-ok').checked){msg.textContent='Kérlek, fogadd el az adatkezelést.';return}
+    var text='Szia Berti! '+f.name.value.trim()+' vagyok.\nStílus: '+f.style.value+(f.place.value.trim()?'\nTestrész/méret: '+f.place.value.trim():'')+(f.phone.value.trim()?'\nTelefon: '+f.phone.value.trim():'')+'\n\n'+f.msg.value.trim();
+    msg.textContent='Megnyitjuk a WhatsAppot…';
+    window.open('https://wa.me/36209954809?text='+encodeURIComponent(text),'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>
