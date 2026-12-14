@@ -139,13 +139,19 @@ p{margin:0 0 1em}
 /* ---------- About ---------- */
 .about{padding:70px 0 100px}
 .about__lead{max-width:860px;margin:28px auto 34px;text-align:center;color:var(--muted);font-style:italic}
-.feats{display:grid;grid-template-columns:1fr 280px 1fr;gap:28px 56px;align-items:center;margin-top:70px}
+.feats{display:grid;grid-template-columns:1fr 300px 1fr;gap:28px 56px;align-items:center;margin-top:70px}
 .feats__col{display:grid;gap:44px}
 .feat h3{font-size:24px;font-weight:400;margin-bottom:10px}
 .feat p{color:var(--muted);font-size:15px;margin:0}
 .feats__col--l .feat{text-align:right}
 .feats__art{display:grid;place-items:center}
-.feats__art svg{width:100%;max-width:260px;height:auto}
+.feats__art svg{width:100%;max-width:300px;height:auto;overflow:visible}
+.feats__art path{stroke-dasharray:var(--dash,1 1);stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.65,0,.35,1)}
+.feats__art.in path{stroke-dashoffset:0}
+.feats__art path.dots{stroke-dashoffset:0;opacity:0;transition:opacity 1.2s ease}
+.feats__art.in path.dots{opacity:1}
+.feats__art.rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.feats__art path,.feats__art path.dots{stroke-dashoffset:0;opacity:1;transition:none}}
 
 /* ---------- CTA band ---------- */
 .band{position:relative;isolation:isolate;color:#fff;text-align:center;padding:96px 20px;overflow:hidden;background:#111}
@@ -359,24 +365,60 @@ p{margin:0 0 1em}
           <div class="feat rv"><h3>Black &amp; Grey</h3><p>Klasszikus fekete-szürke tónusok, mély kontrasztokkal.</p></div>
         </div>
         <div class="feats__art rv" aria-hidden="true">
-          <svg viewBox="0 0 260 260" fill="none" stroke="#1a1a1a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="130" cy="130" r="118" stroke="#cfa06a" stroke-width="1"/>
-            <circle cx="130" cy="130" r="108" stroke="#cfa06a" stroke-width=".6" stroke-dasharray="2 5"/>
-            <!-- rose -->
-            <path d="M130 92c-14 0-24 10-24 22 0 13 11 22 24 22s24-9 24-22c0-12-10-22-24-22Z"/>
-            <path d="M130 100c-8 0-14 6-14 13s6 13 14 13 14-6 14-13"/>
-            <path d="M130 108c-4 0-7 3-7 6s3 6 7 6 7-3 7-6-3-6-7-6"/>
-            <path d="M106 114c-12-4-24 2-26 14 10 6 22 4 30-4M154 114c12-4 24 2 26 14-10 6-22 4-30-4"/>
-            <path d="M112 132c-8 8-8 20 0 28 8-4 14-14 14-24M148 132c8 8 8 20 0 28-8-4-14-14-14-24"/>
+          <svg viewBox="0 0 300 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <g class="ink-gold" stroke="#cfa06a">
+              <path d="M150 8a142 142 0 1 1 0 284a142 142 0 1 1 0-284" stroke-width="1.1"/>
+              <path d="M150 20a130 130 0 1 1 0 260a130 130 0 1 1 0-260" stroke-width="1.4" stroke-dasharray=".0005 .012"/>
+              <path d="M150 2v12M150 286v12M2 150h12M286 150h12" stroke-width="1"/>
+              <path d="M150 24l3 5-3 5-3-5zM150 266l3 5-3 5-3-5z" stroke-width=".9"/>
+            </g>
+            <!-- tattoo pen -->
+            <g stroke="#1a1a1a" stroke-width="1.25" transform="translate(224 70) rotate(40)">
+              <path d="M0 -66c0-18 14-26 34-30"/>
+              <path d="M-8 -66h16a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-16a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z"/>
+              <path d="M-11 -52h22a4 4 0 0 1 4 4v42a4 4 0 0 1-4 4h-22a4 4 0 0 1-4-4v-42a4 4 0 0 1 4-4z"/>
+              <path d="M-15 -42h30M-15 -14h30" stroke-width=".9"/>
+              <path d="M-5 -36v14M0 -36v14M5 -36v14" stroke-width=".8"/>
+              <path d="M-9 -2h18v30a3 3 0 0 1-3 3h-12a3 3 0 0 1-3-3z"/>
+              <path d="M-9 5h18M-9 11h18M-9 17h18M-9 23h18" stroke-width=".7"/>
+              <path d="M-6 31l4 16h4l4-16"/>
+              <path d="M0 47v13" stroke="#cfa06a" stroke-width="1.4"/>
+            </g>
+            <!-- rose head -->
+            <g stroke="#1a1a1a" stroke-width="1.3">
+              <path d="M150 121c-7 0-11 5-10 10 1 6 8 8 13 5 4-3 3-9-1-10"/>
+              <path d="M124 122c4-13 16-20 26-20s22 7 26 20"/>
+              <path d="M124 122c6 9 16 13 26 13s20-4 26-13"/>
+              <path d="M135 126c-2 11 6 19 16 19 9 0 16-6 16-15"/>
+              <path d="M124 122c-15 2-23 15-21 29 2 13 13 21 26 23"/>
+              <path d="M176 122c15 2 23 15 21 29-2 13-13 21-26 23"/>
+              <path d="M127 149c5 11 13 17 23 18 10-1 18-7 23-18"/>
+              <path d="M129 174c6 7 13 10 21 10s15-3 21-10"/>
+              <path d="M138 165c3 4 7 6 12 6s9-2 12-6" stroke-width="1"/>
+              <path d="M104 151c-13-2-19-15-14-26 9 0 15 5 19 12"/>
+              <path d="M196 151c13-2 19-15 14-26-9 0-15 5-19 12"/>
+              <path d="M139 182l-9 11M161 182l9 11" stroke-width="1"/>
+              <path d="M112 136l7 4M110 145l7 3M113 154l6 2M188 136l-7 4M190 145l-7 3M187 154l-6 2M140 156l5 4M160 156l-5 4M146 108c3-1 6-1 8 0" stroke-width=".75"/>
+            </g>
             <!-- stem & leaves -->
-            <path d="M130 136v70"/>
-            <path d="M130 170c-10-10-26-10-34-2 10 10 24 10 34 2ZM130 186c10-10 26-10 34-2-10 10-24 10-34 2Z"/>
-            <path d="M96 168c10 0 22 1 34 2M164 184c-10 0-22 1-34 2" stroke-width=".8"/>
-            <!-- needle -->
-            <path d="M188 52l-34 44" stroke="#cfa06a" stroke-width="1.6"/>
-            <path d="M196 44l-6 6M182 58l6 6"/>
-            <path d="M72 52l34 44" stroke="#cfa06a" stroke-width="1.6"/>
-            <path d="M64 44l6 6M78 58l-6 6"/>
+            <g stroke="#1a1a1a" stroke-width="1.2">
+              <path d="M151 184c-3 26 2 50-1 82"/>
+              <path d="M152 210l-6-5M151 240l6-5M150 256l-5-3" stroke-width="1"/>
+              <path d="M150 220c-14-14-38-16-54-4 14 15 40 16 54 4z"/>
+              <path d="M96 216c18-3 36-2 54 4M112 212l6 6M124 210l6 7M136 211l5 7M114 222l6-4M128 224l5-5" stroke-width=".7"/>
+              <path d="M152 246c14-14 38-16 54-4-14 15-40 16-54 4z"/>
+              <path d="M206 242c-18-3-36-2-54 4M190 238l-6 6M178 236l-6 7M166 237l-5 7M188 248l-6-4M174 250l-5-5" stroke-width=".7"/>
+              <path d="M151 198c10-4 20-2 26 6-9 6-20 4-26-6z"/>
+              <path d="M151 198c9 1 17 3 26 6" stroke-width=".7"/>
+            </g>
+            <!-- sparkles & dotwork -->
+            <g stroke="#cfa06a" stroke-width="1">
+              <path d="M78 86v14M71 93h14M76 91l4 4M80 91l-4 4" />
+              <path d="M226 200v10M221 205h10"/>
+              <path d="M88 236v8M84 240h8"/>
+              <path d="M70 130c-6 20-4 44 8 62" stroke-dasharray=".01 .035" stroke-width="2"/>
+              <path d="M232 128c6 20 4 44-8 62" stroke-dasharray=".01 .035" stroke-width="2"/>
+            </g>
           </svg>
         </div>
         <div class="feats__col">
@@ -516,6 +558,12 @@ p{margin:0 0 1em}
   restart();
   document.addEventListener('visibilitychange',function(){document.hidden?clearInterval(timer):restart()});
 
+  /* Draw-on illustration: normalise every path to length 1, then stagger */
+  [].forEach.call(document.querySelectorAll('.feats__art path'),function(p,i){
+    p.setAttribute('pathLength','1');
+    var d=p.getAttribute('stroke-dasharray'); if(d){p.style.setProperty('--dash',d);p.removeAttribute('stroke-dasharray');p.classList.add('dots');}
+    p.style.transitionDelay=(i*0.07).toFixed(2)+'s';
+  });
   /* Reveal on scroll */
   var els=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window && !reduce){
