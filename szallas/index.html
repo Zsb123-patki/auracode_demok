@@ -301,6 +301,59 @@ html{scroll-padding-top:84px}
 .bk-form.done .bk-row,.bk-form.done .bk-field,.bk-form.done .bk-submit{display:none}
 @media (min-width:560px){.bk-row{grid-template-columns:1fr 1fr}.bk-form{padding:28px}}
 @media (min-width:900px){.bk-grid{grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}}
+/* foglalási naptár */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.bk-dates{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper)}
+.bk-pick{position:relative;padding:12px 16px;transition:background-color .2s ease}
+.bk-pick+.bk-pick{border-left:1.5px solid var(--line)}
+.bk-pick span{display:block;font-size:.82rem;font-weight:700;color:var(--berry)}
+.bk-pick strong{display:block;margin-top:2px;font-family:var(--display);font-weight:600;font-size:1.06rem;line-height:1.3;color:var(--forest-deep)}
+.bk-pick strong.empty{font-family:var(--body);font-weight:600;font-size:.97rem;color:var(--muted)}
+.bk-pick[data-active="true"]{background:#fff}
+.bk-pick::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.bk-pick[data-active="true"]::after{transform:scaleX(1)}
+.bk-cal{position:relative;border:1.5px solid var(--line);border-radius:6px;padding:14px 12px 10px;background:#fff;transition:border-color .2s ease}
+.bk-form:has(#bk-arr[aria-invalid="true"]) .bk-cal,.bk-form:has(#bk-dep[aria-invalid="true"]) .bk-cal{border-color:var(--berry)}
+.bk-cal-arrow{position:absolute;top:14px;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:4px;background:var(--mint);color:var(--forest);cursor:pointer;z-index:1;transition:transform .16s var(--ease),opacity .2s ease}
+.bk-prev{left:10px}.bk-next{right:10px}
+.bk-cal-arrow:active:not(:disabled){transform:scale(.94)}
+.bk-cal-arrow:disabled{opacity:.35;cursor:default}
+.bk-months{display:grid;gap:28px}
+.bk-months[data-n="2"]{grid-template-columns:1fr 1fr}
+.bk-m h3{font-size:1.15rem;font-weight:600;line-height:40px;text-align:center;color:var(--forest-deep);margin-bottom:4px}
+.bk-wd,.bk-days{display:grid;grid-template-columns:repeat(7,1fr)}
+.bk-wd span{text-align:center;font-size:.78rem;font-weight:700;color:var(--muted);padding:4px 0 6px}
+.bk-d{height:44px;margin:2px 0;display:flex;align-items:center;justify-content:center}
+.bk-d button{position:relative;width:100%;max-width:44px;height:44px;border:1.5px solid transparent;border-radius:4px;background:transparent;font:inherit;font-size:.98rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);cursor:pointer;transition:transform .16s var(--ease),background-color .15s ease,color .15s ease,border-color .15s ease}
+.bk-d button:disabled{color:#9aa8a0;font-weight:400;cursor:default;text-decoration:line-through;text-decoration-color:rgba(154,168,160,.6)}
+.bk-d button:active:not(:disabled){transform:scale(.94)}
+.bk-d.today button::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--berry)}
+.bk-d.in-range{background:#dcebe0}
+.bk-d.in-prev{background:#ebf3ed}
+.bk-d.start.has-end{background:linear-gradient(90deg,transparent 50%,#dcebe0 50%)}
+.bk-d.start.has-prev{background:linear-gradient(90deg,transparent 50%,#ebf3ed 50%)}
+.bk-d.end{background:linear-gradient(90deg,#dcebe0 50%,transparent 50%)}
+.bk-d.prev-end{background:linear-gradient(90deg,#ebf3ed 50%,transparent 50%)}
+.bk-d.start button,.bk-d.end button{background:var(--forest);border-color:var(--forest);color:#fff}
+.bk-d.prev-end button{border-color:var(--forest);border-style:dashed}
+.bk-d.start.today button::after,.bk-d.end.today button::after{background:var(--sun)}
+@media (hover:hover) and (pointer:fine){
+ .bk-d button:not(:disabled):hover{border-color:var(--forest)}
+ .bk-cal-arrow:not(:disabled):hover{background:#dcebe0}
+ .bk-step-btn:not(:disabled):hover{background:#dcebe0}
+}
+.bk-cal-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;margin-top:10px;padding:8px 4px 0;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
+.bk-clear{min-height:44px;padding:6px 0;border:0;background:none;font:inherit;font-weight:700;color:var(--forest);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bk-step{display:grid;grid-template-columns:48px 1fr 48px;border:1.5px solid var(--line);border-radius:4px;background:var(--paper);overflow:hidden;transition:border-color .2s ease}
+.bk-step:focus-within{border-color:var(--forest)}
+.bk-step input{border:0;border-radius:0;text-align:center;background:transparent;font-weight:700;min-height:45px;-moz-appearance:textfield;appearance:textfield}
+.bk-step input::-webkit-inner-spin-button,.bk-step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.bk-step-btn{border:0;background:var(--mint);color:var(--forest);font:inherit;font-size:1.35rem;font-weight:700;cursor:pointer;transition:transform .16s var(--ease),background-color .15s ease,opacity .2s ease}
+.bk-step-btn:active:not(:disabled){transform:scale(.94)}
+.bk-step-btn:disabled{opacity:.4;cursor:default}
+.bk-form.done .bk-dates,.bk-form.done .bk-cal{display:none}
+@media (min-width:900px){.bk-grid{grid-template-columns:.85fr 1.4fr}}
+@media (max-width:380px){.bk-pick{padding:10px 12px}.bk-pick strong{font-size:.98rem}}
 </style>
 </head>
 <body>
@@ -567,7 +620,7 @@ html{scroll-padding-top:84px}
   <div class="reveal">
    <p class="kicker">Foglalás</p>
    <h2 class="h2" id="foglalas-cim">Válassza ki, mikor érkeznének.</h2>
-   <p class="lead">Adja meg az érkezés és a távozás napját, hányan jönnének, és hogyan érhetjük el. A házat és a wellnesst ezekre a napokra csak Önöknek tartjuk.</p>
+   <p class="lead">Kattintson a naptárban az érkezés, majd a távozás napjára. Utána adja meg, hányan jönnének, és hogyan érhetjük el. A házat és a wellnesst ezekre a napokra csak Önöknek tartjuk.</p>
    <div class="bk-sum" aria-live="polite">
     <span>Kiválasztott időszak</span>
     <strong id="bk-range">Még nincs kiválasztva</strong>
@@ -577,20 +630,30 @@ html{scroll-padding-top:84px}
   </div>
 
   <form class="bk-form reveal" id="bk-form" novalidate="">
-   <div class="bk-row">
-    <div class="bk-field">
-     <label for="bk-arr">Érkezés</label>
-     <input type="date" id="bk-arr" name="erkezes" required="">
-    </div>
-    <div class="bk-field">
-     <label for="bk-dep">Távozás</label>
-     <input type="date" id="bk-dep" name="tavozas" required="">
+   <div class="bk-dates" aria-live="polite">
+    <div class="bk-pick" id="bk-pick-arr" data-active="true"><span>Érkezés</span><strong id="bk-arr-out" class="empty">Válasszon napot</strong></div>
+    <div class="bk-pick" id="bk-pick-dep" data-active="false"><span>Távozás</span><strong id="bk-dep-out" class="empty">–</strong></div>
+   </div>
+   <div class="bk-cal" id="bk-cal" role="group" aria-labelledby="bk-cal-title">
+    <p class="sr-only" id="bk-cal-title">Foglalási naptár: válassza ki az érkezés, majd a távozás napját. A napok között a nyílbillentyűkkel is mozoghat.</p>
+    <button type="button" class="bk-cal-arrow bk-prev" id="bk-prev" aria-label="Előző hónap"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+    <button type="button" class="bk-cal-arrow bk-next" id="bk-next" aria-label="Következő hónap"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+    <div class="bk-months" id="bk-months" data-n="1"></div>
+    <div class="bk-cal-foot">
+     <p id="bk-hint" aria-live="polite">Kattintson az érkezés napjára.</p>
+     <button type="button" class="bk-clear" id="bk-clear" hidden="">Dátumok törlése</button>
     </div>
    </div>
+   <input type="hidden" id="bk-arr" name="erkezes">
+   <input type="hidden" id="bk-dep" name="tavozas">
    <div class="bk-row">
     <div class="bk-field">
      <label for="bk-guests">Vendégek száma</label>
-     <input type="number" id="bk-guests" name="vendegek" min="1" value="2" inputmode="numeric" required="">
+     <div class="bk-step">
+      <button type="button" class="bk-step-btn" data-step="-1" aria-label="Eggyel kevesebb vendég">−</button>
+      <input type="number" id="bk-guests" name="vendegek" min="1" value="2" inputmode="numeric" required="">
+      <button type="button" class="bk-step-btn" data-step="1" aria-label="Eggyel több vendég">+</button>
+     </div>
     </div>
     <div class="bk-field">
      <label for="bk-name">Név</label>
@@ -741,7 +804,7 @@ html{scroll-padding-top:84px}
   if(!guests.value||+guests.value<1)bad(guests,'Adja meg, hányan érkeznek.');
   if(!name.value.trim())bad(name,'Adja meg a nevét.');
   if(!tel.value.trim())bad(tel,'Adja meg a telefonszámát, hogy visszahívhassuk.');
-  if(first){err.textContent=msg;first.focus();return;}
+  if(first){err.textContent=msg;if(first.type==='hidden'&&window.bkCal){window.bkCal.focus();}else{first.focus();}return;}
   err.textContent='';
   okText.textContent=name.value.trim()+', a kérés '+fmt(arr.value)+' – '+fmt(dep.value)+' időszakra ('+nights()+' éjszaka, '+guests.value+' fő) rögzítve. Ez bemutató: a kérés nem lett elküldve. Élesben itt kapná meg a visszaigazolást.';
   form.classList.add('done');ok.hidden=false;ok.classList.add('enter');
@@ -749,8 +812,130 @@ html{scroll-padding-top:84px}
   ok.setAttribute('tabindex','-1');ok.focus();
  });
  document.getElementById('bk-reset').addEventListener('click',function(){
-  form.reset();form.classList.remove('done');ok.hidden=true;update();arr.focus();
+  form.reset();form.classList.remove('done');ok.hidden=true;
+  if(window.bkCal){window.bkCal.reset();window.bkCal.focus();}else{update();arr.focus();}
  });
+})();
+</script>
+<script>
+(function(){
+ var cal=document.getElementById('bk-cal');if(!cal)return;
+ var arr=document.getElementById('bk-arr'),dep=document.getElementById('bk-dep'),
+     box=document.getElementById('bk-months'),prev=document.getElementById('bk-prev'),next=document.getElementById('bk-next'),
+     hint=document.getElementById('bk-hint'),clr=document.getElementById('bk-clear'),
+     outA=document.getElementById('bk-arr-out'),outD=document.getElementById('bk-dep-out'),
+     pickA=document.getElementById('bk-pick-arr'),pickD=document.getElementById('bk-pick-dep'),
+     g=document.getElementById('bk-guests'),minus=document.querySelector('.bk-step-btn[data-step="-1"]');
+ var WD=['H','K','Sze','Cs','P','Szo','V'];
+ var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var fine=window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+ var today=new Date();today.setHours(0,0,0,0);
+ var a=null,b=null,hov=null,focusD=null,vy=today.getFullYear(),vm=today.getMonth(),n=1;
+ function iso(d){var m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(day<10?'0':'')+day;}
+ function parse(v){var p=v.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+ function same(x,y){return !!(x&&y&&x.getTime()===y.getTime());}
+ function add(d,k){var r=new Date(d);r.setDate(r.getDate()+k);return r;}
+ function short(d){return d.toLocaleDateString('hu-HU',{month:'long',day:'numeric',weekday:'long'});}
+ function full(d){return d.toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric',weekday:'long'});}
+ function nights(){return a&&b?Math.round((b-a)/86400000):0;}
+
+ function month(y,m){
+  var first=new Date(y,m,1),off=(first.getDay()+6)%7,len=new Date(y,m+1,0).getDate();
+  var end=b||(a&&hov&&hov>a?hov:null),isPrev=!b&&!!end;
+  var h='<div class="bk-m"><h3>'+first.toLocaleDateString('hu-HU',{year:'numeric',month:'long'})+'</h3><div class="bk-wd" aria-hidden="true">';
+  for(var w=0;w<7;w++)h+='<span>'+WD[w]+'</span>';
+  h+='</div><div class="bk-days">';
+  for(var i=0;i<off;i++)h+='<div class="bk-d"></div>';
+  for(var d=1;d<=len;d++){
+   var dt=new Date(y,m,d),c='bk-d',lab=full(dt),dis=dt<today,pressed=false;
+   if(same(dt,today)){c+=' today';lab+=', ma';}
+   if(same(dt,a)){c+=' start';lab+=', érkezés';pressed=true;if(end)c+=isPrev?' has-prev':' has-end';}
+   else if(end&&same(dt,end)){if(isPrev){c+=' prev-end';}else{c+=' end';lab+=', távozás';pressed=true;}}
+   else if(a&&end&&dt>a&&dt<end){c+=isPrev?' in-prev':' in-range';}
+   h+='<div class="'+c+'"><button type="button" data-d="'+iso(dt)+'" tabindex="-1" aria-label="'+lab+'"'+(dis?' disabled':' aria-pressed="'+pressed+'"')+'>'+d+'</button></div>';
+  }
+  return h+'</div></div>';
+ }
+
+ function render(dir){
+  var had=box.contains(document.activeElement);
+  var h='';
+  for(var i=0;i<n;i++){var t=new Date(vy,vm+i,1);h+=month(t.getFullYear(),t.getMonth());}
+  box.innerHTML=h;box.setAttribute('data-n',n);
+  prev.disabled=(vy===today.getFullYear()&&vm===today.getMonth());
+  var tgt=(focusD&&box.querySelector('[data-d="'+iso(focusD)+'"]:not(:disabled)'))||(a&&box.querySelector('[data-d="'+iso(a)+'"]:not(:disabled)'))||box.querySelector('button:not(:disabled)');
+  if(tgt){tgt.tabIndex=0;if(had)tgt.focus({preventScroll:true});}
+  if(dir&&!reduce&&box.animate){
+   box.animate([{opacity:0,transform:'translateX('+(dir*12)+'px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(0.23,1,0.32,1)'});
+  }
+ }
+
+ function sync(){
+  arr.value=a?iso(a):'';dep.value=b?iso(b):'';
+  ['input','change'].forEach(function(t){arr.dispatchEvent(new Event(t));dep.dispatchEvent(new Event(t));});
+  outA.textContent=a?short(a):'Válasszon napot';outA.classList.toggle('empty',!a);
+  outD.textContent=b?short(b):(a?'Válasszon napot':'–');outD.classList.toggle('empty',!b);
+  pickA.setAttribute('data-active',!a?'true':'false');
+  pickD.setAttribute('data-active',(a&&!b)?'true':'false');
+  if(!a)hint.textContent='Kattintson az érkezés napjára.';
+  else if(!b)hint.textContent='Most válassza ki a távozás napját.';
+  else hint.textContent=nights()+' éjszaka kiválasztva. Másik időszakhoz kattintson egy új érkezési napra.';
+  clr.hidden=!a;
+ }
+
+ function shift(k){var t=new Date(vy,vm+k,1);vy=t.getFullYear();vm=t.getMonth();render(k);}
+ prev.addEventListener('click',function(){if(!prev.disabled)shift(-1);});
+ next.addEventListener('click',function(){shift(1);});
+
+ box.addEventListener('click',function(e){
+  var btn=e.target.closest('button[data-d]');if(!btn||btn.disabled)return;
+  var d=parse(btn.getAttribute('data-d'));
+  if(!a||b){a=d;b=null;}else if(d<=a){a=d;}else{b=d;}
+  hov=null;focusD=d;sync();render();
+ });
+ if(fine){
+  box.addEventListener('mouseover',function(e){
+   if(!a||b)return;
+   var btn=e.target.closest('button[data-d]');if(!btn||btn.disabled)return;
+   var d=parse(btn.getAttribute('data-d')),nh=d>a?d:null;
+   if(same(nh,hov)||(!nh&&!hov))return;
+   hov=nh;render();
+  });
+  box.addEventListener('mouseleave',function(){if(hov){hov=null;render();}});
+ }
+ box.addEventListener('keydown',function(e){
+  var k={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!k)return;
+  var btn=e.target.closest('button[data-d]');if(!btn)return;
+  e.preventDefault();
+  var nd=add(parse(btn.getAttribute('data-d')),k);if(nd<today)return;
+  focusD=nd;
+  var diff=(nd.getFullYear()-vy)*12+nd.getMonth()-vm;
+  if(diff<0){vy=nd.getFullYear();vm=nd.getMonth();}
+  else if(diff>=n){var t=new Date(nd.getFullYear(),nd.getMonth()-n+1,1);vy=t.getFullYear();vm=t.getMonth();}
+  render();
+ });
+ clr.addEventListener('click',function(){
+  a=b=hov=focusD=null;sync();render();
+  var t=box.querySelector('button[tabindex="0"]');if(t)t.focus();
+ });
+
+ function fit(){var w=cal.clientWidth;if(!w)return;var nn=w>=540?2:1;if(nn!==n){n=nn;render();}}
+ n=cal.clientWidth>=540?2:1;render();
+ if('ResizeObserver' in window){new ResizeObserver(fit).observe(cal);}else{window.addEventListener('resize',fit);}
+
+ function stepState(){if(minus)minus.disabled=(parseInt(g.value,10)||0)<=1;}
+ document.querySelectorAll('.bk-step-btn').forEach(function(bt){
+  bt.addEventListener('click',function(){
+   var v=Math.max(1,(parseInt(g.value,10)||0)+(+bt.getAttribute('data-step')));
+   g.value=v;g.dispatchEvent(new Event('input'));stepState();
+  });
+ });
+ g.addEventListener('input',stepState);stepState();
+
+ window.bkCal={
+  reset:function(){a=b=hov=focusD=null;vy=today.getFullYear();vm=today.getMonth();sync();render();stepState();fit();},
+  focus:function(){var t=box.querySelector('button[tabindex="0"]');if(t)t.focus();}
+ };
 })();
 </script>
 </body></html>
