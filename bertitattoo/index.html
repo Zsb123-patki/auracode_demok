@@ -70,18 +70,18 @@ p{margin:0 0 1em}
   .btn--dark:hover{background:var(--gold);border-color:var(--gold);color:#141414}
 }
 
-/* ---------- Top bar ---------- */
-.topbar{background:var(--oxblood);color:#f3e7e2;font-size:13.5px}
-.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px}
-.topbar a{text-decoration:none}
-.topbar span,.topbar a{display:inline-flex;align-items:center;gap:8px}
-.topbar svg{width:14px;height:14px;fill:currentColor;flex:none}
 
 /* ---------- Header ---------- */
 .site-head{position:sticky;top:0;z-index:50;background:rgba(20,20,20,.94);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
 .site-head .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:86px}
 .nav{display:flex;gap:42px}
 .nav--r{justify-content:flex-end}
+.head-r{display:flex;justify-content:flex-end;align-items:center;gap:34px}
+.hicons{display:flex;gap:6px;padding-left:28px;border-left:1px solid rgba(255,255,255,.14)}
+.hicons a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;transition:color .2s ease,background-color .2s ease,transform .16s var(--ease-out)}
+.hicons a:active{transform:scale(.94)}
+.hicons svg{width:19px;height:19px;fill:currentColor}
+@media (hover:hover) and (pointer:fine){.hicons a:hover{color:var(--gold);background:rgba(207,160,106,.1)}}
 .nav a{font:500 16px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:#fff;text-decoration:none;position:relative;padding:8px 0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease-out)}
 .nav a.is-active{color:var(--gold)}
@@ -249,7 +249,9 @@ p{margin:0 0 1em}
   .artist__grid{gap:48px}
 }
 @media (max-width:860px){
-  .site-head .wrap{grid-template-columns:48px 1fr 48px;min-height:72px}
+  .site-head .wrap{grid-template-columns:88px 1fr 88px;min-height:72px}
+  .hicons{padding-left:0;border-left:0;gap:2px}
+  .hicons a{width:44px;height:44px}
   .nav{display:none}
   .burger{display:block}
   .logo b{font-size:24px}.logo small{font-size:11px}
@@ -265,9 +267,7 @@ p{margin:0 0 1em}
   .form{grid-template-columns:1fr}
 }
 @media (max-width:600px){
-  .topbar .hide-s{display:none}
-  .topbar .wrap{justify-content:center}
-  .hero{min-height:calc(100svh - 112px)}
+  .hero{min-height:calc(100svh - 72px)}
   .hero__inner{padding:90px 20px 100px}
   .hero__eyebrow{letter-spacing:.22em;font-size:12px}
   .hero__ctas .btn{width:100%}
@@ -286,13 +286,6 @@ p{margin:0 0 1em}
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wrap">
-    <span class="hide-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Unna &amp; Lünen</span>
-    <a href="https://wa.me/36209954809" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>Foglalás: WhatsApp &amp; Instagram DM</a>
-  </div>
-</div>
-
 <header class="site-head">
   <div class="wrap">
     <button class="burger" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
@@ -301,10 +294,16 @@ p{margin:0 0 1em}
       <a href="#rolam">Rólam</a>
     </nav>
     <a class="logo" href="#fooldal" aria-label="Bertitattoo – főoldal"><b>Berti</b><small>Tattoo</small></a>
-    <nav class="nav nav--r" aria-label="Fő menü (jobb)">
-      <a href="#munkaim">Munkáim</a>
-      <a href="#kapcsolat">Kapcsolat</a>
-    </nav>
+    <div class="head-r">
+      <nav class="nav nav--r" aria-label="Fő menü (jobb)">
+        <a href="#munkaim">Munkáim</a>
+        <a href="#kapcsolat">Kapcsolat</a>
+      </nav>
+      <div class="hicons">
+        <a href="https://www.instagram.com/bertitattoo/" target="_blank" rel="noopener" aria-label="Instagram: @bertitattoo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21 7.1c-.1-1.6-.4-3-1.6-4.2S16.8 1.4 15.2 1.3C13.5 1.2 10.5 1.2 8.8 1.3 7.2 1.4 5.8 1.7 4.6 2.9S3.1 5.5 3 7.1c-.1 1.7-.1 6.7 0 8.4.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.7.1 8.4 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.7 0-8.4Zm-2.2 10.2a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.1.4s-4 .1-5.1-.4a3 3 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.1s-.1-4 .4-5.1a3 3 0 0 1 1.7-1.7c1.2-.5 4-.4 5.1-.4s4-.1 5.1.4a3 3 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.1s.1 4-.4 5.1Z"/></svg></a>
+        <a href="https://wa.me/36209954809" target="_blank" rel="noopener" aria-label="WhatsApp üzenet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.8L.3 23.7l6-1.6a11.8 11.8 0 0 0 5.7 1.5A11.8 11.8 0 0 0 20.5 3.5ZM12 21.6a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.6.9 1-3.5-.2-.4A9.8 9.8 0 1 1 12 21.6Zm5.4-7.3c-.3-.2-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4Z"/></svg></a>
+      </div>
+    </div>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobil menü">
     <a href="#fooldal">Főoldal</a>
