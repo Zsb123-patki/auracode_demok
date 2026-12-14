@@ -273,6 +273,34 @@ p{margin:0}
  *,*::before,*::after{animation:none!important;transition:none!important}
  .reveal,.hero-anim{opacity:1;transform:none}
 }
+/* booking demo */
+html{scroll-padding-top:84px}
+.booking{background:var(--mint)}
+.bk-grid{display:grid;gap:32px}
+.bk-sum{margin-top:26px;padding:18px 20px;background:#fff;border-radius:6px;border-left:4px solid var(--sun)}
+.bk-sum span{display:block;font-size:.82rem;font-weight:700;color:var(--berry)}
+.bk-sum strong{display:block;font-family:var(--display);font-weight:600;font-size:1.3rem;color:var(--forest-deep);margin-top:2px}
+.bk-sum em{display:block;font-style:normal;color:var(--muted);font-size:.95rem;margin-top:2px}
+.bk-demo{margin-top:16px;font-size:.88rem;color:var(--muted)}
+.bk-demo a{font-weight:700;color:var(--forest)}
+.bk-form{background:#fff;border-radius:6px;padding:22px 20px;box-shadow:0 18px 40px rgba(18,50,39,.12);display:grid;gap:16px}
+.bk-row{display:grid;gap:16px}
+.bk-field label{display:block;font-size:.88rem;font-weight:700;color:var(--forest-deep);margin-bottom:6px}
+.bk-field input,.bk-field textarea{width:100%;min-height:48px;padding:.7rem .85rem;border:1.5px solid var(--line);border-radius:4px;font:inherit;font-size:1rem;background:var(--paper);color:var(--ink);transition:border-color .2s var(--ease)}
+.bk-field textarea{resize:vertical;min-height:96px}
+.bk-field input:focus,.bk-field textarea:focus{border-color:var(--forest);outline:none}
+.bk-field input:focus-visible,.bk-field textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.bk-field input[aria-invalid="true"]{border-color:var(--berry)}
+.bk-err{color:var(--berry);font-size:.92rem;font-weight:600;min-height:0}
+.bk-err:empty{display:none}
+.bk-submit{width:100%;min-height:54px}
+.bk-ok{padding:18px 20px;border-radius:6px;background:var(--mint);border:1px solid var(--line);display:grid;gap:8px;justify-items:start;opacity:1;transform:none;transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.bk-ok.enter{opacity:0;transform:translateY(6px)}
+.bk-ok strong{font-family:var(--display);font-weight:600;font-size:1.25rem;color:var(--forest-deep)}
+.bk-ok p{color:var(--muted);font-size:.96rem}
+.bk-form.done .bk-row,.bk-form.done .bk-field,.bk-form.done .bk-submit{display:none}
+@media (min-width:560px){.bk-row{grid-template-columns:1fr 1fr}.bk-form{padding:28px}}
+@media (min-width:900px){.bk-grid{grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}}
 </style>
 </head>
 <body>
@@ -302,7 +330,7 @@ p{margin:0}
   </nav>
   <div class="header-cta">
    <a class="btn btn-ghost header-tel" href="tel:+36703617576" style="color:var(--forest)">+36 70 361 7576</a>
-   <a class="btn btn-sun" href="https://kerkavendeghaz.hu/hu/foglalas/oldal/18_#main-content" target="_blank" rel="noopener">Időpontfoglalás</a>
+   <a class="btn btn-sun" href="#foglalas">Időpontfoglalás</a>
    <button class="burger" type="button" aria-expanded="false" aria-controls="mobilmenu" aria-label="Menü megnyitása"><span></span></button>
   </div>
  </div>
@@ -315,7 +343,7 @@ p{margin:0}
   <li><a href="#felszereltseg">Felszereltség</a></li>
   <li><a href="#kapcsolat">Kapcsolat</a></li>
  </ul>
- <a class="btn btn-berry" href="https://kerkavendeghaz.hu/hu/foglalas/oldal/18_#main-content" target="_blank" rel="noopener">Időpontfoglalás</a>
+ <a class="btn btn-berry" href="#foglalas">Időpontfoglalás</a>
 </div>
 
 <main id="tartalom">
@@ -323,7 +351,9 @@ p{margin:0}
 <!-- HERO -->
 <section class="hero" id="top">
  
- <span class="img-note">Illusztráció</span>
+ <!-- A kért Google Maps-fotók linkjei nem álltak rendelkezésre. Az élmény-kártyák Pexels képeit a cég Maps-profiljának fotóira kell cserélni, amint megvannak. -->
+=======
+ 
  <div class="wrap">
   <h1 class="hero-anim">Lassuljon le egy mézeskalács házikóban.</h1>
   <p class="hero-sub hero-anim d2">Több mint 110 éves, gondosan felújított parasztház Csesztreg–Kerkaújfaluban, ahol az Őrség, a Göcsej és a Hetés találkozik. Az egész ház csak az Önöké.</p>
@@ -337,7 +367,7 @@ p{margin:0}
    <div class="book-cell"><span>Hol</span><strong>Csesztreg–Kerkaújfalu, Zala megye</strong></div>
    <div class="book-cell"><span>Mit</span><strong>Teljes parasztház, saját wellness</strong></div>
    <div class="book-cell"><span>Kérdése van?</span><strong><a href="tel:+36703617576">+36 70 361 7576</a></strong></div>
-   <a class="btn btn-berry" href="https://kerkavendeghaz.hu/hu/foglalas/oldal/18_#main-content" target="_blank" rel="noopener">Szabad időpontok ↗</a>
+   <a class="btn btn-berry" href="#foglalas">Szabad időpontok</a>
   </div>
 
   <div class="usp reveal">
@@ -388,12 +418,12 @@ p{margin:0}
   </div>
   <div class="rail reveal" tabindex="0" aria-label="Élmények, vízszintesen görgethető">
    <article class="card">
-    <div class="ph"><img src="https://images.pexels.com/photos/40756978/pexels-photo-40756978.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440" alt="Stock hangulatkép" width="800" height="1000" loading="lazy"></div>
+    <div class="ph"><img src="https://images.pexels.com/photos/2889618/pexels-photo-2889618.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440" alt="Stock hangulatkép (illusztráció)" width="800" height="1000" loading="lazy"></div>
     <h3>Tökmagolaj-kóstoló</h3>
     <p>Minden vendéget saját termelésű őrségi tökmagolajjal várunk.</p>
    </article>
    <article class="card">
-    <div class="ph"><img src="https://images.pexels.com/photos/8134775/pexels-photo-8134775.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440" alt="Stock hangulatkép" width="800" height="1000" loading="lazy"></div>
+    <div class="ph"><img src="https://images.pexels.com/photos/97083/pexels-photo-97083.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440" alt="Stock hangulatkép (illusztráció)" width="800" height="1000" loading="lazy"></div>
     <h3>Régi paraszti világ</h3>
     <p>Istállók, ólak, hatalmas pajták és korabeli szerszámok.</p>
    </article>
@@ -406,17 +436,17 @@ p{margin:0}
     <p>Családoknak és baráti társaságoknak egyaránt.</p>
    </article>
    <article class="card">
-    <div class="ph"><img src="https://images.pexels.com/photos/40411934/pexels-photo-40411934.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440" alt="Stock hangulatkép" width="800" height="1000" loading="lazy"></div>
+    <div class="ph"><img src="https://images.pexels.com/photos/7609139/pexels-photo-7609139.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440" alt="Stock hangulatkép (illusztráció)" width="800" height="1000" loading="lazy"></div>
     <h3>Vadak a réten</h3>
     <p>Őzek, szarvasok, vadnyulak, rókák és alkonyatkor fácánok.</p>
    </article>
    <article class="card">
-    <div class="ph"><img src="https://images.pexels.com/photos/7746092/pexels-photo-7746092.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440" alt="Stock hangulatkép" width="800" height="1000" loading="lazy"></div>
+    <div class="ph"><img src="https://images.pexels.com/photos/11063185/pexels-photo-11063185.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440" alt="Stock hangulatkép (illusztráció)" width="800" height="1000" loading="lazy"></div>
     <h3>Csillagos éjszakák</h3>
     <p>Nincs városi fény, csak madárdal és tiszta égbolt.</p>
    </article>
   </div>
-  <p class="stock-note">Az oldalon szereplő fotók illusztrációk (Pexels stock fotók és AI-generált képek), nem a vendégházban készültek.</p>
+  <p class="stock-note">Az élmény-kártyák fotói Pexels stock fotók, a többi hangulatkép AI-generált: illusztrációk, nem a vendégházban készültek. A nyitókép a kerkavendeghaz.hu oldalról származik.</p>
  </div>
 </section>
 
@@ -525,7 +555,68 @@ p{margin:0}
 <section class="colorband" aria-label="Foglalás">
  <div class="wrap reveal">
   <p class="big">Az egész ház és a wellness csak az Önöké. Nézze meg, mikor szabad.</p>
-  <a class="btn btn-forest" href="https://kerkavendeghaz.hu/hu/foglalas/oldal/18_#main-content" target="_blank" rel="noopener">Szabad időpontok ↗</a>
+  <a class="btn btn-forest" href="#foglalas">Szabad időpontok</a>
+ </div>
+</section>
+
+<!-- FOGLALÁS (DEMÓ) -->
+<section class="section booking" id="foglalas" aria-labelledby="foglalas-cim">
+ <div class="wrap bk-grid">
+  <div class="reveal">
+   <p class="kicker">Foglalás</p>
+   <h2 class="h2" id="foglalas-cim">Válassza ki, mikor érkeznének.</h2>
+   <p class="lead">Adja meg az érkezés és a távozás napját, hányan jönnének, és hogyan érhetjük el. A házat és a wellnesst ezekre a napokra csak Önöknek tartjuk.</p>
+   <div class="bk-sum" aria-live="polite">
+    <span>Kiválasztott időszak</span>
+    <strong id="bk-range">Még nincs kiválasztva</strong>
+    <em id="bk-nights"></em>
+   </div>
+   <p class="bk-demo">Ez egy bemutató foglalási felület, a kérés nem kerül elküldésre. Kérdés esetén hívjon: <a href="tel:+36703617576">+36 70 361 7576</a></p>
+  </div>
+
+  <form class="bk-form reveal" id="bk-form" novalidate="">
+   <div class="bk-row">
+    <div class="bk-field">
+     <label for="bk-arr">Érkezés</label>
+     <input type="date" id="bk-arr" name="erkezes" required="">
+    </div>
+    <div class="bk-field">
+     <label for="bk-dep">Távozás</label>
+     <input type="date" id="bk-dep" name="tavozas" required="">
+    </div>
+   </div>
+   <div class="bk-row">
+    <div class="bk-field">
+     <label for="bk-guests">Vendégek száma</label>
+     <input type="number" id="bk-guests" name="vendegek" min="1" value="2" inputmode="numeric" required="">
+    </div>
+    <div class="bk-field">
+     <label for="bk-name">Név</label>
+     <input type="text" id="bk-name" name="nev" autocomplete="name" required="">
+    </div>
+   </div>
+   <div class="bk-row">
+    <div class="bk-field">
+     <label for="bk-tel">Telefonszám</label>
+     <input type="tel" id="bk-tel" name="telefon" autocomplete="tel" required="">
+    </div>
+    <div class="bk-field">
+     <label for="bk-mail">E-mail</label>
+     <input type="email" id="bk-mail" name="email" autocomplete="email">
+    </div>
+   </div>
+   <div class="bk-field">
+    <label for="bk-note">Megjegyzés (nem kötelező)</label>
+    <textarea id="bk-note" name="megjegyzes" rows="3"></textarea>
+   </div>
+   <p class="bk-err" id="bk-err" role="alert"></p>
+   <button class="btn btn-berry bk-submit" type="submit">Foglalási kérés küldése</button>
+   <div class="bk-ok" id="bk-ok" hidden="">
+    <strong>Foglalási kérés rögzítve (bemutató)</strong>
+    <p id="bk-ok-text"></p>
+    <button type="button" class="btn btn-ghost" id="bk-reset" style="color:var(--forest)">Új foglalás</button>
+   </div>
+  </form>
  </div>
 </section>
 
@@ -543,7 +634,7 @@ p{margin:0}
     <div><dt>Cím</dt><dd>Csesztreg–Kerkaújfalu, Zala megye</dd></div>
     <div><dt>Telefon</dt><dd><a href="tel:+36703617576">+36 70 361 7576</a></dd></div>
     <div><dt>Érkezés és távozás</dt><dd>Előzetes egyeztetés szerint, foglalással</dd></div>
-    <div><dt>Online foglalás</dt><dd><a href="https://kerkavendeghaz.hu/hu/foglalas/oldal/18_#main-content" target="_blank" rel="noopener">Foglalási rendszer ↗</a></dd></div>
+    <div><dt>Online foglalás</dt><dd><a href="#foglalas">Foglalási űrlap</a></dd></div>
     <div><dt>Útvonal</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Kerka%C3%BAjfalu%2C%20Csesztreg" target="_blank" rel="noopener">Térkép megnyitása ↗</a></dd></div>
    </dl>
    <div class="map reveal">
@@ -575,16 +666,16 @@ p{margin:0}
     <li><a href="#hazikó">A házikó</a></li>
     <li><a href="#wellness">Wellness</a></li>
     <li><a href="#elmenyek">Élmények</a></li>
-    <li><a href="https://kerkavendeghaz.hu/hu/foglalas/oldal/18_#main-content" target="_blank" rel="noopener">Időpontfoglalás</a></li>
+    <li><a href="#foglalas">Időpontfoglalás</a></li>
    </ul>
   </div>
-  <p class="legal">A fotók illusztrációk: Pexels stock fotók és AI-generált hangulatképek.</p>
+  <p class="legal">A nyitókép a kerkavendeghaz.hu oldalról származik. A többi fotó illusztráció: Pexels stock fotók és AI-generált hangulatképek.</p>
  </div>
 </footer>
 
 <div class="mbar">
  <a class="btn btn-forest" href="tel:+36703617576">Hívás</a>
- <a class="btn btn-berry" href="https://kerkavendeghaz.hu/hu/foglalas/oldal/18_#main-content" target="_blank" rel="noopener">Időpontfoglalás</a>
+ <a class="btn btn-berry" href="#foglalas">Időpontfoglalás</a>
 </div>
 
 <script>
@@ -611,4 +702,53 @@ p{margin:0}
 })();
 </script>
 
+<script>
+(function(){
+ var form=document.getElementById('bk-form');
+ if(!form)return;
+ var arr=document.getElementById('bk-arr'),dep=document.getElementById('bk-dep'),
+     guests=document.getElementById('bk-guests'),name=document.getElementById('bk-name'),
+     tel=document.getElementById('bk-tel'),err=document.getElementById('bk-err'),
+     ok=document.getElementById('bk-ok'),okText=document.getElementById('bk-ok-text'),
+     range=document.getElementById('bk-range'),nightsEl=document.getElementById('bk-nights');
+ function iso(d){var m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(day<10?'0':'')+day;}
+ function parse(v){var p=v.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+ function fmt(v){return parse(v).toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric'});}
+ var today=new Date();today.setHours(0,0,0,0);
+ arr.min=iso(today);
+ var tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);dep.min=iso(tomorrow);
+ function nights(){if(!arr.value||!dep.value)return 0;return Math.round((parse(dep.value)-parse(arr.value))/86400000);}
+ function update(){
+  if(arr.value){var n=parse(arr.value);n.setDate(n.getDate()+1);dep.min=iso(n);
+   if(dep.value&&dep.value<=arr.value){dep.value=iso(n);}}
+  var k=nights();
+  if(arr.value&&dep.value&&k>0){range.textContent=fmt(arr.value)+' – '+fmt(dep.value);nightsEl.textContent=k+' éjszaka';}
+  else if(arr.value){range.textContent='Érkezés: '+fmt(arr.value);nightsEl.textContent='Válassza ki a távozás napját is.';}
+  else{range.textContent='Még nincs kiválasztva';nightsEl.textContent='';}
+ }
+ arr.addEventListener('change',update);dep.addEventListener('change',update);
+ [arr,dep,guests,name,tel].forEach(function(el){el.addEventListener('input',function(){el.removeAttribute('aria-invalid');});});
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var msg='',first=null;
+  function bad(el,t){el.setAttribute('aria-invalid','true');if(!first){first=el;msg=t;}}
+  if(!arr.value)bad(arr,'Adja meg az érkezés napját.');
+  else if(parse(arr.value)<today)bad(arr,'Az érkezés napja nem lehet múltbeli.');
+  if(!dep.value)bad(dep,'Adja meg a távozás napját.');
+  else if(arr.value&&nights()<1)bad(dep,'A távozás legalább egy nappal az érkezés után legyen.');
+  if(!guests.value||+guests.value<1)bad(guests,'Adja meg, hányan érkeznek.');
+  if(!name.value.trim())bad(name,'Adja meg a nevét.');
+  if(!tel.value.trim())bad(tel,'Adja meg a telefonszámát, hogy visszahívhassuk.');
+  if(first){err.textContent=msg;first.focus();return;}
+  err.textContent='';
+  okText.textContent=name.value.trim()+', a kérés '+fmt(arr.value)+' – '+fmt(dep.value)+' időszakra ('+nights()+' éjszaka, '+guests.value+' fő) rögzítve. Ez bemutató: a kérés nem lett elküldve. Élesben itt kapná meg a visszaigazolást.';
+  form.classList.add('done');ok.hidden=false;ok.classList.add('enter');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){ok.classList.remove('enter');});});
+  ok.setAttribute('tabindex','-1');ok.focus();
+ });
+ document.getElementById('bk-reset').addEventListener('click',function(){
+  form.reset();form.classList.remove('done');ok.hidden=true;update();arr.focus();
+ });
+})();
+</script>
 </body></html>
