@@ -81,6 +81,9 @@ p{margin:0 0 1em}
 .hicons a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;transition:color .2s ease,background-color .2s ease,transform .16s var(--ease-out)}
 .hicons a:active{transform:scale(.94)}
 .hicons svg{width:19px;height:19px;fill:currentColor}
+svg.ig{fill:none!important;stroke:currentColor;stroke-width:1.9}
+svg.ig .dot{fill:currentColor;stroke:none}
+.hicons svg.ig{width:21px;height:21px}
 @media (hover:hover) and (pointer:fine){.hicons a:hover{color:var(--gold);background:rgba(207,160,106,.1)}}
 .nav a{font:500 16px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:#fff;text-decoration:none;position:relative;padding:8px 0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease-out)}
@@ -300,7 +303,7 @@ p{margin:0 0 1em}
         <a href="#kapcsolat">Kapcsolat</a>
       </nav>
       <div class="hicons">
-        <a href="https://www.instagram.com/bertitattoo/" target="_blank" rel="noopener" aria-label="Instagram: @bertitattoo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21 7.1c-.1-1.6-.4-3-1.6-4.2S16.8 1.4 15.2 1.3C13.5 1.2 10.5 1.2 8.8 1.3 7.2 1.4 5.8 1.7 4.6 2.9S3.1 5.5 3 7.1c-.1 1.7-.1 6.7 0 8.4.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.7.1 8.4 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.7 0-8.4Zm-2.2 10.2a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.1.4s-4 .1-5.1-.4a3 3 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.1s-.1-4 .4-5.1a3 3 0 0 1 1.7-1.7c1.2-.5 4-.4 5.1-.4s4-.1 5.1.4a3 3 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.1s.1 4-.4 5.1Z"/></svg></a>
+        <a href="https://www.instagram.com/bertitattoo/" target="_blank" rel="noopener" aria-label="Instagram: @bertitattoo"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle cx="12" cy="12" r="4.4"/><circle class="dot" cx="17.5" cy="6.5" r="1.2"/></svg></a>
         <a href="https://wa.me/36209954809" target="_blank" rel="noopener" aria-label="WhatsApp üzenet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.8L.3 23.7l6-1.6a11.8 11.8 0 0 0 5.7 1.5A11.8 11.8 0 0 0 20.5 3.5ZM12 21.6a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.6.9 1-3.5-.2-.4A9.8 9.8 0 1 1 12 21.6Zm5.4-7.3c-.3-.2-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4Z"/></svg></a>
       </div>
     </div>
@@ -513,7 +516,7 @@ p{margin:0 0 1em}
       </div>
     </div>
     <div class="socials">
-      <a href="https://www.instagram.com/bertitattoo/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21 7.1c-.1-1.6-.4-3-1.6-4.2S16.8 1.4 15.2 1.3C13.5 1.2 10.5 1.2 8.8 1.3 7.2 1.4 5.8 1.7 4.6 2.9S3.1 5.5 3 7.1c-.1 1.7-.1 6.7 0 8.4.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.7.1 8.4 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.7 0-8.4Zm-2.2 10.2a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.1.4s-4 .1-5.1-.4a3 3 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.1s-.1-4 .4-5.1a3 3 0 0 1 1.7-1.7c1.2-.5 4-.4 5.1-.4s4-.1 5.1.4a3 3 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.1s.1 4-.4 5.1Z"/></svg></a>
+      <a href="https://www.instagram.com/bertitattoo/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle cx="12" cy="12" r="4.4"/><circle class="dot" cx="17.5" cy="6.5" r="1.2"/></svg></a>
       <a href="https://wa.me/36209954809" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.8L.3 23.7l6-1.6a11.8 11.8 0 0 0 5.7 1.5A11.8 11.8 0 0 0 20.5 3.5ZM12 21.6a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.6.9 1-3.5-.2-.4A9.8 9.8 0 1 1 12 21.6Zm5.4-7.3c-.3-.2-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4Z"/></svg></a>
     </div>
     <small>© <span id="yr">2026</span> Bertitattoo · Minden jog fenntartva</small>
