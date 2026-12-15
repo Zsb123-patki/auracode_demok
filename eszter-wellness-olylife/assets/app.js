@@ -99,10 +99,19 @@ const uses=$$('.use');
 if(uses.length){
  const imgs=$$('.hero .slides img');
  const loadI=i=>{const im=imgs[i];if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute('data-src')}};
- const set=i=>{loadI(i);uses.forEach((u,j)=>u.setAttribute('aria-selected',j===i));imgs.forEach((im,j)=>im.classList.toggle('on',j===i));
+ let cur=0;const set=i=>{cur=i;loadI(i);uses.forEach((u,j)=>u.setAttribute('aria-selected',j===i));imgs.forEach((im,j)=>im.classList.toggle('on',j===i));
   const p=P[uses[i].dataset.p];$('#useName').textContent=p.n;$('#useLink').href=p.url;$('#useSub').textContent=uses[i].dataset.sub};
- uses.forEach((u,i)=>{u.addEventListener('click',()=>{buzz();set(i)});u.addEventListener('keydown',e=>{if(/Arrow(Right|Left|Down|Up)/.test(e.key)){e.preventDefault();const n=(i+(/Right|Down/.test(e.key)?1:uses.length-1))%uses.length;uses[n].focus();set(n)}})});
- addEventListener('load',()=>setTimeout(()=>imgs.forEach((_,i)=>loadI(i)),700));
+ uses.forEach((u,i)=>{u.addEventListener('click',()=>{buzz();stopAuto();set(i)});u.addEventListener('keydown',e=>{if(/Arrow(Right|Left|Down|Up)/.test(e.key)){e.preventDefault();const n=(i+(/Right|Down/.test(e.key)?1:uses.length-1))%uses.length;uses[n].focus();set(n)}})});
+
+ /* automatikus váltás 3 mp-enként; kattintásra/koppintásra végleg megáll, rejtett hero vagy lap esetén szünetel */
+ let timer=null,stopped=reduce,heroVis=true,hover=false;const hb=$('.usebox');
+ const tick=()=>{if(!stopped&&heroVis&&!hover&&!document.hidden)set((cur+1)%uses.length)};
+ const startAuto=()=>{if(!stopped&&!timer)timer=setInterval(tick,3000)};
+ function stopAuto(){stopped=true;clearInterval(timer);timer=null}
+ if(hb){hb.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});hb.addEventListener('pointerleave',()=>{hover=false});hb.addEventListener('focusin',()=>{hover=true});hb.addEventListener('focusout',()=>{hover=false})}
+ $$('.hero a,.hero button').forEach(x=>x.addEventListener('pointerdown',stopAuto,{passive:true}));
+ new IntersectionObserver(([e])=>{heroVis=e.isIntersecting},{threshold:.2}).observe($('.hero'));
+ imgs.forEach((_,i)=>loadI(i));startAuto();
 }
 
 /* ---------- index: feature slider ---------- */

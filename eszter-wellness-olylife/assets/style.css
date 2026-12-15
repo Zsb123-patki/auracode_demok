@@ -428,3 +428,5 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;line
   .blobs.snap{grid-auto-columns:84%}
   .blob{min-height:260px}
 }
+@media (max-width:860px){.hero p.sub{min-height:4.7em}}
+@media (max-width:360px){.hero p.sub{min-height:6.2em;font-size:13.5px}}
