@@ -53,7 +53,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;line
 .cartbtn.bump{animation:bump .35s ease}
 @keyframes bump{50%{transform:scale(1.08)}}
 .burger{display:none}
-@media (max-width:1020px){
+@media (max-width:1140px){
   .top .wrap{grid-template-columns:auto 1fr auto}
   .mainnav{display:none}
   .burger{display:grid}
