@@ -332,3 +332,4 @@
   .cat-lab b{font-size:22px}
 }
 @media (max-width:960px){.sum-img{display:none}}
+.ahead h1.h-xl{font-size:clamp(40px,5.8vw,84px);line-height:.95}
