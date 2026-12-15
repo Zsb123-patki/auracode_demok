@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Bitter:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z' fill='%23C25631'/%3E%3C/svg%3E">
 <script>try{if(localStorage.getItem('hf-nagybetu')==='1')document.documentElement.classList.add('nagybetu')}catch(e){}</script>
 </head>
@@ -41,22 +41,18 @@
 <section class="hero" id="hero" aria-label="Egy nap a Holdfényben">
  <div class="wrap" style="display:flex;flex-direction:column;flex:1;width:100%">
   <h1 class="cond hero-title"><span>Holdfény</span> <span>idősotthon</span></h1>
-  <div class="hero-grid">
+  <div class="stage" id="stage" aria-roledescription="képváltó" aria-label="Egy nap nálunk, minta napirend"><button type="button" class="slide" data-i="0" tabindex="-1" aria-label="07:30 – Reggeli"><img src="img/etel-reteses.jpg" alt="Sütemény és kávé az étkezőben" width="900" height="675" fetchpriority="high"><span class="label tag">07:30 · Reggel</span></button><button type="button" class="slide" data-i="1" tabindex="-1" aria-label="10:00 – Torna és társas"><img src="img/program-tarsas.jpg" alt="Társasjáték a közösségi térben" width="900" height="675" fetchpriority="high"><span class="label tag">10:00 · Délelőtt</span></button><button type="button" class="slide" data-i="2" tabindex="-1" aria-label="12:30 – Ebéd"><img src="img/etel-palacsinta.jpg" alt="Házi palacsinta ebédre" width="900" height="675"><span class="label tag">12:30 · Dél</span></button><button type="button" class="slide" data-i="3" tabindex="-1" aria-label="15:00 – Kert és kilátás"><img src="img/kilatas-hegyek.jpg" alt="Kilátás a ház erkélyéről" width="900" height="675"><span class="label tag">15:00 · Délután</span></button><button type="button" class="slide" data-i="4" tabindex="-1" aria-label="18:00 – Közös esték"><img src="img/program-enek.jpg" alt="Zenés délután a teraszon" width="900" height="675"><span class="label tag">18:00 · Este</span></button><button type="button" class="slide" data-i="5" tabindex="-1" aria-label="22:00 – Csendes éjszaka"><img src="img/szoba-egyagyas.jpg" alt="Egyágyas lakószoba" width="900" height="675"><span class="label tag">22:00 · Éjjel</span></button></div>
+  <div class="chips" role="tablist" aria-label="Napszakok"><button class="chip" type="button" role="tab" aria-selected="true" data-i="0">07:30</button><button class="chip" type="button" role="tab" aria-selected="false" data-i="1">10:00</button><button class="chip" type="button" role="tab" aria-selected="false" data-i="2">12:30</button><button class="chip" type="button" role="tab" aria-selected="false" data-i="3">15:00</button><button class="chip" type="button" role="tab" aria-selected="false" data-i="4">18:00</button><button class="chip" type="button" role="tab" aria-selected="false" data-i="5">22:00</button></div>
+  <div class="hero-row">
    <div class="hero-l">
     <span class="label">Magán idősotthon · Csobánka</span>
-    <p>Családias otthon a Pilis lábánál, a focipálya mellett, a nagy fehér házban. Éjjel-nappal szakképzett ápolók vigyáznak a lakókra, hetente jön az orvos.</p>
-    <span class="hero-note">Egy nap nálunk · minta napirend · koppints az időpontokra</span>
-   </div>
-   <div class="hero-card">
-    <div class="hero-photo"><img src="img/etel-reteses.jpg" alt="Sütemény és kávé az étkezőben" width="900" height="1125" class="on" fetchpriority="high"><img src="img/program-tarsas.jpg" alt="Társasjáték a közösségi térben" width="900" height="1125" loading="lazy"><img src="img/etel-palacsinta.jpg" alt="Házi palacsinta ebédre" width="900" height="1125" loading="lazy"><img src="img/kilatas-hegyek.jpg" alt="Kilátás a ház erkélyéről" width="900" height="1125" loading="lazy"><img src="img/program-enek.jpg" alt="Zenés délután a teraszon" width="900" height="1125" loading="lazy"><img src="img/szoba-egyagyas.jpg" alt="Egyágyas lakószoba" width="900" height="1125" loading="lazy"><span class="label tag" id="hTag">Reggel</span></div>
-    <div class="chips" role="tablist" aria-label="Napszakok"><button class="chip" type="button" role="tab" aria-selected="true" data-i="0">07:30</button><button class="chip" type="button" role="tab" aria-selected="false" data-i="1">10:00</button><button class="chip" type="button" role="tab" aria-selected="false" data-i="2">12:30</button><button class="chip" type="button" role="tab" aria-selected="false" data-i="3">15:00</button><button class="chip" type="button" role="tab" aria-selected="false" data-i="4">18:00</button><button class="chip" type="button" role="tab" aria-selected="false" data-i="5">22:00</button></div>
+    <p>Családias otthon a Pilis lábánál, a focipálya mellett, a nagy fehér házban. Éjjel-nappal szakképzett ápolók vigyáznak a lakókra.</p>
    </div>
    <div class="hero-r">
-    <span class="ido" id="hIdo">07:30</span>
-    <h2 id="hCim">Reggeli</h2>
-    <p class="txt" id="hTxt" aria-live="polite">Házias reggeli a közös étkezőben. A gyógyszereket a nővér adja be, és meg is nézi, hogy bevette-e.</p>
-    <div class="hero-cta"><a class="btn acc" href="kapcsolat.html#urlap">Látogatást kérek <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="btn" href="arak.html#kalkulator">Árak és kalkulátor</a></div>
+    <div class="ido-row"><span class="ido" id="hIdo">07:30</span><h2 id="hCim">Reggeli</h2></div>
+    <p class="txt" id="hTxt">Házias reggeli a közös étkezőben. A gyógyszereket a nővér adja be, és meg is nézi, hogy bevette-e.</p>
    </div>
+   <div class="hero-cta"><a class="btn acc" href="kapcsolat.html#urlap">Látogatást kérek <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="btn" href="arak.html#kalkulator">Árak és kalkulátor</a></div>
   </div>
  </div>
 </section>
@@ -180,7 +176,7 @@
  <a href="arak.html#kalkulator"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1.5" width="10" height="13" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 4.5h5M5.5 8h1M9.5 8h1M5.5 11h1M9.5 11h1" stroke="currentColor" stroke-width="1.5"/></svg>Árak</a>
  <a class="go" href="kapcsolat.html#urlap"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3" stroke="currentColor" stroke-width="1.5"/></svg>Látogatás</a>
 </nav>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 <script>
 (function(){
 const S=[
@@ -191,13 +187,24 @@ const S=[
 {t:'18:00',tag:'Este',h:'Közös esték',x:'Vacsora, zene, ünnepek. Születésnapokon torta és gyertya, évente több zenés est és kerti sütögetés.'},
 {t:'22:00',tag:'Éjjel',h:'Csendes éjszaka',x:'Éjjel is szakképzett ápoló van a házban. 24 órás nővérszolgálat, 12 lakóra jut egy nővér.'}
 ];
-const hero=document.getElementById('hero'),imgs=[...hero.querySelectorAll('.hero-photo img')],chips=[...hero.querySelectorAll('.chip')];
-const tag=document.getElementById('hTag'),ido=document.getElementById('hIdo'),cim=document.getElementById('hCim'),txt=document.getElementById('hTxt');
-let cur=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
-function go(i){cur=i;const s=S[i];imgs.forEach((im,k)=>im.classList.toggle('on',k===i));chips.forEach((c,k)=>c.setAttribute('aria-selected',k===i));tag.textContent=s.tag;ido.textContent=s.t;cim.textContent=s.h;txt.textContent=s.x;hero.classList.toggle('ejjel',i===S.length-1)}
-chips.forEach((c,i)=>c.addEventListener('click',()=>{auto=false;clearInterval(timer);go(i)}));
-hero.addEventListener('keydown',e=>{if(!e.target.classList.contains('chip'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();auto=false;clearInterval(timer);const n=(cur+(e.key==='ArrowRight'?1:-1)+S.length)%S.length;go(n);chips[n].focus()}});
-if(auto)timer=setInterval(()=>{if(document.hidden)return;go((cur+1)%S.length)},6000);
+const hero=document.getElementById('hero'),sl=[...hero.querySelectorAll('.slide')],chips=[...hero.querySelectorAll('.chip')];
+const ido=document.getElementById('hIdo'),cim=document.getElementById('hCim'),txt=document.getElementById('hTxt');
+const N=S.length,still=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0,timer,od=sl.map((_,k)=>k);
+const V={0:[1,1,0,5],1:[.74,.8,1,4],2:[.56,.4,1,3]};
+function go(i){cur=(i+N)%N;const s=S[cur];
+ sl.forEach((el,k)=>{let d=((k-cur)%N+N)%N;if(d>N/2)d-=N;const a=Math.abs(d),v=V[a]||[.45,0,1,1];
+  const jump=Math.abs(d-od[k])>1;if(jump)el.style.transition='none';
+  el.style.setProperty('--d',d);el.style.setProperty('--s',v[0]);el.style.setProperty('--o',v[1]);el.style.setProperty('--g',v[2]);el.style.zIndex=v[3];
+  el.classList.toggle('on',d===0);el.setAttribute('aria-hidden',a>2);
+  if(jump){void el.offsetWidth;el.style.transition=''}od[k]=d});
+ chips.forEach((c,k)=>c.setAttribute('aria-selected',k===cur));ido.textContent=s.t;cim.textContent=s.h;txt.textContent=s.x;hero.classList.toggle('ejjel',cur===N-1)}
+function play(){clearInterval(timer);if(!still)timer=setInterval(()=>{if(!document.hidden)go(cur+1)},2000)}
+chips.forEach((c,i)=>c.addEventListener('click',()=>{go(i);play()}));
+sl.forEach((el,i)=>el.addEventListener('click',()=>{if(i!==cur){go(i);play()}}));
+hero.addEventListener('keydown',e=>{if(!e.target.classList.contains('chip'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(cur+(e.key==='ArrowRight'?1:-1)+N)%N;go(n);chips[n].focus();play()}});
+/* húzás a képsávon */
+let x0=null;const st=document.getElementById('stage');st.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});st.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40){go(cur+(d<0?1:-1));play()}x0=null},{passive:true});
+go(0);play();
 /* cím kitöltése a teljes szélességre – csak szélességváltozáskor */
 const h=hero.querySelector('.hero-title'),sp=[...h.querySelectorAll('span')];let lw=0;
 function fit(){if(innerWidth===lw)return;lw=innerWidth;const W=h.clientWidth;const mob=innerWidth<=760;sp.forEach(s=>{s.style.display='inline-block';s.style.fontSize='100px'});h.style.fontSize='100px';

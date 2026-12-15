@@ -361,3 +361,73 @@ section{position:relative}
   .hero-note{display:none}
   .hero-l p{font-size:.95rem}
 }
+
+/* ===== HERO v2: középre kiemelt képsáv, 2 mp-es váltás (idő alapú, nem görgetéshez kötött) ===== */
+.hero .wrap{padding-bottom:22px}
+.stage{position:relative;height:calc(var(--hero-h,800px) - 470px);min-height:300px;max-height:620px;margin:14px calc(var(--pad)*-1) 0;overflow:hidden}
+.slide{position:absolute;top:0;left:50%;height:100%;aspect-ratio:4/3;padding:0;border:0;background:var(--sand);overflow:hidden;border-radius:3px;cursor:pointer;
+  transform:translateX(calc(-50% + var(--d,0)*74%)) scale(var(--s,1));opacity:var(--o,1);
+  transition:transform .75s cubic-bezier(.22,.7,.2,1),opacity .75s ease,box-shadow .75s ease;-webkit-tap-highlight-color:transparent}
+.slide img{width:100%;height:100%;object-fit:cover;filter:grayscale(calc(var(--g,0)*.9)) sepia(calc(var(--g,0)*.18)) brightness(calc(1 - var(--g,0)*.06));transition:filter .75s ease}
+.slide.on{cursor:default;box-shadow:0 28px 60px -24px rgba(27,14,7,.55),0 0 0 1px rgba(27,14,7,.08)}
+.slide .tag{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--ink);border:0;opacity:0;transition:opacity .4s}
+.slide.on .tag{opacity:1}
+.hero .chips{justify-content:center;margin-top:14px}
+.hero-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto;gap:clamp(16px,3vw,48px);align-items:end;margin-top:18px}
+.hero-row .hero-l{align-self:end;max-width:40ch;gap:10px}
+.hero-row .hero-r{justify-self:stretch;max-width:none;gap:6px}
+.ido-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.hero-row .hero-r h2{font-size:2.2rem}
+.hero-row .hero-r .txt{min-height:3.2em}
+.hero-row .hero-cta{flex-direction:column;align-items:stretch}
+.hero.ejjel .slide.on{box-shadow:0 28px 70px -20px rgba(0,0,0,.7),0 0 0 1px rgba(243,231,201,.2)}
+@media (max-width:960px){
+  .stage{height:auto;min-height:0;max-height:none;aspect-ratio:4/3}
+  .slide{width:76%;aspect-ratio:auto;transform:translateX(calc(-50% + var(--d,0)*70%)) scale(var(--s,1))}
+  .hero-row{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:12px}
+  .hero-row .hero-r{order:1}
+  .hero-row .hero-cta{order:2;flex-direction:row}
+  .hero-row .hero-l{order:3}
+  .hero-row .hero-r .txt{min-height:4.8em}
+  .hero .chips{justify-content:flex-start;margin-top:10px}
+}
+@media (max-width:420px){.hero-row .hero-r .txt{min-height:6.4em}}
+@media (max-width:960px){.hero .chips{scroll-padding-inline:var(--pad)}}
+
+/* ===== Barátságosabb forma: lekerekítések ===== */
+:root{--rb:999px;--rc:20px;--ri:14px;--rf:12px}
+.btn,.chip,.nav a,.abtn,.filters button,.topics a,.label,.pills span,.crumbs a{border-radius:var(--rb)}
+.label{padding:.3rem .7rem}
+.nav a{padding:.45rem .75rem}
+.btn{padding:.6rem 1.15rem}
+.unit,.band,.calc,.side-box,.prefill,.fact,.lb img{border-radius:var(--rc)}
+.unit,.band,.calc{overflow:hidden}
+.unit-img{border-radius:0}
+.band{border-color:var(--line2)}
+.calc{border-color:var(--line2)}
+.side-box{border-color:var(--line2)}
+.band-l{border-radius:0}
+.facts{border:0;gap:10px}
+.fact{background:var(--peach);border:0!important}
+.bg-peach .fact,.bg-sand .fact{background:var(--paper)}
+.hero-photo,.rail-card .ph,.place-photos img,.svc-side img,.gal button,.prog img,.slide,.unit-img img{border-radius:var(--ri)}
+.unit .unit-img,.unit .unit-img img{border-radius:0}
+.seg span{border-radius:var(--rf)}
+.field input,.field select,.field textarea{border-radius:var(--rf)}
+.check input{border-radius:6px}
+.acc-list{border-top:0;display:grid;gap:8px}
+.acc-item{border:1px solid var(--line);border-radius:16px;background:#fff;padding:0 18px}
+.acc-item>button{padding:16px 0}
+.ptable{border-top:0}
+.ptable .prow:first-child{border-top:1px solid var(--line2)}
+.gal button .cap{border-radius:var(--rb);padding:.22rem .55rem}
+.slide .tag,.hero-photo .tag{border-radius:var(--rb)}
+.dots i{border-radius:999px}
+.top{border-bottom-color:transparent;box-shadow:0 1px 0 var(--line)}
+.sheet nav a{border-radius:0}
+.demo-note{border-radius:14px}
+.toast{border-radius:var(--rb);padding:10px 18px}
+@media (max-width:960px){.bbar{border-radius:20px;padding:6px}.bbar a,.bbar button{border-radius:14px}}
+.lb img{border-radius:12px}
+.out-rows div:last-child{border-bottom:0}
+.letter-body .sign .label{border-radius:50%;width:38px;height:38px;justify-content:center;padding:0}
