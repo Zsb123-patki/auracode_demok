@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Árak és kalkulátor – Holdfény Idősotthon | Demó</title>
+<meta name="description" content="Napidíjak, támogatói díj, korkedvezmény és átmeneti elhelyezés a csobánkai Holdfény Idősotthonban. Számold ki a költséget.">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Bitter:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z' fill='%23C25631'/%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('hf-nagybetu')==='1')document.documentElement.classList.add('nagybetu')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#tartalom">Ugrás a tartalomra</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="index.html" aria-label="Holdfény Idősotthon – főoldal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>Holdfény<sup>idősotthon</sup></a>
+  <span class="label top-mid">Csobánka · a Pilis lábánál</span>
+  <nav class="nav" aria-label="Fő menü"><a href="index.html">Főoldal</a><a href="ellatas.html">Ellátás</a><a href="arak.html" aria-current="page">Árak</a><a href="elet.html">Élet a házban</a><a href="gyik.html">GYIK</a><a href="kapcsolat.html">Látogatás</a></nav>
+  <button class="abtn" type="button" data-abtn aria-pressed="false" aria-label="Nagyobb betűméret">A+</button>
+  <button class="btn dark menubtn" type="button" data-menu-open aria-expanded="false" aria-controls="menu">Menü</button>
+ </div>
+</header>
+<div class="sheet" id="menu" role="dialog" aria-modal="true" aria-label="Menü">
+ <div class="sheet-head"><span class="label" style="border-color:var(--paper)">Holdfény · Csobánka</span><button class="btn light" type="button" data-menu-close aria-label="Menü bezárása"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.7"/></svg>Bezár</button></div>
+ <nav aria-label="Mobil menü"><a href="index.html">Főoldal<span class="mono">01</span></a><a href="ellatas.html">Ellátás<span class="mono">02</span></a><a href="arak.html" aria-current="page">Árak<span class="mono">03</span></a><a href="elet.html">Élet a házban<span class="mono">04</span></a><a href="gyik.html">GYIK<span class="mono">05</span></a><a href="kapcsolat.html">Látogatás<span class="mono">06</span></a></nav>
+ <div class="sheet-foot">
+  <a class="btn acc block" href="tel:+36000000000"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 1.8 6.6 4c.4.4.4 1 0 1.4l-1 1a8.6 8.6 0 0 0 4 4l1-1c.4-.4 1-.4 1.4 0l2.2 2.1c.4.4.4 1 0 1.4l-1 1c-.7.7-1.8.9-2.7.5A14 14 0 0 1 2.6 6.3c-.4-.9-.2-2 .5-2.7l1-1c.1-.5.9-.5 1.4-.8Z" fill="currentColor"/></svg>Hívás most</a>
+  <button class="btn light block" type="button" data-abtn aria-pressed="false">A+ Nagyobb betűk</button>
+ </div>
+</div>
+
+<main id="tartalom">
+<section class="phead">
+ <div class="wrap">
+  <div class="crumbs"><a href="index.html">Főoldal</a><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Árak</span></div>
+  <h1 class="h-xl">Árak</h1>
+  <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;justify-content:space-between"><p>Az ár a szobától, az állapottól és az igényektől függ. Az alábbi kalkulátor a jelenlegi árlista alapján ad egy első becslést; a pontos ajánlatot személyes egyeztetés után kapod.</p><span class="label">Érvényes 2026. január 1-től</span></div>
+ </div>
+</section>
+
+<section class="sec" id="kalkulator" style="scroll-margin-top:80px">
+ <div class="wrap">
+  <div class="sec-head"><h2 class="h-l">Számold ki</h2><p style="max-width:44ch;margin:0">Válaszd ki, milyen elhelyezés kell, és megmutatjuk, mire számíts. Az „Ezt kérem” gomb kitölti helyetted az ajánlatkérőt.</p></div>
+  <form class="calc" id="calc" onsubmit="return false">
+   <div class="calc-in">
+    <fieldset class="fs"><legend>1 · Milyen elhelyezés?</legend>
+     <div class="seg">
+      <label><input type="radio" name="mod" value="hosszu" checked><span>Hosszú távra<small>Gesztenye csomag</small></span></label>
+      <label><input type="radio" name="mod" value="atmeneti"><span>Átmenetileg<small>Lebegő Lepedő</small></span></label>
+      <label><input type="radio" name="mod" value="fokozott"><span>Fokozott ellátás<small>gyengélkedőknek</small></span></label>
+     </div>
+    </fieldset>
+    <div id="pHosszu" style="display:grid;gap:22px">
+     <fieldset class="fs"><legend>2 · Szoba</legend>
+      <div class="seg">
+       <label><input type="radio" name="szoba" value="1"><span>1 ágyas<small>egyedül</small></span></label>
+       <label><input type="radio" name="szoba" value="2" checked><span>2 ágyas<small>szobatárssal</small></span></label>
+       <label><input type="radio" name="szoba" value="34"><span>3–4 ágyas<small>közös szoba</small></span></label>
+       <label><input type="radio" name="szoba" value="k"><span>Kórházi ágyas<small>3–4 ágyas</small></span></label>
+      </div>
+     </fieldset>
+     <fieldset class="fs" id="fsSzint"><legend>3 · Szint</legend>
+      <div class="seg">
+       <label><input type="radio" name="szint" value="emelet" checked><span>Emelet</span></label>
+       <label><input type="radio" name="szint" value="foldszint"><span>Földszint</span></label>
+      </div>
+     </fieldset>
+     <fieldset class="fs"><legend>4 · Életkor (korkedvezmény a támogatói díjból)</legend>
+      <div class="seg seg-5">
+       <label><input type="radio" name="kor" value="0" checked><span>75 alatt</span></label>
+       <label><input type="radio" name="kor" value="5"><span>75+<small>−5%</small></span></label>
+       <label><input type="radio" name="kor" value="10"><span>80+<small>−10%</small></span></label>
+       <label><input type="radio" name="kor" value="15"><span>85+<small>−15%</small></span></label>
+       <label><input type="radio" name="kor" value="20"><span>90+<small>−20%</small></span></label>
+      </div>
+     </fieldset>
+    </div>
+    <div id="pAtmeneti" class="hidden" style="display:grid;gap:10px">
+     <label class="fs" for="napok"><span class="mono" style="font-size:.72rem">2 · Hány napra? <b id="napTxt">14 nap</b></span></label>
+     <input class="range" type="range" id="napok" min="4" max="90" step="1" value="14" aria-describedby="napHelp">
+     <p id="napHelp" class="muted" style="margin:0;font-size:.9rem">Minimum 4 nap, legfeljebb 3 hónap. Akár azonnal be lehet költözni, közben nyugodtan dönthetsz a hosszú távú megoldásról.</p>
+    </div>
+    <div id="pFokozott" class="hidden"><p class="muted" style="margin:0">Rövid távra, gyengélkedőknek: fix havi díj, korlátlan látogatással és teljes körű ellátással.</p></div>
+   </div>
+   <div class="calc-out" aria-live="polite">
+    <span class="label" id="oLab">Napidíj</span>
+    <div class="out-big" id="oBig">19 500 Ft</div>
+    <div class="out-rows" id="oRows"></div>
+    <p class="out-note" id="oNote"></p>
+    <button class="btn acc block" type="button" id="kerem">Ezt kérem <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <p class="out-note">Tájékoztató becslés a jelenlegi árlista alapján. A végleges díj az előgondozás után, egyéni elbírálással alakul ki.</p>
+   </div>
+  </form>
+ </div>
+</section>
+
+<section class="sec bg-peach">
+ <div class="wrap price-split">
+  <div style="display:grid;gap:16px;align-content:start">
+   <span class="label">Hosszú távra</span>
+   <h2 class="h-l">Gesztenye<br>csomag</h2>
+   <p style="max-width:44ch">Napidíj és egyszeri támogatói díj. Előtte 5 napos előgondozás (600 000 Ft): ismerkedés az otthonnal, ápolási és beilleszkedési terv. Utána élethosszig tartó szerződés köthető.</p>
+   <h3 class="mono" style="margin-top:8px">A napidíj tartalmazza</h3>
+   <div class="pills"><span>Gyógyszerek</span><span>Pelenka</span><span>24 órás nővéri felügyelet</span><span>Háziorvos és pszichiáter</span><span>Heti gyógytorna, masszőr</span><span>Fodrász, manikűr-pedikűr 6 hetente</span><span>Négyszeri étkezés</span><span>Fürdetés, mosás</span></div>
+  </div>
+  <div class="ptable"><div class="prow"><span>1 ágyas szoba<small>emelet</small></span><b>33 000 Ft / nap<small style="text-align:right">+ 17 millió Ft támogatói díj</small></b></div><div class="prow"><span>1 ágyas szoba<small>földszint</small></span><b>35 000 Ft / nap<small style="text-align:right">+ 20 millió Ft támogatói díj</small></b></div><div class="prow"><span>2 ágyas szoba<small>emelet</small></span><b>19 500 Ft / nap<small style="text-align:right">+ 11 millió Ft támogatói díj</small></b></div><div class="prow"><span>2 ágyas szoba<small>földszint</small></span><b>21 500 Ft / nap<small style="text-align:right">+ 15 millió Ft támogatói díj</small></b></div><div class="prow"><span>3–4 ágyas szoba<small>emelet</small></span><b>17 500 Ft / nap<small style="text-align:right">+ 7,5 millió Ft támogatói díj</small></b></div><div class="prow"><span>3–4 ágyas szoba<small>földszint</small></span><b>19 500 Ft / nap<small style="text-align:right">+ 9 millió Ft támogatói díj</small></b></div><div class="prow"><span>3–4 ágyas, kórházi ággyal<small>&nbsp;</small></span><b>18 500 Ft / nap<small style="text-align:right">+ 6,4 millió Ft támogatói díj</small></b></div></div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <div class="sec-head"><h2 class="h-l">Korkedvezmény</h2><p style="max-width:44ch;margin:0">A támogatói díjból, kortól és állapottól függően.</p></div>
+  <div class="facts">
+   <div class="fact"><span class="mono">75 év felett</span><b>−5%</b></div>
+   <div class="fact"><span class="mono">80 év felett</span><b>−10%</b></div>
+   <div class="fact"><span class="mono">85 év felett</span><b>−15%</b></div>
+   <div class="fact"><span class="mono">90 év felett</span><b>−20%</b></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec bg-sand">
+ <div class="wrap">
+  <div class="sec-head"><h2 class="h-l">Rövid távra</h2></div>
+  <div class="units">
+   <article class="unit"><div class="unit-body"><span class="label acc">Lebegő Lepedő</span><h3 class="h-m">30 000 Ft / nap</h3><p class="muted" style="margin:0">Minimum 4 nap, maximum 3 hónap teljes ellátás, akár azonnali beköltözéssel. Benne van a szállás, a négyszeri étkezés, a nővéri felügyelet, a fürdetés és a mosás.</p><a class="btn" href="?mod=atmeneti#kalkulator" style="justify-self:start">Számold ki <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></article>
+   <article class="unit"><div class="unit-body"><span class="label">Gyengélkedőknek</span><h3 class="h-m">660 000 Ft / hó</h3><p class="muted" style="margin:0">Fokozott ellátás fix havi díjért, korlátlan látogatással és teljes körű ellátással.</p><a class="btn" href="?mod=fokozott#kalkulator" style="justify-self:start">Ezt nézném <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></article>
+  </div>
+  <p class="muted" style="margin-top:22px;font-size:.9rem;max-width:80ch">Külön díjért kérhető: bőrgyógyász, neurológus, urológus, reumatológus és radiológus szakorvosi konzultáció, vérvétel, magánmentő. A részletes feltételeket a szerződés tartalmazza.</p>
+ </div>
+</section>
+</main>
+<footer class="foot">
+ <div class="wrap">
+  <div class="cond foot-big" aria-hidden="true">Üdv otthon</div>
+  <div class="foot-grid">
+   <div><h4>Cím</h4>2014 Csobánka,<br>Pataksor utca 1.<br><span style="opacity:.7">A focipályánál, a nagy fehér ház</span><a href="https://www.google.com/maps/search/?api=1&query=Csob%C3%A1nka%2C%20Pataksor%20utca%201." target="_blank" rel="noopener" style="margin-top:8px">Útvonal <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+   <div><h4>Elérhetőség</h4><a href="tel:+36000000000">+36 00 000 0000</a><a href="#" data-sms>SMS küldése</a><button class="btn light" type="button" data-copy="info@pelda-holdfeny.hu" style="margin-top:8px;min-height:40px"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3V2H2v9h1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>E-mail másolása</button></div>
+   <div><h4>Oldalak</h4><a href="index.html">Főoldal</a><a href="ellatas.html">Ellátás</a><a href="arak.html">Árak</a><a href="elet.html">Élet a házban</a><a href="gyik.html">GYIK</a><a href="kapcsolat.html">Látogatás</a></div>
+   <div><h4>Üzemeltető</h4>Holdfény Idősek Otthona Kft.<br><span style="opacity:.7">Magán idősotthon, hotelszintű gondozás</span></div>
+  </div>
+  <p class="demo-note"><b>Demó oldal.</b> Ez egy bemutató, nem a Holdfény hivatalos honlapja. A telefonszám és az e-mail-cím minta adat. Az árak és szolgáltatások a jelenlegi hold-otthon.hu oldal alapján, tájékoztató jelleggel szerepelnek; a „minta napirend” időpontjai szemléltetők. A fotók a hold-otthon.hu oldalról származnak.</p>
+ </div>
+</footer>
+<nav class="bbar" aria-label="Gyors elérés">
+ <a href="tel:+36000000000"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 1.8 6.6 4c.4.4.4 1 0 1.4l-1 1a8.6 8.6 0 0 0 4 4l1-1c.4-.4 1-.4 1.4 0l2.2 2.1c.4.4.4 1 0 1.4l-1 1c-.7.7-1.8.9-2.7.5A14 14 0 0 1 2.6 6.3c-.4-.9-.2-2 .5-2.7l1-1c.1-.5.9-.5 1.4-.8Z" fill="currentColor"/></svg>Hívás</a>
+ <a href="#" data-sms="Jó napot! Érdeklődnék a Holdfény Idősotthonról. Mikor tudnánk megnézni a házat?"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H6l-3 3v-3H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>SMS</a>
+ <a href="arak.html#kalkulator"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1.5" width="10" height="13" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 4.5h5M5.5 8h1M9.5 8h1M5.5 11h1M9.5 11h1" stroke="currentColor" stroke-width="1.5"/></svg>Árak</a>
+ <a class="go" href="kapcsolat.html#urlap"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3" stroke="currentColor" stroke-width="1.5"/></svg>Látogatás</a>
+</nav>
+<script src="app.js?v=1"></script>
+<script>
+(function(){
+const ft=HF.ft;
+const P={'1':{emelet:[33000,17e6],foldszint:[35000,20e6]},'2':{emelet:[19500,11e6],foldszint:[21500,15e6]},'34':{emelet:[17500,7.5e6],foldszint:[19500,9e6]},'k':{emelet:[18500,6.4e6],foldszint:[18500,6.4e6]}};
+const SZ={'1':'1 ágyas szoba','2':'2 ágyas szoba','34':'3–4 ágyas szoba','k':'kórházi ágyas szoba (3–4 ágyas)'};
+const f=document.getElementById('calc'),$=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search).get('mod');if(q&&f.querySelector('input[name=mod][value="'+q+'"]'))f.querySelector('input[name=mod][value="'+q+'"]').checked=true;
+let sum='';
+function row(a,b){return '<div><span>'+a+'</span><b>'+b+'</b></div>'}
+function calc(){
+ const mod=f.mod.value;
+ $('pHosszu').classList.toggle('hidden',mod!=='hosszu');$('pAtmeneti').classList.toggle('hidden',mod!=='atmeneti');$('pFokozott').classList.toggle('hidden',mod!=='fokozott');
+ if(mod==='hosszu'){
+  const sz=f.szoba.value,k=sz==='k';f.querySelectorAll('input[name=szint]').forEach(i=>i.disabled=k);$('fsSzint').style.opacity=k?.5:1;
+  const lv=k?'emelet':f.szint.value,[nap,tam]=P[sz][lv],kor=+f.kor.value,tamK=tam*(1-kor/100);
+  $('oLab').textContent='Napidíj · '+SZ[sz]+(k?'':' · '+(lv==='emelet'?'emelet':'földszint'));
+  $('oBig').textContent=ft(nap)+' / nap';
+  $('oRows').innerHTML=row('Havonta (30 nap)','≈ '+ft(nap*30))+row('Támogatói díj',ft(tam))+(kor?row('Korkedvezmény −'+kor+'%','− '+ft(tam-tamK)):'')+(kor?row('Támogatói díj kedvezménnyel',ft(tamK)):'')+row('Előgondozás (5 nap, egyszeri)',ft(600000));
+  $('oNote').textContent='Az árak „-tól” értendők; állapot szerint egyéni elbírálás.';
+  sum='Gesztenye csomag, '+SZ[sz]+(k?'':', '+(lv==='emelet'?'emelet':'földszint'))+' – '+ft(nap)+'/nap-tól, támogatói díj '+ft(tamK)+(kor?' ('+kor+'% korkedvezménnyel)':'');
+ }else if(mod==='atmeneti'){
+  const n=+$('napok').value;$('napTxt').textContent=n+' nap';
+  $('oLab').textContent='Lebegő Lepedő · '+n+' nap';$('oBig').textContent=ft(30000*n);
+  $('oRows').innerHTML=row('Napidíj',ft(30000))+row('Napok száma',n+' nap')+row('Benne van','szállás, 4× étkezés, nővér, fürdetés, mosás');
+  $('oNote').textContent='Minimum 4 nap, legfeljebb 3 hónap.';
+  sum='Lebegő Lepedő átmeneti elhelyezés, '+n+' napra – kb. '+ft(30000*n);
+ }else{
+  $('oLab').textContent='Fokozott ellátás gyengélkedőknek';$('oBig').textContent=ft(660000)+' / hó';
+  $('oRows').innerHTML=row('Havi díj (fix)',ft(660000))+row('Látogatás','korlátlan')+row('Ellátás','teljes körű');
+  $('oNote').textContent='Rövid távú megoldás.';
+  sum='Fokozott ellátás gyengélkedőknek – 660 000 Ft/hó';
+ }
+}
+f.addEventListener('change',calc);$('napok').addEventListener('input',calc);calc();
+$('kerem').addEventListener('click',()=>{try{sessionStorage.setItem('hf-csomag',sum)}catch(e){}location.href='kapcsolat.html?csomag='+encodeURIComponent(sum)+'#urlap'});
+})();
+</script>
+</body>
+</html>
