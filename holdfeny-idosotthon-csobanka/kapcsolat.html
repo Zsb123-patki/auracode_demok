@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Látogatás és kapcsolat – Holdfény Idősotthon | Demó</title>
+<meta name="description" content="Kérj időpontot, és nézd meg a Holdfény Idősotthont Csobánkán, a Pataksor utca 1. alatt.">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Bitter:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z' fill='%23C25631'/%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('hf-nagybetu')==='1')document.documentElement.classList.add('nagybetu')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#tartalom">Ugrás a tartalomra</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="index.html" aria-label="Holdfény Idősotthon – főoldal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>Holdfény<sup>idősotthon</sup></a>
+  <span class="label top-mid">Csobánka · a Pilis lábánál</span>
+  <nav class="nav" aria-label="Fő menü"><a href="index.html">Főoldal</a><a href="ellatas.html">Ellátás</a><a href="arak.html">Árak</a><a href="elet.html">Élet a házban</a><a href="gyik.html">GYIK</a><a href="kapcsolat.html" aria-current="page">Látogatás</a></nav>
+  <button class="abtn" type="button" data-abtn aria-pressed="false" aria-label="Nagyobb betűméret">A+</button>
+  <button class="btn dark menubtn" type="button" data-menu-open aria-expanded="false" aria-controls="menu">Menü</button>
+ </div>
+</header>
+<div class="sheet" id="menu" role="dialog" aria-modal="true" aria-label="Menü">
+ <div class="sheet-head"><span class="label" style="border-color:var(--paper)">Holdfény · Csobánka</span><button class="btn light" type="button" data-menu-close aria-label="Menü bezárása"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.7"/></svg>Bezár</button></div>
+ <nav aria-label="Mobil menü"><a href="index.html">Főoldal<span class="mono">01</span></a><a href="ellatas.html">Ellátás<span class="mono">02</span></a><a href="arak.html">Árak<span class="mono">03</span></a><a href="elet.html">Élet a házban<span class="mono">04</span></a><a href="gyik.html">GYIK<span class="mono">05</span></a><a href="kapcsolat.html" aria-current="page">Látogatás<span class="mono">06</span></a></nav>
+ <div class="sheet-foot">
+  <a class="btn acc block" href="tel:+36000000000"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 1.8 6.6 4c.4.4.4 1 0 1.4l-1 1a8.6 8.6 0 0 0 4 4l1-1c.4-.4 1-.4 1.4 0l2.2 2.1c.4.4.4 1 0 1.4l-1 1c-.7.7-1.8.9-2.7.5A14 14 0 0 1 2.6 6.3c-.4-.9-.2-2 .5-2.7l1-1c.1-.5.9-.5 1.4-.8Z" fill="currentColor"/></svg>Hívás most</a>
+  <button class="btn light block" type="button" data-abtn aria-pressed="false">A+ Nagyobb betűk</button>
+ </div>
+</div>
+
+<main id="tartalom">
+<section class="phead">
+ <div class="wrap">
+  <div class="crumbs"><a href="index.html">Főoldal</a><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Látogatás</span></div>
+  <h1 class="h-xl">Gyere el</h1>
+  <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;justify-content:space-between"><p>Nézd meg a házat, a szobákat és a kertet, és kérdezz bátran. Írd meg, mikor jönnél, és visszahívunk egyeztetni.</p><span class="label">Csobánka, Pataksor u. 1.</span></div>
+ </div>
+</section>
+<section class="sec" id="urlap" style="scroll-margin-top:70px">
+ <div class="wrap form-wrap">
+  <form class="form" id="form" novalidate>
+   <div class="prefill hidden" id="prefill"><div><span class="mono">A kalkulátorból</span><br><b id="prefillT"></b></div><button type="button" class="btn" id="prefillX" aria-label="Csomag törlése"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+   <div class="row2">
+    <div class="field" id="f-nev"><label for="nev">Neved *</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" data-next="tel" required><span class="msg" aria-live="polite"></span></div>
+    <div class="field" id="f-tel"><label for="tel">Telefonszámod *</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+36 30 123 4567" enterkeyhint="next" data-next="email" required><span class="msg" aria-live="polite"></span></div>
+   </div>
+   <div class="row2">
+    <div class="field" id="f-email"><label for="email">E-mail (nem kötelező)</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" data-next="kinek"><span class="msg" aria-live="polite"></span></div>
+    <div class="field"><label for="kinek">Kinek keresel helyet?</label><select id="kinek" name="kinek"><option>Édesanyámnak</option><option>Édesapámnak</option><option>Nagyszülőmnek</option><option>Házastársamnak</option><option>Magamnak</option><option>Másnak</option></select></div>
+   </div>
+   <div class="field" id="f-allapot"><span class="lab" id="lab-all">Milyen most az állapota? *</span>
+    <div class="seg" role="radiogroup" aria-labelledby="lab-all">
+     <label><input type="radio" name="allapot" value="Önellátó"><span>Önellátó</span></label>
+     <label><input type="radio" name="allapot" value="Részben segítségre szorul"><span>Részben segítségre szorul</span></label>
+     <label><input type="radio" name="allapot" value="Demenciával él"><span>Demenciával él</span></label>
+     <label><input type="radio" name="allapot" value="Ágyhoz kötött"><span>Ágyhoz kötött</span></label>
+    </div><span class="msg" aria-live="polite"></span>
+   </div>
+   <div class="row2">
+    <div class="field"><label for="mikor">Mikor kellene a hely?</label><select id="mikor" name="mikor"><option>Minél előbb</option><option>1 hónapon belül</option><option>Néhány hónapon belül</option><option>Még csak tájékozódom</option></select></div>
+    <div class="field" id="f-nap"><label for="nap">Melyik nap jönnél?</label><input id="nap" name="nap" type="date" enterkeyhint="next" data-next="napszak"><span class="msg" aria-live="polite"></span></div>
+   </div>
+   <div class="field"><label for="napszak">Napszak</label><select id="napszak" name="napszak"><option>Délelőtt</option><option>Délután</option><option>Mindegy</option></select></div>
+   <div class="field"><label for="uzenet">Üzenet</label><textarea id="uzenet" name="uzenet" enterkeyhint="enter" placeholder="Pl. milyen gyógyszert szed, mire figyeljünk, mit szeretnél kérdezni."></textarea></div>
+   <label class="check" id="f-ok"><input type="checkbox" id="ok" name="ok"> <span>Hozzájárulok, hogy a megadott adataimmal felvegyék velem a kapcsolatot. *</span></label>
+   <p class="msg" id="okMsg" style="color:#b3261e;font-size:.82rem;margin:-8px 0 0" aria-live="polite"></p>
+   <div class="send-row"><button class="btn acc" type="submit" data-via="email">Küldés e-mailben <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="btn" type="button" data-via="sms" id="viaSms"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H6l-3 3v-3H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Küldés SMS-ben</button></div>
+   <p class="muted" style="font-size:.84rem;margin:0">A gomb megnyitja a levelező- vagy SMS-alkalmazásodat a kitöltött üzenettel, neked csak el kell küldened.</p>
+  </form>
+  <aside class="side-box" aria-label="Elérhetőség">
+   <span class="label"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.8" fill="currentColor"/></svg>Cím</span>
+   <p class="addr" style="font-size:2.2rem;margin:0">Csobánka,<br>Pataksor u. 1.</p>
+   <p class="muted" style="margin:0">A focipályánál, a nagy fehér ház.</p>
+   <a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=Csob%C3%A1nka%2C%20Pataksor%20utca%201." target="_blank" rel="noopener">Útvonaltervezés <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+   <div class="line"><span>Telefon <span class="mono">(minta)</span></span><a class="btn" href="tel:+36000000000"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 1.8 6.6 4c.4.4.4 1 0 1.4l-1 1a8.6 8.6 0 0 0 4 4l1-1c.4-.4 1-.4 1.4 0l2.2 2.1c.4.4.4 1 0 1.4l-1 1c-.7.7-1.8.9-2.7.5A14 14 0 0 1 2.6 6.3c-.4-.9-.2-2 .5-2.7l1-1c.1-.5.9-.5 1.4-.8Z" fill="currentColor"/></svg>+36 00 000 0000</a></div>
+   <div class="line"><span>SMS</span><a class="btn" href="#" data-sms="Jó napot! Szeretnék időpontot kérni a Holdfény Idősotthon megtekintésére."><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H6l-3 3v-3H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Írok SMS-t</a></div>
+   <div class="line"><span>E-mail <span class="mono">(minta)</span></span><button class="btn" type="button" data-copy="info@pelda-holdfeny.hu"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3V2H2v9h1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Másolás</button></div>
+   <img src="img/haz-utca.jpg" alt="A ház az utcáról" width="736" height="1000" loading="lazy" style="aspect-ratio:4/3;object-fit:cover;width:100%;height:auto;border-radius:2px">
+  </aside>
+ </div>
+</section>
+</main>
+<footer class="foot">
+ <div class="wrap">
+  <div class="cond foot-big" aria-hidden="true">Üdv otthon</div>
+  <div class="foot-grid">
+   <div><h4>Cím</h4>2014 Csobánka,<br>Pataksor utca 1.<br><span style="opacity:.7">A focipályánál, a nagy fehér ház</span><a href="https://www.google.com/maps/search/?api=1&query=Csob%C3%A1nka%2C%20Pataksor%20utca%201." target="_blank" rel="noopener" style="margin-top:8px">Útvonal <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+   <div><h4>Elérhetőség</h4><a href="tel:+36000000000">+36 00 000 0000</a><a href="#" data-sms>SMS küldése</a><button class="btn light" type="button" data-copy="info@pelda-holdfeny.hu" style="margin-top:8px;min-height:40px"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3V2H2v9h1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>E-mail másolása</button></div>
+   <div><h4>Oldalak</h4><a href="index.html">Főoldal</a><a href="ellatas.html">Ellátás</a><a href="arak.html">Árak</a><a href="elet.html">Élet a házban</a><a href="gyik.html">GYIK</a><a href="kapcsolat.html">Látogatás</a></div>
+   <div><h4>Üzemeltető</h4>Holdfény Idősek Otthona Kft.<br><span style="opacity:.7">Magán idősotthon, hotelszintű gondozás</span></div>
+  </div>
+  <p class="demo-note"><b>Demó oldal.</b> Ez egy bemutató, nem a Holdfény hivatalos honlapja. A telefonszám és az e-mail-cím minta adat. Az árak és szolgáltatások a jelenlegi hold-otthon.hu oldal alapján, tájékoztató jelleggel szerepelnek; a „minta napirend” időpontjai szemléltetők. A fotók a hold-otthon.hu oldalról származnak.</p>
+ </div>
+</footer>
+<nav class="bbar" id="bbar" aria-label="Gyors elérés">
+ <a class="std" href="tel:+36000000000"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 1.8 6.6 4c.4.4.4 1 0 1.4l-1 1a8.6 8.6 0 0 0 4 4l1-1c.4-.4 1-.4 1.4 0l2.2 2.1c.4.4.4 1 0 1.4l-1 1c-.7.7-1.8.9-2.7.5A14 14 0 0 1 2.6 6.3c-.4-.9-.2-2 .5-2.7l1-1c.1-.5.9-.5 1.4-.8Z" fill="currentColor"/></svg>Hívás</a>
+ <a class="std" href="#" data-sms="Jó napot! Érdeklődnék a Holdfény Idősotthonról. Mikor tudnánk megnézni a házat?"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H6l-3 3v-3H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>SMS</a>
+ <a class="std" href="arak.html#kalkulator"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1.5" width="10" height="13" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 4.5h5M5.5 8h1M9.5 8h1M5.5 11h1M9.5 11h1" stroke="currentColor" stroke-width="1.5"/></svg>Árak</a>
+ <a class="std go" href="#urlap"><svg class="ic ic-16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3" stroke="currentColor" stroke-width="1.5"/></svg>Látogatás</a>
+ <span class="frm frm-stat"><svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="rgba(250,248,243,.25)"/><circle id="ringC" cx="12" cy="12" r="9" stroke="#C25631" stroke-dasharray="56.5" stroke-dashoffset="56.5" transform="rotate(-90 12 12)" style="transition:stroke-dashoffset .25s"/></svg><span id="ringT">0 / 4 kész</span></span>
+ <button class="frm go" type="button" id="bbSend"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Küldés</button>
+</nav>
+<script src="app.js?v=1"></script>
+<script>
+(function(){
+const f=document.getElementById('form'),$=id=>document.getElementById(id);
+const P=new URLSearchParams(location.search).get('csomag')||(()=>{try{return sessionStorage.getItem('hf-csomag')}catch(e){return null}})();
+let csomag=P||'';
+if(csomag){$('prefill').classList.remove('hidden');$('prefillT').textContent=csomag}
+$('prefillX').addEventListener('click',()=>{csomag='';$('prefill').classList.add('hidden');try{sessionStorage.removeItem('hf-csomag')}catch(e){}});
+const today=new Date();today.setHours(0,0,0,0);const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('nap').min=iso(today);
+const telOk=v=>{const d=v.replace(/[^0-9+]/g,'');return /^(\+36|06)?\d{8,9}$/.test(d)};
+function chk(){return{nev:f.nev.value.trim().length>=2,tel:telOk(f.tel.value),allapot:!!f.querySelector('input[name=allapot]:checked'),ok:f.ok.checked}}
+function setErr(id,msg){const el=$(id);if(!el)return;el.classList.toggle('err',!!msg);const m=el.querySelector('.msg');if(m)m.textContent=msg||''}
+function validate(){
+ const c=chk();let first=null;
+ setErr('f-nev',c.nev?'':'Írd be a neved (legalább 2 betű).');if(!c.nev)first=first||f.nev;
+ setErr('f-tel',c.tel?'':'Adj meg egy érvényes telefonszámot, pl. +36 30 123 4567.');if(!c.tel)first=first||f.tel;
+ const em=f.email.value.trim(),emOk=!em||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);setErr('f-email',emOk?'':'Ez nem tűnik e-mail-címnek.');if(!emOk)first=first||f.email;
+ setErr('f-allapot',c.allapot?'':'Válassz egyet, hogy tudjunk készülni.');if(!c.allapot)first=first||f.querySelector('input[name=allapot]');
+ let napOk=true;if(f.nap.value){const d=new Date(f.nap.value+'T00:00');napOk=d>=today}setErr('f-nap',napOk?'':'Ez a nap már elmúlt.');if(!napOk)first=first||f.nap;
+ $('okMsg').textContent=c.ok?'':'A küldéshez pipáld be a hozzájárulást.';if(!c.ok)first=first||f.ok;
+ if(first){first.focus({preventScroll:false});HF.toast('Nézd át a pirossal jelölt mezőket');return false}return true}
+function text(){const a=f.querySelector('input[name=allapot]:checked');return 'Látogatási időpont kérése – Holdfény Idősotthon\n\nNév: '+f.nev.value.trim()+'\nTelefon: '+f.tel.value.trim()+(f.email.value.trim()?'\nE-mail: '+f.email.value.trim():'')+'\nKinek: '+f.kinek.value+'\nÁllapot: '+(a?a.value:'')+'\nMikor kellene: '+f.mikor.value+'\nLátogatás: '+(f.nap.value||'egyeztetés szerint')+', '+f.napszak.value.toLowerCase()+(csomag?'\nKalkulátor: '+csomag:'')+(f.uzenet.value.trim()?'\n\nÜzenet: '+f.uzenet.value.trim():'')}
+function send(via){if(!validate())return;const t=text();if(via==='sms'){location.href=HF.smsHref(t)}else{location.href='mailto:'+HF.EMAIL+'?subject='+encodeURIComponent('Látogatás – '+f.nev.value.trim())+'&body='+encodeURIComponent(t)}HF.toast('Megnyílt az üzenet, már csak el kell küldened.')}
+f.addEventListener('submit',e=>{e.preventDefault();send('email')});
+$('viaSms').addEventListener('click',()=>send('sms'));
+$('bbSend').addEventListener('click',()=>send('email'));
+/* élő hibatörlés + gyűrű */
+function ring(){const c=chk(),n=Object.values(c).filter(Boolean).length;$('ringC').style.strokeDashoffset=56.5*(1-n/4);$('ringT').textContent=n+' / 4 kész'}
+f.addEventListener('input',e=>{const fld=e.target.closest('.field');if(fld&&fld.classList.contains('err')){const c=chk();if((e.target===f.nev&&c.nev)||(e.target===f.tel&&c.tel))setErr(fld.id,'')}if(e.target.name==='allapot')setErr('f-allapot','');if(e.target===f.ok&&f.ok.checked)$('okMsg').textContent='';ring()});
+f.addEventListener('change',ring);ring();
+/* alsó sáv: űrlapnál küldés módra vált */
+const bb=$('bbar');new IntersectionObserver(es=>es.forEach(en=>bb.classList.toggle('formmode',en.isIntersecting)),{rootMargin:'-20% 0px -20% 0px'}).observe(f);
+})();
+</script>
+</body>
+</html>
