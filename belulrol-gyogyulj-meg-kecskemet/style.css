@@ -595,3 +595,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:1.5px solid va
 .band{background:var(--honey-p)}
 .ftr .demo{background:var(--honey-p)}
 @media (max-width:760px){.steps .tabs button[aria-selected="true"]{background:var(--ink)}}
+.go img{filter:none}
+.sec[aria-labelledby="t-intro"]{background:var(--sage-p);margin-bottom:120px}
+.sec[aria-labelledby="t-intro"] .fact span{color:var(--ink2)}
+@media (max-width:760px){.sec[aria-labelledby="t-intro"]{margin-bottom:80px}}
