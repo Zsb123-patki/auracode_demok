@@ -29,7 +29,7 @@ if(stage){
   data.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label',d.cap);b.addEventListener('click',()=>{go(i,true);buzz()});sd.appendChild(b)});
   const show=()=>{
     [cur-1,cur,cur+1].forEach((k,fi)=>{const idx=(k+N)%N;[...frames[fi].querySelectorAll('img')].forEach((im,i)=>im.classList.toggle('on',i===idx));frames[fi].setAttribute('aria-label',fi===1?data[idx].cap:(fi===0?'Előző kép: ':'Következő kép: ')+data[idx].cap)});
-    frames[1].querySelector('.cap em').textContent=data[cur].cap;
+    const cp=frames[1].querySelector('.cap'),ce=cp.querySelector('em'),c=cur;if(!ce.textContent){ce.textContent=data[c].cap}else{cp.style.opacity=0;clearTimeout(cp._t);cp._t=setTimeout(()=>{ce.textContent=data[c].cap;cp.style.opacity=1},420)}
     [...sd.children].forEach((b,i)=>b.setAttribute('aria-selected',i===cur));
   };
   const restart=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>go(cur+1),2000)};

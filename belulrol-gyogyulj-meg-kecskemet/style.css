@@ -410,3 +410,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .brand b{font-size:17px}
 }
 @media (max-width:760px){.trust{font-size:13px;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;scrollbar-width:none}.trust::-webkit-scrollbar{display:none}.trust li+li::before{margin:0 9px}}
+.frame .cap{transition:opacity .35s}
+/* záró CTA világos (a lábléc és az idézetsáv sötét) */
+.final{background:var(--blush);color:var(--teal-ink)}
+.final h2{color:var(--teal-ink)}
+.final h2 .serif{color:var(--coral-d)}
+.final p{color:var(--ink2)}
+.final .hint{background:rgba(255,255,255,.6);color:var(--teal)}
