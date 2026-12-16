@@ -63,18 +63,18 @@ if(svg){
     const s=sel(),v=+lvl.value;lvlOut.textContent=v;paint();
     svg.textContent='';
     const cx=200,cy=200,R=146;
-    svg.appendChild(el('circle',{cx,cy,r:R,fill:'none',stroke:'#E4DCCF','stroke-width':1}));
+    svg.appendChild(el('circle',{cx,cy,r:R,fill:'none',stroke:'#C9D9CF','stroke-width':1}));
     const pts=s.map((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/s.length;return{x:cx+R*Math.cos(a),y:cy+R*Math.sin(a),c,i}});
-    pts.forEach(p=>svg.appendChild(el('line',{x1:cx,y1:cy,x2:p.x,y2:p.y,stroke:'#2F2C25','stroke-opacity':.18+v*.04,'stroke-width':.8+v*.12})));
+    pts.forEach(p=>svg.appendChild(el('line',{x1:cx,y1:cy,x2:p.x,y2:p.y,stroke:'#123F40','stroke-opacity':.18+v*.04,'stroke-width':.8+v*.12})));
     const core=44+v*1.4;
-    svg.appendChild(el('circle',{cx,cy,r:core,fill:'#2F2C25'}));
+    svg.appendChild(el('circle',{cx,cy,r:core,fill:'#123F40'}));
     const t1=el('text',{x:cx,y:cy-3,'text-anchor':'middle','font-size':14,'font-weight':500,fill:'#FBF7F1'});t1.textContent='Belső';
     const t2=el('text',{x:cx,y:cy+14,'text-anchor':'middle','font-size':14,'font-weight':500,fill:'#FBF7F1'});t2.textContent='Rend';
     svg.append(t1,t2);
     pts.forEach(p=>{
-      svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:36,fill:'#FFFDF9',stroke:'#2F2C25','stroke-width':1}));
+      svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:36,fill:'#FFFFFF',stroke:'#123F40','stroke-width':1}));
       const lab=p.c.dataset.s,fs=lab.length>11?9.5:lab.length>8?10.5:12;
-      const t=el('text',{x:p.x,y:p.y+4,'text-anchor':'middle','font-size':fs,'font-weight':500,fill:'#2F2C25'});t.textContent=lab;svg.appendChild(t);
+      const t=el('text',{x:p.x,y:p.y+4,'text-anchor':'middle','font-size':fs,'font-weight':500,fill:'#123F40'});t.textContent=lab;svg.appendChild(t);
     });
     if(pts.length)svg.appendChild(el('circle',{cx:pts[0].x+26,cy:pts[0].y-26,r:5,fill:'#E8836B'}));
     if(!s.length){
