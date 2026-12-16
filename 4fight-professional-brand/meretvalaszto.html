@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Méretválasztó – 4Fight Professional</title>
+<meta name="description" content="Kesztyű uncia, lábfejvédő és sípcsontvédő méret egy helyen. Demó webshop.">
+<meta name="theme-color" content="#15171B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body data-page="size">
+<div class="topbar">Küzdősport felszerelés <b>kis- és nagykereskedelem</b><span class="tb-x"> · egyesületeknek is</span></div>
+<header class="hdr" id="hdr"><div class="wrap hdr-in"></div></header>
+<main>
+<section class="phead">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Főoldal</a><svg class="i s"><use href="#i-right"/></svg><span>Méretválasztó</span></div>
+    <div class="row"><h1 class="h2">Melyik <em>méret</em> kell?</h1><p class="lead" style="margin:0">Három gyors segédlet. Az eredmény tájékoztató; ha bizonytalan vagy, írj nekünk, és segítünk.</p></div>
+  </div>
+</section>
+<div class="wrap">
+  <nav class="topics" aria-label="Segédletek"><a class="chip" href="#kesztyu">Kesztyű</a><a class="chip" href="#labfej">Lábfejvédő</a><a class="chip" href="#sipcsont">Sípcsontvédő</a></nav>
+  <div class="tools" style="padding:30px 0 90px">
+    <section class="tool" id="kesztyu">
+      <div class="ic"><svg class="i"><use href="#i-glove"/></svg></div>
+      <h2>Boxkesztyű</h2>
+      <p>Testsúly és edzés alapján.</p>
+      <div class="field"><label for="g-kg">Testsúly <output id="g-kg-o">70 kg</output></label><input type="range" id="g-kg" min="25" max="120" value="70"></div>
+      <div class="field"><span class="lb">Mire kell?</span><div class="seg" id="g-use"><button class="on" data-v="edzes">Zsák, mancs</button><button data-v="sparring">Sparring</button><button data-v="verseny">Verseny</button></div></div>
+      <table class="chart" id="g-chart"><thead><tr><th>Testsúly</th><th>Edzés</th></tr></thead><tbody>
+        <tr data-oz="6"><td>35 kg alatt</td><td>6 oz</td></tr><tr data-oz="10"><td>35–55 kg</td><td>10 oz</td></tr><tr data-oz="12"><td>55–70 kg</td><td>12 oz</td></tr><tr data-oz="14"><td>70–85 kg</td><td>14 oz</td></tr><tr data-oz="16"><td>85 kg felett</td><td>16 oz</td></tr></tbody></table>
+      <div class="result"><div><div class="big" id="g-oz">14<small>oz</small></div><p id="g-note"></p></div></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><a class="btn btn-red btn-sm" href="termekek.html?kat=kesztyu">Kesztyűk</a><a class="btn btn-ghost btn-sm" href="#" data-ask="g"><svg class="i s"><use href="#i-chat"/></svg>SMS kérdés</a></div>
+    </section>
+    <section class="tool" id="labfej">
+      <div class="ic"><svg class="i"><use href="#i-foot"/></svg></div>
+      <h2>Lábfejvédő</h2>
+      <p>Mérd le a talpad hosszát a saroktól a nagylábujj végéig.</p>
+      <div class="field"><label for="f-cm">Talphossz</label><div class="num-in"><input id="f-cm" inputmode="decimal" placeholder="pl. 25" enterkeyhint="next" autocomplete="off"><span>cm</span></div></div>
+      <table class="chart"><thead><tr><th>Talphossz</th><th>Méret</th></tr></thead><tbody><tr><td>20 cm-ig</td><td>XXS</td></tr><tr><td>20–22 cm</td><td>XS</td></tr><tr><td>22–24 cm</td><td>S</td></tr><tr><td>24–26 cm</td><td>M</td></tr><tr><td>26–27,5 cm</td><td>L</td></tr><tr><td>27,5 cm felett</td><td>XL</td></tr></tbody></table>
+      <div class="result"><div><div class="big" id="f-res">–</div><p id="f-note"></p></div></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><a class="btn btn-red btn-sm" href="termekek.html?kat=labfej">Lábfejvédők</a><a class="btn btn-ghost btn-sm" href="#" data-ask="f"><svg class="i s"><use href="#i-chat"/></svg>SMS kérdés</a></div>
+    </section>
+    <section class="tool" id="sipcsont">
+      <div class="ic"><svg class="i"><use href="#i-shin"/></svg></div>
+      <h2>Sípcsontvédő</h2>
+      <p>Testmagasság alapján, lábfejes thai és textil védőkhöz.</p>
+      <div class="field"><label for="s-cm">Testmagasság <output id="s-cm-o">175 cm</output></label><input type="range" id="s-cm" min="120" max="205" value="175"></div>
+      <table class="chart"><thead><tr><th>Magasság</th><th>Méret</th></tr></thead><tbody><tr><td>150 cm alatt</td><td>XS</td></tr><tr><td>150–165 cm</td><td>S</td></tr><tr><td>165–178 cm</td><td>M</td></tr><tr><td>178–188 cm</td><td>L</td></tr><tr><td>188 cm felett</td><td>XL</td></tr></tbody></table>
+      <div class="result"><div><div class="big" id="s-res">M</div><p>A sípcsontvédők ára egy párra vonatkozik.</p></div></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><a class="btn btn-red btn-sm" href="termekek.html?kat=sipcsont">Sípcsontvédők</a><a class="btn btn-ghost btn-sm" href="#" data-ask="s"><svg class="i s"><use href="#i-chat"/></svg>SMS kérdés</a></div>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="ftr" id="ftr"></footer>
+<script src="assets/products.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>

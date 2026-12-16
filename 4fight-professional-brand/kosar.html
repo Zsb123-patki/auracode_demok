@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ajánlatkérés – 4Fight Professional</title>
+<meta name="description" content="Ajánlatkérő kosár: a kiválasztott termékeket egy e-mailben vagy SMS-ben elküldheted. Demó webshop.">
+<meta name="theme-color" content="#15171B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body data-page="cart">
+<div class="topbar">Küzdősport felszerelés <b>kis- és nagykereskedelem</b><span class="tb-x"> · egyesületeknek is</span></div>
+<header class="hdr" id="hdr"><div class="wrap hdr-in"></div></header>
+<main>
+<section class="phead">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Főoldal</a><svg class="i s"><use href="#i-right"/></svg><span>Ajánlatkérés</span></div>
+    <div class="row"><h1 class="h2">Ajánlatkérő <em>kosár</em></h1><p class="lead" style="margin:0">Nem kell most fizetni. Elküldöd a listát, mi visszaírunk a készletről, a méretekről és a szállításról.</p></div>
+  </div>
+</section>
+<div class="wrap cartg">
+  <div>
+    <div class="items" id="items"></div>
+    <div class="sum" id="sum"></div>
+  </div>
+  <form class="form" id="urlap" novalidate>
+    <h2>Adataid</h2>
+    <p class="lead">Ezekből tudunk visszaírni. A gombok egy kitöltött e-mailt vagy SMS-t nyitnak meg.</p>
+    <div class="fr"><label for="nev">Név</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" data-req placeholder="Kovács Anna"><span class="msg">Írd be a neved.</span></div>
+    <div class="two">
+      <div class="fr"><label for="tel">Telefon</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" data-req placeholder="+36 30 123 4567"><span class="msg">Legalább 9 számjegy kell.</span></div>
+      <div class="fr"><label for="email">E-mail</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" data-req placeholder="anna@pelda.hu"><span class="msg">Ellenőrizd az e-mail-címet.</span></div>
+    </div>
+    <div class="fr"><span class="label" style="font-size:10.5px">Átvétel</span>
+      <div class="radios"><label><input type="radio" name="atvetel" value="Futárral" checked>Futárral</label><label><input type="radio" name="atvetel" value="Személyesen, egyeztetve">Személyesen</label></div></div>
+    <div class="fr"><label for="irsz">Irányítószám, település</label><input id="irsz" name="irsz" autocomplete="postal-code" enterkeyhint="next" placeholder="9021 Győr"></div>
+    <div class="fr"><label for="uzenet">Megjegyzés</label><textarea id="uzenet" name="uzenet" enterkeyhint="done" placeholder="Pl. színt cserélnék, vagy gyerekméret kellene"></textarea></div>
+    <label class="chk"><input type="checkbox" name="egyesulet" value="igen">Egyesület vagy edzőterem számára kérem (nagyobb tétel)</label>
+    <div class="sendrow">
+      <button type="button" class="btn btn-red" id="send-mail"><svg class="i"><use href="#i-mail"/></svg>Küldés e-mailben</button>
+      <button type="button" class="btn btn-ghost" id="send-sms"><svg class="i"><use href="#i-chat"/></svg>Küldés SMS-ben</button>
+    </div>
+    <p class="small">A demó nem tárol adatot: a gomb a saját levelező- vagy üzenetküldő alkalmazásodat nyitja meg kitöltve. <button type="button" class="copy" id="copy"><svg class="i s"><use href="#i-copy"/></svg>E-mail-cím másolása</button></p>
+  </form>
+</div>
+</main>
+<footer class="ftr" id="ftr"></footer>
+<script src="assets/products.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>
