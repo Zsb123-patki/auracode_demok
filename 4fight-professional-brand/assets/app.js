@@ -100,7 +100,7 @@ function shell(){
       <div><h4>Segítség</h4><ul><li><a href="meretvalaszto.html">Méretválasztó</a></li><li><a href="kosar.html">Ajánlatkérés</a></li><li><a href="marka.html#egyesuletek">Egyesületeknek</a></li><li><a href="marka.html">A márka</a></li></ul></div>
       <div><h4>Kapcsolat</h4><ul><li><a href="tel:${PHONE}">${PHONE_TXT}</a></li><li><a href="mailto:${MAIL}">${MAIL}</a></li><li>H–P 9:00–17:00</li></ul></div>
       </div>
-      <div class="note"><span>Demó oldal az AuraCode-tól. A termékek, árak és leírások a jelenlegi webshopról származnak (2026. dec.). Minta adat: méretkínálat, nyitvatartás, telefonszám és e-mail (helykitöltő).</span><span>Fotók: 4Fight termékfotók, háttér nélkül</span></div></div>`;
+      <div class="note"><span>Demó oldal az AuraCode-tól. A termékek, árak és leírások a jelenlegi webshopról származnak (2026. dec.). Minta adat: méretkínálat, nyitvatartás, telefonszám és e-mail (helykitöltő).</span><span>Termékfotók: 4Fight. Kampányképek: AI-val készült illusztráció a valódi termékekről.</span></div></div>`;
   }
   if(page !== 'cart' && page !== 'product'){
     const b = document.createElement('nav'); b.className='bbar'; b.setAttribute('aria-label','Gyors menü');
@@ -178,6 +178,46 @@ function home(){
     document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : auto());
     show(0); auto();
   }
+  // campaign hero (crossfade + story bars)
+  const camp = $('#camp');
+  if(camp){
+    const cs = $$('.cs', camp), bars = $('#camp-bars'), tag = $('#camp-tag');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bars.innerHTML = cs.map((c,i) => `<button role="tab" aria-label="${i+1}. kép: ${c.dataset.n}"><i></i></button>`).join('');
+    const bs = [...bars.children]; let k = 0, t;
+    function go(n){
+      k = (n + cs.length) % cs.length;
+      cs.forEach((c,i) => c.classList.toggle('on', i===k));
+      bs.forEach((b,i) => { b.className = i<k ? 'done' : i===k ? 'run' : ''; b.setAttribute('aria-selected', i===k); });
+      const c = cs[k]; $('#camp-n').textContent = c.dataset.n; $('#camp-p').textContent = c.dataset.p; tag.href = 'termek.html?id=' + c.dataset.id;
+      const im = $('img', c); im.loading = 'eager';
+      clearTimeout(t); if(!reduce) t = setTimeout(() => go(k+1), 5000);
+    }
+    if(reduce) camp.classList.add('still');
+    bs.forEach((b,i) => b.addEventListener('click', () => { go(i); buzz(); }));
+    let x0 = null;
+    camp.addEventListener('touchstart', e => { x0 = e.touches[0].clientX }, {passive:true});
+    camp.addEventListener('touchend', e => { if(x0===null) return; const dx = e.changedTouches[0].clientX - x0; if(Math.abs(dx) > 50) go(k + (dx < 0 ? 1 : -1)); x0 = null; }, {passive:true});
+    document.addEventListener('visibilitychange', () => { if(document.hidden) clearTimeout(t); else go(k); });
+    go(0);
+  }
+  // inner links inside campaign tiles
+  $$('[data-href]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); buzz(); location.href = b.dataset.href; }));
+  // tabbed product row
+  const tr = $('#trow');
+  if(tr){
+    const T = {kesztyu:{f:p => p.cat==='kesztyu', l:'Összes kesztyű', u:'kat=kesztyu'}, vedo:{f:p => p.cat==='sipcsont' || p.cat==='labfej', l:'Összes védő', u:'kat=sipcsont,labfej'}, ruha:{f:p => p.cat==='ruha', l:'Összes ruha', u:'kat=ruha'}, edzes:{f:p => p.cat==='edzes' || p.cat==='kieg', l:'Edzéseszközök', u:'kat=edzes,kieg'}};
+    const setT = key => { tr.innerHTML = P.filter(T[key].f).slice(0,10).map(p => card(p)).join(''); tr.scrollLeft = 0; const a = $('#tab-all'); a.firstChild.textContent = T[key].l + ' '; a.href = 'termekek.html?' + T[key].u;
+      $$('#tabs .tab').forEach(b => { const on = b.dataset.t===key; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); };
+    $$('#tabs .tab').forEach(b => b.addEventListener('click', () => { setT(b.dataset.t); buzz(); }));
+    $$('[data-scroll]').forEach(b => b.addEventListener('click', () => { const c = tr.firstElementChild; tr.scrollBy({left: (+b.dataset.scroll) * (c ? c.offsetWidth + 20 : 300) * 2, behavior:'smooth'}); }));
+    setT('kesztyu');
+  }
+  // sport lookbook dots
+  snapDots($('#look4'), $('#look-dots'));
+  // shop the look
+  const sl = $('#shop-look');
+  if(sl) sl.innerHTML = ['dark-power','extractor2-neon','dark-power-sg','extractor-lfv'].map(i => byId[i]).filter(Boolean).map(p => `<a class="sl" href="termek.html?id=${p.id}"><span class="ph"><img src="${img(p.imgs[0])}" alt="" width="600" height="600" loading="lazy"></span><span class="t"><b>${p.name}</b><small>${CATS[p.cat].n}</small></span><span class="pr">${ft(p.price)}</span></a>`).join('');
   // categories
   const cr = $('#cats');
   if(cr){ cr.innerHTML = Object.entries(CATS).map(([k,c]) => { const n = P.filter(p => p.cat===k).length;
@@ -209,6 +249,8 @@ function shop(){
   const rail = $('#rail');
   rail.innerHTML = `<button class="chip fbtn" data-open-f>${ic('filter','i s')}Szűrők</button><button class="chip" data-all>Összes</button>` + Object.entries(CATS).map(([k,c]) => `<button class="chip" data-rk="${k}">${c.n}</button>`).join('');
   const grid = $('#grid'), cnt = $('#cnt'), act = $('#active');
+  const BAN = {kesztyu:'diamond-gym', sipcsont:'thai', labfej:'kick', ruha:'mma', edzes:'tatami', kieg:'hungary-bench'}, pban = $('#pban');
+  const setBan = () => { if(!pban) return; const k = st.kat.size===1 ? [...st.kat][0] : ''; const f = 'img/camp/' + (BAN[k] || 'raptor-ring') + '.webp'; if(!pban.src.endsWith(f)) pban.src = f; };
   function match(p){
     if(st.kat.size && !st.kat.has(p.cat)) return false;
     if(st.sport.size && !p.sports.some(s => st.sport.has(s))) return false;
@@ -230,7 +272,7 @@ function shop(){
     if(st.max < 30000) chips.push(`<button data-x="max">max. ${ft(st.max)} ${ic('x','i s')}</button>`);
     act.innerHTML = chips.join('');
     const t = st.kat.size===1 ? CATS[[...st.kat][0]].n : 'Minden termék';
-    $('#ptitle').textContent = t;
+    $('#ptitle').textContent = t; setBan();
     const u = new URLSearchParams(); if(st.kat.size) u.set('kat',[...st.kat]); if(st.sport.size) u.set('sport',[...st.sport]); if(st.line.size) u.set('vonal',[...st.line]); if(st.sort!=='ajanlott') u.set('rend',st.sort);
     history.replaceState(null,'', location.pathname + (u.toString() ? '?' + u : ''));
   }
