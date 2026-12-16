@@ -14,24 +14,27 @@ const bur=$('#burger'),mn=$('#mnav');
 bur.addEventListener('click',()=>{const o=mn.classList.toggle('open');bur.setAttribute('aria-expanded',o);buzz()});
 document.addEventListener('click',e=>{if(mn.classList.contains('open')&&!e.target.closest('#mnav,#burger')){mn.classList.remove('open');bur.setAttribute('aria-expanded','false')}});
 
-/* hero stage */
+/* hero stage: 3 fix keret, áttűnéssel (középső kiemelt) */
 const stage=$('#stage');
 if(stage){
-  const slides=$$('#stage .slide'),N=slides.length,sd=$('#sdots');let cur=0,timer=null;
-  slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label',s.getAttribute('aria-label'));b.addEventListener('click',()=>{go(i,true);buzz()});sd.appendChild(b)});
-  const layout=anim=>{
-    const first=anim?slides.map(s=>s.getBoundingClientRect()):null;
-    slides.forEach((s,i)=>{const o=((i-cur+Math.floor(N/2))%N+N)%N;s.style.order=o;s.dataset.pos=o;s.classList.toggle('on',i===cur);s.setAttribute('aria-current',i===cur?'true':'false')});
+  const data=$$('#stage .slide').map(s=>{const im=s.querySelector('img');return{src:im.getAttribute('src'),alt:im.alt,cap:s.getAttribute('aria-label'),rp:im.getAttribute('referrerpolicy')}});
+  const N=data.length,sd=$('#sdots');let cur=0,timer=null;
+  stage.textContent='';
+  const frames=['side','main','side'].map((k,fi)=>{
+    const b=document.createElement('button');b.type='button';b.className='frame '+k;
+    data.forEach((d,i)=>{const im=document.createElement('img');im.src=d.src;im.alt=fi===1?d.alt:'';im.width=900;im.height=1200;if(d.rp)im.referrerPolicy=d.rp;b.appendChild(im)});
+    if(fi===1){const c=document.createElement('span');c.className='cap';c.innerHTML='<i></i><em></em>';b.appendChild(c)}
+    b.addEventListener('click',()=>{if(fi!==1){go(cur+(fi===0?-1:1),true);buzz()}});
+    stage.appendChild(b);return b});
+  data.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label',d.cap);b.addEventListener('click',()=>{go(i,true);buzz()});sd.appendChild(b)});
+  const show=()=>{
+    [cur-1,cur,cur+1].forEach((k,fi)=>{const idx=(k+N)%N;[...frames[fi].querySelectorAll('img')].forEach((im,i)=>im.classList.toggle('on',i===idx));frames[fi].setAttribute('aria-label',fi===1?data[idx].cap:(fi===0?'Előző kép: ':'Következő kép: ')+data[idx].cap)});
+    frames[1].querySelector('.cap em').textContent=data[cur].cap;
     [...sd.children].forEach((b,i)=>b.setAttribute('aria-selected',i===cur));
-    if(anim&&!reduce){
-      slides.forEach((s,i)=>{const a=s.getBoundingClientRect(),f=first[i];const dx=f.left-a.left;if(Math.abs(dx)>1&&a.width){s.style.transition='none';s.style.transform='translateX('+dx+'px)'}});
-      requestAnimationFrame(()=>requestAnimationFrame(()=>slides.forEach(s=>{s.style.transition='';s.style.transform=''})));
-    }
   };
   const restart=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>go(cur+1),2000)};
-  const go=(i,manual)=>{cur=(i+N)%N;layout(true);if(manual)restart()};
-  slides.forEach((s,i)=>s.addEventListener('click',()=>{if(i!==cur){go(i,true);buzz()}}));
-  layout(false);restart();
+  const go=(i,manual)=>{cur=(i+N)%N;show();if(manual)restart()};
+  show();restart();
   document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(timer);else restart()});
 }
 

@@ -523,3 +523,18 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:1.5px solid va
  .trust li+li::before{margin:0 10px}
  .go a{flex:0 0 76%}
 }
+
+/* hero: 3 nyugodt keret, áttűnés */
+.stage{align-items:center}
+.frame{position:relative;border:0;padding:0;border-radius:24px;overflow:hidden;background:var(--tint);min-width:0;-webkit-tap-highlight-color:transparent}
+.frame.side{flex:1 1 0;height:70%}
+.frame.main{flex:3.2 1 0;height:100%;cursor:default}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.frame img.on{opacity:1}
+.frame.side img{filter:grayscale(1) sepia(.1)}
+.frame.side img.on{opacity:.75}
+.frame .cap{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--paper);font-size:14px;font-weight:500;max-width:calc(100% - 32px);line-height:1.25;text-align:left}
+.frame .cap i{width:6px;height:6px;border-radius:50%;background:var(--coral);flex:none}
+.frame .cap em{font-style:normal}
+@media (hover:hover){.frame.side:hover img.on{opacity:1;filter:none}}
+@media (max-width:760px){.frame{border-radius:20px}.frame .cap{left:10px;bottom:10px;font-size:13px;padding:7px 12px}}
