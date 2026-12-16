@@ -4,388 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Belülről Gyógyulj Meg Program · Ácsné Kemény Andrea (demó)</title>
-<meta name="description" content="Egyedi, online stresszoldó folyamat nőknek. Díjmentes, 60 perces online konzultáció. Demó oldal.">
+<title>Főoldal · Belülről Gyógyulj Meg Program (demó)</title>
+<meta name="description" content="Egyedi, online stresszoldó folyamat nőknek. Díjmentes, 60 perces online konzultáció.">
 <meta name="theme-color" content="#FBF7F1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#FBF7F1;--paper:#FFFDF9;--ink:#2F2C25;--ink2:#5B554A;--soft:#A39B8C;--line:#E8DFD1;
-  --coral:#E8836B;--coral-d:#D86E55;--coral-t:#FBE6DD;
-  --honey:#EBC96A;--honey-t:#FAF0D2;--sage:#A9BB95;--sage-t:#E6EDDD;
-  --r-s:14px;--r-m:20px;--r-l:28px;--r-xl:36px;
-  --wrap:1200px;--hdr:68px;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
-.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
-.soft{color:var(--soft)}
-h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.05;margin:0}
-.h-xl{font-size:clamp(38px,5.4vw,68px)}
-.h-l{font-size:clamp(32px,4.4vw,56px)}
-.h-m{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;line-height:1.2}
-p{margin:0 0 1em}
-.lead{font-size:clamp(17px,1.5vw,20px);color:var(--ink2);max-width:52ch}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink2)}
-.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--coral);display:block}
-.ic{width:16px;height:16px;flex:none;display:block}
-.ic-s{width:14px;height:14px}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid transparent;font-weight:500;font-size:16px;text-decoration:none;transition:background .2s,transform .12s,border-color .2s;-webkit-tap-highlight-color:transparent;white-space:nowrap}
-.btn:active{transform:scale(.97)}
-.btn-acc{background:var(--coral);color:var(--ink)}
-.btn-acc:hover{background:var(--coral-d)}
-.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
-.btn-ghost:hover{background:var(--paper);border-color:var(--soft)}
-.btn-ink{background:var(--ink);color:var(--bg)}
-.btn-ink:hover{background:#45413a}
-.btn:focus-visible,.chip:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
-
-/* header */
-.hdr{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s}
-.hdr.lined{border-color:var(--line)}
-.hdr .wrap{display:flex;align-items:center;gap:20px;height:var(--hdr)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
-.brand img{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:cover;border:1px solid var(--line)}
-.brand b{font-weight:600;font-size:16px;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
-.brand small{display:block;font-weight:400;font-size:12px;color:var(--soft)}
-.nav{display:flex;gap:4px;margin-left:auto;padding:5px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
-.nav a{padding:7px 14px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--ink2)}
-.nav a:hover{background:var(--bg);color:var(--ink)}
-.nav a.on{background:var(--ink);color:var(--bg)}
-.hdr .btn{min-height:44px;padding:10px 18px;font-size:15px}
-.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);align-items:center;justify-content:center}
-.mnav{display:none}
-@media (max-width:980px){
-  .nav,.hdr .btn{display:none}
-  .burger{display:flex}
-  .mnav{position:absolute;left:12px;right:12px;top:calc(var(--hdr) - 4px);background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);padding:10px;box-shadow:0 20px 40px -20px rgba(47,44,37,.25)}
-  .mnav.open{display:grid;gap:4px}
-  .mnav a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:10px 16px;border-radius:var(--r-s);text-decoration:none;font-weight:500}
-  .mnav a:active{background:var(--bg)}
-  .mnav .btn{margin-top:6px;justify-content:center}
-}
-
-/* hero */
-.hero{min-height:calc(var(--hero-h,700px) - var(--hdr));display:flex;align-items:center;padding:28px 0 36px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
-.hero h1{margin:20px 0 22px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 26px}
-.trust{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
-.trust li{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500}
-.trust li:nth-child(1){background:var(--honey-t)}
-.trust li:nth-child(2){background:var(--sage-t)}
-.trust li:nth-child(3){background:var(--coral-t)}
-.stage-wrap{display:flex;flex-direction:column;gap:14px}
-.stage{display:flex;gap:10px;height:520px}
-.slide{position:relative;flex:1 1 0;min-width:0;border:0;padding:0;border-radius:var(--r-l);overflow:hidden;background:var(--line);transition:flex-grow .7s cubic-bezier(.3,.7,.2,1),transform .6s cubic-bezier(.3,.7,.2,1);align-self:center;height:72%;transition-property:flex-grow,height,transform}
-.slide img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.12) contrast(.95);opacity:.85;transition:filter .6s,opacity .6s}
-.slide.on{flex-grow:3.4;height:100%}
-.slide.on img{filter:none;opacity:1}
-.slide .cap{position:absolute;left:14px;bottom:14px;right:14px;display:none;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--paper);font-size:14px;font-weight:500;text-align:left;width:max-content;max-width:calc(100% - 28px)}
-.slide.on .cap{display:inline-flex}
-.slide .cap i{width:8px;height:8px;border-radius:50%;background:var(--coral);flex:none}
-.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.dots{display:flex;gap:6px}
-.dots button{width:28px;height:28px;border:0;background:transparent;padding:0;display:grid;place-items:center}
-.dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--line);transition:width .3s,background .3s}
-.dots button[aria-selected="true"]::before{width:22px;background:var(--ink)}
-.stage-note{font-size:13px;color:var(--soft)}
-
-/* feature pills */
-.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:8px 0 0}
-.pills span{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-weight:500;font-size:15px}
-.pills svg{color:var(--coral)}
-
-/* sections */
-.sec{padding:110px 0}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:44px}
-.sec-head p{max-width:46ch;margin:0;color:var(--ink2)}
-.center{text-align:center}
-.center .lead{margin-left:auto;margin-right:auto}
-
-/* masks */
-.masks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.mask{position:relative;min-height:200px;border-radius:var(--r-l);border:1px solid var(--line);background:var(--paper);padding:22px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:16px;transition:background .35s,border-color .35s,transform .12s;-webkit-tap-highlight-color:transparent}
-.mask:active{transform:scale(.98)}
-.mask .k{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--soft);text-transform:uppercase}
-.mask .t{font-size:20px;line-height:1.3;letter-spacing:-.01em;font-weight:500}
-.mask .b{display:none}
-.mask .flip{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2)}
-.mask .flip span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);transition:transform .35s}
-.mask[aria-pressed="true"]{background:var(--honey-t);border-color:#efdca5}
-.mask[aria-pressed="true"] .a{display:none}
-.mask[aria-pressed="true"] .b{display:block}
-.mask[aria-pressed="true"] .flip span{transform:rotate(180deg);background:var(--paper)}
-@media (hover:hover){.mask:hover{border-color:var(--soft)}}
-.mask-note{margin:34px auto 0;max-width:62ch;text-align:center;color:var(--ink2);font-size:18px}
-.swipe-ui{display:none}
-
-/* stress map */
-.mapbox{border-radius:var(--r-xl);background:var(--coral-t);padding:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-.mapbox h2{margin:14px 0 14px}
-.areas{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
-.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid rgba(47,44,37,.14);background:var(--paper);font-size:15px;font-weight:500;transition:background .2s,border-color .2s,transform .12s;-webkit-tap-highlight-color:transparent}
-.chip:active{transform:scale(.96)}
-.chip .plus{width:14px;height:14px;transition:transform .25s}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip[aria-pressed="true"] .plus{transform:rotate(45deg)}
-.lvl{display:grid;gap:10px;margin-bottom:26px}
-.lvl-top{display:flex;justify-content:space-between;align-items:baseline;font-weight:500}
-.lvl-top output{font-size:28px;letter-spacing:-.02em}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--sage),var(--honey),var(--coral))}
-input[type=range]::-moz-range-track{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--sage),var(--honey),var(--coral))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
-input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
-.lvl-scale{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}
-.mapviz{background:var(--paper);border-radius:var(--r-l);padding:18px;display:flex;flex-direction:column;gap:14px}
-.mapviz svg{width:100%;height:auto;aspect-ratio:1/1;display:block}
-.mapsum{font-size:16px;color:var(--ink2);min-height:78px;margin:0}
-.mapsum b{color:var(--ink);font-weight:600}
-.fine{font-size:13px;color:var(--ink2);margin:14px 0 0}
-
-/* process */
-.proc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
-.proc-img{position:relative;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:4/5;background:var(--line)}
-.proc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
-.proc-img img.on{opacity:1}
-.proc-img .badge{position:absolute;left:18px;top:18px;padding:9px 14px;border-radius:999px;background:var(--paper);font-size:14px;font-weight:600}
-.steps{margin-top:34px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:24px}
-.steps .tabs{display:flex;flex-direction:column;gap:2px}
-.steps .tabs button{border:0;background:transparent;text-align:left;padding:8px 0;font-size:15px;color:var(--soft);font-weight:500;min-height:40px}
-.steps .tabs button[aria-selected="true"]{color:var(--ink)}
-.steps .tabs button[aria-selected="true"]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);margin-right:8px;vertical-align:1px}
-.panel h3{font-size:26px;letter-spacing:-.02em;margin-bottom:12px}
-.panel p{color:var(--ink2)}
-.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.panel li{display:flex;gap:10px;align-items:flex-start;color:var(--ink2)}
-.panel li svg{margin-top:5px;color:var(--coral)}
-
-/* why */
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card{border-radius:var(--r-l);padding:30px;background:var(--paper);border:1px solid var(--line)}
-.card .num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;margin-bottom:28px}
-.card h3{font-size:22px;letter-spacing:-.02em;line-height:1.25;margin-bottom:10px}
-.card p{color:var(--ink2);margin:0}
-.why .card:nth-child(1) .num{background:var(--sage-t)}
-.why .card:nth-child(2) .num{background:var(--honey-t)}
-.why .card:nth-child(3){background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.why .card:nth-child(3) p{color:#cfc8bb}
-.why .card:nth-child(3) .num{background:var(--coral);color:var(--ink)}
-
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:64px;align-items:center}
-.about-img{position:relative}
-.about-img img{width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;border-radius:var(--r-xl)}
-.about-img .tag{position:absolute;right:-14px;bottom:30px;background:var(--paper);border-radius:var(--r-m);padding:14px 18px;box-shadow:0 18px 40px -18px rgba(47,44,37,.35);font-size:14px;line-height:1.35}
-.about-img .tag b{display:block;font-size:22px;letter-spacing:-.02em}
-.about h2{margin:16px 0 22px}
-.about p{color:var(--ink2)}
-.promise{margin:28px 0 0;padding:24px 26px;border-radius:var(--r-l);background:var(--sage-t);font-size:22px;line-height:1.35;letter-spacing:-.01em}
-.promise .serif{font-size:26px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.badges span{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500;background:var(--paper)}
-
-/* voices */
-.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.voice{border-radius:var(--r-l);padding:28px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:260px}
-.voice q{font-size:19px;line-height:1.45;letter-spacing:-.005em;quotes:"„" "”"}
-.voice .who{display:flex;align-items:center;gap:12px;font-size:15px}
-.voice .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:600}
-.voice:nth-child(3n+1) .av{background:var(--coral-t)}
-.voice:nth-child(3n+2) .av{background:var(--honey-t)}
-.voice:nth-child(3n+3) .av{background:var(--sage-t)}
-.voice .who small{display:block;color:var(--soft);font-size:13px}
-.voices-note{font-size:13px;color:var(--soft);margin-top:16px}
-
-/* booking */
-.book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:56px;align-items:start}
-.book-steps{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px}
-.book-steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:20px;border-radius:var(--r-m);background:var(--paper);border:1px solid var(--line)}
-.book-steps .n{width:44px;height:44px;border-radius:50%;background:var(--honey-t);display:grid;place-items:center;font-weight:600}
-.book-steps h3{font-size:19px;letter-spacing:-.01em;margin:8px 0 6px;line-height:1.25}
-.book-steps p{margin:0;color:var(--ink2);font-size:15px}
-.gift{margin-top:14px;padding:20px 22px;border-radius:var(--r-m);background:var(--coral-t);font-size:15px}
-.gift b{display:block;font-size:17px;margin-bottom:4px}
-.channels{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.form{border-radius:var(--r-xl);background:var(--paper);border:1px solid var(--line);padding:34px;box-shadow:0 30px 60px -40px rgba(47,44,37,.35)}
-.form h3{font-size:26px;letter-spacing:-.02em;margin-bottom:6px}
-.form .sub{color:var(--ink2);font-size:15px;margin-bottom:22px}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.fld{display:grid;gap:6px;margin-bottom:14px}
-.fld label,.fld .lab{font-size:14px;font-weight:600}
-.fld label em,.fld .lab em{font-style:normal;color:var(--coral-d)}
-.fld input,.fld textarea{width:100%;min-height:50px;padding:12px 16px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--bg);font:inherit;font-size:16px;color:var(--ink);transition:border-color .2s,background .2s}
-.fld textarea{min-height:110px;resize:vertical}
-.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ink);background:#fff}
-.fld.bad input,.fld.bad textarea{border-color:#C4553D;background:#FFF5F2}
-.err{display:none;font-size:13px;color:#B2442D}
-.fld.bad .err{display:block}
-.slots{display:flex;flex-wrap:wrap;gap:8px}
-.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink2);margin:6px 0 18px;cursor:pointer}
-.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ink);flex:none}
-.check.bad{color:#B2442D}
-.form .btn-acc{width:100%}
-.done{display:none;border-radius:var(--r-m);background:var(--sage-t);padding:20px;margin-top:16px}
-.done.show{display:block}
-.done b{display:block;font-size:18px;margin-bottom:6px}
-.done p{font-size:15px;color:var(--ink2)}
-.done .btns{display:flex;flex-wrap:wrap;gap:8px}
-
-/* faq */
-.faq{max-width:860px;margin:0 auto}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-size:20px;font-weight:500;letter-spacing:-.01em;cursor:pointer;min-height:44px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary span{width:36px;height:36px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;flex:none;transition:transform .3s,background .3s}
-.faq details[open] summary span{transform:rotate(45deg);background:var(--honey)}
-.faq .ans{padding:0 56px 24px 0;color:var(--ink2)}
-
-/* final */
-.final{border-radius:var(--r-xl);background:var(--ink);color:var(--bg);padding:80px 56px;text-align:center;position:relative;overflow:hidden}
-.final h2{max-width:20ch;margin:0 auto 18px}
-.final p{color:#cfc8bb;max-width:50ch;margin:0 auto 30px}
-.final .hint{display:inline-block;margin-bottom:20px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);font-size:14px;color:#e9e2d4}
-.final .dots-bg{position:absolute;width:220px;height:220px;border-radius:50%;filter:blur(0)}
-.final .b1{background:var(--coral);opacity:.22;left:-60px;top:-60px}
-.final .b2{background:var(--honey);opacity:.18;right:-70px;bottom:-80px}
-.final .b3{background:var(--sage);opacity:.18;right:18%;top:-120px}
-.final .wrapin{position:relative}
-
-/* footer */
-.ftr{padding:60px 0 120px;font-size:14px;color:var(--ink2)}
-.ftr-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:22px}
-.ftr-top b{color:var(--ink);font-size:16px}
-.ftr-top a{text-decoration:none}
-.ftr-top a:hover{text-decoration:underline}
-.ftr p{margin:0 0 8px;max-width:90ch}
-.ftr .demo{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--honey-t);color:var(--ink);font-weight:600;margin-bottom:10px}
-
-/* toast */
-.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-size:15px;transition:opacity .25s,transform .25s;z-index:80;max-width:calc(100% - 24px);text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-/* mobile bar */
-.mbar{display:none}
-
-@media (max-width:1100px){
-  .masks{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:980px){
-  .sec{padding:80px 0}
-  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:30px}
-  .stage{height:380px}
-  .mapbox{grid-template-columns:minmax(0,1fr);padding:34px 26px;gap:30px}
-  .proc,.about,.book{grid-template-columns:minmax(0,1fr);gap:36px}
-  .proc-img{aspect-ratio:4/3}
-  .about-img{max-width:520px}
-  .why{grid-template-columns:minmax(0,1fr)}
-  .sec-head{flex-direction:column;align-items:flex-start;gap:16px}
-}
-@media (max-width:760px){
-  body{font-size:16px}
-  .wrap{padding:0 18px}
-  .hero{padding:18px 0 28px}
-  .hero h1{margin:16px 0 16px}
-  .hero-cta{margin:20px 0 18px}
-  .hero-cta .btn{flex:1 1 auto}
-  .btn{white-space:normal;text-align:center;max-width:100%}
-  .stage{height:280px;gap:6px}
-  .hero .wrap{gap:0}
-  .hero-text{display:contents}
-  .hero .eyebrow{order:1;justify-self:start}
-  .hero h1{order:2}
-  .stage-wrap{order:3;margin-bottom:20px}
-  .hero .lead{order:4}
-  .hero-cta{order:5;margin-top:4px}
-  .trust{order:6;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
-  .trust::-webkit-scrollbar{display:none}
-  .trust li{flex:none}
-  .slide{border-radius:var(--r-m)}
-  .slide .cap{font-size:13px;left:10px;bottom:10px;padding:7px 12px;max-width:calc(100% - 20px);line-height:1.25}
-  .slide[data-pos="0"],.slide[data-pos="4"]{display:none}
-  .pills{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:8px 18px 4px}
-  .pills::-webkit-scrollbar{display:none}
-  .pills span{flex:none}
-  /* swipe rails */
-  .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:4px 18px 6px;scrollbar-width:none;scroll-padding:0 18px}
-  .rail::-webkit-scrollbar{display:none}
-  .rail>*{flex:0 0 82%;scroll-snap-align:start}
-  .mask{min-height:210px}
-  .swipe-ui{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:13px;color:var(--soft)}
-  .swipe-ui .pdots{display:flex;gap:6px}
-  .swipe-ui .pdots i{width:7px;height:7px;border-radius:999px;background:var(--line);transition:width .3s,background .3s}
-  .swipe-ui .pdots i.on{width:18px;background:var(--ink)}
-  .swipe-ui .hint{display:inline-flex;align-items:center;gap:6px}
-  .voice{min-height:240px}
-  .steps{grid-template-columns:minmax(0,1fr);gap:18px}
-  .steps .tabs{flex-direction:row;overflow-x:auto;gap:8px;scrollbar-width:none;margin:0 -18px;padding:0 18px}
-  .steps .tabs::-webkit-scrollbar{display:none}
-  .steps .tabs button{flex:none;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);min-height:44px}
-  .steps .tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .steps .tabs button[aria-selected="true"]::before{display:none}
-  .row2{grid-template-columns:minmax(0,1fr);gap:0}
-  .form{padding:24px 18px;border-radius:var(--r-l)}
-  .about-img .tag{right:12px}
-  .final{padding:56px 22px}
-  .faq summary{font-size:18px;padding:20px 0}
-  .faq .ans{padding-right:0}
-  .mapbox{padding:28px 18px;margin:0 -6px}
-  /* bottom bar */
-  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;gap:8px;padding:8px;border-radius:999px;background:var(--ink);box-shadow:0 16px 40px -12px rgba(47,44,37,.5)}
-  .mbar a,.mbar button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;border:0;text-decoration:none;font-weight:500;font-size:15px;-webkit-tap-highlight-color:transparent}
-  .mbar a:active,.mbar button:active{transform:scale(.96)}
-  .mbar .main{flex:1 1 auto;min-width:0;background:var(--coral);color:var(--ink);padding:0 14px;white-space:nowrap}
-  .mbar .ico{flex:0 0 48px;width:48px;background:rgba(255,255,255,.1);color:var(--bg)}
-  .mbar .ring{display:none;flex:0 0 auto;align-items:center;gap:8px;color:var(--bg);font-size:13px;padding:0 6px 0 4px;min-width:0}
-  .mbar .ring svg{width:40px;height:40px;flex:none}
-  .mbar.form-mode .ico{display:none}
-  .mbar.form-mode .ring{display:flex}
-  .toast{bottom:92px}
-}
-@media (max-width:360px){
-  .mbar .ring span{display:none}
-  .h-xl{font-size:36px}
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="fooldal">
 
 <header class="hdr" id="hdr">
  <div class="wrap">
-  <a class="brand" href="#top" aria-label="Belülről Gyógyulj Meg Program, az oldal teteje">
+  <a class="brand" href="index.html" aria-label="Belülről Gyógyulj Meg Program, főoldal">
    <img src="https://assets.cdn.filesafe.space/KUmoqPhDtKZqjUXQtmCj/media/6a718f64cf81b06f05082536.png" alt="" width="40" height="40" referrerpolicy="no-referrer">
    <b>Belülről Gyógyulj Meg<small>Ácsné Kemény Andrea</small></b>
   </a>
-  <nav class="nav" aria-label="Fő menü">
-   <a href="#program">Program</a>
-   <a href="#folyamat">Folyamat</a>
-   <a href="#rolam">Rólam</a>
-   <a href="#visszajelzesek">Visszajelzések</a>
-   <a href="#gyik">GYIK</a>
-  </nav>
-  <a class="btn btn-acc" href="#foglalas">Díjmentes konzultáció</a>
+  <nav class="nav" aria-label="Fő menü"><a href="index.html" class="on" aria-current="page">Főoldal</a><a href="program.html">Program</a><a href="folyamat.html">Folyamat</a><a href="rolam.html">Rólam</a><a href="visszajelzesek.html">Visszajelzések</a><a href="gyik.html">GYIK</a></nav>
+  <a class="btn btn-acc" href="konzultacio.html">Díjmentes konzultáció</a>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menü megnyitása">
    <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
   </button>
-  <div class="mnav" id="mnav">
-   <a href="#program">Program <svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-   <a href="#folyamat">Folyamat <svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-   <a href="#rolam">Rólam <svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-   <a href="#visszajelzesek">Visszajelzések <svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-   <a href="#gyik">Gyakori kérdések <svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-   <a class="btn btn-acc" href="#foglalas">Díjmentes konzultáció</a>
-  </div>
+  <div class="mnav" id="mnav"><a href="index.html" aria-current="page">Főoldal <svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="program.html">Program <svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="folyamat.html">Folyamat <svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="rolam.html">Rólam <svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="visszajelzesek.html">Visszajelzések <svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="gyik.html">GYIK <svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-acc" href="konzultacio.html">Díjmentes konzultáció</a></div>
  </div>
 </header>
 
@@ -400,8 +40,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
    <h1 class="h-xl">Elég volt a múltból. <span class="soft">Értékes vagy, lépjünk tovább.</span></h1>
    <p class="lead">Egyedi, online stresszoldó folyamat nőknek. Nem a felszínt kezeljük, hanem megkeressük a rejtett stresszt, ami felboríthatta a <span class="serif">Belső Rendedet</span>.</p>
    <div class="hero-cta">
-    <a class="btn btn-acc" href="#foglalas">Díjmentes 60 perces konzultáció <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a class="btn btn-ghost" href="#terkep">Rajzold meg a stressztérképed</a>
+    <a class="btn btn-acc" href="konzultacio.html">Díjmentes 60 perces konzultáció <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn btn-ghost" href="program.html#terkep">Rajzold meg a stressztérképed</a>
    </div>
    <ul class="trust">
     <li>25+ év tapasztalat</li>
@@ -424,228 +64,37 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   </div>
  </div>
 </section>
-
-<div class="wrap" aria-label="A Program röviden">
- <div class="pills">
-  <span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 5v3l2 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Féléves vagy egyéves folyamat</span>
-  <span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Összefüggő folyamat, nem külön tartalmak</span>
-  <span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 14c.6-2.8 2.6-4 5-4s4.4 1.2 5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Személyre szabott rendszer</span>
-  <span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 14h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Online, bárhonnan</span>
-  <span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l5 2v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Jogilag védett módszer</span>
- </div>
-</div>
-
-<section class="sec" id="program" aria-labelledby="t-masks">
+<section class="sec" aria-labelledby="t-intro">
  <div class="wrap">
-  <div class="sec-head">
-   <h2 class="h-l" id="t-masks">A stressz nem mindig <span class="soft">stressznek látszik.</span></h2>
-   <p>Neked vannak álarcaid? Koppints a kártyákra: sokszor ugyanannak a feszültségnek két, egymással ellentétes arca van.</p>
+  <div class="intro">
+   <h2 class="h-l" id="t-intro">Nem külön-külön kell <span class="soft">megoldanod az életed problémáit.</span></h2>
+   <p>Családi gondok, munkahelyi stressz, kapcsolatok, önérvényesítés. A Program modellje szerint ezek gyakran ugyanannak a felborult belső működésnek a jelei. Ezért nem egyenként kezeljük őket, hanem a háttérben futó rejtett stresszt keressük meg.</p>
   </div>
-  <div class="masks rail" id="masks">
-   <button type="button" class="mask" aria-pressed="false"><span class="k a">Lehet, hogy…</span><span class="k b">Vagy…</span><span class="t a">feszültnek érzed magad.</span><span class="t b">rózsaszín ködben úszol, és mosoly mögé rejted a gondokat.</span><span class="flip"><span><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Fordítsd meg</span></button>
-   <button type="button" class="mask" aria-pressed="false"><span class="k a">Lehet, hogy…</span><span class="k b">Vagy…</span><span class="t a">egyszerűen nem mersz megszólalni.</span><span class="t b">nem tudod abbahagyni a beszédet, mert belül szorongsz.</span><span class="flip"><span><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Fordítsd meg</span></button>
-   <button type="button" class="mask" aria-pressed="false"><span class="k a">Lehet, hogy…</span><span class="k b">Vagy…</span><span class="t a">mindig a legrosszabbra készülsz.</span><span class="t b">indokolatlanul optimista vagy, és elbagatellizálod a valóságot.</span><span class="flip"><span><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Fordítsd meg</span></button>
-   <button type="button" class="mask" aria-pressed="false"><span class="k a">Lehet, hogy…</span><span class="k b">Vagy…</span><span class="t a">mások jóváhagyására vársz.</span><span class="t b">mereven elzárkózol, és senkit nem hallgatsz meg.</span><span class="flip"><span><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Fordítsd meg</span></button>
-   <button type="button" class="mask" aria-pressed="false"><span class="k a">Lehet, hogy…</span><span class="k b">Vagy…</span><span class="t a">állandó bűntudatod van.</span><span class="t b">mindig csak a magad feje után mész.</span><span class="flip"><span><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Fordítsd meg</span></button>
-   <button type="button" class="mask" aria-pressed="false"><span class="k a">Lehet, hogy…</span><span class="k b">Vagy…</span><span class="t a">képtelen vagy dönteni.</span><span class="t b">gyorsan döntesz, „ahogy esik, úgy puffan” alapon.</span><span class="flip"><span><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Fordítsd meg</span></button>
-   <button type="button" class="mask" aria-pressed="false"><span class="k a">Lehet, hogy…</span><span class="k b">Vagy…</span><span class="t a">teljesen visszahúzódsz a világtól.</span><span class="t b">állandóan pörögsz, és menekülsz a csend elől.</span><span class="flip"><span><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Fordítsd meg</span></button>
-   <button type="button" class="mask" aria-pressed="false"><span class="k a">Lehet, hogy…</span><span class="k b">Vagy…</span><span class="t a">túl sokat alkalmazkodsz.</span><span class="t b">neked aztán senki ne mondjon meg semmit.</span><span class="flip"><span><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Fordítsd meg</span></button>
-  </div>
-  <div class="swipe-ui" data-for="masks"><span class="pdots"></span><span class="hint">Húzd oldalra <svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-  <p class="mask-note">Sokról nem is tudjuk, hogy rejtett stressz. Valószínűleg nem azért vagy ebben az állapotban, mert nincs igényed a belső harmóniára.</p>
- </div>
-</section>
-
-<section class="wrap" id="terkep" aria-labelledby="t-map">
- <div class="mapbox">
-  <div>
-   <span class="eyebrow"><i></i>Mini stressztérkép · 1 perc</span>
-   <h2 class="h-l" id="t-map">Hol érzed most <span class="soft">a terhet?</span></h2>
-   <p class="lead">Lehet, hogy most úgy érzed, minden terület külön harc. Jelöld be, ami rád igaz, és nézd meg, hogyan kapcsolódnak.</p>
-   <div class="areas" id="areas" role="group" aria-label="Élet területei">
-    <button type="button" class="chip" aria-pressed="false" data-a="Családi gondok" data-s="Család"><svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Családi gondok</button>
-    <button type="button" class="chip" aria-pressed="false" data-a="Munkahelyi stressz" data-s="Munka" data-pre><svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Munkahelyi stressz</button>
-    <button type="button" class="chip" aria-pressed="false" data-a="Kapcsolatok" data-s="Kapcsolatok" data-pre><svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Kapcsolatok</button>
-    <button type="button" class="chip" aria-pressed="false" data-a="Önérvényesítés" data-s="Önérvényesítés"><svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Önérvényesítés</button>
-    <button type="button" class="chip" aria-pressed="false" data-a="Nyilvános beszéd" data-s="Megszólalás"><svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Nyilvános beszéd</button>
-    <button type="button" class="chip" aria-pressed="false" data-a="Elengedés" data-s="Elengedés"><svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Elengedés</button>
-    <button type="button" class="chip" aria-pressed="false" data-a="Kimerültség, rossz alvás" data-s="Kimerültség" data-pre><svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Kimerültség, rossz alvás</button>
-    <button type="button" class="chip" aria-pressed="false" data-a="Önbizalomhiány" data-s="Önbizalom"><svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Önbizalomhiány</button>
-    <button type="button" class="chip" aria-pressed="false" data-a="A testem is jelez" data-s="Testi jelek"><svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>A testem is jelez</button>
-   </div>
-   <div class="lvl">
-    <div class="lvl-top"><label for="lvl">Mennyire nehéz most, 1-től 10-ig?</label><output id="lvlOut" for="lvl">5</output></div>
-    <input type="range" id="lvl" min="1" max="10" value="5">
-    <div class="lvl-scale"><span>Bírom</span><span>Már nem bírom</span></div>
-   </div>
-   <button type="button" class="btn btn-ink" id="mapGo">Ezt viszem a konzultációra <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-   <p class="fine">Ez nem teszt és nem diagnózis, csak beszélgetésindító. Semmit nem mentünk el.</p>
-  </div>
-  <div class="mapviz">
-   <svg id="map" viewBox="0 0 400 400" role="img" aria-label="A kijelölt területek a Belső Rend körül"></svg>
-   <p class="mapsum" id="mapSum" aria-live="polite"></p>
+  <div class="facts">
+   <div class="fact"><b>60 perc</b><span>díjmentes online konzultáció, ajándék stressztérképpel</span></div>
+   <div class="fact"><b>24 alkalom</b><span>egymásra épülő online folyamat, fél vagy egy év alatt</span></div>
+   <div class="fact"><b>25+ év</b><span>tapasztalat, saját fejlesztésű, jogilag védett módszer</span></div>
   </div>
  </div>
 </section>
-
-<section class="sec" id="folyamat" aria-labelledby="t-proc">
- <div class="wrap proc">
-  <div class="proc-img" id="procImg">
-   <img class="on" src="https://images.pexels.com/photos/806835/pexels-photo-806835.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Online beszélgetés laptopon" width="1000" height="1250" loading="lazy">
-   <img src="https://images.pexels.com/photos/4639031/pexels-photo-4639031.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Nő jegyzetel egy füzetbe" width="1000" height="1250" loading="lazy">
-   <img src="https://images.pexels.com/photos/3921392/pexels-photo-3921392.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Nő pihen az ágyon" width="1000" height="1250" loading="lazy">
-   <img src="https://images.pexels.com/photos/13865894/pexels-photo-13865894.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Nő nyugodtan ül a természetben" width="1000" height="1250" loading="lazy">
-   <span class="badge" id="procBadge">60 perc · díjmentes</span>
-  </div>
-  <div>
-   <span class="eyebrow"><i></i>Hogyan zajlik?</span>
-   <h2 class="h-l" style="margin-top:16px">A konzultációtól <span class="soft">a Belső Rendig.</span></h2>
-   <div class="steps">
-    <div class="tabs" role="tablist" aria-label="A folyamat lépései" id="ptabs">
-     <button type="button" role="tab" aria-selected="true" aria-controls="pp0" id="pt0">Konzultáció</button>
-     <button type="button" role="tab" aria-selected="false" aria-controls="pp1" id="pt1">Feltárás</button>
-     <button type="button" role="tab" aria-selected="false" aria-controls="pp2" id="pt2">Oldás</button>
-     <button type="button" role="tab" aria-selected="false" aria-controls="pp3" id="pt3">Belső Rend</button>
-    </div>
-    <div>
-     <div class="panel" role="tabpanel" id="pp0" aria-labelledby="pt0">
-      <h3>Megnézzük, hol tartasz most</h3>
-      <p>Az ingyenes, 60 perces online beszélgetésen feltérképezzük, hol vagy most, és hová szeretnél eljutni. Te is kérdezhetsz, én őszintén válaszolok.</p>
-      <ul><li><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Elkészítjük a személyes stressztérképedet</li><li><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Kiderül, hogy a módszer neked való-e</li><li><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>A végén te döntesz, semmi nyomás</li></ul>
-     </div>
-     <div class="panel" role="tabpanel" id="pp1" aria-labelledby="pt1" hidden>
-      <h3>Feltárjuk az összefüggéseket</h3>
-      <p>Meglátod, hogyan kapcsolódnak össze az érzéseid, a viselkedésed, a testi jelzéseid és az élethelyzeteid egy tágabb belső rendszerben.</p>
-      <ul><li><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Módosított izomteszttel keressük, mivel érdemes foglalkozni</li><li><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>A kineziológia eszköztárára épül, önálló rendszerként</li></ul>
-     </div>
-     <div class="panel" role="tabpanel" id="pp2" aria-labelledby="pt2" hidden>
-      <h3>Oldjuk, amit megtaláltunk</h3>
-      <p>Célzott korrekciókkal dolgozunk a feltárt rejtett stresszeken, hogy a lelked, a tested és a szellemed újra együtt dolgozhasson.</p>
-      <ul><li><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Egymásra épülő alkalmak, a te történetedre szabva</li><li><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Otthoni gyakorlatok két alkalom között</li></ul>
-     </div>
-     <div class="panel" role="tabpanel" id="pp3" aria-labelledby="pt3" hidden>
-      <h3>Stabil háttér a mindennapokhoz</h3>
-      <p>A Program 24 alkalmas, félévre vagy egy évre elosztva. A cél, hogy a Belső Rended helyreálljon, és ez stabil háttérként támogassa az életminőségedet.</p>
-      <ul><li><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>A folyamat nem ígér előre meghatározott eredményt</li><li><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Orvosi kezelés mellett, kiegészítésként is igénybe vehető</li></ul>
-     </div>
-    </div>
-   </div>
-  </div>
+<section class="wrap" aria-labelledby="t-go">
+ <div class="sec-head"><h2 class="h-l" id="t-go">Merre <span class="soft">néznél tovább?</span></h2><p>Ha előbb körülnéznél, itt mindent megtalálsz. Ha már tudod, hogy beszélnél Andreával, a konzultáció egy kattintás.</p></div>
+ <div class="go">
+  <a href="program.html#terkep"><img src="https://images.pexels.com/photos/4639031/pexels-photo-4639031.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Nő jegyzetel egy füzetbe" width="700" height="525" loading="lazy"><span class="tx"><b>A Program<span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></b><p>Rejtett stressz, álarcok és egy 1 perces stressztérkép.</p></span></a>
+  <a href="folyamat.html"><img src="https://images.pexels.com/photos/806835/pexels-photo-806835.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Nő laptoppal otthon" width="700" height="525" loading="lazy"><span class="tx"><b>Hogyan zajlik?<span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></b><p>A konzultációtól a Belső Rendig, négy lépésben.</p></span></a>
+  <a href="rolam.html"><img src="https://vibe.filesafe.space/1785785468409099410/attachments/0cd9b99f-7617-4d4e-bf80-a54a246b190e.webp" alt="Ácsné Kemény Andrea" width="700" height="525" loading="lazy" referrerpolicy="no-referrer"><span class="tx"><b>Rólam<span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></b><p>Andrea története, és hogy miért ezzel foglalkozik.</p></span></a>
+  <a href="visszajelzesek.html"><img src="https://images.pexels.com/photos/6248741/pexels-photo-6248741.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Mosolygó nő az ablaknál" width="700" height="525" loading="lazy"><span class="tx"><b>Visszajelzések<span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></b><p>Mit mondanak, akik már végigmentek rajta.</p></span></a>
  </div>
 </section>
-
-<section class="wrap" aria-labelledby="t-why">
- <div class="sec-head">
-  <h2 class="h-l" id="t-why">Miért nem segített, <span class="soft">amit eddig próbáltál?</span></h2>
-  <p>Lehet, hogy már dolgoztál a gondolkodásodon, a szokásaidon, vagy kértél segítséget más módszerekkel. A Program szemlélete szerint a tartós változáshoz három dolgot kell figyelembe venni.</p>
- </div>
- <div class="why">
-  <article class="card"><span class="num">1</span><h3>A probléma tudatalatti háttere</h3><p>Sok módszer a tudatos gondolatokkal és viselkedéssel dolgozik, pedig a nehézségeinket nagyrészt olyan folyamatok alakítják, amelyeknek nem vagyunk tudatában.</p></article>
-  <article class="card"><span class="num">2</span><h3>A megfelelő megoldókészlet</h3><p>Gyakran olyan korrekciókra van szükség, amelyek az ismert módszerek eszköztárában nem szerepelnek. Ez új utat nyithat a régóta makacs elakadásokhoz is.</p></article>
-  <article class="card"><span class="num">3</span><h3>A harmadikat szóban beszéljük meg</h3><p>Ígérem, megéri. A díjmentes konzultáción elmondom, és megnézzük azt is, hogyan jelenik meg a te életedben.</p></article>
- </div>
-</section>
-
-<section class="sec" id="rolam" aria-labelledby="t-about">
- <div class="wrap about">
-  <div class="about-img">
-   <img src="https://vibe.filesafe.space/1785785468409099410/attachments/0cd9b99f-7617-4d4e-bf80-a54a246b190e.webp" alt="Ácsné Kemény Andrea mosolyog" width="1044" height="1506" loading="lazy" referrerpolicy="no-referrer">
-   <div class="tag"><b>25+ év</b>tapasztalat nőkkel</div>
-  </div>
-  <div>
-   <span class="eyebrow"><i></i>Ki vagyok én?</span>
-   <h2 class="h-l" id="t-about">Ácsné Kemény Andrea <span class="soft">vagyok, a Program alapítója.</span></h2>
-   <p>Közgazdász és közgazdaságtanár vagyok, de volt egy éles törés az életemben: egy autóbaleset után kómából és agysérülésből kellett felépülnöm. Fél év kórház, utána még tíz év regeneráció.</p>
-   <p>A belső, lelki egyensúlyomat egy olyan eszköznek és működési modellnek köszönhetően nyertem vissza, amely a belső rendszer helyreállítására épül. Ez indított el azon az úton, amelyen ma is haladok.</p>
-   <p>25 éve segítek nőknek. Nem kívülről nézem, amit átélsz: tudom, milyen az, amikor a rendszered összeomlás közeli módban fut.</p>
-   <div class="promise">Nem ígérek csodát. <span class="serif">Amit ígérek: struktúrát, biztonságot.</span></div>
-   <div class="badges"><span>Egyedi fejlesztés</span><span>Jogi védelem</span><span>Online elérhetőség</span></div>
-  </div>
- </div>
-</section>
-
-<section class="wrap" id="visszajelzesek" aria-labelledby="t-voices">
- <div class="sec-head">
-  <h2 class="h-l" id="t-voices">Akik már <span class="soft">végigmentek rajta.</span></h2>
-  <p>A történetek különbözőek, de egy közös pont van bennük: a Belső Rend felborulása, amit együtt raktunk rendbe.</p>
- </div>
- <div class="voices rail" id="voices">
-  <figure class="voice" style="margin:0"><q>Olyan érzés, mint amikor végre megint kapsz levegőt… Úgy érzem, végre megint önmagam vagyok.</q><figcaption class="who"><span class="av">A</span><span>Anna<small>Németország</small></span></figcaption></figure>
-  <figure class="voice" style="margin:0"><q>Megtaláltam, amit kerestem: önmagamat, félelmek, korlátozó hiedelmek és másoktól átvett minták nélkül.</q><figcaption class="who"><span class="av">A</span><span>Anett<small>Németország</small></span></figcaption></figure>
-  <figure class="voice" style="margin:0"><q>Ma már sokkal inkább érzem azt, hogy a saját életemben vagyok jelen. Nem csak túlélni próbálok, hanem tényleg élek.</q><figcaption class="who"><span class="av">B</span><span>Bettina<small>Magyarország</small></span></figcaption></figure>
-  <figure class="voice" style="margin:0"><q>Szakmailag, emberileg egy különleges embert ismerhettem meg. Nagyon profin vezette a megbeszéléseinket.</q><figcaption class="who"><span class="av">E</span><span>Erika<small>Németország</small></span></figcaption></figure>
-  <figure class="voice" style="margin:0"><q>Félelmetes volt az első lépés, de aztán inkább egy fantasztikus utazássá változott.</q><figcaption class="who"><span class="av">A</span><span>Anett<small>Németország</small></span></figcaption></figure>
-  <figure class="voice" style="margin:0"><q>Határozottabb belső keretek, nagyobb tudatosság, több bátorság.</q><figcaption class="who"><span class="av">B</span><span>Bettina<small>Magyarország</small></span></figcaption></figure>
- </div>
- <div class="swipe-ui" data-for="voices"><span class="pdots"></span><span class="hint">Húzd oldalra <svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
- <p class="voices-note">Rövidített részletek a valodistresszoldas.hu oldalon közzétett résztvevői visszajelzésekből. Mindenkinél más a történet, az eredmény egyéni.</p>
-</section>
-
-<section class="sec" id="foglalas" aria-labelledby="t-book">
- <div class="wrap book">
-  <div>
-   <span class="eyebrow"><i></i>Díjmentes · 60 perc · online</span>
-   <h2 class="h-l" id="t-book" style="margin-top:16px">Mi történik <span class="soft">a konzultáción?</span></h2>
-   <ol class="book-steps">
-    <li><span class="n">1</span><div><h3>Személyes helyzetfelmérés</h3><p>Megbeszéljük, mi foglalkoztat most, és mit próbáltál eddig.</p></div></li>
-    <li><span class="n">2</span><div><h3>A stresszállapotod feltérképezése</h3><p>Megnézzük, melyik irány oldása segítheti leginkább a többi terület rendeződését.</p></div></li>
-    <li><span class="n">3</span><div><h3>A továbblépés lehetősége</h3><p>Átbeszéljük a 24 alkalmas Program kereteit és az árát, utána szabadon döntesz.</p></div></li>
-   </ol>
-   <div class="gift"><b>Ajándék a konzultáción: személyes stressztérkép</b>Élőben elkészítjük a stresszprofilodat, és látni fogod, merre érdemes elindulnod.</div>
-   <div class="channels">
-    <a class="btn btn-ghost" href="tel:+36300000000" id="callBtn"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5l1.6 3-1.4 1.2a8 8 0 0 0 3.6 3.6l1.2-1.4 3 1.6-.6 2.3c-.2.6-.8 1-1.4.9C6.8 13.2 2.8 9.2 2.3 4.5c-.1-.6.3-1.2.9-1.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Hívás</a>
-    <button class="btn btn-ghost" type="button" id="copyMail"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 4.5L8 9l5.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>E-mail cím másolása</button>
-   </div>
-  </div>
-  <form class="form" id="form" novalidate>
-   <h3>Kérem a díjmentes konzultációt</h3>
-   <p class="sub">Írd meg, mikor érsz rá, és visszajelzek egy pontos időponttal.</p>
-   <div class="row2">
-    <div class="fld" data-req><label for="fName">Neved <em>*</em></label><input id="fName" name="name" type="text" autocomplete="name" enterkeyhint="next" required><span class="err">Kérlek, add meg a neved.</span></div>
-    <div class="fld" data-req><label for="fMail">E-mail címed <em>*</em></label><input id="fMail" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" required><span class="err">Ez nem tűnik érvényes e-mail címnek.</span></div>
-   </div>
-   <div class="fld"><label for="fTel">Telefonszámod (nem kötelező)</label><input id="fTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="+36 30 123 4567"><span class="err">Ellenőrizd a telefonszámot.</span></div>
-   <div class="fld"><span class="lab" id="slotLab">Mikor jó neked?</span>
-    <div class="slots" role="group" aria-labelledby="slotLab" id="slots">
-     <button type="button" class="chip" aria-pressed="false">Hétköznap délelőtt</button>
-     <button type="button" class="chip" aria-pressed="false">Hétköznap délután</button>
-     <button type="button" class="chip" aria-pressed="false">Este</button>
-     <button type="button" class="chip" aria-pressed="false">Hétvégén</button>
-    </div>
-   </div>
-   <div class="fld"><label for="fMsg">Mi foglalkoztat most? (nem kötelező)</label><textarea id="fMsg" name="msg" enterkeyhint="done" placeholder="Pár szó elég. A stressztérképből ide kerül, amit bejelöltél."></textarea></div>
-   <label class="check" id="okWrap"><input type="checkbox" id="fOk"><span>Elolvastam az adatkezelési tájékoztatót, és hozzájárulok, hogy a megadott elérhetőségeimen felvegyék velem a kapcsolatot. <em style="font-style:normal;color:var(--coral-d)">*</em></span></label>
-   <button class="btn btn-acc" type="submit" id="send">Jelentkezem a konzultációra <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-   <div class="done" id="done" role="status">
-    <b>Már csak egy koppintás.</b>
-    <p>Az oldal nem tárol adatot: a jelentkezésed kitöltött e-mailként vagy SMS-ként küldöd el a saját telefonodról.</p>
-    <div class="btns"><a class="btn btn-ink" id="mailGo" href="#">Küldés e-mailben</a><a class="btn btn-ghost" id="smsGo" href="#">Küldés SMS-ben</a></div>
-   </div>
-  </form>
- </div>
-</section>
-
-<section class="wrap" id="gyik" aria-labelledby="t-faq">
- <div class="center" style="margin-bottom:34px"><h2 class="h-l" id="t-faq">Gyakori <span class="soft">kérdések</span></h2></div>
- <div class="faq" id="faq">
-  <details open><summary>Ez valami ezoterikus módszer?<span><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary><div class="ans">Nem. Ez egy 25 év tapasztalatán alapuló, jogilag védett, egyedi fejlesztésű módszer, ami a kineziológia eszköztárára épül, de önálló rendszerként működik. Nem „pozitív gondolkodás”, hanem lépésről lépésre haladó, pontosan felépített stresszoldási folyamat.</div></details>
-  <details><summary>Online is működik? Nem baj, hogy nem találkozunk személyesen?<span><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary><div class="ans">Nem baj, sőt. Az online forma a módszer része, így a találkozások földrajzi korlát nélkül zajlanak. Voltak résztvevők Ausztráliából, az USA-ból és Európa több országából, főleg Németországból.</div></details>
-  <details><summary>Mennyi idő, amíg változást tapasztalok?<span><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary><div class="ans">Ez mindenkinél egyéni. Sokan már az első egy-két alkalom után könnyebbségről számolnak be, a mélyebb, tartós egyensúlyhoz általában féléves-egyéves folyamat vezet.</div></details>
-  <details><summary>Voltam már coachingon vagy terápián. Miért lehet ez mégis érdekes?<span><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary><div class="ans">Mert más szinten dolgozik. Sok módszer a tudatos elmére hat, a Program viszont a tudatalatti stresszmintákkal foglalkozik, ahonnan a félelmek és az elakadások gyakran erednek. Nem helyettesíti a pszichológiai vagy orvosi ellátást.</div></details>
-  <details><summary>Hány alkalom kell, és mennyibe kerül?<span><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary><div class="ans">A Program 24 alkalmas, félévre vagy egy évre elosztva. Az árról a díjmentes konzultáción beszélünk nyíltan, mert csak a helyzeted ismeretében látszik, hogy a Program tud-e téged támogatni. Így szabadon, felelősen dönthetsz.</div></details>
-  <details><summary>Mi történik a díjmentes konzultáción?<span><svg class="ic ic-s" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary><div class="ans">Feltérképezzük, hol vagy most és hová szeretnél eljutni, elkészítjük a személyes stressztérképedet, és kiderül, hogy a módszer neked való-e. A végén te döntesz, hogyan tovább.</div></details>
- </div>
-</section>
-
 <section class="sec" aria-labelledby="t-final">
  <div class="wrap">
   <div class="final">
-   <span class="dots-bg b1"></span><span class="dots-bg b2"></span><span class="dots-bg b3"></span>
+   
    <div class="wrapin">
     <span class="hint">Átlagosan 75 év. Neked mennyi van még belőle?</span>
     <h2 class="h-l" id="t-final">Milyen életet szeretnél <span class="serif" style="color:var(--honey)">az előtted álló évekre?</span></h2>
     <p>Ha minden így folytatódik, milyen lesz az életed öt vagy tíz év múlva? Beszéljük meg egy órában, díjmentesen.</p>
-    <a class="btn btn-acc" href="#foglalas">Jelentkezem a díjmentes konzultációra <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn btn-acc" href="konzultacio.html">Jelentkezem a díjmentes konzultációra <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
    </div>
   </div>
  </div>
@@ -657,7 +106,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <div class="ftr-top">
    <div><b>Belülről Gyógyulj Meg Program</b><br>Ácsné Kemény Andrea ev. · Kecskemét · online, bárhonnan</div>
    <div><a href="tel:+36300000000">+36 30 000 0000</a><br><a href="mailto:info@pelda.hu">info@pelda.hu</a></div>
-   <div><a href="#program">Program</a> · <a href="#rolam">Rólam</a> · <a href="#gyik">GYIK</a> · <a href="#foglalas">Konzultáció</a></div>
+   <div><a href="index.html">Főoldal</a> · <a href="program.html">Program</a> · <a href="folyamat.html">Folyamat</a> · <a href="rolam.html">Rólam</a> · <a href="visszajelzesek.html">Visszajelzések</a> · <a href="gyik.html">GYIK</a> · <a href="konzultacio.html">Konzultáció</a></div>
   </div>
   <span class="demo">Demó oldal</span>
   <p>A telefonszám és az e-mail cím helykitöltő (minta adat). Az űrlap nem tárol adatot: kitöltött e-mailt vagy SMS-t nyit meg a látogató eszközén.</p>
@@ -669,166 +118,11 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
 <div class="mbar" id="mbar">
  <span class="ring" aria-live="polite"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="4"/><circle id="ringArc" cx="20" cy="20" r="16" fill="none" stroke="#EBC96A" stroke-width="4" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="100.5" transform="rotate(-90 20 20)" style="transition:stroke-dashoffset .3s"/><text id="ringTxt" x="20" y="24" text-anchor="middle" font-size="11" font-weight="600" fill="#FBF7F1">0/3</text></svg><span>kitöltve</span></span>
- <a class="main" href="#foglalas" id="mMain">Díjmentes konzultáció</a>
+ <a class="main" href="konzultacio.html" id="mMain">Díjmentes konzultáció</a>
  <a class="ico" href="tel:+36300000000" aria-label="Hívás"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5l1.6 3-1.4 1.2a8 8 0 0 0 3.6 3.6l1.2-1.4 3 1.6-.6 2.3c-.2.6-.8 1-1.4.9C6.8 13.2 2.8 9.2 2.3 4.5c-.1-.6.3-1.2.9-1.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
  <a class="ico" href="#" id="mSms" aria-label="SMS küldése"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-(()=>{
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const PHONE='+36300000000',MAIL='info@pelda.hu';
-const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
-const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const smsHref=b=>'sms:'+PHONE+(isIOS?'&':'?')+'body='+encodeURIComponent(b);
-const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)};
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* header line + menu */
-const hdr=$('#hdr');
-new IntersectionObserver(([e])=>hdr.classList.toggle('lined',!e.isIntersecting)).observe($('.hero'));
-const bur=$('#burger'),mn=$('#mnav');
-bur.addEventListener('click',()=>{const o=mn.classList.toggle('open');bur.setAttribute('aria-expanded',o);buzz()});
-mn.addEventListener('click',e=>{if(e.target.closest('a')){mn.classList.remove('open');bur.setAttribute('aria-expanded','false')}});
-
-/* active nav via IO */
-const navLinks=$$('.nav a');
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
-['program','folyamat','rolam','visszajelzesek','gyik'].forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
-
-/* hero stage: centered active, auto 2s */
-const stage=$('#stage'),slides=$$('#stage .slide'),N=slides.length,sd=$('#sdots');
-let cur=0,timer=null;
-slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label',s.getAttribute('aria-label'));b.addEventListener('click',()=>{go(i,true);buzz()});sd.appendChild(b)});
-function layout(anim){
-  const first=anim?slides.map(s=>s.getBoundingClientRect()):null;
-  slides.forEach((s,i)=>{const o=((i-cur+Math.floor(N/2))%N+N)%N;s.style.order=o;s.dataset.pos=o;s.classList.toggle('on',i===cur);s.setAttribute('aria-current',i===cur?'true':'false')});
-  [...sd.children].forEach((b,i)=>b.setAttribute('aria-selected',i===cur));
-  if(anim&&!reduce){
-    slides.forEach((s,i)=>{const a=s.getBoundingClientRect(),f=first[i];const dx=f.left-a.left;if(Math.abs(dx)>1){s.style.transition='none';s.style.transform='translateX('+dx+'px)';}});
-    requestAnimationFrame(()=>requestAnimationFrame(()=>slides.forEach(s=>{s.style.transition='';s.style.transform=''})));
-  }
-}
-function go(i,manual){cur=(i+N)%N;layout(true);if(manual)restart()}
-function restart(){clearInterval(timer);if(!reduce)timer=setInterval(()=>go(cur+1),2000)}
-slides.forEach((s,i)=>s.addEventListener('click',()=>{if(i!==cur){go(i,true);buzz()}}));
-layout(false);restart();
-document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(timer);else restart()});
-
-/* mask cards */
-$$('.mask').forEach(m=>m.addEventListener('click',()=>{m.setAttribute('aria-pressed',m.getAttribute('aria-pressed')!=='true');buzz()}));
-
-/* swipe dots */
-$$('.swipe-ui').forEach(ui=>{
-  const rail=document.getElementById(ui.dataset.for),items=[...rail.children],pd=ui.querySelector('.pdots');
-  items.forEach(()=>pd.appendChild(document.createElement('i')));
-  const dots=[...pd.children];dots[0].classList.add('on');
-  const o=new IntersectionObserver(es=>{es.forEach(e=>{if(e.intersectionRatio>.6){const k=items.indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('on',j===k))}})},{root:rail,threshold:[.6]});
-  items.forEach(it=>o.observe(it));
-});
-
-/* stress map */
-const chips=$$('#areas .chip'),svg=$('#map'),lvl=$('#lvl'),lvlOut=$('#lvlOut'),sum=$('#mapSum');
-const NS='http://www.w3.org/2000/svg';
-const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-const COLS=['#E8836B','#EBC96A','#A9BB95'];
-function sel(){return chips.filter(c=>c.getAttribute('aria-pressed')==='true')}
-function draw(){
-  const s=sel(),v=+lvl.value;lvlOut.textContent=v;
-  svg.textContent='';
-  const cx=200,cy=200,R=146;
-  svg.appendChild(el('circle',{cx,cy,r:R,fill:'none',stroke:'#E8DFD1','stroke-width':1.5,'stroke-dasharray':'3 7'}));
-  const pts=s.map((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/s.length;return{x:cx+R*Math.cos(a),y:cy+R*Math.sin(a),c,i}});
-  if(pts.length>1){for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];if(pts.length===2&&i===1)break;svg.appendChild(el('line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y,stroke:'#D9CFBF','stroke-width':1.2,'stroke-dasharray':'2 5'}))}}
-  pts.forEach(p=>svg.appendChild(el('line',{x1:cx,y1:cy,x2:p.x,y2:p.y,stroke:'#2F2C25','stroke-opacity':.25+v*.05,'stroke-width':1+v*.22})));
-  const core=46+v*1.6;
-  svg.appendChild(el('circle',{cx,cy,r:core+10,fill:'#FBE6DD'}));
-  svg.appendChild(el('circle',{cx,cy,r:core,fill:'#2F2C25'}));
-  const t1=el('text',{x:cx,y:cy-3,'text-anchor':'middle','font-size':15,'font-weight':600,fill:'#FBF7F1'});t1.textContent='Belső';
-  const t2=el('text',{x:cx,y:cy+15,'text-anchor':'middle','font-size':15,'font-weight':600,fill:'#FBF7F1'});t2.textContent='Rend';
-  svg.append(t1,t2);
-  pts.forEach(p=>{
-    svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:36,fill:COLS[p.i%3]}));
-    const lab=p.c.dataset.s;const fs=lab.length>11?9.5:lab.length>8?10.5:12;
-    const t=el('text',{x:p.x,y:p.y+4,'text-anchor':'middle','font-size':fs,'font-weight':600,fill:'#2F2C25'});t.textContent=lab;svg.appendChild(t);
-  });
-  if(!s.length){
-    const t=el('text',{x:cx,y:cy+core+40,'text-anchor':'middle','font-size':14,fill:'#A39B8C'});t.textContent='Jelölj ki egy területet bal oldalt';svg.appendChild(t);
-    sum.innerHTML='Még nem jelöltél ki semmit. Koppints azokra a területekre, ahol most nehezebb.';
-  }else if(s.length===1){
-    sum.innerHTML='<b>1 területet jelöltél.</b> Gyakran egy terület mögött is több, egymásra épülő stresszminta áll. A konzultáción ezt nézzük meg.';
-  }else{
-    sum.innerHTML='<b>'+s.length+' területet jelöltél.</b> A Program modellje szerint ezek nem külön harcok, hanem ugyanannak a felborult belső működésnek különböző jelei lehetnek.';
-  }
-}
-chips.forEach(c=>c.addEventListener('click',()=>{c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');buzz();draw()}));
-lvl.addEventListener('input',draw);
-chips.forEach(c=>{if(c.hasAttribute('data-pre'))c.setAttribute('aria-pressed','true')});
-draw();
-$('#mapGo').addEventListener('click',()=>{
-  const s=sel().map(c=>c.dataset.a);
-  const txt=(s.length?'A stressztérképen bejelöltem: '+s.join(', ')+'.':'Még nem tudom pontosan, mi nyom.')+' Most ennyire nehéz: '+lvl.value+'/10.';
-  const m=$('#fMsg');m.value=txt+(m.value&&!m.value.startsWith('A stressztérképen')&&!m.value.startsWith('Még nem tudom')?'\n'+m.value:'');
-  buzz();
-  $('#foglalas').scrollIntoView({behavior:reduce?'auto':'smooth'});
-  setTimeout(()=>{$('#fName').focus({preventScroll:true});updRing()},500);
-  toast('Beírtam az üzenetbe, amit kijelöltél.');
-});
-
-/* process tabs */
-const tabs=$$('#ptabs button'),pimgs=$$('#procImg img'),badge=$('#procBadge');
-const badges=['60 perc · díjmentes','Feltárás · személyre szabva','Oldás · egymásra épülő alkalmak','24 alkalom · fél vagy egy év'];
-function ptab(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);document.getElementById('pp'+j).hidden=i!==j});pimgs.forEach((im,j)=>im.classList.toggle('on',i===j));badge.textContent=badges[i];}
-tabs.forEach((t,i)=>{t.addEventListener('click',()=>{ptab(i);buzz();t.scrollIntoView({block:'nearest',inline:'nearest'})});t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();const n=(i+1)%tabs.length;ptab(n);tabs[n].focus()}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();const n=(i+tabs.length-1)%tabs.length;ptab(n);tabs[n].focus()}})});
-
-/* faq: one open */
-const dets=$$('#faq details');
-dets.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)dets.forEach(o=>{if(o!==d)o.open=false})}));
-
-/* form */
-const f=$('#form'),nm=$('#fName'),ml=$('#fMail'),tl=$('#fTel'),msg=$('#fMsg'),ok=$('#fOk'),okW=$('#okWrap');
-const slotBtns=$$('#slots .chip');
-slotBtns.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');buzz()}));
-const mailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
-const telOk=v=>!v.trim()||/^[+\d][\d\s\-/()]{7,}$/.test(v.trim());
-[nm,ml,tl].forEach((inp,i,arr)=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(arr[i+1]||msg).focus()}}));
-function mark(inp,bad){inp.closest('.fld').classList.toggle('bad',bad);inp.setAttribute('aria-invalid',bad)}
-[nm,ml,tl].forEach(inp=>inp.addEventListener('input',()=>{if(inp.closest('.fld').classList.contains('bad'))validate(false);updRing()}));
-ok.addEventListener('change',()=>{okW.classList.remove('bad');updRing()});
-function validate(focus){
-  const res=[[nm,nm.value.trim().length<2],[ml,!mailOk(ml.value)],[tl,!telOk(tl.value)]];
-  res.forEach(([i,b])=>mark(i,b));
-  okW.classList.toggle('bad',!ok.checked);
-  const firstBad=res.find(r=>r[1]);
-  if(focus){if(firstBad)firstBad[0].focus();else if(!ok.checked)ok.focus()}
-  return !firstBad&&ok.checked;
-}
-function body(){
-  const slots=slotBtns.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent);
-  return 'Szia Andrea!\n\nSzeretnék jelentkezni a díjmentes 60 perces konzultációra.\n\nNév: '+nm.value.trim()+'\nE-mail: '+ml.value.trim()+(tl.value.trim()?'\nTelefon: '+tl.value.trim():'')+'\nMikor jó: '+(slots.length?slots.join(', '):'bármikor, egyeztessünk')+(msg.value.trim()?'\n\nAmi most foglalkoztat:\n'+msg.value.trim():'')+'\n\nKöszönöm!';
-}
-f.addEventListener('submit',e=>{
-  e.preventDefault();
-  if(!validate(true)){toast('Nézd át a pirossal jelölt mezőket.');try{navigator.vibrate&&navigator.vibrate([10,40,10])}catch(_){};return}
-  const b=body();
-  $('#mailGo').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Jelentkezés díjmentes konzultációra – '+nm.value.trim())+'&body='+encodeURIComponent(b);
-  $('#smsGo').href=smsHref(b);
-  $('#done').classList.add('show');buzz();
-  $('#done').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
-});
-
-/* channels */
-$('#copyMail').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(MAIL);toast('Kimásoltam: '+MAIL)}catch(e){toast('E-mail: '+MAIL)}buzz()});
-$('#mSms').addEventListener('click',e=>{e.preventDefault();buzz();location.href=smsHref('Szia Andrea! Érdekel a díjmentes konzultáció a Belülről Gyógyulj Meg Programról. Mikor tudnánk beszélni?')});
-
-/* mobile bar morph */
-const mbar=$('#mbar'),mMain=$('#mMain'),arc=$('#ringArc'),rt=$('#ringTxt');
-function updRing(){const n=[nm.value.trim().length>=2,mailOk(ml.value),ok.checked].filter(Boolean).length;arc.style.strokeDashoffset=100.5*(1-n/3);rt.textContent=n+'/3'}
-new IntersectionObserver(([e])=>{const on=e.isIntersecting;mbar.classList.toggle('form-mode',on);mMain.textContent=on?'Küldés':'Díjmentes konzultáció';},{threshold:.25}).observe(f);
-mMain.addEventListener('click',e=>{if(mbar.classList.contains('form-mode')){e.preventDefault();buzz();f.requestSubmit?f.requestSubmit():$('#send').click()}});
-updRing();
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
