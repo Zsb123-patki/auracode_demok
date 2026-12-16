@@ -312,7 +312,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   .trust::-webkit-scrollbar{display:none}
   .trust li{flex:none}
   .slide{border-radius:var(--r-m)}
-  .slide .cap{font-size:13px;left:10px;bottom:10px;padding:7px 12px;white-space:nowrap}
+  .slide .cap{font-size:13px;left:10px;bottom:10px;padding:7px 12px;max-width:calc(100% - 20px);line-height:1.25}
   .slide[data-pos="0"],.slide[data-pos="4"]{display:none}
   .pills{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:8px 18px 4px}
   .pills::-webkit-scrollbar{display:none}
@@ -737,7 +737,7 @@ function sel(){return chips.filter(c=>c.getAttribute('aria-pressed')==='true')}
 function draw(){
   const s=sel(),v=+lvl.value;lvlOut.textContent=v;
   svg.textContent='';
-  const cx=200,cy=200,R=138;
+  const cx=200,cy=200,R=146;
   svg.appendChild(el('circle',{cx,cy,r:R,fill:'none',stroke:'#E8DFD1','stroke-width':1.5,'stroke-dasharray':'3 7'}));
   const pts=s.map((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/s.length;return{x:cx+R*Math.cos(a),y:cy+R*Math.sin(a),c,i}});
   if(pts.length>1){for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];if(pts.length===2&&i===1)break;svg.appendChild(el('line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y,stroke:'#D9CFBF','stroke-width':1.2,'stroke-dasharray':'2 5'}))}}
@@ -749,8 +749,8 @@ function draw(){
   const t2=el('text',{x:cx,y:cy+15,'text-anchor':'middle','font-size':15,'font-weight':600,fill:'#FBF7F1'});t2.textContent='Rend';
   svg.append(t1,t2);
   pts.forEach(p=>{
-    svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:30,fill:COLS[p.i%3]}));
-    const lab=p.c.dataset.s;const fs=lab.length>11?10.5:12;
+    svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:36,fill:COLS[p.i%3]}));
+    const lab=p.c.dataset.s;const fs=lab.length>11?9.5:lab.length>8?10.5:12;
     const t=el('text',{x:p.x,y:p.y+4,'text-anchor':'middle','font-size':fs,'font-weight':600,fill:'#2F2C25'});t.textContent=lab;svg.appendChild(t);
   });
   if(!s.length){
