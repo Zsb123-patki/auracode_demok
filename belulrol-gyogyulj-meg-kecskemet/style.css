@@ -538,3 +538,60 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:1.5px solid va
 .frame .cap em{font-style:normal}
 @media (hover:hover){.frame.side:hover img.on{opacity:1;filter:none}}
 @media (max-width:760px){.frame{border-radius:20px}.frame .cap{left:10px;bottom:10px;font-size:13px;padding:7px 12px}}
+
+/* ===== Picit színesebb réteg (visszafogott pasztellek) ===== */
+:root{--coral-p:#FBEAE3;--honey-p:#FAF1D9;--sage-p:#E9EFE2}
+.eyebrow i{background:var(--coral)}
+.trust li:nth-child(1)::marker{color:var(--coral)}
+.trust li+li::before{background:var(--honey)}
+/* hero alatti tények színes vonallal */
+.fact:nth-child(1){border-top:2px solid var(--coral)}
+.fact:nth-child(2){border-top:2px solid var(--honey)}
+.fact:nth-child(3){border-top:2px solid var(--sage)}
+/* főoldal továbblépés kártyák nyila színes */
+.go a:nth-child(1) b span{background:var(--coral-p)}
+.go a:nth-child(2) b span{background:var(--honey-p)}
+.go a:nth-child(3) b span{background:var(--sage-p)}
+.go a:nth-child(4) b span{background:var(--coral-p)}
+/* aloldal fejléc halvány színes sávban */
+.phead{background:linear-gradient(180deg,var(--honey-p),rgba(250,241,217,0));padding-bottom:40px}
+/* álarc kártyák: megfordítva méz */
+.mask[aria-pressed="true"]{background:var(--honey-p)}
+.mask:nth-child(4n+1) .flip span{background:var(--coral-p)}
+.mask:nth-child(4n+2) .flip span{background:var(--honey-p)}
+.mask:nth-child(4n+3) .flip span{background:var(--sage-p)}
+.mask:nth-child(4n+4) .flip span{background:var(--coral-p)}
+/* stressztérkép: halvány korall háttér */
+.mapbox{background:var(--coral-p)}
+.mapviz{background:var(--paper)}
+/* miért: színes számok és vonalak */
+.why .card:nth-child(1){border-top-color:var(--coral)}
+.why .card:nth-child(2){border-top-color:var(--honey)}
+.why .card:nth-child(3){border-top-color:var(--sage)}
+.why .card:nth-child(2) .num{color:#B58A1F}
+.why .card:nth-child(3) .num{color:#6F8A55}
+/* folyamat: aktív fül színe */
+.steps .tabs button[aria-selected="true"]::before{background:var(--coral)}
+/* rólam */
+.promise{background:var(--sage-p);border-left:0;border-radius:var(--r-m);padding:22px 24px}
+.badges span:nth-child(1){background:var(--coral-p)}
+.badges span:nth-child(2){background:var(--honey-p)}
+.badges span:nth-child(3){background:var(--sage-p)}
+.about-img .tag b{color:var(--coral-d)}
+/* visszajelzések: pasztell monogramok */
+.voice:nth-child(3n+1) .av{background:var(--coral-p)}
+.voice:nth-child(3n+2) .av{background:var(--honey-p)}
+.voice:nth-child(3n+3) .av{background:var(--sage-p)}
+/* konzultáció */
+.book-steps li:nth-child(1) .n{background:var(--coral-p)}
+.book-steps li:nth-child(2) .n{background:var(--honey-p)}
+.book-steps li:nth-child(3) .n{background:var(--sage-p)}
+.gift{background:var(--honey-p)}
+.done{background:var(--sage-p)}
+/* GYIK nyitott ikon */
+.faq details[open] summary span{background:var(--honey);color:var(--ink);border-color:var(--honey)}
+/* záró blokk: zsálya */
+.final{background:var(--sage-p)}
+.band{background:var(--honey-p)}
+.ftr .demo{background:var(--honey-p)}
+@media (max-width:760px){.steps .tabs button[aria-selected="true"]{background:var(--ink)}}
