@@ -236,10 +236,12 @@
       m2o.textContent = m2.value + ' m²';
       const d = data();
       const list = $('#estList');
+      const we = $('#wzEst'); we.hidden = true;
       if (!d.szolg) { $('#estSum').textContent = 'Válassz szolgáltatást'; list.innerHTML = ''; return; }
       const e = estimate(d);
       if (!e.rows.length) { $('#estSum').textContent = 'Jelöld be a munkákat'; list.innerHTML = `<li><span>Alapterület</span><span>${d.m2} m²</span></li>`; return; }
       $('#estSum').textContent = `${ft(e.lo)} – ${ft(e.hi)}`;
+      we.hidden = false; we.innerHTML = `<span>Minta becslés</span><b>${ft(e.lo)} – ${ft(e.hi)}</b>`;
       list.innerHTML = `<li><span>Alapterület</span><span>${d.m2} m²</span></li>` + e.rows.map(r => `<li><span>${r[0]}</span><span>${ft(round1k(r[1]))}-tól</span></li>`).join('');
     };
 
