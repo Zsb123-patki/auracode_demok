@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#1c3a2e">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=8">
-<script src="assets/data.js?v=8"></script>
+<link rel="stylesheet" href="assets/style.css?v=9">
+<script src="assets/data.js?v=9"></script>
 </head>
 <body data-page="pdp">
 <main>
@@ -36,6 +36,9 @@
   </div>
  </div>
 </div>
+<section class="ritual"><figure><img id="rImg" src="" alt="" loading="lazy" width="1200" height="900"><figcaption class="illu label">Illusztráció</figcaption></figure>
+ <div class="t"><div class="label mute">A napi rutinban</div><h2 id="rTitle"></h2><p class="mute" id="rText"></p>
+ <dl><dt>Adagolás</dt><dd id="rDose"></dd><dt>Kiszerelés</dt><dd id="rPack"></dd><dt>Kategória</dt><dd><a id="rCat" href="#" style="text-decoration:underline"></a></dd></dl></div></section>
 <section class="related"><div class="wrap">
  <div class="head"><div><div class="label mute">Ugyanebből a kategóriából</div><h2 style="margin-top:12px">Ezeket is ajánljuk</h2></div><a class="tlink" id="relLink" href="termekek.html">Mind</a></div>
  <div class="rail" id="rel"></div>
@@ -43,7 +46,7 @@
 </div></section>
 </main>
 <div class="sbar" id="sbar" aria-hidden="true"><div class="t"><b id="sbName"></b><span id="sbPrice"></span></div><button class="btn" id="sbAdd">Kosárba</button></div>
-<script src="assets/app.js?v=8"></script>
+<script src="assets/app.js?v=9"></script>
 <script>
 const slug=new URL(location.href).searchParams.get('p');
 const p=PRODUCTS.find(x=>x.slug===slug)||PRODUCTS[0];let vi=0;
@@ -72,6 +75,10 @@ $('#addBtn').addEventListener('click',add);$('#sbAdd').addEventListener('click',
 /* mobilon: ha a fő Kosárba gomb kikerül a képből, alul megjelenik a ragadós vásárlósáv */
 const sb=$('#sbar');
 new IntersectionObserver(([en])=>{const on=!en.isIntersecting&&en.boundingClientRect.top<0;sb.classList.toggle('on',on);sb.setAttribute('aria-hidden',!on);document.body.classList.toggle('has-sbar',on)}).observe($('#buy'));
+const C=catOf(p.cat);$('#rImg').src=px(C.ph,1200);$('#rImg').alt=C.alt;
+$('#rTitle').textContent='Egyszerű, napi egy lépés.';if(/2 tabletta|3 × 1|2 kapszula|1–2/.test(p.dose))$('#rTitle').textContent='Beosztva, a napi étkezések mellé.';
+$('#rText').textContent='A '+p.name+' a reggeli vagy az ebéd mellé is könnyen beilleszthető. Tartsa a konyhában, szem előtt, hogy ne maradjon ki egy nap se.';
+$('#rDose').textContent=p.dose;$('#rPack').textContent=p.variants.map(v=>v.label).join(' / ');$('#rCat').textContent=C.name;$('#rCat').href='termekek.html?kat='+p.cat;
 /* kapcsolódó termékek */
 let rel=PRODUCTS.filter(x=>x.cat===p.cat&&x.slug!==p.slug);if(rel.length<4)rel=rel.concat(PRODUCTS.filter(x=>x.cat!==p.cat&&x.slug!==p.slug).slice(0,6-rel.length));
 $('#rel').innerHTML=rel.map(card).join('');$('#relLink').href='termekek.html?kat='+p.cat;

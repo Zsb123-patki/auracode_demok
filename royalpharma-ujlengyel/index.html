@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#1c3a2e">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=8">
-<script src="assets/data.js?v=8"></script>
+<link rel="stylesheet" href="assets/style.css?v=9">
+<script src="assets/data.js?v=9"></script>
 </head>
 <body data-page="home">
 <main>
@@ -44,6 +44,12 @@
  </div>
 </section>
 
+<section class="who"><div class="wrap">
+ <div class="cats-head"><div><div class="label mute">Az egész családnak</div><h2 style="margin-top:12px">Kinek keres terméket?</h2></div><p class="mute" style="max-width:26em">Formulák nőknek, férfiaknak, gyerekeknek és mindazoknak, akik aktívak szeretnének maradni.</p></div>
+ <div class="who-g" id="who"></div>
+ <div class="rail-ctl who-ctl"><span class="swipe-hint label" id="whoHint"></span></div>
+</div></section>
+
 <section class="split">
  <div class="split-t">
   <div class="label mute">1996 óta</div>
@@ -52,7 +58,7 @@
   <div class="facts"><div><b>1996</b><span class="label mute">Alapítás</span></div><div><b>~50</b><span class="label mute">Ország</span></div><div><b>40</b><span class="label mute">Termék</span></div></div>
   <div><a class="tlink" href="rolunk.html">A cégről <span id="i2"></span></a></div>
  </div>
- <figure class="split-img"><img src="https://images.pexels.com/photos/27515660/pexels-photo-27515660.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Kettényitott kapszula sötét háttér előtt" loading="lazy" width="1400" height="933"><figcaption class="label">Illusztráció</figcaption></figure>
+ <figure class="split-img"><img src="https://images.pexels.com/photos/8841468/pexels-photo-8841468.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Család közös ebédnél" loading="lazy" width="1400" height="933"><figcaption class="label">Illusztráció</figcaption></figure>
 </section>
 
 <section class="cats"><div class="wrap">
@@ -60,7 +66,7 @@
  <ul class="cat-list" id="catList"></ul>
 </div></section>
 </main>
-<script src="assets/app.js?v=8"></script>
+<script src="assets/app.js?v=9"></script>
 <script>
 $('#i1').outerHTML=I.arr;$('#i2').outerHTML=I.arr;
 $$('[data-dir="-1"]').forEach(b=>b.innerHTML=I.arl);$$('[data-dir="1"]').forEach(b=>b.innerHTML=I.arr);
@@ -76,7 +82,10 @@ let rewatch;
 const show=id=>{const list=id==='kiemelt'?FEAT.map(s=>PRODUCTS.find(p=>p.slug===s)):PRODUCTS.filter(p=>p.cat===id);$('#rail').innerHTML=list.map(card).join('');$('#rail').scrollLeft=0;rewatch&&rewatch()};
 show('kiemelt');rewatch=railCtl($('#rail'),$('#railCtl'));
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;$$('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.t);buzz()});
-$('#catList').innerHTML=CATS.map(c=>{const ps=PRODUCTS.filter(p=>p.cat===c.id);return `<li><a href="termekek.html?kat=${c.id}"><span class="n">${c.name}</span><span class="label mute">${ps.length} termék</span><span class="thumb">${ps.slice(0,2).map(p=>`<img src="${imgUrl(p.variants[0].img)}" alt="" loading="lazy" referrerpolicy="no-referrer" width="64" height="64">`).join('')}</span><span class="go">${I.arr}</span></a></li>`}).join('');
+$('#catList').innerHTML=CATS.map(c=>{const ps=PRODUCTS.filter(p=>p.cat===c.id);return `<li><a href="termekek.html?kat=${c.id}"><span class="cph"><img src="${px(c.ph,300)}" alt="" loading="lazy" width="300" height="200"></span><span class="n">${c.name}</span><span class="label mute">${ps.length} termék</span><span class="thumb">${ps.slice(0,2).map(p=>`<img src="${imgUrl(p.variants[0].img)}" alt="" loading="lazy" referrerpolicy="no-referrer" width="64" height="64">`).join('')}</span><span class="go">${I.arr}</span></a></li>`}).join('');
+const WHO=[['nok','Nőknek','Babatervezés, változókor, haj és bőr'],['ferfi','Férfiaknak','Formulák a mindennapi lendülethez'],['gyermek','Gyermekeknek','Cseppek, rágótabletták, omega'],['izulet','Aktív éveknek','Ízület, csont és mozgás']];
+$('#who').innerHTML=WHO.map(([id,n,t])=>{const c=catOf(id);return `<a class="who-t" href="termekek.html?kat=${id}"><span class="who-ph"><img src="${px(c.ph,900)}" alt="${c.alt}" loading="lazy" width="900" height="1200"></span><span class="who-c"><span><b>${n}</b><em>${t}</em></span><span class="go">${I.arr}</span></span></a>`}).join('');
+$('#whoHint').innerHTML=I.swipe+' Húzza oldalra';
 </script>
 </body>
 </html>

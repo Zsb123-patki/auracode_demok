@@ -1,14 +1,14 @@
 /* Royalpharma demó – termékadatok (forrás: royalpharma.hu, saját, semleges leírással) */
 const IMG_BASE='https://www.royalpharma.hu/uploads/';
 const CATS=[
- {id:'vitaminok',name:'Vitaminok'},
- {id:'asvany',name:'Ásványi anyagok'},
- {id:'nok',name:'Nőknek'},
- {id:'ferfi',name:'Férfiaknak'},
- {id:'gyermek',name:'Gyermekeknek'},
- {id:'omega',name:'Omega & bélflóra'},
- {id:'izulet',name:'Ízület & bőr'},
- {id:'energia',name:'Energia & fókusz'}
+ {id:'vitaminok',name:'Vitaminok',ph:'8639570',alt:'Narancsok halomban'},
+ {id:'asvany',name:'Ásványi anyagok',ph:'4587350',alt:'Nő edz kézisúlyzóval'},
+ {id:'nok',name:'Nőknek',ph:'7005226',alt:'Nő reggelit készít a konyhában'},
+ {id:'ferfi',name:'Férfiaknak',ph:'4920448',alt:'Férfi fut a szabadban'},
+ {id:'gyermek',name:'Gyermekeknek',ph:'6969719',alt:'Kisgyermek eszik'},
+ {id:'omega',name:'Omega & bélflóra',ph:'6978242',alt:'Friss bogyós gyümölcsök'},
+ {id:'izulet',name:'Ízület & bőr',ph:'10427839',alt:'Idős pár sétál'},
+ {id:'energia',name:'Energia & fókusz',ph:'3822454',alt:'Nő jógázik'}
 ];
 const P=(slug,name,cat,variants,desc,dose,tags)=>({slug,name,cat,variants:variants.map(v=>({label:v[0],price:v[1],img:v[2]})),desc,dose,tags:tags||[]});
 const PRODUCTS=[
@@ -57,3 +57,6 @@ const imgUrl=f=>IMG_BASE+encodeURIComponent(f);
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0Ft';
 const catName=id=>(CATS.find(c=>c.id===id)||{}).name||'';
 const minPrice=p=>Math.min(...p.variants.map(v=>v.price));
+
+const px=(id,w=1200)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const catOf=id=>CATS.find(c=>c.id===id)||{};
