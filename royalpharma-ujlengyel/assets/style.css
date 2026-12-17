@@ -67,7 +67,7 @@ h1{font-size:var(--f1)} h2{font-size:var(--f2)} h3{font-size:var(--f3);letter-sp
 .strip li{padding:20px var(--pad);border-left:1px solid var(--line);text-align:center}
 .strip li:first-child{border-left:0}
 /* product rail section */
-.feat{display:grid;grid-template-columns:4fr 8fr;gap:0;padding:96px 0 96px var(--pad);max-width:var(--max);margin:0 auto}
+.feat{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0;padding:96px 0 96px var(--pad);max-width:var(--max);margin:0 auto}
 .feat-side{position:sticky;top:120px;align-self:start;padding-right:48px}
 .feat-side h2{margin:14px 0 28px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px}
