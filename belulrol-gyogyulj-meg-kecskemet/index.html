@@ -9,15 +9,15 @@
 <meta name="theme-color" content="#FBF7F1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,0..100;1,9..144,300..500,0..100&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body data-page="fooldal">
 
 <header class="hdr" id="hdr">
  <div class="wrap">
   <a class="brand" href="index.html" aria-label="Belülről Gyógyulj Meg Program, főoldal">
-   <img src="https://assets.cdn.filesafe.space/KUmoqPhDtKZqjUXQtmCj/media/6a718f64cf81b06f05082536.png" alt="" width="40" height="40" referrerpolicy="no-referrer">
+   <span class="mark" aria-hidden="true"></span>
    <b>Belülről Gyógyulj Meg<small>Ácsné Kemény Andrea</small></b>
   </a>
   <nav class="nav" aria-label="Fő menü"><a href="index.html" class="on" aria-current="page">Főoldal</a><a href="program.html">Program</a><a href="folyamat.html">Folyamat</a><a href="rolam.html">Rólam</a><a href="visszajelzesek.html">Visszajelzések</a><a href="gyik.html">GYIK</a></nav>
@@ -34,27 +34,30 @@
 {const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
 </script>
 <section class="hero" aria-label="Bemutatkozás">
- <div class="hero-panel">
-  <span class="eyebrow">Belülről Gyógyulj Meg Program</span>
-  <h1 class="h-xl">Elég volt a múltból. <span class="soft">Értékes vagy,</span> lépjünk tovább.</h1>
-  <p class="lead">Egyedi, online stresszoldó folyamat nőknek. Nem a felszínt kezeljük, hanem megkeressük a rejtett stresszt, ami felboríthatta a <span class="serif">Belső Rendedet.</span></p>
-  <div class="hero-cta">
-   <a class="btn btn-acc" href="konzultacio.html">Díjmentes 60 perces konzultáció <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-   <a class="btn btn-ghost" href="program.html#terkep">Stressztérkép</a>
+ <div class="wrap hero-in">
+  <span class="eyebrow"><i></i>Online stresszoldó folyamat nőknek</span>
+  <h1 class="display"><span class="cond">Elég volt</span> <em>a múltból.</em> <em>Értékes vagy,</em> <span class="cond">lépjünk tovább.</span></h1>
+  <div class="hero-grid">
+   <p class="lead">Nem a felszínt kezeljük. Megkeressük a rejtett stresszt, ami felboríthatta a <span class="serif">Belső Rendedet,</span> és lépésről lépésre helyreállítjuk.</p>
+   <div class="stage-wrap">
+    <div class="stage" id="stage" aria-roledescription="képváltó" aria-label="Hangulatképek"><button type="button" class="slide" data-i="0" aria-label="Egy csendes perc magadra"><img src="https://images.pexels.com/photos/7596899/pexels-photo-7596899.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Nő teát iszik csukott szemmel" width="900" height="1200"></button><button type="button" class="slide" data-i="1" aria-label="Leírni, ami nyom"><img src="https://images.pexels.com/photos/4639031/pexels-photo-4639031.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Nő jegyzetel egy füzetbe" width="900" height="1200"></button><button type="button" class="slide" data-i="2" aria-label="Lépésről lépésre"><img src="https://images.pexels.com/photos/16098686/pexels-photo-16098686.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Erdei ösvény" width="900" height="1200"></button><button type="button" class="slide" data-i="3" aria-label="Újra könnyebben"><img src="https://images.pexels.com/photos/6248741/pexels-photo-6248741.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Mosolygó nő az ablak mellett" width="900" height="1200"></button><button type="button" class="slide" data-i="4" aria-label="Visszatalálni magadhoz"><img src="https://images.pexels.com/photos/13865894/pexels-photo-13865894.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Nő nyugodtan ül a természetben" width="900" height="1200"></button></div>
+    <div class="stage-bar"><div class="dots" id="sdots" role="tablist" aria-label="Kép választása"></div></div>
+   </div>
+   <div class="hero-right">
+    <a class="btn btn-acc" href="konzultacio.html">Díjmentes 60 perces konzultáció <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn btn-ghost" href="program.html#terkep">Rajzold meg a stressztérképed</a>
+    <ul class="trust"><li>25+ év tapasztalat</li><li>24 online alkalom</li><li>Bárhonnan elérhető</li></ul>
+   </div>
   </div>
-  <ul class="trust"><li>25+ év tapasztalat</li><li>24 online alkalom</li><li>Bárhonnan</li></ul>
- </div>
- <div class="hero-media">
-  <div class="stage" id="stage" aria-roledescription="képváltó" aria-label="Képek a programról"><button type="button" class="slide on" data-i="0" aria-label="Andrea, a Program alapítója"><img src="https://vibe.filesafe.space/1785785468409099410/attachments/49646a18-7e8b-428d-b752-7cbcd18580cc.webp" alt="Ácsné Kemény Andrea portréja" width="1448" height="1086" fetchpriority="high" referrerpolicy="no-referrer"><span class="cap"><i></i>Andrea, a Program alapítója</span></button><button type="button" class="slide" data-i="1" aria-label="Egy csendes perc magadra"><img src="https://images.pexels.com/photos/7596899/pexels-photo-7596899.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Nő teát iszik csukott szemmel" width="900" height="1200" loading="lazy"><span class="cap"><i></i>Egy csendes perc magadra</span></button><button type="button" class="slide" data-i="2" aria-label="Online, otthonról"><img src="https://images.pexels.com/photos/806835/pexels-photo-806835.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Nő laptoppal otthon" width="900" height="1200" loading="lazy"><span class="cap"><i></i>Online, otthonról</span></button><button type="button" class="slide" data-i="3" aria-label="Lépésről lépésre"><img src="https://images.pexels.com/photos/16098686/pexels-photo-16098686.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Erdei ösvény" width="900" height="1200" loading="lazy"><span class="cap"><i></i>Lépésről lépésre</span></button><button type="button" class="slide" data-i="4" aria-label="Újra könnyebben"><img src="https://images.pexels.com/photos/6248741/pexels-photo-6248741.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Mosolygó nő az ablak mellett" width="900" height="1200" loading="lazy"><span class="cap"><i></i>Újra könnyebben</span></button></div>
-  <div class="stage-bar"><div class="dots" id="sdots" role="tablist" aria-label="Kép választása"></div></div>
  </div>
 </section>
-<section class="sec band-sage" aria-labelledby="t-intro">
+<section class="sec band-lilac" aria-labelledby="t-intro">
  <div class="wrap">
   <div class="statement">
    <span class="kicker">A Program szemlélete</span>
-   <h2 id="t-intro">Nem külön-külön kell megoldanod <span class="soft">az életed problémáit.</span></h2>
-   <p>Családi gondok, munkahelyi stressz, kapcsolatok, önérvényesítés. A Program modellje szerint ezek gyakran ugyanannak a felborult belső működésnek a jelei. Ezért nem egyenként kezeljük őket, hanem a háttérben futó rejtett stresszt keressük meg.</p>
+   <h2 id="t-intro">Nem külön-külön kell megoldanod <em>az életed problémáit.</em></h2>
+   <ul class="stickers" aria-label="Gyakori nehézségek"><li>Családi gondok</li><li>Munkahelyi stressz</li><li>Kapcsolatok</li><li>Önérvényesítés</li><li>Nyilvános beszéd</li><li>Elengedés</li><li>Kimerültség</li><li>Önbizalom</li></ul>
+   <p>A Program modellje szerint ezek gyakran ugyanannak a felborult belső működésnek a jelei. Ezért nem egyenként kezeljük őket, hanem a háttérben futó rejtett stresszt keressük meg.</p>
   </div>
   <div class="facts">
    <div class="fact"><b>60 perc</b><span>díjmentes online konzultáció, ajándék stressztérképpel</span></div>
@@ -65,22 +68,17 @@
 </section>
 <section class="sec" aria-labelledby="t-go">
  <div class="wrap">
-  <div class="sec-head"><div><span class="kicker">Ismerd meg</span><h2 class="h-l" id="t-go">Merre <span class="soft">néznél tovább?</span></h2></div><p>Ha előbb körülnéznél, itt mindent megtalálsz. Ha már tudod, hogy beszélnél Andreával, a konzultáció egy kattintás.</p></div>
-  <div class="go">
-   <a href="program.html#terkep"><img src="https://images.pexels.com/photos/4639031/pexels-photo-4639031.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Nő jegyzetel egy füzetbe" width="700" height="525" loading="lazy"><span class="tx"><b>A Program<span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></b><p>Rejtett stressz, álarcok és egy 1 perces stressztérkép.</p></span></a>
-   <a href="folyamat.html"><img src="https://images.pexels.com/photos/806835/pexels-photo-806835.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Nő laptoppal otthon" width="700" height="525" loading="lazy"><span class="tx"><b>Hogyan zajlik?<span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></b><p>A konzultációtól a Belső Rendig, négy lépésben.</p></span></a>
-   <a href="visszajelzesek.html"><img src="https://images.pexels.com/photos/6248741/pexels-photo-6248741.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Mosolygó nő az ablaknál" width="700" height="525" loading="lazy"><span class="tx"><b>Visszajelzések<span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></b><p>Mit mondanak, akik már végigmentek rajta.</p></span></a>
-   <a href="gyik.html"><img src="https://images.pexels.com/photos/7596899/pexels-photo-7596899.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Nő teát iszik" width="700" height="525" loading="lazy"><span class="tx"><b>Kérdések<span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></b><p>Ezoterikus? Online is működik? Mennyibe kerül?</p></span></a>
-  </div>
+  <div class="sec-head"><div><span class="kicker">Tartalom</span><h2 class="h-l" id="t-go">Merre <em>néznél tovább?</em></h2></div><p>Ha előbb körülnéznél, itt mindent megtalálsz. Ha már tudod, hogy beszélnél Andreával, a konzultáció egy kattintás.</p></div>
+  <ol class="toc"><li><a href="program.html"><span class="no">01</span><b>A Program</b><p>Rejtett stressz, álarcok és egy 1 perces stressztérkép.</p><img src="https://images.pexels.com/photos/4639031/pexels-photo-4639031.jpeg?auto=compress&cs=tinysrgb&w=300" alt="" width="96" height="72" loading="lazy"><span class="arr"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a href="folyamat.html"><span class="no">02</span><b>Hogyan zajlik?</b><p>A konzultációtól a Belső Rendig, négy lépésben.</p><img src="https://images.pexels.com/photos/806835/pexels-photo-806835.jpeg?auto=compress&cs=tinysrgb&w=300" alt="" width="96" height="72" loading="lazy"><span class="arr"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a href="rolam.html"><span class="no">03</span><b>Andrea története</b><p>Közgazdászból 25 éve nők segítője.</p><img src="https://vibe.filesafe.space/1785785468409099410/attachments/0cd9b99f-7617-4d4e-bf80-a54a246b190e.webp" alt="" width="96" height="72" loading="lazy" referrerpolicy="no-referrer"><span class="arr"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a href="visszajelzesek.html"><span class="no">04</span><b>Visszajelzések</b><p>Mit mondanak, akik már végigmentek rajta.</p><img src="https://images.pexels.com/photos/6248741/pexels-photo-6248741.jpeg?auto=compress&cs=tinysrgb&w=300" alt="" width="96" height="72" loading="lazy"><span class="arr"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a href="gyik.html"><span class="no">05</span><b>Kérdések</b><p>Ezoterikus? Online is működik? Mennyibe kerül?</p><img src="https://images.pexels.com/photos/7596899/pexels-photo-7596899.jpeg?auto=compress&cs=tinysrgb&w=300" alt="" width="96" height="72" loading="lazy"><span class="arr"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li></ol>
  </div>
 </section>
-<section class="sec band-teal" aria-label="Andrea üzenete">
+<section class="sec band-butter" aria-label="Andrea üzenete">
  <div class="wrap">
   <div class="quote">
-   <img src="https://vibe.filesafe.space/1785785468409099410/attachments/0cd9b99f-7617-4d4e-bf80-a54a246b190e.webp" alt="Ácsné Kemény Andrea" width="360" height="360" loading="lazy" referrerpolicy="no-referrer">
+   <img src="https://vibe.filesafe.space/1785785468409099410/attachments/0cd9b99f-7617-4d4e-bf80-a54a246b190e.webp" alt="Ácsné Kemény Andrea" width="400" height="400" loading="lazy" referrerpolicy="no-referrer">
    <div>
-    <blockquote>„Nem ígérek csodát. <em>Amit ígérek: struktúrát, biztonságot.</em>”</blockquote>
-    <div class="by"><span>Ácsné Kemény Andrea, a Program alapítója</span><a href="rolam.html">Ismerd meg a történetemet <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <blockquote>„Nem ígérek csodát. Amit ígérek: struktúrát, biztonságot.”</blockquote>
+    <div class="by"><span>Ácsné Kemény Andrea, a Program alapítója</span><a href="rolam.html">Andrea története <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
    </div>
   </div>
  </div>
@@ -89,9 +87,9 @@
  <div class="wrap">
   <div class="final">
    <span class="hint">Átlagosan 75 év. Neked mennyi van még belőle?</span>
-   <h2 class="h-l" id="t-final">Milyen életet szeretnél <span class="serif">az előtted álló évekre?</span></h2>
-   <p>Ha minden így folytatódik, milyen lesz az életed öt vagy tíz év múlva? Beszéljük meg egy órában, díjmentesen.</p>
-   <a class="btn btn-acc" href="konzultacio.html">Jelentkezem a díjmentes konzultációra <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+   <h2 id="t-final"><span class="cond">Beszéljünk</span> <span class="serif">egy órát, díjmentesen.</span></h2>
+   <p>Ha minden így folytatódik, milyen lesz az életed öt vagy tíz év múlva? A konzultáción megnézzük, merre indulj.</p>
+   <a class="btn btn-acc" href="konzultacio.html">Jelentkezem a konzultációra <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
  </div>
 </section>
@@ -119,6 +117,6 @@
  <a class="ico" href="#" id="mSms" aria-label="SMS küldése"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
