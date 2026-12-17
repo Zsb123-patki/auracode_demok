@@ -170,7 +170,7 @@ h3{font-size:var(--f24);line-height:1.15}
 
 /* lábléc */
 .ft{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:110px var(--m) 24px;overflow:hidden}
-.ft .big{grid-column:1/-1;font-size:23.2vw;font-weight:600;letter-spacing:-.05em;line-height:.8;margin-bottom:40px;white-space:nowrap}
+.ft .big{grid-column:1/-1;font-size:21.4vw;font-weight:600;letter-spacing:-.05em;line-height:.8;margin-bottom:40px;white-space:nowrap}
 .ft .a{grid-column:1/4}.ft .b{grid-column:4/7}.ft .c{grid-column:7/10}.ft .d{grid-column:10/13}
 .ft .lab{color:var(--mut);margin-bottom:6px}
 .ft a:hover{opacity:.6}
