@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teszt honlap</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+      color: #fff;
+      padding: 16px;
+    }
+    main {
+      max-width: 520px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 40px 28px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    }
+    h1 { font-size: 2.4rem; margin-bottom: 12px; }
+    p { font-size: 1.1rem; line-height: 1.6; margin-bottom: 24px; opacity: 0.95; }
+    button {
+      font-size: 1rem;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 999px;
+      background: #fff;
+      color: #4c1d95;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    button:hover { transform: scale(1.05); }
+    #szamlalo { margin-top: 20px; font-size: 1rem; opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Teszt honlap</h1>
+    <p>Ez egy nagyon egyszerű, egyoldalas próbaoldal. Azért készült, hogy ki lehessen próbálni a GitHubra feltöltést.</p>
+    <button id="gomb">Kattints rám!</button>
+    <div id="szamlalo">Eddigi kattintások: 0</div>
+  </main>
+  <script>
+    let db = 0;
+    document.getElementById("gomb").addEventListener("click", () => {
+      db++;
+      document.getElementById("szamlalo").textContent = "Eddigi kattintások: " + db;
+    });
+  </script>
+</body>
+</html>
