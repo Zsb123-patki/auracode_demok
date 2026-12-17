@@ -314,3 +314,6 @@ h1{font-size:var(--f1)} h2{font-size:var(--f2)} h3{font-size:var(--f3);letter-sp
 @media (max-width:760px){.line .r{flex-wrap:wrap;gap:8px 14px}.line .r .qty{grid-template-columns:36px 32px 36px}}
 [hidden]{display:none!important}
 @media (max-width:760px){.toolbar{flex-wrap:wrap;gap:8px}.msearch{flex:1 1 100%!important}#shown{display:none}.toolbar select{flex:1 1 100%}}
+/* termékoldal: fehér háttér nélkül, a kép beleolvad az oldal hátterébe */
+.pdp-media{background:transparent}
+.pdp-media img{mix-blend-mode:multiply}
