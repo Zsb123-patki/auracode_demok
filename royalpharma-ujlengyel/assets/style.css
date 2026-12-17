@@ -241,7 +241,7 @@ h1{font-size:var(--f1)} h2{font-size:var(--f2)} h3{font-size:var(--f3);letter-sp
  .rail{grid-auto-columns:calc((100% - 32px)/2.6)}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ftr-g{grid-template-columns:1fr 1fr}
- .pdp,.cart,.contact{grid-template-columns:1fr;gap:40px} .pdp-media,.sum{position:static}
+ .pdp,.cart,.contact{grid-template-columns:minmax(0,1fr);gap:40px} .pdp-media{position:relative;top:auto} .sum{position:static}
  .intro,.quality{grid-template-columns:1fr;gap:40px}
  .related .rail{grid-auto-columns:calc((100% - 32px)/2.6)}
 }
@@ -309,7 +309,6 @@ h1{font-size:var(--f1)} h2{font-size:var(--f2)} h3{font-size:var(--f3);letter-sp
 }
 @media (max-width:360px){ :root{--f1:34px;--f2:26px} .brand b{font-size:17px;letter-spacing:.1em} .shelf-cap span{font-size:11px} .split-t .facts{grid-template-columns:repeat(3,auto);gap:16px} .sbar .btn{padding:0 12px} }
 @media (hover:none){.card:hover .ph img{transform:none}.cat-list a:hover{padding-left:0}}
-.pdp-media{position:relative}
 @media (max-width:760px){#szallitas .intro{grid-template-columns:1fr!important;gap:16px!important}}
 .shelf{overflow:hidden}
 @media (max-width:760px){.line .r{flex-wrap:wrap;gap:8px 14px}.line .r .qty{grid-template-columns:36px 32px 36px}}
