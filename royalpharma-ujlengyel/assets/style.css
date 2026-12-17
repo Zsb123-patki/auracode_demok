@@ -226,7 +226,7 @@ h1{font-size:var(--f1)} h2{font-size:var(--f2)} h3{font-size:var(--f3);letter-sp
 .panel{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);padding:32px}
 .panel+.panel{margin-top:16px}
 /* toast */
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--ivory);padding:14px 20px;z-index:100;transition:opacity .25s,transform .25s;pointer-events:none;display:flex;gap:16px;align-items:center;max-width:calc(100% - 24px)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--ivory);padding:14px 20px;z-index:100;transition:opacity .25s,transform .25s;pointer-events:none;display:flex;gap:16px;align-items:center;width:max-content;max-width:calc(100% - 24px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast a{text-decoration:underline;pointer-events:auto}
 .disc{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-top:24px}
@@ -312,3 +312,4 @@ h1{font-size:var(--f1)} h2{font-size:var(--f2)} h3{font-size:var(--f3);letter-sp
 @media (max-width:760px){#szallitas .intro{grid-template-columns:1fr!important;gap:16px!important}}
 .shelf{overflow:hidden}
 @media (max-width:760px){.line .r{flex-wrap:wrap;gap:8px 14px}.line .r .qty{grid-template-columns:36px 32px 36px}}
+[hidden]{display:none!important}
