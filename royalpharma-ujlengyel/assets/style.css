@@ -234,7 +234,7 @@ h1{font-size:var(--f1)} h2{font-size:var(--f2)} h3{font-size:var(--f3);letter-sp
 /* ===== responsive ===== */
 @media (max-width:1100px){
  :root{--f1:52px;--f2:34px;--pad:28px}
- .nav.l a:nth-child(n+3){display:none}
+
  .hero{grid-template-columns:1fr 1fr}
  .shelf-row,.shelf-cap{grid-template-columns:repeat(4,1fr)} .shelf-row a:nth-child(5),.shelf-cap span:nth-child(5){display:none}
  .feat{grid-template-columns:minmax(0,1fr);padding-left:var(--pad)} .feat-side{position:static;padding:0 var(--pad) 32px 0}
@@ -397,10 +397,9 @@ h1{font-size:var(--f1)} h2{font-size:var(--f2)} h3{font-size:var(--f3);letter-sp
 .shelf-row{overflow:visible}
 .shelf-row a{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .shelf-row a.hl{transform:translateY(-14px)}
-.shelf-row a img{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
-.shelf-row a:nth-child(2) img{animation-delay:.08s}.shelf-row a:nth-child(3) img{animation-delay:.16s}.shelf-row a:nth-child(4) img{animation-delay:.24s}.shelf-row a:nth-child(5) img{animation-delay:.32s}
-@keyframes rise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
 .shelf-cap span{transition:color .4s}
 .shelf-cap span:not(.hl){color:var(--mute)}
 .shelf-cap span.hl{color:var(--ink);font-weight:600}
 @media (prefers-reduced-motion:reduce){.shelf-ph .sl.on,.shelf-row a img,.dots .on i::after{animation:none}.dots .on i::after{transform:none}}
+
+@media (max-width:1320px){.nav.l a:nth-child(n+3){display:none}.cart-btn .label{display:none}.hdr-r,.nav{gap:22px}}
