@@ -405,3 +405,7 @@ h1{font-size:var(--f1)} h2{font-size:var(--f2)} h3{font-size:var(--f3);letter-sp
 @media (prefers-reduced-motion:reduce){.shelf-ph .sl.on,.shelf-row a img,.dots .on i::after{animation:none}.dots .on i::after{transform:none}}
 
 @media (max-width:1320px){.nav.l a:nth-child(n+3){display:none}.cart-btn .label{display:none}.hdr-r,.nav{gap:22px}}
+
+/* hero jobb oldala: csak a váltakozó fotó */
+.shelf-ph{min-height:100%}
+@media (max-width:760px){.shelf-ph{min-height:320px}}

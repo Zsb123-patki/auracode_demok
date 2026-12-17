@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#1c3a2e">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=19">
-<script src="assets/data.js?v=19"></script>
+<link rel="stylesheet" href="assets/style.css?v=20">
+<script src="assets/data.js?v=20"></script>
 </head>
 <body data-page="home">
 <main>
@@ -22,11 +22,9 @@
   </div>
   <div class="acts"><a class="btn light" href="termekek.html">Termékek megtekintése <span id="i1"></span></a><a class="tlink" href="rolunk.html">Rólunk</a></div>
  </div>
- <div class="shelf" aria-label="Kiemelt termékek a polcon">
+ <div class="shelf" aria-label="Képek">
   <figure class="shelf-ph" id="slides"><figcaption class="illu label">Illusztráció</figcaption><div class="dots" id="dots" role="tablist" aria-label="Képek"></div></figure>
-  <div class="shelf-top label mute"><span>A polcról</span><span id="shelfCount"></span></div>
-  <div class="shelf-row" id="shelf"></div>
-  <div class="shelf-cap" id="shelfCap"></div>
+
  </div>
 </section>
 <section class="strip"><ul class="label">
@@ -67,14 +65,12 @@
  <ul class="cat-list" id="catList"></ul>
 </div></section>
 </main>
-<script src="assets/app.js?v=19"></script>
+<script src="assets/app.js?v=20"></script>
 <script>
 $('#i1').outerHTML=I.arr;$('#i2').outerHTML=I.arr;
 $$('[data-dir="-1"]').forEach(b=>b.innerHTML=I.arl);$$('[data-dir="1"]').forEach(b=>b.innerHTML=I.arr);
 $('.swipe-hint').innerHTML=I.swipe+' Húzza oldalra';
 const shelf=['c-vitamin-1000-retard','omega-3-6-9','b12-vitamin','menovital','magnezium-kalcium'].map(s=>PRODUCTS.find(p=>p.slug===s));
-$('#shelf').innerHTML=shelf.map(p=>`<a href="termek.html?p=${p.slug}" aria-label="${p.name}"><img src="${imgUrl(p.variants[0].img)}" alt="${p.name}" width="700" height="700" referrerpolicy="no-referrer"></a>`).join('');
-$('#shelfCap').innerHTML=shelf.map(p=>`<span>${p.name}<em>${fmt(minPrice(p))}-tól</em></span>`).join('');
 const SL=[
  {ph:'12788339',alt:'Család reggelizik',w:'az egész családnak.',hl:'omega-3-6-9'},
  {ph:'7005226',alt:'Nő reggelit készít',w:'nőknek, minden életszakaszban.',hl:'menovital'},
@@ -82,17 +78,15 @@ const SL=[
  {ph:'8639570',alt:'Narancsok halomban',w:'a téli hónapokra.',hl:'c-vitamin-1000-retard'}];
 const box=$('#slides');box.insertAdjacentHTML('afterbegin',SL.map((x,i)=>`<img class="sl${i?'':' on'}" src="${px(x.ph,1600)}" alt="${x.alt}" width="1600" height="1067">`).join(''));
 $('#dots').innerHTML=SL.map((x,i)=>`<button role="tab" aria-label="${i+1}. kép" data-s="${i}"><i></i></button>`).join('');
-const shelfA=$$('#shelf a'),caps=$$('#shelfCap span');let si=0,timer;
+let si=0,timer;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function go(i){si=(i+SL.length)%SL.length;const x=SL[si];
  $$('#slides .sl').forEach((im,j)=>im.classList.toggle('on',j===si));
  $$('#dots button').forEach((b,j)=>{b.classList.toggle('on',j===si);b.setAttribute('aria-selected',j===si)});
  const r=$('#rot');if(r.textContent!==x.w){r.classList.add('out');setTimeout(()=>{r.textContent=x.w;r.classList.remove('out')},reduce?0:280)}
- shelf.forEach((p,j)=>{const on=p.slug===x.hl;shelfA[j].classList.toggle('hl',on);caps[j].classList.toggle('hl',on)});
  clearTimeout(timer);if(!reduce)timer=setTimeout(()=>go(si+1),5200)}
 $('#dots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){go(+b.dataset.s);buzz()}});
 go(0);
-$('#shelfCount').textContent=PRODUCTS.length+' termék a kínálatban';
 const FEAT=['c-vitamin-1000-retard','omega-3-6-9','b12-vitamin','magnezium-kalcium','d3-vitamin-tabletta','acidophilus-plus','osteoflex','prostavital'];
 const tabs=[{id:'kiemelt',name:'Kedvencek'},...CATS.slice(0,5)];
 $('#tabs').innerHTML=tabs.map((t,i)=>`<button class="tab" aria-pressed="${i===0}" data-t="${t.id}">${t.name}</button>`).join('');
