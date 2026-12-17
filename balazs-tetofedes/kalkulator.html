@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Árkalkulátor – Balázs Tetőfedés</title>
+<meta name="description" content="Számold ki, nagyjából mennyibe kerül az új tető, és küldd el ajánlatkérésként.">
+<meta name="theme-color" content="#1E1A17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='12' fill='%23C0532D'/%3E%3Cpath d='M5 13l7-6 7 6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="index.html" aria-label="Balázs Tetőfedés – Főoldal"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 13 12 5l9 8"/><path d="M6 13.5V19h12v-5.5"/><path d="M6.5 10.4 12 5.6l5.5 4.8" opacity=".5"/></svg></span><span>Balázs<small>Tetőfedés</small></span></a>
+    <nav class="nav" aria-label="Fő menü"><a href="index.html">Főoldal</a><a href="szolgaltatasok.html">Szolgáltatások</a><a href="anyagok.html">Anyagok</a><a href="kalkulator.html" class="on" aria-current="page">Árkalkulátor</a><a href="kapcsolat.html">Kapcsolat</a></nav>
+    <a class="btn btn-tan" href="kalkulator.html">Ajánlatot kérek <i class="ico i-arrow"></i></a>
+    <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-label="Menü megnyitása"><i class="ico i-menu"></i></button>
+  </div>
+</header>
+<div class="drawer" role="dialog" aria-label="Menü">
+  <div class="drawer-head"><a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 13 12 5l9 8"/><path d="M6 13.5V19h12v-5.5"/><path d="M6.5 10.4 12 5.6l5.5 4.8" opacity=".5"/></svg></span><span>Balázs<small>Tetőfedés</small></span></a><button class="menu-btn" type="button" data-menu aria-label="Menü bezárása" style="display:inline-flex;color:var(--paper)"><i class="ico i-close"></i></button></div>
+  <nav aria-label="Mobil menü"><a href="index.html">Főoldal<i class="ico i-arrow"></i></a><a href="szolgaltatasok.html">Szolgáltatások<i class="ico i-arrow"></i></a><a href="anyagok.html">Anyagok<i class="ico i-arrow"></i></a><a href="kalkulator.html" class="on">Árkalkulátor<i class="ico i-arrow"></i></a><a href="kapcsolat.html">Kapcsolat<i class="ico i-arrow"></i></a></nav>
+  <div class="drawer-cta"><a class="btn btn-accent" href="kalkulator.html">Árat számolok <i class="ico i-arrow"></i></a><a class="btn btn-line" data-tel href="#"><i class="ico i-phone"></i> Hívás most</a></div>
+</div>
+<section class="phead">
+  <img src="img/anyag.webp" alt="" width="1280" height="720" fetchpriority="high">
+  <div class="phead-in">
+    <div><div class="crumb"><a href="index.html">Főoldal</a><span>/</span><span>Árkalkulátor</span></div><h1>Árkalkulátor</h1></div>
+    <p>Pár kérdés, és látod a becsült árat. A végén egy gombbal elküldheted nekünk e-mailben vagy SMS-ben.</p>
+  </div>
+</section>
+<div data-hero-end></div>
+<section class="sec-tight">
+  <div class="wrap">
+    <form id="calc" class="calc" novalidate>
+      <div>
+        <fieldset class="fs"><legend><span>1</span>Mit kell csinálni?</legend><p class="hint">Válaszd ki a munka típusát.</p>
+          <div class="opts"><div class="opt"><input type="radio" id="munka-uj" name="munka" value="uj" checked><label for="munka-uj"><b>Új tető</b><small>Új ház vagy teljesen új fedés</small></label></div><div class="opt"><input type="radio" id="munka-felujitas" name="munka" value="felujitas"><label for="munka-felujitas"><b>Tetőcsere</b><small>Régi fedés bontása és új fedés</small></label></div><div class="opt"><input type="radio" id="munka-javitas" name="munka" value="javitas"><label for="munka-javitas"><b>Javítás</b><small>Beázás, törött cserép, viharkár</small></label></div></div>
+        </fieldset>
+        <fieldset class="fs"><legend><span>2</span>Mekkora a ház?</legend><p class="hint">A ház alapterülete elég, a tetőfelületet kiszámoljuk.</p>
+          <div class="numrow"><input class="range" type="range" name="alapr" min="20" max="400" step="5" value="120" aria-label="Alapterület csúszka"><div class="field" style="margin:0"><label class="sr" for="alap">Alapterület (m²)</label><input id="alap" name="alap" type="number" inputmode="numeric" min="20" max="400" value="120" enterkeyhint="next"><span class="msg">20 és 400 m² között add meg.</span></div></div>
+          <p class="hint" style="margin-top:6px">Alapterület: <b data-alap-out>120 m²</b></p>
+          <p class="hint" style="margin:18px 0 10px">Tetőforma</p>
+          <div class="opts"><div class="opt"><input type="radio" id="forma-nyereg" name="forma" value="nyereg" checked><label for="forma-nyereg"><b>Nyeregtető</b><small>Két ferde oldal</small></label></div><div class="opt"><input type="radio" id="forma-sator" name="forma" value="sator"><label for="forma-sator"><b>Sátortető</b><small>Négy ferde oldal</small></label></div><div class="opt"><input type="radio" id="forma-osszetett" name="forma" value="osszetett"><label for="forma-osszetett"><b>Összetett</b><small>Több rész, tetőtér</small></label></div></div>
+          <p class="hint" style="margin:18px 0 10px">Hajlásszög</p>
+          <div class="opts"><div class="opt"><input type="radio" id="hajlas-30" name="hajlas" value="30"><label for="hajlas-30"><b>Lankás</b><small>kb. 30°</small></label></div><div class="opt"><input type="radio" id="hajlas-38" name="hajlas" value="38" checked><label for="hajlas-38"><b>Átlagos</b><small>kb. 38°</small></label></div><div class="opt"><input type="radio" id="hajlas-45" name="hajlas" value="45"><label for="hajlas-45"><b>Meredek</b><small>kb. 45°</small></label></div></div>
+        </fieldset>
+        <fieldset class="fs"><legend><span>3</span>Milyen anyag legyen?</legend><p class="hint">Ha még nem tudod, maradhat a cserép, a felméréskor segítünk.</p>
+          <div class="opts four"><div class="opt"><input type="radio" id="anyag-cserep" name="anyag" value="cserep" checked><label for="anyag-cserep"><b>Agyagcserép</b><small>Klasszikus</small></label></div><div class="opt"><input type="radio" id="anyag-beton" name="anyag" value="beton"><label for="anyag-beton"><b>Betoncserép</b><small>Kedvezőbb</small></label></div><div class="opt"><input type="radio" id="anyag-lemez" name="anyag" value="lemez"><label for="anyag-lemez"><b>Fémlemez</b><small>Modern, könnyű</small></label></div><div class="opt"><input type="radio" id="anyag-zsindely" name="anyag" value="zsindely"><label for="anyag-zsindely"><b>Zsindely</b><small>Kisebb épületre</small></label></div></div>
+        </fieldset>
+        <fieldset class="fs"><legend><span>4</span>Kell még valami?</legend>
+          <div class="extra"><div>Új ereszcsatorna<small>A ház kerülete alapján számoljuk</small></div><label class="switch"><input type="checkbox" name="eresz" aria-label="Új ereszcsatorna"><span></span></label></div>
+          <div class="extra"><div>Kéményszegély<small>Új szegély a kémény körül</small></div><label class="switch"><input type="checkbox" name="kemeny" aria-label="Kéményszegély"><span></span></label></div>
+          <div class="extra" data-win><div>Tetőablak<small>Beépítéssel, burkolókerettel</small></div><div class="stepper"><button type="button" data-d="-1" aria-label="Kevesebb">−</button><output>0</output><button type="button" data-d="1" aria-label="Több">+</button></div></div>
+        </fieldset>
+        <fieldset class="fs" id="adatok"><legend><span>5</span>Kinek küldjük az ajánlatot?</legend><p class="hint">Csillaggal jelölt mezők kötelezők. Az adatokat nem tároljuk, a te leveleződ vagy telefonod küldi el.</p>
+          <div class="form-err" role="alert"></div>
+          <div class="row2">
+            <div class="field"><label for="nev">Név *</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" placeholder="Kovács Anna"><span class="msg">Add meg a neved.</span></div>
+            <div class="field"><label for="tel">Telefonszám *</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="+36 30 123 4567"><span class="msg">Adj meg egy hívható számot.</span></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" placeholder="nev@email.hu"><span class="msg">Ez nem tűnik e-mail címnek.</span></div>
+            <div class="field"><label for="telepules">Település *</label><input id="telepules" name="telepules" autocomplete="address-level2" enterkeyhint="next" placeholder="Ahol a ház van"><span class="msg">Írd be, hol van a ház.</span></div>
+          </div>
+          <div class="field"><label for="mikor">Mikorra lenne jó?</label><select id="mikor" name="mikor"><option>Minél előbb</option><option>1–3 hónapon belül</option><option>Idén</option><option>Még csak tájékozódom</option></select></div>
+          <div class="field"><label for="megjegyzes">Megjegyzés</label><textarea id="megjegyzes" name="megjegyzes" enterkeyhint="done" placeholder="Pl. a kémény körül ázik be, vagy fotót is tudok küldeni."></textarea></div>
+        </fieldset>
+      </div>
+      <aside class="summary" aria-live="polite">
+        <h3>Becsült ár</h3>
+        <div class="sum-price" data-price>–</div>
+        <div class="sum-sub">anyaggal és munkadíjjal, bruttó (minta)</div>
+        <ul class="sum-list" data-list></ul>
+        <button class="btn btn-accent" type="submit"><i class="ico i-mail"></i> Küldés e-mailben</button>
+        <div class="send-row"><button class="btn btn-line" type="button" data-send-sms style="flex:1;color:var(--paper)"><i class="ico i-sms"></i> SMS-ben</button><a class="btn btn-line" data-tel href="#" style="flex:1;color:var(--paper)"><i class="ico i-phone"></i> Hívás</a></div>
+        <p class="note">Az árak minta adatok, csak tájékoztatásra szolgálnak. A végleges árat a helyszíni felmérés után, írásban adjuk meg.</p>
+      </aside>
+    </form>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 13 12 5l9 8"/><path d="M6 13.5V19h12v-5.5"/><path d="M6.5 10.4 12 5.6l5.5 4.8" opacity=".5"/></svg></span><span>Balázs<small>Tetőfedés</small></span></a>
+        <p style="margin-top:20px;max-width:340px;opacity:.8">Tetőfedés, tetőcsere, javítás és bádogos munka családi házakra. Felmérés után írásos ajánlatot adunk.</p></div>
+      <div><h4>Oldalak</h4><ul><li><a href="index.html">Főoldal</a></li><li><a href="szolgaltatasok.html">Szolgáltatások</a></li><li><a href="anyagok.html">Anyagok</a></li><li><a href="kalkulator.html">Árkalkulátor</a></li><li><a href="kapcsolat.html">Kapcsolat</a></li></ul></div>
+      <div><h4>Elérhetőség</h4><ul><li><a data-tel href="#" data-tel-txt>+36 30 000 0000</a></li><li><a href="kapcsolat.html" data-mail-txt>info@balazs-tetofedes.hu</a></li><li>H–P 7:00–17:00</li></ul></div>
+      <div><h4>Munkaterület</h4><ul><li>A település és a vállalt körzet egyeztetés alatt</li></ul></div>
+    </div>
+    <div class="foot-note"><span>© 2026 Balázs Tetőfedés · Demó oldal az AuraCode-tól</span><span>Minta adat: a telefonszám, e-mail, nyitvatartás, munkaterület és minden ár helykitöltő. A képek AI-val készült illusztrációk, nem a cég saját munkái.</span></div>
+  </div>
+  <div class="foot-word" aria-hidden="true">Balázs</div>
+</footer>
+<nav class="dock" aria-label="Gyors elérés">
+  <a data-mode="nav" data-tel href="#"><i class="ico i-phone"></i>Hívás</a>
+  <a data-mode="nav" class="main" href="#adatok"><span data-dock-price>Ajánlatkérés</span><i class="ico i-arrow"></i></a>
+  <span data-mode="form" class="ring" aria-label="Kitöltöttség"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3"/><circle class="p" cx="21" cy="21" r="18" fill="none" stroke="#B39C85" stroke-width="3" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="113" style="transition:stroke-dashoffset .3s"/></svg><b>0/3</b></span>
+  <button data-mode="form" type="button" data-send-sms><i class="ico i-sms"></i>SMS</button>
+  <button data-mode="form" type="button" class="main" data-send-mail><i class="ico i-mail"></i>Küldés</button>
+</nav>
+<script src="app.js" defer></script>
+</body>
+</html>
