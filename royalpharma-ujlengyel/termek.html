@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#1c3a2e">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=11">
-<script src="assets/data.js?v=11"></script>
+<link rel="stylesheet" href="assets/style.css?v=12">
+<script src="assets/data.js?v=12"></script>
 </head>
 <body data-page="pdp">
 <main>
@@ -46,7 +46,7 @@
 </div></section>
 </main>
 <div class="sbar" id="sbar" aria-hidden="true"><div class="t"><b id="sbName"></b><span id="sbPrice"></span></div><button class="btn" id="sbAdd">Kosárba</button></div>
-<script src="assets/app.js?v=11"></script>
+<script src="assets/app.js?v=12"></script>
 <script>
 const slug=new URL(location.href).searchParams.get('p');
 const p=PRODUCTS.find(x=>x.slug===slug)||PRODUCTS[0];let vi=0;
@@ -60,7 +60,7 @@ $('#dDesc').textContent=p.desc;$('#dDose').textContent=p.dose;
 $('#optN').textContent=p.variants.length>1?p.variants.length+' lehetőség':'';
 $$('.pi').forEach(e=>e.innerHTML=I.plus);
 $('[data-q="-1"]').innerHTML=I.minus;$('[data-q="1"]').innerHTML=I.plus;
-$('#assure').innerHTML=[`Ingyenes házhozszállítás 30 000 Ft felett`,`Uniós gyártás, OGYÉI-bejelentett termék`,`Rendelés e-mailben, visszaigazolással`].map(t=>`<li>${I.check}<span>${t}</span></li>`).join('');
+$('#assure').innerHTML=[`Ingyenes házhozszállítás 30 000 Ft felett`,`Uniós gyártás, OGYÉI-bejelentett termék`,`Gyors, biztonságos rendelés`].map(t=>`<li>${I.check}<span>${t}</span></li>`).join('');
 $('#opts').innerHTML=p.variants.map((v,i)=>`<button class="opt" data-v="${i}" aria-pressed="${i===0}"><b>${v.label}</b><span>${fmt(v.price)}</span></button>`).join('');
 function setV(i){vi=i;const v=p.variants[i];$$('.opt').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===i));
  $('#price').textContent=fmt(v.price);$('#sbPrice').textContent=fmt(v.price)+' · '+v.label;
