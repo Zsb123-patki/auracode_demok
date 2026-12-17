@@ -428,3 +428,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   .brand b{font-size:16px}
   .brand small{display:none}
 }
+@media (max-width:640px){
+  .eyebrow{font-size:11px;letter-spacing:.1em;gap:8px}
+  .frame .cap{white-space:normal;text-overflow:clip;text-align:center;justify-content:center;line-height:1.25;width:max-content;font-size:12px}
+}
+@media (max-width:370px){.hero .eyebrow i{display:none}}
