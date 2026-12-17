@@ -371,7 +371,6 @@ h1{font-size:var(--f1)} h2{font-size:var(--f2)} h3{font-size:var(--f3);letter-sp
 .shelf-cap{margin:0 48px;gap:16px;padding:12px 0 24px}
 @media (max-width:760px){.shelf-top{padding:14px var(--pad) 0}.shelf-row,.shelf-cap{margin:0 var(--pad)}.shelf-ph{min-height:240px}}
 /* termékképek mindenhol fehér háttér nélkül: a kép fehérje beleolvad az oldal színébe */
-.card .ph,.line .ph,.shelf-row a,.shelf,.pdp-media{background:transparent}
-.shelf{background:var(--paper)}
+.card .ph,.line .ph,.pdp-media{background:var(--ivory)}
+.shelf,.shelf-row a{background:var(--paper)}
 .card .ph img,.line .ph img,.shelf-row img,.pdp-media img,.cat-list .thumb img{mix-blend-mode:multiply}
-.card .ph{box-shadow:inset 0 0 0 1px var(--line)}
