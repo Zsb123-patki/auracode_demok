@@ -396,7 +396,9 @@ h1{font-size:var(--f1)} h2{font-size:var(--f2)} h3{font-size:var(--f3);letter-sp
 .rot.out{opacity:0;transform:translateY(10px)}
 .shelf-row{overflow:visible}
 .shelf-row a{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.shelf-row a.hl{transform:translateY(-14px)}
+.shelf-row a.hl{transform:translateY(-10px)}
+#shelfCount{display:none}
+.shelf-top{padding-bottom:6px}
 .shelf-cap span{transition:color .4s}
 .shelf-cap span:not(.hl){color:var(--mute)}
 .shelf-cap span.hl{color:var(--ink);font-weight:600}
