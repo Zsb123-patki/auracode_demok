@@ -12,6 +12,7 @@ const I={
  close:'<svg class="ico" style="width:22px;height:22px" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m4 4 14 14M18 4 4 18"/></svg>',
  check:'<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m2.5 8.5 3.5 3.5 7.5-8"/></svg>',
  search:'<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="4.8"/><path d="m10.5 10.5 4 4"/></svg>',
+ user:'<svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="10" cy="7" r="3.5"/><path d="M3 17.5c1.2-3.3 3.8-5 7-5s5.8 1.7 7 5"/></svg>',
  swipe:'<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 8h14M4 5 1 8l3 3M12 5l3 3-3 3"/></svg>'
 };
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -42,14 +43,14 @@ function chrome(){
    <nav class="nav l"><a href="termekek.html"${cur('shop')}>Termékek</a><a href="termekek.html?kat=nok">Nőknek</a><a href="termekek.html?kat=ferfi">Férfiaknak</a><a href="termekek.html?kat=gyermek">Gyermekeknek</a></nav></div>
   <a class="brand" href="index.html" aria-label="Royalpharma főoldal"><img class="logo" src="assets/logo.png" alt="" width="135" height="135"><span><b>Royalpharma</b><small>Étrend-kiegészítők · 1996</small></span></a>
   <div class="hdr-r"><nav class="nav"><a href="index.html"${cur('home')}>Főoldal</a><a href="rolunk.html"${cur('about')}>Rólunk</a><a href="kapcsolat.html"${cur('contact')}>Kapcsolat</a></nav>
-   <a class="cart-btn" href="kosar.html" aria-label="Kosár">${I.bag}<span class="label">Kosár</span><span class="cart-n" data-n="0">0</span></a></div>
+   <a class="acct-btn" href="fiok.html" aria-label="Fiókom"${cur('account')}>${I.user}<span class="label">Fiók</span></a><a class="cart-btn" href="kosar.html" aria-label="Kosár">${I.bag}<span class="label">Kosár</span><span class="cart-n" data-n="0">0</span></a></div>
  </div></header>
- <nav class="mnav" aria-label="Mobil menü"><a href="index.html">Főoldal ${I.arr}</a><a href="termekek.html">Összes termék ${I.arr}</a><a href="termekek.html?kat=nok">Nőknek ${I.arr}</a><a href="termekek.html?kat=ferfi">Férfiaknak ${I.arr}</a><a href="termekek.html?kat=gyermek">Gyermekeknek ${I.arr}</a><a href="rolunk.html">Rólunk ${I.arr}</a><a href="kapcsolat.html">Kapcsolat ${I.arr}</a></nav>`;
+ <nav class="mnav" aria-label="Mobil menü"><a href="index.html">Főoldal ${I.arr}</a><a href="termekek.html">Összes termék ${I.arr}</a><a href="termekek.html?kat=nok">Nőknek ${I.arr}</a><a href="termekek.html?kat=ferfi">Férfiaknak ${I.arr}</a><a href="termekek.html?kat=gyermek">Gyermekeknek ${I.arr}</a><a href="rolunk.html">Rólunk ${I.arr}</a><a href="kapcsolat.html">Kapcsolat ${I.arr}</a><a href="fiok.html">Fiókom ${I.arr}</a></nav>`;
  document.body.insertAdjacentHTML('afterbegin',hdr);
  const ftr=`<footer class="ftr"><div class="wrap"><div class="ftr-g">
   <div><a class="brand" href="index.html"><img class="logo" src="assets/logo.png" alt="" width="135" height="135"><span><b>Royalpharma</b><small>Étrend-kiegészítők · 1996</small></span></a><p style="margin-top:20px;max-width:26em">Uniós gyártású, OGYÉI-bejelentett étrend-kiegészítők. Termékeink patikákban, gyógynövényboltokban és biboltokban is kaphatók.</p></div>
   <div><div class="label">Termékek</div><ul>${CATS.slice(0,6).map(c=>`<li><a href="termekek.html?kat=${c.id}">${c.name}</a></li>`).join('')}</ul></div>
-  <div><div class="label">Információ</div><ul><li><a href="rolunk.html">Rólunk</a></li><li><a href="kapcsolat.html">Kapcsolat</a></li><li><a href="kapcsolat.html#szallitas">Szállítás és rendelés</a></li><li><a href="kosar.html">Kosár</a></li></ul></div>
+  <div><div class="label">Információ</div><ul><li><a href="rolunk.html">Rólunk</a></li><li><a href="kapcsolat.html">Kapcsolat</a></li><li><a href="kapcsolat.html#szallitas">Szállítás és rendelés</a></li><li><a href="fiok.html">Fiókom</a></li><li><a href="kosar.html">Kosár</a></li></ul></div>
   <div><div class="label">Elérhetőség</div><ul><li><a href="mailto:${ORDER_EMAIL}">${ORDER_EMAIL}</a></li><li><a href="tel:${PHONE_RAW}">${PHONE}</a></li><li>2724 Újlengyel, Petőfi Sándor u. 48.</li></ul></div>
  </div><div class="ftr-b label"><span>© Royal Pharma Kft. · Adószám 11421843-2-13</span><span>Az étrend-kiegészítő nem helyettesíti a kiegyensúlyozott, vegyes étrendet és az egészséges életmódot.</span></div></div></footer>`;
  document.body.insertAdjacentHTML('beforeend',ftr);

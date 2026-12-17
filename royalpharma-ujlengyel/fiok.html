@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiókom – Royalpharma</title>
+<meta name="description" content="Bejelentkezés és regisztráció – Royalpharma webáruház.">
+<meta name="theme-color" content="#1c3a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=21">
+<script src="assets/data.js?v=21"></script>
+</head>
+<body data-page="account">
+<main>
+<div class="acct">
+ <figure class="acct-ph"><img src="https://images.pexels.com/photos/7005226/pexels-photo-7005226.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Nő reggelit készít a konyhában" width="1400" height="933"><figcaption class="illu label">Illusztráció</figcaption></figure>
+ <section class="acct-f">
+  <div class="crumb label"><a href="index.html">Főoldal</a><span>/</span><span>Fiókom</span></div>
+  <h1 id="aTitle">Bejelentkezés</h1>
+  <p class="mute">Fiókkal gyorsabb a rendelés: elmentjük a szállítási címét, és visszanézheti korábbi rendeléseit.</p>
+  <div class="tabs" role="tablist" style="margin:8px 0 4px">
+   <button class="tab" role="tab" data-m="in" aria-pressed="true">Bejelentkezés</button>
+   <button class="tab" role="tab" data-m="up" aria-pressed="false">Regisztráció</button>
+  </div>
+  <form class="form" id="fIn" novalidate>
+   <label class="full"><span class="label">E-mail</span><input type="email" autocomplete="email" inputmode="email" enterkeyhint="next" required></label>
+   <label class="full"><span class="label">Jelszó</span><input type="password" autocomplete="current-password" enterkeyhint="go" required></label>
+   <button class="btn block full" type="submit">Bejelentkezés</button>
+   <a class="full mute" href="#" id="forgot" style="font-size:13px;text-decoration:underline">Elfelejtette a jelszavát?</a>
+  </form>
+  <form class="form" id="fUp" hidden novalidate>
+   <label><span class="label">Vezetéknév</span><input autocomplete="family-name" enterkeyhint="next" required></label>
+   <label><span class="label">Keresztnév</span><input autocomplete="given-name" enterkeyhint="next" required></label>
+   <label class="full"><span class="label">E-mail</span><input type="email" autocomplete="email" inputmode="email" enterkeyhint="next" required></label>
+   <label class="full"><span class="label">Jelszó</span><input type="password" autocomplete="new-password" enterkeyhint="go" required></label>
+   <label class="full chk"><input type="checkbox" required> <span>Elfogadom az adatkezelési tájékoztatót</span></label>
+   <button class="btn block full" type="submit">Fiók létrehozása</button>
+  </form>
+  <p class="note">Ez demó webáruház: fiókot létrehozni és bejelentkezni a végleges oldalon lehet majd.</p>
+ </section>
+</div>
+</main>
+<script src="assets/app.js?v=21"></script>
+<script>
+const MSG='A demó oldalon még nem lehet fiókot létrehozni vagy bejelentkezni.';
+function mode(m){$$('.acct .tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('#fIn').hidden=m!=='in';$('#fUp').hidden=m!=='up';$('#aTitle').textContent=m==='in'?'Bejelentkezés':'Regisztráció';history.replaceState(null,'',m==='up'?'#regisztracio':'#')}
+$$('.acct .tab').forEach(b=>b.addEventListener('click',()=>{mode(b.dataset.m);buzz()}));
+if(location.hash==='#regisztracio')mode('up');
+$$('.acct form').forEach(f=>{const ins=$$('input:not([type=checkbox])',f);
+ ins.forEach((el,i)=>el.addEventListener('keydown',e=>{if(e.key==='Enter'&&ins[i+1]){e.preventDefault();ins[i+1].focus()}}));
+ f.addEventListener('submit',e=>{e.preventDefault();toast(MSG);buzz()})});
+$('#forgot').addEventListener('click',e=>{e.preventDefault();toast(MSG)});
+</script>
+</body>
+</html>

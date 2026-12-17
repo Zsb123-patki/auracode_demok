@@ -409,3 +409,18 @@ h1{font-size:var(--f1)} h2{font-size:var(--f2)} h3{font-size:var(--f3);letter-sp
 /* hero jobb oldala: csak a váltakozó fotó */
 .shelf-ph{min-height:100%}
 @media (max-width:760px){.shelf-ph{min-height:320px}}
+
+/* fiók */
+.acct-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;min-width:44px;justify-content:center}
+.acct-btn .ico{width:18px;height:18px}
+.acct-btn[aria-current] .label{border-bottom:1px solid var(--ink)}
+.acct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:640px;border-bottom:1px solid var(--line)}
+.acct-ph{position:relative;overflow:hidden}
+.acct-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.acct-f{padding:64px var(--pad);max-width:560px;display:flex;flex-direction:column;gap:16px}
+.acct-f .form{margin-top:8px}
+.chk{display:flex!important;align-items:center;gap:10px;font-size:13px}
+.chk input{width:18px!important;min-height:18px!important;accent-color:var(--green)}
+@media (max-width:1320px){.acct-btn .label{display:none}}
+@media (max-width:760px){.acct{grid-template-columns:minmax(0,1fr)}.acct-ph{height:220px}.acct-f{padding:32px var(--pad) 56px}.hdr-r{gap:4px}.acct-btn{min-width:40px}}
+@media (max-width:360px){.hdr .wrap{grid-template-columns:40px 1fr auto}.brand .logo{display:none}}
