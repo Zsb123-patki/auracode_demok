@@ -40,14 +40,14 @@ function chrome(){
  <header class="hdr"><div class="wrap">
   <div style="display:flex;align-items:center"><button class="burger" aria-label="Menü" aria-expanded="false">${I.menu}</button>
    <nav class="nav l"><a href="termekek.html"${cur('shop')}>Termékek</a><a href="termekek.html?kat=nok">Nőknek</a><a href="termekek.html?kat=ferfi">Férfiaknak</a><a href="termekek.html?kat=gyermek">Gyermekeknek</a></nav></div>
-  <a class="brand" href="index.html" aria-label="Royalpharma főoldal"><b>Royalpharma</b><small>Étrend-kiegészítők · 1996</small></a>
+  <a class="brand" href="index.html" aria-label="Royalpharma főoldal"><img class="logo" src="assets/logo.png" alt="" width="135" height="135"><span><b>Royalpharma</b><small>Étrend-kiegészítők · 1996</small></span></a>
   <div class="hdr-r"><nav class="nav"><a href="index.html"${cur('home')}>Főoldal</a><a href="rolunk.html"${cur('about')}>Rólunk</a><a href="kapcsolat.html"${cur('contact')}>Kapcsolat</a></nav>
    <a class="cart-btn" href="kosar.html" aria-label="Kosár">${I.bag}<span class="label">Kosár</span><span class="cart-n" data-n="0">0</span></a></div>
  </div></header>
  <nav class="mnav" aria-label="Mobil menü"><a href="index.html">Főoldal ${I.arr}</a><a href="termekek.html">Összes termék ${I.arr}</a><a href="termekek.html?kat=nok">Nőknek ${I.arr}</a><a href="termekek.html?kat=ferfi">Férfiaknak ${I.arr}</a><a href="termekek.html?kat=gyermek">Gyermekeknek ${I.arr}</a><a href="rolunk.html">Rólunk ${I.arr}</a><a href="kapcsolat.html">Kapcsolat ${I.arr}</a></nav>`;
  document.body.insertAdjacentHTML('afterbegin',hdr);
  const ftr=`<footer class="ftr"><div class="wrap"><div class="ftr-g">
-  <div><a class="brand" href="index.html"><b>Royalpharma</b><small>Étrend-kiegészítők · 1996</small></a><p style="margin-top:20px;max-width:26em">Uniós gyártású, OGYÉI-bejelentett étrend-kiegészítők. Termékeink patikákban, gyógynövényboltokban és biboltokban is kaphatók.</p></div>
+  <div><a class="brand" href="index.html"><img class="logo" src="assets/logo.png" alt="" width="135" height="135"><span><b>Royalpharma</b><small>Étrend-kiegészítők · 1996</small></span></a><p style="margin-top:20px;max-width:26em">Uniós gyártású, OGYÉI-bejelentett étrend-kiegészítők. Termékeink patikákban, gyógynövényboltokban és biboltokban is kaphatók.</p></div>
   <div><div class="label">Termékek</div><ul>${CATS.slice(0,6).map(c=>`<li><a href="termekek.html?kat=${c.id}">${c.name}</a></li>`).join('')}</ul></div>
   <div><div class="label">Információ</div><ul><li><a href="rolunk.html">Rólunk</a></li><li><a href="kapcsolat.html">Kapcsolat</a></li><li><a href="kapcsolat.html#szallitas">Szállítás és rendelés</a></li><li><a href="kosar.html">Kosár</a></li></ul></div>
   <div><div class="label">Elérhetőség</div><ul><li><a href="mailto:${ORDER_EMAIL}">${ORDER_EMAIL}</a></li><li><a href="tel:${PHONE_RAW}">${PHONE}</a></li><li>2724 Újlengyel, Petőfi Sándor u. 48.</li></ul></div>

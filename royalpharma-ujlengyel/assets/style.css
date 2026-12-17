@@ -374,3 +374,9 @@ h1{font-size:var(--f1)} h2{font-size:var(--f2)} h3{font-size:var(--f3);letter-sp
 .card .ph,.line .ph,.pdp-media{background:var(--ivory)}
 .shelf,.shelf-row a{background:var(--paper)}
 .card .ph img,.line .ph img,.shelf-row img,.pdp-media img,.cat-list .thumb img{mix-blend-mode:multiply}
+/* logó a navigációban */
+.brand{display:inline-flex;align-items:center;gap:14px;justify-self:center;text-align:left}
+.brand .logo{width:48px;height:48px;flex:none}
+.ftr .brand .logo{width:56px;height:56px}
+@media (max-width:760px){.brand{gap:8px}.brand .logo{width:36px;height:36px}}
+@media (max-width:360px){.brand .logo{width:30px;height:30px}.brand small{letter-spacing:.18em}}
