@@ -227,7 +227,7 @@ form.q{display:grid;gap:18px}
   .cap{flex-direction:column;gap:2px}
   .state{padding:80px var(--m)}
   /* szolgáltatás-párok -> húzható sáv */
-  .track{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--m) 6px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .track{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--m) 6px;scroll-padding:0 var(--m);scrollbar-width:none;overscroll-behavior-x:contain}
   .track::-webkit-scrollbar{display:none}
   .track .tile{scroll-snap-align:start}
   .track .ar-tall,.track .ar-wide{aspect-ratio:4/5}
@@ -242,7 +242,7 @@ form.q{display:grid;gap:18px}
   .svc:nth-of-type(even) .svc-img{order:0}
   .svc-img{order:-1}
   .facts,.steps,.chips{grid-template-columns:minmax(0,1fr);gap:22px}
-  .chips{grid-auto-flow:column;grid-auto-columns:70%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .chips{grid-auto-flow:column;grid-auto-columns:70%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--m);gap:14px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{scroll-snap-align:start}
   .end{padding:80px var(--m)}
@@ -255,6 +255,8 @@ form.q{display:grid;gap:18px}
   .cmp{overflow-x:auto}
   .cmp table{min-width:540px}
   .kv div{grid-template-columns:110px minmax(0,1fr)}
+  .kv dd{overflow-wrap:anywhere}
+  .tel{font-size:clamp(28px,9.4vw,44px);white-space:nowrap}
   .chan .btn{flex:1 1 auto;justify-content:center}
   .page-h{padding:44px var(--m) 40px}
   .page-h p{font-size:19px}
