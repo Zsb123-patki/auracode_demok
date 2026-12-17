@@ -54,6 +54,6 @@ const PRODUCTS=[
  P('immutone','Immutone','omega',[['30 kapszula',6800,'803265_Immutone-700x700.jpg']],'Grönlandi cápamájolajat tartalmazó kapszula, alkil-glicerinekkel.','Napi 1 kapszula étkezés közben.',['Cápamájolaj'])
 ];
 const imgUrl=f=>IMG_BASE+encodeURIComponent(f);
-const fmt=n=>n.toLocaleString('hu-HU').replace(/\u00a0/g,' ')+' Ft';
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0Ft';
 const catName=id=>(CATS.find(c=>c.id===id)||{}).name||'';
 const minPrice=p=>Math.min(...p.variants.map(v=>v.price));

@@ -53,10 +53,11 @@ h1{font-size:var(--f1)} h2{font-size:var(--f2)} h3{font-size:var(--f3);letter-sp
 .shelf-top{position:absolute;top:28px;left:48px;right:48px;display:flex;justify-content:space-between}
 .shelf-row{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:20px;border-bottom:1px solid var(--ink)}
 .shelf-row a{display:block}
-.shelf-row img{width:100%;aspect-ratio:1;object-fit:contain;height:auto;transition:transform .35s}
-.shelf-row a:nth-child(2n) img{transform:scale(1.14);transform-origin:bottom}
-.shelf-row a:hover img{transform:translateY(-6px) scale(1.02)}
-.shelf-row a:nth-child(2n):hover img{transform:translateY(-6px) scale(1.16)}
+.shelf-row a{display:block;transform:translateY(var(--lift,0));transition:transform .35s}
+.shelf-row img{width:100%;aspect-ratio:1;object-fit:contain;height:auto;transform:scale(1.5);transform-origin:50% 86%}
+.shelf-row a:nth-child(2n) img{transform:scale(1.72)}
+.shelf-row a:hover{--lift:-8px}
+.shelf{padding-top:96px}
 .shelf-cap{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;padding:14px 0 28px}
 .shelf-cap span{font-size:13px;line-height:1.35}
 .shelf-cap em{display:block;font-style:normal;color:var(--mute)}

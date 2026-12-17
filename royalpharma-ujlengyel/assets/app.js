@@ -63,7 +63,7 @@ function chrome(){
 function card(p){const v=p.variants[0];const many=p.variants.length>1;
  return `<article class="card"><a class="ph" href="termek.html?p=${p.slug}"><span class="tag label">${p.tags[0]||catName(p.cat)}</span><img src="${imgUrl(v.img)}" alt="${p.name}" loading="lazy" referrerpolicy="no-referrer" width="600" height="600"></a>
  <div><div class="label mute">${catName(p.cat)}</div><h3><a href="termek.html?p=${p.slug}">${p.name}</a></h3></div>
- <div class="meta"><span>${many?'Már ':''}${fmt(minPrice(p))}${many?'-tól':''}</span><span class="mute" style="font-size:13px">${many?p.variants.length+' kiszerelés':v.label}</span></div>
+ <div class="meta"><span>${fmt(minPrice(p))}${many?'-tól':''}</span><span class="mute" style="font-size:13px">${many?p.variants.length+' kiszerelés':v.label}</span></div>
  <button class="add" data-add="${p.slug}">Kosárba</button></article>`}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(!a)return;const p=PRODUCTS.find(x=>x.slug===a.dataset.add);Cart.add(p.slug,0,1);added(p)});
 
