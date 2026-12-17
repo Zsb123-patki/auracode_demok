@@ -57,14 +57,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* hero */
 .hero{position:relative;min-height:var(--hero-h,640px);background:linear-gradient(#2774CF,#2E7DD6 60%,#3B88DA);color:#fff;overflow:hidden;display:flex;flex-direction:column}
-.hero-img{position:absolute;left:0;right:0;bottom:0;height:74%;margin:0}
-.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
+.hero-img{position:absolute;left:0;right:0;bottom:0;height:66%;margin:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
 .hero-copy{position:relative;z-index:2;text-align:center;padding:clamp(104px,12vw,140px) 12px 0}
 .hero h1{font-size:var(--f-xl);color:#fff;line-height:.93}
 .hero h1 .l2{display:block;-webkit-mask-image:linear-gradient(to bottom,#000 30%,rgba(0,0,0,.08) 100%);mask-image:linear-gradient(to bottom,#000 30%,rgba(0,0,0,.08) 100%)}
-.hero-sub{max-width:30ch;margin:clamp(14px,2vw,26px) auto 0;font-size:var(--f-m);font-weight:800;font-stretch:112%;line-height:1.25}
+.hero-sub{max-width:27ch;font-size:var(--f-m);font-weight:800;font-stretch:112%;line-height:1.3}
 .hero-cta{position:relative;z-index:2;margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:0 var(--pad) 74px}
-.hero-cta p{max-width:30ch;font-size:14px;font-weight:600;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.hero-cta p{text-shadow:0 1px 14px rgba(0,30,80,.45)}
 
 /* hullámos él (a referencia szakadt papírszéle) */
 .edge{display:block;width:100%;height:34px;color:var(--paper)}
@@ -166,7 +166,7 @@ footer a{text-decoration:none}
   .hero-img{height:66%}
   .hero-img img{object-position:46% 50%}
   .hero-cta{flex-direction:column;align-items:stretch;padding:0 16px 58px}
-  .hero-cta p{display:none}
+  .hero-cta{gap:18px}
   .hero-cta .btn{justify-content:center}
   :root{--f-l:8.6vw}
   .rope{padding-left:44px}
@@ -229,10 +229,9 @@ footer a{text-decoration:none}
   </figure>
   <div class="hero-copy">
     <h1 class="wide"><span>Fentről</span><span class="l2">lefelé</span></h1>
-    <p class="hero-sub">Alpintechnikás fakivágás és gallyazás kötélről, darabonként. Ott is, ahová daru és kosaras autó nem fér be.</p>
   </div>
   <div class="hero-cta">
-    <p>A fát nem döntjük ki egyben. Felmászunk, és szakaszonként engedjük le, így a ház, a tető és a kerítés ép marad.</p>
+    <p class="hero-sub">Alpintechnikás fakivágás és gallyazás kötélről, darabonként. Ott is, ahová daru és kosaras autó nem fér be.</p>
     <a class="btn btn-vis" href="#kapcsolat">Ingyenes felmérést kérek <svg class="ico"><use href="#i-arrow"/></svg></a>
   </div>
   <svg class="edge" viewBox="0 0 1440 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34V20c38-6 64 3 104-2s70-12 118-6 74 9 120 4 62-13 112-10 80 12 126 8 58-11 104-11 76 10 122 9 66-12 114-10 70 9 116 7 60-11 108-9 78 12 124 9 54-8 92-8L1440 20V34z" fill="currentColor"/></svg>
