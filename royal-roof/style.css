@@ -315,3 +315,4 @@ h3{font-size:var(--f24);line-height:1.15}
   :root{--f48:28px}
 }
 @media (hover:none){.words a .ico{opacity:.8}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
