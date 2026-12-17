@@ -360,3 +360,13 @@ h1{font-size:var(--f1)} h2{font-size:var(--f2)} h3{font-size:var(--f3);letter-sp
  .ritual{grid-template-columns:minmax(0,1fr)} .ritual figure{min-height:300px} .ritual .t{padding:48px var(--pad)}
  .duo{grid-template-columns:minmax(0,1fr);margin-top:56px}.duo figure{height:320px}
 }
+/* hero: fotó felül, alatta fehér polc a dobozokkal */
+.shelf{padding:0;justify-content:flex-start}
+.shelf-ph{position:relative;flex:1 1 auto;min-height:220px;overflow:hidden}
+.shelf-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.shelf-top{position:static;padding:18px 48px 0}
+.shelf-row{margin:0 48px;gap:16px}
+.shelf-row a{overflow:hidden;aspect-ratio:1;background:#fff}
+.shelf-row img,.shelf-row a:nth-child(2n) img{transform:scale(1.35);transform-origin:50% 60%}
+.shelf-cap{margin:0 48px;gap:16px;padding:12px 0 24px}
+@media (max-width:760px){.shelf-top{padding:14px var(--pad) 0}.shelf-row,.shelf-cap{margin:0 var(--pad)}.shelf-ph{min-height:240px}}
