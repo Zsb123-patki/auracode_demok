@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kosár – Royalpharma</title>
+<meta name="description" content="Kosár és rendelés – Royalpharma webáruház.">
+<meta name="theme-color" content="#1c3a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/data.js"></script>
+</head>
+<body data-page="cart">
+<main>
+<section class="phead"><div class="wrap">
+ <div><div class="crumb label"><a href="index.html">Főoldal</a><span>/</span><span>Kosár</span></div><h1>Kosár</h1></div>
+ <p class="mute" style="max-width:30em">Állítsa össze a rendelését, majd küldje el e-mailben. Munkatársunk visszaigazolja a végösszeget, a szállítás és a fizetés módját.</p>
+</div></section>
+<div class="wrap cart">
+ <section>
+  <div class="lines" id="lines"></div>
+  <div class="cart-empty" id="empty" hidden><h2>A kosár még üres.</h2><a class="btn" href="termekek.html">Termékek megtekintése</a></div>
+ </section>
+ <aside class="sum" id="sum">
+  <div class="label">Összesítés</div>
+  <div class="sum-row" style="margin-top:12px"><span>Részösszeg</span><span id="sub"></span></div>
+  <div class="sum-row"><span>Szállítás</span><span id="shipTxt"></span></div>
+  <div class="sum-row tot"><span>Összesen</span><span id="tot"></span></div>
+  <div class="ship"><span class="label mute" id="shipMsg"></span><div class="ship-bar"><i id="shipBar"></i></div></div>
+  <form class="form" id="order" novalidate>
+   <label class="full"><span class="label">Név</span><input name="nev" required autocomplete="name" enterkeyhint="next"></label>
+   <label><span class="label">E-mail</span><input name="email" type="email" required autocomplete="email" inputmode="email" enterkeyhint="next"></label>
+   <label><span class="label">Telefon</span><input name="tel" type="tel" required autocomplete="tel" inputmode="tel" enterkeyhint="next"></label>
+   <label class="full"><span class="label">Szállítási cím</span><input name="cim" required autocomplete="street-address" enterkeyhint="next" placeholder="Irányítószám, település, utca, házszám"></label>
+   <label class="full"><span class="label">Megjegyzés</span><textarea name="megj" enterkeyhint="done" placeholder="Pl. számlázási adatok, kézbesítési kérés"></textarea></label>
+   <button class="btn block full" id="send" type="submit">Rendelés küldése e-mailben</button>
+  </form>
+  <p class="note">A demó webáruház a rendelést előre kitöltött e-mailként küldi a <b id="mailTo"></b> címre. Online fizetés és fiókos rendelés a végleges oldalon beköthető.</p>
+ </aside>
+</div>
+</main>
+<div class="sbar" id="sbar" aria-hidden="true"><div class="t"><b id="sbTot"></b><span id="sbN"></span></div><button class="btn" id="sbGo">Rendelés</button></div>
+<script src="assets/app.js"></script>
+<script>
+$('#mailTo').textContent=ORDER_EMAIL;
+function render(){
+ const items=Cart.items(),tot=Cart.total();
+ $('#empty').hidden=items.length>0;$('#sum').style.display=items.length?'':'none';
+ $('#lines').innerHTML=items.map((x,i)=>`<div class="line"><a class="ph" href="termek.html?p=${x.p.slug}"><img src="${imgUrl(x.v.img)}" alt="${x.p.name}" width="96" height="96" referrerpolicy="no-referrer"></a>
+  <div><div class="label mute">${catName(x.p.cat)}</div><h3><a href="termek.html?p=${x.p.slug}">${x.p.name}</a></h3><div class="mute" style="font-size:13px">${x.v.label} · ${fmt(x.v.price)}</div></div>
+  <div class="r"><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Kevesebb">${I.minus}</button><input value="${x.q}" readonly aria-label="Mennyiség"><button data-i="${i}" data-d="1" aria-label="Több">${I.plus}</button></div><span>${fmt(x.sum)}</span><button class="rm" data-rm="${i}">Törlés</button></div></div>`).join('');
+ const free=tot>=FREE_SHIP;
+ $('#sub').textContent=fmt(tot);$('#tot').textContent=fmt(tot)+(free?'':' + szállítás');
+ $('#shipTxt').textContent=free?'Ingyenes':'Visszaigazolás szerint';
+ $('#shipMsg').textContent=free?'Ingyenes házhozszállítás':'Még '+fmt(FREE_SHIP-tot)+' az ingyenes szállításig';
+ $('#shipBar').style.width=Math.min(100,tot/FREE_SHIP*100)+'%';
+ $('#sbTot').textContent=fmt(tot);$('#sbN').textContent=Cart.count()+' termék';
+}
+render();
+document.addEventListener('click',e=>{
+ const d=e.target.closest('[data-d]'),r=e.target.closest('[data-rm]');if(!d&&!r)return;
+ const c=Cart.get();if(d){const i=+d.dataset.i;c[i].q=Math.max(1,Math.min(20,c[i].q+ +d.dataset.d))}else c.splice(+r.dataset.rm,1);
+ Cart.set(c);render();buzz()});
+/* Enter: következő mező */
+const f=$('#order'),fields=$$('input',f);
+fields.forEach((el,i)=>el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(fields[i+1]||$('textarea',f)).focus()}}));
+f.addEventListener('submit',e=>{e.preventDefault();
+ const bad=$$('[required]',f).find(el=>!el.value.trim()||(el.type==='email'&&!/^\S+@\S+\.\S+$/.test(el.value)));
+ if(bad){bad.focus();toast('Kérjük, töltse ki: '+bad.closest('label').querySelector('.label').textContent);return}
+ const d=Object.fromEntries(new FormData(f));const items=Cart.items();
+ const body=['Kedves Royalpharma!','','Az alábbi termékeket szeretném megrendelni:','',...items.map(x=>`- ${x.p.name} (${x.v.label}) × ${x.q} = ${fmt(x.sum)}`),'',`Részösszeg: ${fmt(Cart.total())}`,'',`Név: ${d.nev}`,`E-mail: ${d.email}`,`Telefon: ${d.tel}`,`Szállítási cím: ${d.cim}`,d.megj?`Megjegyzés: ${d.megj}`:'','','Kérem a rendelés visszaigazolását.','Köszönöm!'].join('\n');
+ location.href=`mailto:${ORDER_EMAIL}?subject=${encodeURIComponent('Rendelés – '+d.nev)}&body=${encodeURIComponent(body)}`;
+ toast(I.check+'<span>Megnyitottuk a levelezőjét az előre kitöltött rendeléssel.</span>');buzz()});
+/* mobil: alsó sáv, amíg az űrlap nem látszik */
+const sb=$('#sbar');
+if(Cart.count()){new IntersectionObserver(([en])=>{const on=!en.isIntersecting;sb.classList.toggle('on',on);sb.setAttribute('aria-hidden',!on);document.body.classList.toggle('has-sbar',on)}).observe(f)}
+$('#sbGo').addEventListener('click',()=>{f.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>f.nev.focus({preventScroll:true}),500)});
+</script>
+</body>
+</html>

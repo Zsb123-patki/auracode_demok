@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royalpharma – Brit minőségű étrend-kiegészítők 1996 óta</title>
+<meta name="description" content="Royalpharma – a HealthAid étrend-kiegészítők kizárólagos magyarországi forgalmazója 1996 óta. Vitaminok, ásványi anyagok, családi formulák.">
+<meta name="theme-color" content="#1c3a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/data.js"></script>
+</head>
+<body data-page="home">
+<main>
+<section class="hero">
+ <div class="hero-t">
+  <div>
+   <div class="label" style="opacity:.7">HealthAid · Egyesült Királyság → Magyarország</div>
+   <h1 style="margin-top:20px">Brit minőség, a magyar polcon.</h1>
+   <p>Közel három évtizede hozunk be uniós előírások szerint gyártott étrend-kiegészítőket. Vitaminok, ásványi anyagok és családi formulák, gyors házhozszállítással.</p>
+  </div>
+  <div class="acts"><a class="btn light" href="termekek.html">Termékek megtekintése <span id="i1"></span></a><a class="tlink" href="rolunk.html">Rólunk</a></div>
+ </div>
+ <div class="shelf" aria-label="Kiemelt termékek a polcon">
+  <div class="shelf-top label mute"><span>A polcról</span><span id="shelfCount"></span></div>
+  <div class="shelf-row" id="shelf"></div>
+  <div class="shelf-cap" id="shelfCap"></div>
+ </div>
+</section>
+<section class="strip"><ul class="label">
+ <li>GMP-minősítésű gyártás</li><li>Uniós előírások szerint</li><li>OGYÉI-bejelentett termékek</li><li>Ingyenes szállítás 30 000 Ft felett</li>
+</ul></section>
+
+<section class="feat">
+ <div class="feat-side">
+  <div class="label mute">Webáruház</div>
+  <h2>Kiemelt termékeink</h2>
+  <div class="tabs" id="tabs" role="group" aria-label="Kategória"></div>
+ </div>
+ <div>
+  <div class="rail" id="rail"></div>
+  <div class="rail-ctl" id="railCtl"><span class="swipe-hint label"></span><div class="rail-bar"><i></i></div><button class="arrow" data-dir="-1" aria-label="Előző"></button><button class="arrow" data-dir="1" aria-label="Következő"></button></div>
+ </div>
+</section>
+
+<section class="split">
+ <div class="split-t">
+  <div class="label mute">1996 óta</div>
+  <h2>Egy partner, közel három évtized.</h2>
+  <p class="mute">Legnagyobb partnerünk a brit HealthAid Ltd., amely több mint húsz éve gyárt étrend-kiegészítőket, és közel ötven országban van jelen. A honlapon szereplő termékek kizárólagos magyarországi forgalmazói vagyunk, és minden termékünk az OGYÉI-nél bejelentett.</p>
+  <div class="facts"><div><b>1996</b><span class="label mute">Alapítás</span></div><div><b>~50</b><span class="label mute">Ország</span></div><div><b>40</b><span class="label mute">Termék</span></div></div>
+  <div><a class="tlink" href="rolunk.html">A cégről <span id="i2"></span></a></div>
+ </div>
+ <figure class="split-img"><img src="https://images.pexels.com/photos/27515660/pexels-photo-27515660.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Kettényitott kapszula sötét háttér előtt" loading="lazy" width="1400" height="933"><figcaption class="label">Illusztráció</figcaption></figure>
+</section>
+
+<section class="cats"><div class="wrap">
+ <div class="cats-head"><div><div class="label mute">Kategóriák</div><h2 style="margin-top:12px">Mit keres ma?</h2></div><a class="tlink" href="termekek.html">Összes termék</a></div>
+ <ul class="cat-list" id="catList"></ul>
+</div></section>
+</main>
+<script src="assets/app.js"></script>
+<script>
+$('#i1').outerHTML=I.arr;$('#i2').outerHTML=I.arr;
+$$('[data-dir="-1"]').forEach(b=>b.innerHTML=I.arl);$$('[data-dir="1"]').forEach(b=>b.innerHTML=I.arr);
+$('.swipe-hint').innerHTML=I.swipe+' Húzza oldalra';
+const shelf=['c-vitamin-1000-retard','omega-3-6-9','b12-vitamin','menovital','magnezium-kalcium'].map(s=>PRODUCTS.find(p=>p.slug===s));
+$('#shelf').innerHTML=shelf.map(p=>`<a href="termek.html?p=${p.slug}" aria-label="${p.name}"><img src="${imgUrl(p.variants[0].img)}" alt="${p.name}" width="700" height="700" referrerpolicy="no-referrer"></a>`).join('');
+$('#shelfCap').innerHTML=shelf.map(p=>`<span>${p.name}<em>${fmt(minPrice(p))}-tól</em></span>`).join('');
+$('#shelfCount').textContent=PRODUCTS.length+' termék a kínálatban';
+const FEAT=['c-vitamin-1000-retard','omega-3-6-9','b12-vitamin','magnezium-kalcium','d3-vitamin-tabletta','acidophilus-plus','osteoflex','prostavital'];
+const tabs=[{id:'kiemelt',name:'Kedvencek'},...CATS.slice(0,5)];
+$('#tabs').innerHTML=tabs.map((t,i)=>`<button class="tab" aria-pressed="${i===0}" data-t="${t.id}">${t.name}</button>`).join('');
+let rewatch;
+const show=id=>{const list=id==='kiemelt'?FEAT.map(s=>PRODUCTS.find(p=>p.slug===s)):PRODUCTS.filter(p=>p.cat===id);$('#rail').innerHTML=list.map(card).join('');$('#rail').scrollLeft=0;rewatch&&rewatch()};
+show('kiemelt');rewatch=railCtl($('#rail'),$('#railCtl'));
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;$$('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.t);buzz()});
+$('#catList').innerHTML=CATS.map(c=>{const ps=PRODUCTS.filter(p=>p.cat===c.id);return `<li><a href="termekek.html?kat=${c.id}"><span class="n">${c.name}</span><span class="label mute">${ps.length} termék</span><span class="thumb">${ps.slice(0,2).map(p=>`<img src="${imgUrl(p.variants[0].img)}" alt="" loading="lazy" referrerpolicy="no-referrer" width="64" height="64">`).join('')}</span><span class="go">${I.arr}</span></a></li>`}).join('');
+</script>
+</body>
+</html>

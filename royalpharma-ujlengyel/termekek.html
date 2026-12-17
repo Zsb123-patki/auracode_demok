@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Termékek – Royalpharma</title>
+<meta name="description" content="A Royalpharma teljes kínálata: HealthAid vitaminok, ásványi anyagok, termékek nőknek, férfiaknak és gyermekeknek.">
+<meta name="theme-color" content="#1c3a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/data.js"></script>
+</head>
+<body data-page="shop">
+<main>
+<section class="phead"><div class="wrap">
+ <div><div class="crumb label"><a href="index.html">Főoldal</a><span>/</span><span id="crumbCat">Termékek</span></div><h1 id="title">Összes termék</h1></div>
+ <p class="mute" id="count" style="max-width:28em"></p>
+</div></section>
+<div class="wrap shop">
+ <aside class="side">
+  <label class="search">${search}<input id="q" type="search" placeholder="Keresés a termékek között" autocomplete="off" enterkeyhint="search"></label>
+  <div class="label mute" style="margin-bottom:8px">Kategóriák</div>
+  <nav id="catNav"></nav>
+ </aside>
+ <section>
+  <div class="catrail" id="catRail"></div>
+  <div class="toolbar">
+   <label class="search msearch" style="display:none;align-items:center;gap:10px;border-bottom:1px solid var(--ink);flex:1;min-height:44px"><span class="sico"></span><input id="q2" type="search" placeholder="Keresés" autocomplete="off" enterkeyhint="search" style="border:0;background:transparent;outline:0;width:100%"></label>
+   <span class="label mute" id="shown"></span>
+   <select id="sort" aria-label="Rendezés"><option value="az">Név szerint</option><option value="asc">Ár szerint növekvő</option><option value="desc">Ár szerint csökkenő</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+ </section>
+</div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+$('.side .search').innerHTML=I.search+$('.side .search').innerHTML.replace('${search}','');
+$('.sico').outerHTML=I.search;
+const url=new URL(location.href);let cat=url.searchParams.get('kat')||'all';let q='';
+const all=[{id:'all',name:'Összes termék'},...CATS];
+const cnt=id=>id==='all'?PRODUCTS.length:PRODUCTS.filter(p=>p.cat===id).length;
+$('#catNav').innerHTML=all.map(c=>`<button data-c="${c.id}"><span>${c.name}</span><span class="mute">${cnt(c.id)}</span></button>`).join('');
+$('#catRail').innerHTML=all.map(c=>`<button class="tab" data-c="${c.id}">${c.name}</button>`).join('');
+function render(){
+ const c=all.find(x=>x.id===cat)||all[0];cat=c.id;
+ $$('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));
+ $('#title').textContent=c.name;$('#crumbCat').textContent=c.name;document.title=c.name+' – Royalpharma';
+ $('#count').textContent=cat==='all'?'Uniós gyártású, OGYÉI-bejelentett HealthAid étrend-kiegészítők. Válasszon kategóriát vagy keressen név szerint.':cnt(cat)+' termék ebben a kategóriában.';
+ let list=PRODUCTS.filter(p=>(cat==='all'||p.cat===cat)&&(!q||(p.name+' '+p.desc).toLowerCase().includes(q)));
+ const s=$('#sort').value;list.sort((a,b)=>s==='asc'?minPrice(a)-minPrice(b):s==='desc'?minPrice(b)-minPrice(a):a.name.localeCompare(b.name,'hu'));
+ $('#shown').textContent=list.length+' termék';
+ $('#grid').innerHTML=list.length?list.map(card).join(''):'<p class="empty">Nincs találat. Próbáljon más keresőszót.</p>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;url.searchParams.set('kat',cat);history.replaceState(null,'',url);render();buzz();
+ if(b.closest('.catrail')){b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});$('.shop').scrollIntoView({behavior:'smooth'})}});
+const onq=e=>{q=e.target.value.trim().toLowerCase();$('#q').value=$('#q2').value=e.target.value;render()};
+$('#q').addEventListener('input',onq);$('#q2').addEventListener('input',onq);
+$('#sort').addEventListener('change',render);
+render();
+const act=$('#catRail [aria-pressed=true]');act&&act.scrollIntoView({inline:'center',block:'nearest'});scrollTo(0,0);
+</script>
+</body>
+</html>

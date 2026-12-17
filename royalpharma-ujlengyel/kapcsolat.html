@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kapcsolat – Royalpharma</title>
+<meta name="description" content="Royalpharma Kft. elérhetőségek, cégadatok, szállítási és rendelési információk.">
+<meta name="theme-color" content="#1c3a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/data.js"></script>
+</head>
+<body data-page="contact">
+<main>
+<section class="phead"><div class="wrap">
+ <div><div class="crumb label"><a href="index.html">Főoldal</a><span>/</span><span>Kapcsolat</span></div><h1>Kapcsolat</h1></div>
+ <p class="mute" style="max-width:30em">Kérdése van egy termékkel vagy a rendelésével kapcsolatban? Írjon vagy hívjon minket.</p>
+</div></section>
+<div class="wrap contact">
+ <section>
+  <div class="big-links">
+   <a href="mailto:kapcsolat@royalpharma.hu?subject=K%C3%A9rd%C3%A9s%20a%20webshopb%C3%B3l"><span><span class="label mute">E-mail</span><br><span class="v">kapcsolat@royalpharma.hu</span></span><span class="go"></span></a>
+   <a href="tel:+36702799446"><span><span class="label mute">Telefon</span><br><span class="v">+36 70 279 9446</span></span><span class="go"></span></a>
+   <button id="copy"><span><span class="label mute">E-mail-cím másolása</span><br><span class="v" style="font-size:var(--f3)">Egy koppintással a vágólapra</span></span><span class="go"></span></button>
+  </div>
+  <div id="szallitas" style="padding-top:64px">
+   <div class="label mute">Szállítás és rendelés</div>
+   <h2 style="margin:12px 0 24px">Hogyan rendelhet?</h2>
+   <div class="intro" style="padding:0;grid-template-columns:1fr 1fr;gap:32px">
+    <p class="mute">A webáruházban regisztráció nélkül is összeállíthatja a kosarát. A rendelést e-mailben küldi el, munkatársunk visszaigazolja a végösszeget, a szállítás és a fizetés módját.</p>
+    <p class="mute">Az árak magyar forintban, bruttó (ÁFA-t tartalmazó) árak, a csomagolás költségével. 30 000 Ft feletti rendelésnél a házhozszállítás ingyenes.</p>
+   </div>
+  </div>
+ </section>
+ <aside>
+  <div class="panel"><div class="label">Cégadatok</div>
+   <dl class="dl"><dt>Cégnév</dt><dd>Royal Pharma Kft.</dd><dt>Székhely</dt><dd>2724 Újlengyel, Petőfi Sándor utca 48.</dd><dt>Cégjegyzékszám</dt><dd>13-09-223296</dd><dt>Adószám</dt><dd>11421843-2-13</dd><dt>Ügyvezető</dt><dd>Dr. Bencze József</dd></dl>
+  </div>
+  <div class="panel"><div class="label">Hol kapható még?</div><p class="mute" style="margin-top:12px">Termékeinket több száz gyógyszertár, gyógynövénybolt és biobolt is forgalmazza országszerte.</p></div>
+ </aside>
+</div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+$$('.big-links .go').forEach(g=>{g.innerHTML=I.arr;g.style.cssText='width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px var(--line);flex:none'});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ORDER_EMAIL);toast(I.check+'<span>E-mail-cím kimásolva</span>')}catch(e){toast(ORDER_EMAIL)}buzz()});
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Termék – Royalpharma</title>
+<meta name="description" content="HealthAid étrend-kiegészítő a Royalpharma webáruházában.">
+<meta name="theme-color" content="#1c3a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/data.js"></script>
+</head>
+<body data-page="pdp">
+<main>
+<div class="wrap" style="padding-top:24px"><div class="crumb label" id="crumb"></div></div>
+<div class="wrap pdp">
+ <figure class="pdp-media"><span class="label" id="mTag"></span><img id="mImg" src="" alt="" width="700" height="700" referrerpolicy="no-referrer"></figure>
+ <div class="pdp-info">
+  <a class="label mute" id="cat" href="termekek.html"></a>
+  <h1 id="name"></h1>
+  <div class="price" id="price"></div>
+  <p class="lead" id="lead"></p>
+  <div class="opt-h"><span class="label">Kiszerelés</span><span class="label mute" id="optN"></span></div>
+  <div class="opts" id="opts" role="group" aria-label="Kiszerelés"></div>
+  <div class="buy" id="buy">
+   <div class="qty"><button data-q="-1" aria-label="Kevesebb"></button><input id="qty" type="number" min="1" max="20" value="1" inputmode="numeric" aria-label="Mennyiség"><button data-q="1" aria-label="Több"></button></div>
+   <button class="btn" id="addBtn">Kosárba</button>
+  </div>
+  <ul class="assure" id="assure"></ul>
+  <div class="acc">
+   <details open><summary><span class="label">Leírás</span><span class="pi"></span></summary><div class="body" id="dDesc"></div></details>
+   <details><summary><span class="label">Adagolás</span><span class="pi"></span></summary><div class="body" id="dDose"></div></details>
+   <details><summary><span class="label">Kiszerelés és tárolás</span><span class="pi"></span></summary><div class="body" id="dPack"></div></details>
+   <details><summary><span class="label">Fontos tudnivalók</span><span class="pi"></span></summary><div class="body">Étrend-kiegészítő. A javasolt napi mennyiséget ne lépje túl! Gyermekek elől gondosan elzárva, száraz, hűvös helyen tartandó. Az étrend-kiegészítő nem helyettesíti a kiegyensúlyozott, vegyes étrendet és az egészséges életmódot. Várandósság, szoptatás, gyógyszerszedés vagy betegség esetén használat előtt kérje orvosa vagy gyógyszerésze tanácsát.</div></details>
+  </div>
+ </div>
+</div>
+<section class="related"><div class="wrap">
+ <div class="head"><div><div class="label mute">Ugyanebből a kategóriából</div><h2 style="margin-top:12px">Ezeket is ajánljuk</h2></div><a class="tlink" id="relLink" href="termekek.html">Mind</a></div>
+ <div class="rail" id="rel"></div>
+ <div class="rail-ctl" id="relCtl"><span class="swipe-hint label"></span><div class="rail-bar"><i></i></div><button class="arrow" data-dir="-1" aria-label="Előző"></button><button class="arrow" data-dir="1" aria-label="Következő"></button></div>
+</div></section>
+</main>
+<div class="sbar" id="sbar" aria-hidden="true"><div class="t"><b id="sbName"></b><span id="sbPrice"></span></div><button class="btn" id="sbAdd">Kosárba</button></div>
+<script src="assets/app.js"></script>
+<script>
+const slug=new URL(location.href).searchParams.get('p');
+const p=PRODUCTS.find(x=>x.slug===slug)||PRODUCTS[0];let vi=0;
+document.title=p.name+' – Royalpharma';
+$('#crumb').innerHTML=`<a href="index.html">Főoldal</a><span>/</span><a href="termekek.html?kat=${p.cat}">${catName(p.cat)}</a><span>/</span><span>${p.name}</span>`;
+$('#cat').textContent=catName(p.cat);$('#cat').href='termekek.html?kat='+p.cat;
+$('#name').textContent=p.name;$('#sbName').textContent=p.name;
+$('#mTag').textContent=p.tags[0]||'';
+$('#lead').textContent=p.desc.split('. ')[0]+'.';
+$('#dDesc').textContent=p.desc;$('#dDose').textContent=p.dose;
+$('#optN').textContent=p.variants.length>1?p.variants.length+' lehetőség':'';
+$$('.pi').forEach(e=>e.innerHTML=I.plus);
+$('[data-q="-1"]').innerHTML=I.minus;$('[data-q="1"]').innerHTML=I.plus;
+$('#assure').innerHTML=[`Ingyenes házhozszállítás 30 000 Ft felett`,`Uniós gyártás, OGYÉI-bejelentett termék`,`Rendelés e-mailben, visszaigazolással`].map(t=>`<li>${I.check}<span>${t}</span></li>`).join('');
+$('#opts').innerHTML=p.variants.map((v,i)=>`<button class="opt" data-v="${i}" aria-pressed="${i===0}"><b>${v.label}</b><span>${fmt(v.price)}</span></button>`).join('');
+function setV(i){vi=i;const v=p.variants[i];$$('.opt').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===i));
+ $('#price').textContent=fmt(v.price);$('#sbPrice').textContent=fmt(v.price)+' · '+v.label;
+ const im=$('#mImg');im.src=imgUrl(v.img);im.alt=p.name+', '+v.label;
+ $('#dPack').textContent=v.label+'. '+(p.variants.length>1?'Más kiszerelésben is elérhető: '+p.variants.filter((_,j)=>j!==i).map(x=>x.label).join(', ')+'.':'');}
+setV(0);
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b){setV(+b.dataset.v);buzz()}});
+const qty=$('#qty');
+$$('[data-q]').forEach(b=>b.addEventListener('click',()=>{qty.value=Math.max(1,Math.min(20,(+qty.value||1)+ +b.dataset.q));buzz()}));
+const add=()=>{Cart.add(p.slug,vi,Math.max(1,+qty.value||1));added(p)};
+$('#addBtn').addEventListener('click',add);$('#sbAdd').addEventListener('click',add);
+/* mobilon: ha a fő Kosárba gomb kikerül a képből, alul megjelenik a ragadós vásárlósáv */
+const sb=$('#sbar');
+new IntersectionObserver(([en])=>{const on=!en.isIntersecting&&en.boundingClientRect.top<0;sb.classList.toggle('on',on);sb.setAttribute('aria-hidden',!on);document.body.classList.toggle('has-sbar',on)}).observe($('#buy'));
+/* kapcsolódó termékek */
+let rel=PRODUCTS.filter(x=>x.cat===p.cat&&x.slug!==p.slug);if(rel.length<4)rel=rel.concat(PRODUCTS.filter(x=>x.cat!==p.cat&&x.slug!==p.slug).slice(0,6-rel.length));
+$('#rel').innerHTML=rel.map(card).join('');$('#relLink').href='termekek.html?kat='+p.cat;
+$$('[data-dir="-1"]').forEach(b=>b.innerHTML=I.arl);$$('[data-dir="1"]').forEach(b=>b.innerHTML=I.arr);$('.swipe-hint').innerHTML=I.swipe+' Húzza oldalra';
+railCtl($('#rel'),$('#relCtl'));
+</script>
+</body>
+</html>
