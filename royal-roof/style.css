@@ -316,3 +316,7 @@ h3{font-size:var(--f24);line-height:1.15}
 }
 @media (hover:none){.words a .ico{opacity:.8}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* abszolút kitöltő képek: felülírja az img[width][height]{height:auto} szabályt */
+.hero>img[width][height]{height:100%}
+.work.big .ph img[width][height]{height:100%}
+@media (max-width:860px){.work.big .ph img[width][height]{height:auto}}
