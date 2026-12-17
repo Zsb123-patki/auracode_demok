@@ -33,7 +33,7 @@ body{font-family:Archivo,system-ui,sans-serif;font-size:var(--f-s);line-height:1
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
-.wide{font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.84;letter-spacing:-.01em}
+.wide{font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
 .eyebrow{font-size:var(--f-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .ico{width:14px;height:14px;flex:none;display:inline-block}
 
@@ -145,7 +145,7 @@ footer a{text-decoration:none}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--vis);color:var(--ink);font-weight:700;padding:12px 20px;border-radius:999px;transition:opacity .2s,transform .2s;z-index:20;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-@media (min-width:1001px){.intro h2{font-size:min(var(--f-l),5.1vw)}}
+@media (min-width:1001px){.intro{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.intro h2{font-size:min(var(--f-l),4.6vw)}}
 /* tablet */
 @media (max-width:1000px){
   .navpill{display:none}
@@ -314,12 +314,12 @@ footer a{text-decoration:none}
         <p>Kidőlt, megrepedt vagy megbillent fa, ami a házra, autóra vagy útra dőlhet.</p>
       </article>
       <article class="card">
-        <figure class="tilt"><img src="https://images.pexels.com/photos/35606516/pexels-photo-35606516.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="1125" alt="Láthatósági mellényes favágó kötélen egy fa ágán, épület előtt" loading="lazy"></figure>
+        <figure class="tilt"><img src="https://images.pexels.com/photos/35606516/pexels-photo-35606516.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="1125" alt="Láthatósági mellényes favágó kötélen egy fa ágán, épület előtt" loading="lazy" style="object-position:50% 62%"></figure>
         <h3>Túl közel a házhoz</h3>
         <p>Az ágak a tetőt, az ereszt vagy az ablakot súrolják, a gyökér és a lomb árnyékol.</p>
       </article>
       <article class="card">
-        <figure class="tilt"><img src="https://images.pexels.com/photos/31127615/pexels-photo-31127615.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="1125" alt="Favágó a magasban fűrészeli a törzset, repül a forgács" loading="lazy"></figure>
+        <figure class="tilt"><img src="https://images.pexels.com/photos/31127615/pexels-photo-31127615.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="1125" alt="Favágó a magasban fűrészeli a törzset, repül a forgács" loading="lazy" style="object-position:42% 50%"></figure>
         <h3>Nem fér be gép</h3>
         <p>Szűk udvar, belső kert, lejtő: ahová daru vagy kosaras autó nem tud beállni.</p>
       </article>
