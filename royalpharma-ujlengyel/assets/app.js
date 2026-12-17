@@ -41,7 +41,7 @@ function chrome(){
   <div style="display:flex;align-items:center"><button class="burger" aria-label="Menü" aria-expanded="false">${I.menu}</button>
    <nav class="nav l"><a href="termekek.html"${cur('shop')}>Termékek</a><a href="termekek.html?kat=nok">Nőknek</a><a href="termekek.html?kat=ferfi">Férfiaknak</a><a href="termekek.html?kat=gyermek">Gyermekeknek</a></nav></div>
   <a class="brand" href="index.html" aria-label="Royalpharma főoldal"><b>Royalpharma</b><small>Étrend-kiegészítők · 1996</small></a>
-  <div class="hdr-r"><nav class="nav"><a href="rolunk.html"${cur('about')}>Rólunk</a><a href="kapcsolat.html"${cur('contact')}>Kapcsolat</a></nav>
+  <div class="hdr-r"><nav class="nav"><a href="index.html"${cur('home')}>Főoldal</a><a href="rolunk.html"${cur('about')}>Rólunk</a><a href="kapcsolat.html"${cur('contact')}>Kapcsolat</a></nav>
    <a class="cart-btn" href="kosar.html" aria-label="Kosár">${I.bag}<span class="label">Kosár</span><span class="cart-n" data-n="0">0</span></a></div>
  </div></header>
  <nav class="mnav" aria-label="Mobil menü"><a href="index.html">Főoldal ${I.arr}</a><a href="termekek.html">Összes termék ${I.arr}</a><a href="termekek.html?kat=nok">Nőknek ${I.arr}</a><a href="termekek.html?kat=ferfi">Férfiaknak ${I.arr}</a><a href="termekek.html?kat=gyermek">Gyermekeknek ${I.arr}</a><a href="rolunk.html">Rólunk ${I.arr}</a><a href="kapcsolat.html">Kapcsolat ${I.arr}</a></nav>`;
