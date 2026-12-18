@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kapcsolat – Zsolt File</title>
+<meta name="description" content="Ajánlatkérés reklámra, kampányra, fotóra és videóra.">
+<meta name="theme-color" content="#D2231B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="top-in wrap">
+    <a class="logo" href="index.html" aria-label="Zsolt File – főoldal">File<i>.</i></a>
+    <nav class="nav" aria-label="Fő menü"><a href="index.html">Főoldal</a><a href="szolgaltatasok.html">Szolgáltatások</a><a href="munkak.html">Kampányötletek</a><a href="rolam.html">Rólam</a><a href="kapcsolat.html" aria-current="page">Kapcsolat</a></nav>
+    <a class="btn btn-ink" href="kapcsolat.html">Ajánlatot kérek <span class="ic ic-arrow" aria-hidden="true"></span></a>
+    <button class="menu-btn" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<div class="drawer" aria-label="Mobil menü">
+  <a class="big" href="index.html">Főoldal</a><a class="big" href="szolgaltatasok.html">Szolgáltatások</a><a class="big" href="munkak.html">Kampányötletek</a><a class="big" href="rolam.html">Rólam</a><a class="big" href="kapcsolat.html" aria-current="page">Kapcsolat</a>
+  <div class="d-foot"><a class="label" href="tel:+36204068171">+36 20 406 8171</a><span class="label">zsoltf1919@gmail.com</span></div>
+</div>
+<main>
+
+<section class="page-head wrap">
+  <div class="crumb label"><a href="index.html">Főoldal</a><span>/</span><span>Kapcsolat</span></div>
+  <h1>Mondja el, <em>mit</em> szeretne elérni.</h1>
+  <p>A többit közösen kitaláljuk. 24 órán belül válaszolok, az első konzultáció ingyenes.</p>
+</section>
+<section class="sec wrap" style="padding-top:clamp(40px,6vw,90px)">
+  <div class="contact">
+    <div>
+      <div class="channels">
+        <a href="tel:+36204068171"><span><span class="label">Hívás</span><strong>+36 20 406 8171</strong></span><span class="ic ic-phone" aria-hidden="true"></span></a>
+        <a href="sms:+36204068171" data-sms="Szia Zsolt! A weboldaladról írok, reklám ügyében keresnélek."><span><span class="label">SMS, előre megírva</span><strong>Üzenet küldése</strong></span><span class="ic ic-sms" aria-hidden="true"></span></a>
+        <button type="button" data-copy><span><span class="label">E-mail (koppintásra másolja)</span><strong>zsoltf1919@gmail.com</strong></span><span class="ic ic-copy" aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <form class="form" id="ajanlat" novalidate>
+      <div class="field"><label class="label" for="nev">Név</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" required></div>
+      <div class="field"><label class="label" for="ceg">Vállalkozás neve</label><input id="ceg" name="ceg" autocomplete="organization" enterkeyhint="next"></div>
+      <div class="field"><label class="label" for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></div>
+      <div class="field"><label class="label" for="email">E-mail</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next"></div>
+      <div class="field"><label class="label" for="terulet">Terület</label><select id="terulet" name="terulet"><option>Szépség</option><option>Egészség</option><option>Divat</option><option>Egyéb</option></select></div>
+      <div class="field"><label class="label" for="szolgaltatas">Mire van szüksége?</label><select id="szolgaltatas" name="szolgaltatas"><option value="teljes">Teljes kampány</option><option value="hirdetes">Közösségi hirdetések</option><option value="fotok">Reklámfotó és termékfotó</option><option value="video">Rövid videó, Reels, TikTok</option><option value="influencer">Influencer- és ajánlói kampány</option><option value="arculat">Arculat és kampánykreatív</option><option value="weboldal">Weboldal a hirdetések mögé</option></select></div>
+      <div class="field full"><label class="label" for="keret">Havi keret (nagyjából)</label><select id="keret" name="keret"><option>Még nem tudom</option><option>100 ezer Ft alatt</option><option>100–300 ezer Ft</option><option>300 ezer Ft felett</option></select></div>
+      <div class="field full"><label class="label" for="uzenet">Üzenet</label><textarea id="uzenet" name="uzenet" enterkeyhint="send" placeholder="Pl. új kezelést vezetek be, és tavaszig 40 új vendéget szeretnék."></textarea></div>
+      <div class="form-foot"><small>A küldés megnyitja a levelezőjét a kitöltött üzenettel. A demó oldalon nincs adatbázis.</small><button class="btn btn-ink" type="submit">Ajánlatot kérek <span class="ic ic-arrow" aria-hidden="true"></span></button></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="foot wrap">
+  <div class="foot-mast" aria-hidden="true">File<i>.</i></div>
+  <div class="foot-grid">
+    <div><div class="label">Oldalak</div><a href="index.html">Főoldal</a><a href="szolgaltatasok.html">Szolgáltatások</a><a href="munkak.html">Kampányötletek</a><a href="rolam.html">Rólam</a><a href="kapcsolat.html">Kapcsolat</a></div>
+    <div><div class="label">Területek</div><a href="szolgaltatasok.html">Szépség</a><a href="szolgaltatasok.html">Egészség</a><a href="szolgaltatasok.html">Divat</a></div>
+    <div><div class="label">Elérhetőség</div><a href="tel:+36204068171">+36 20 406 8171</a><a href="mailto:zsoltf1919@gmail.com">zsoltf1919@gmail.com</a></div>
+    <div><div class="label">Zsolt File</div><p style="opacity:.85">Reklám és kampány szépség-, egészség- és divatvállalkozásoknak.</p></div>
+  </div>
+  <div class="foot-base label"><span>© 2026 Zsolt File</span><span>Demó oldal · AuraCode</span></div>
+</footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
