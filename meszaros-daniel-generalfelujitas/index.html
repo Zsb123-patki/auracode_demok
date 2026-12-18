@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mészáros Dániel – Generálfelújítás, kulcsrakészen</title>
+<meta name="description" content="Lakás, családi ház, fürdőszoba, konyha és iroda generálfelújítása egy kézben, a bontástól a kulcsátadásig. Mészáros Dániel, +36 70 172 9355.">
+<meta name="theme-color" content="#E2C7B0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plaster:#E2C7B0;      /* vakolat */
+  --plaster-2:#D6B69C;
+  --ink:#232220;          /* grafit */
+  --ink-2:#2E2C29;
+  --paper:#F3ECE5;
+  --laser:#3CE07A;        /* lézeres szintező zöld – csak kiemelésre */
+  --muted:rgba(35,34,32,.58);
+  --line:rgba(35,34,32,.22);
+  --line-d:rgba(243,236,229,.18);
+  --pad:clamp(18px,3.2vw,48px);
+  --f-giant:clamp(84px,15.5vw,232px);
+  --f-h2:clamp(38px,6vw,92px);
+  --f-h3:clamp(22px,2.2vw,30px);
+  --f-body:17px;
+  --f-small:13px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Inter Tight",system-ui,sans-serif;font-size:var(--f-body);line-height:1.5;color:var(--ink);background:var(--plaster);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ic{width:14px;height:14px;flex:none;display:inline-block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.ic-arrow{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h9M8.5 4l4 4-4 4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E")}
+.ic-ne{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 11.5l7-7M5.5 4.5h6v6' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E")}
+.ic-left{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13 8H4M7.5 4l-4 4 4 4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E")}
+.ic-up{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 13V4M4 7.5l4-4 4 4' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E")}
+.small{font-size:var(--f-small);letter-spacing:.02em}
+.lbl{font-size:var(--f-small);letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+
+/* ---------- HERO ---------- */
+.hero{min-height:var(--hero-h,640px);display:grid;grid-template-rows:auto 1fr auto;padding:0 var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:600;font-size:var(--f-body);letter-spacing:-.01em;line-height:1.15}
+.brand span{display:block;font-weight:400;color:var(--muted);font-size:var(--f-small)}
+.top nav{display:flex;gap:28px;align-items:center}
+.top nav a{font-size:var(--f-small);letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.top nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;background:var(--ink);color:var(--paper);font-size:var(--f-small);letter-spacing:.08em;text-transform:uppercase;font-weight:500;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.laser{background:var(--laser);color:var(--ink)}
+
+.stage{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--pad);padding:clamp(20px,3vw,40px) 0}
+.word-list{display:flex;flex-direction:column;justify-content:space-between;padding-top:.12em}
+.word{display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:clamp(10px,1.4vw,22px);text-align:left;padding:0;opacity:.24;transition:opacity .5s}
+.word.on{opacity:1}
+.word b{font-size:min(var(--f-giant),calc(var(--hero-h,640px) / 5.6));font-weight:800;line-height:.86;letter-spacing:-.06em}
+.word span{font-size:clamp(22px,2.6vw,40px);font-weight:400;letter-spacing:-.02em;line-height:1.05;padding-bottom:.25em}
+.word small{display:block;line-height:1.45;font-size:var(--f-small);letter-spacing:.02em;color:var(--muted);margin-top:6px;max-width:30ch;height:0;overflow:hidden;opacity:0;transition:opacity .4s}
+.word.on small{height:auto;opacity:1}
+.word + .word{margin-top:clamp(2px,.4vw,8px)}
+.pics{position:relative;overflow:hidden;background:var(--plaster-2)}
+.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.pics img.on{opacity:1}
+.pics .count{position:absolute;left:14px;bottom:12px;z-index:2;color:#fff;font-size:var(--f-small);letter-spacing:.08em;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.pics .bar{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:2;background:rgba(255,255,255,.25)}
+.pics .bar i{display:block;height:100%;width:0;background:var(--laser)}
+.pics .bar i.run{animation:fill 4.2s linear forwards}
+@keyframes fill{to{width:100%}}
+
+.focus{display:flex;align-items:center;gap:22px;flex-wrap:wrap;border-top:1px solid var(--line);padding:16px 0 20px}
+.focus .lbl{color:var(--muted)}
+.focus a{font-size:var(--f-body);font-weight:500;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.focus a:hover{text-decoration:underline;text-underline-offset:4px}
+.focus .contact{margin-left:auto;text-align:right;font-size:var(--f-small);line-height:1.6}
+.focus .contact a{min-height:0;display:inline;font-size:var(--f-small)}
+
+/* ---------- STATEMENT ---------- */
+.statement{background:var(--paper);padding:clamp(72px,10vw,150px) var(--pad)}
+.statement .grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--pad)}
+.statement h1{font-size:var(--f-h2);font-weight:400;letter-spacing:-.045em;line-height:.98;max-width:16ch}
+.statement h1 em{font-style:normal;font-weight:800}
+.statement .under{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:var(--pad);margin-top:clamp(40px,6vw,90px);align-items:start}
+.statement p{max-width:46ch}
+.statement p + p{margin-top:14px}
+.statement .detail{aspect-ratio:5/4;object-fit:cover;width:100%;height:auto}
+.statement .side{display:flex;flex-direction:column;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:3px;align-self:flex-start;min-height:44px}
+
+/* ---------- FOCUS SLIDER ---------- */
+.areas{background:var(--ink);color:var(--paper);padding:clamp(64px,8vw,120px) 0 clamp(56px,7vw,100px)}
+.areas-head{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:0 var(--pad);margin-bottom:clamp(28px,4vw,56px)}
+.areas-head h2{font-size:var(--f-h2);font-weight:400;letter-spacing:-.045em;line-height:.98}
+.areas-head h2 b{font-weight:800}
+.areas-head .lbl{color:rgba(243,236,229,.6);display:block;margin-bottom:18px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:52px;height:52px;border:1px solid var(--line-d);display:grid;place-items:center;transition:background .2s,transform .12s}
+.arrows button:hover{background:var(--paper);color:var(--ink)}
+.arrows button:active{transform:scale(.95)}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);padding:0 var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(14px,2vw,28px);border-top:1px solid var(--line-d);padding-top:16px}
+.slide img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.slide .txt{display:flex;flex-direction:column;gap:14px}
+.slide .n{font-size:var(--f-small);letter-spacing:.08em;color:rgba(243,236,229,.6)}
+.slide h3{font-size:var(--f-h3);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.slide p{color:rgba(243,236,229,.75);font-size:var(--f-body)}
+.slide ul{list-style:none;border-top:1px solid var(--line-d);margin-top:4px}
+.slide li{border-bottom:1px solid var(--line-d);padding:9px 0;font-size:var(--f-small);letter-spacing:.02em}
+.slide .btn{margin-top:auto;align-self:flex-start}
+.dots{display:none}
+.hint{display:none}
+
+/* ---------- TRADES ---------- */
+.trades{background:var(--paper);padding:clamp(64px,8vw,120px) var(--pad)}
+.trades-head{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--pad);margin-bottom:clamp(28px,4vw,56px)}
+.trades-head h2{font-size:var(--f-h2);font-weight:400;letter-spacing:-.045em;line-height:.98}
+.trades-head h2 b{font-weight:800}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:var(--pad);padding:22px 0;border-top:1px solid var(--line);align-items:baseline}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .k{font-size:var(--f-small);letter-spacing:.08em;color:var(--muted)}
+.row h3{font-size:var(--f-h3);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.row p{color:var(--muted)}
+
+/* ---------- CONTACT ---------- */
+.contact-sec{padding:clamp(72px,9vw,140px) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--pad)}
+.contact-sec h2{font-size:clamp(56px,7vw,112px);font-weight:800;letter-spacing:-.055em;line-height:.88}
+.contact-sec .intro{margin-top:28px;max-width:38ch}
+.channels{margin-top:32px;border-top:1px solid var(--line)}
+.channels a,.channels button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:58px;border-bottom:1px solid var(--line);font-size:var(--f-body);font-weight:500;text-align:left;transition:padding .2s}
+.channels a:hover,.channels button:hover{padding-left:8px}
+.channels small{font-size:var(--f-small);color:var(--muted);font-weight:400;letter-spacing:.02em}
+.sms-only{display:none!important}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--pad);align-content:start}
+.f{display:flex;flex-direction:column;border-bottom:1px solid var(--ink);padding:16px 0 8px}
+.f.full{grid-column:1/-1}
+.f label{font-size:var(--f-small);letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.f input,.f select,.f textarea{font:inherit;font-size:var(--f-h3);font-weight:400;letter-spacing:-.02em;background:transparent;border:0;color:var(--ink);padding:6px 0;outline:none;width:100%;border-radius:0;-webkit-appearance:none;appearance:none}
+.f textarea{resize:vertical;min-height:96px;font-size:var(--f-body);letter-spacing:0}
+.f:focus-within{border-bottom-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.f select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23232220' stroke-width='1.6'/%3E%3C/svg%3E") right center/14px no-repeat}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:18px 0 4px}
+.chips button{min-height:40px;padding:0 14px;border:1px solid var(--ink);font-size:var(--f-small);letter-spacing:.04em}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.send{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:28px;flex-wrap:wrap}
+.send .btn{min-height:56px;padding:0 28px}
+.send small{color:var(--muted);font-size:var(--f-small);max-width:40ch}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--ink);color:var(--paper);padding:clamp(48px,6vw,80px) var(--pad) 28px}
+.f-grid{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr)) minmax(0,1fr);gap:var(--pad)}
+.f-grid .big{font-size:var(--f-h3);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.f-grid .lbl{color:rgba(243,236,229,.55);margin-bottom:12px;display:block}
+.f-grid a,.f-grid p{display:block;font-size:var(--f-small);letter-spacing:.02em;line-height:2}
+.f-grid a:hover{color:var(--laser)}
+.f-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line-d);margin-top:clamp(40px,5vw,70px);padding-top:18px;font-size:var(--f-small);color:rgba(243,236,229,.55)}
+.totop{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--paper)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:12px 18px;font-size:var(--f-small);letter-spacing:.04em;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;border-left:3px solid var(--laser)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- TABLET / MOBILE ---------- */
+@media (max-width:1000px){
+  .track{grid-auto-columns:82%}
+  .f-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .f-grid > :first-child{grid-column:1/-1}
+}
+@media (max-width:760px){
+  :root{--f-giant:clamp(78px,27vw,150px);--f-h2:clamp(36px,11vw,56px);--f-h3:22px;--f-body:16px}
+  .top nav a:not(.btn){display:none}
+  .top .btn{padding:0 14px}
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:18px;padding:18px 0}
+  .pics{aspect-ratio:4/3;order:-1}
+  .word{padding:2px 0;min-height:44px}
+  .word span{font-size:20px}
+  .word small{display:none}
+  .focus{gap:0 18px;padding:10px 0 14px}
+  .focus .lbl{width:100%;padding-top:4px}
+  .focus .contact{display:none}
+  .statement .grid,.statement .under,.trades-head,.contact-sec{grid-template-columns:minmax(0,1fr)}
+  .statement .under{gap:32px}
+  .statement .detail{aspect-ratio:16/11}
+  .areas-head{flex-direction:column;align-items:flex-start}
+  .arrows{display:none}
+  .track{grid-auto-columns:86%}
+  .slide{grid-template-columns:minmax(0,1fr);gap:14px}
+  .slide img{aspect-ratio:4/3}
+  .dots{display:flex;gap:6px;justify-content:center;margin-top:24px}
+  .dots i{width:22px;height:3px;background:var(--line-d);transition:background .3s,width .3s}
+  .dots i.on{background:var(--laser);width:36px}
+  .hint{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px;font-size:var(--f-small);color:rgba(243,236,229,.55);letter-spacing:.04em}
+  .row{grid-template-columns:minmax(0,1fr);gap:6px;padding:18px 0}
+  form{grid-template-columns:minmax(0,1fr)}
+  .sms-only{display:flex!important}
+  .contact-sec h2{font-size:clamp(46px,14.5vw,72px)}
+  .f-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:360px){
+  .brand{font-size:15px}
+  .top .btn{padding:0 10px;letter-spacing:.04em}
+}
+@media (hover:none){.channels a:hover,.channels button:hover{padding-left:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<header class="hero" id="top">
+  <div class="top">
+    <a href="#top" class="brand">Mészáros Dániel<span>Generálfelújítás</span></a>
+    <nav>
+      <a href="#teruletek">Felújítások</a>
+      <a href="#szakagak">Szakágak</a>
+      <a href="#ajanlat" class="btn">Felmérést kérek</a>
+    </nav>
+  </div>
+
+  <div class="stage">
+    <div class="word-list" role="tablist" aria-label="A felújítás négy lépése">
+      <button class="word on" role="tab" data-i="0"><b>Ú</b><span>jragondoljuk<small>Felmérjük a lakást, meghallgatjuk, hogyan élnek benne, és tételes tervet adunk.</small></span></button>
+      <button class="word" role="tab" data-i="1"><b>J</b><span>avítjuk<small>Bontás, falazás, víz, villany, fűtés: minden, ami a falak mögé kerül.</small></span></button>
+      <button class="word" role="tab" data-i="2"><b>R</b><span>endbe tesszük<small>Glettelés, festés, burkolás, padló. Ami látszik, annak tökéletesnek kell lennie.</small></span></button>
+      <button class="word" role="tab" data-i="3"><b>A</b><span>&nbsp;kulcsot átadjuk<small>Takarítva, kulcsrakészen, határidőre. Egy felelős, egy telefonszám.</small></span></button>
+    </div>
+    <div class="pics" aria-live="polite">
+      <img class="on" src="img/h-ujra.jpg" alt="Felújítás előtt álló, üres lakás ajtókerettel" width="1800" height="2696">
+      <img src="img/h-javit.jpg" alt="Szakember falat simít védőfelszerelésben" width="1800" height="1200" loading="lazy">
+      <img src="img/h-rend.jpg" alt="Szoba új parkettával, burkolás közben" width="1800" height="1350" loading="lazy">
+      <img src="img/h-atad.jpg" alt="Elkészült, világos nappali lépcsővel" width="1800" height="1202" loading="lazy">
+      <span class="count"><span id="cnt">01</span> / 04</span>
+      <span class="bar"><i id="bar"></i></span>
+    </div>
+  </div>
+
+  <div class="focus">
+    <span class="lbl">Mit újítunk fel?</span>
+    <a href="#t-lakas">Lakás</a>
+    <a href="#t-haz">Családi ház</a>
+    <a href="#t-furdo">Fürdőszoba</a>
+    <a href="#t-konyha">Konyha</a>
+    <a href="#t-iroda">Iroda, üzlet</a>
+    <div class="contact">
+      <a href="tel:+36701729355">+36 70 172 9355</a><br>
+      <a href="mailto:baloghpatti2001@gmail.com">baloghpatti2001@gmail.com</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="statement">
+  <div class="grid">
+    <span class="lbl">Generálfelújítás</span>
+    <div>
+      <h1>A régi lakásból <em>új otthon</em>, egyetlen kézből.</h1>
+      <div class="under">
+        <div>
+          <p>A generálfelújítás ott szokott elcsúszni, ahol a szakmák egymásra várnak. Nálunk nem várnak: a bontástól a kulcsátadásig mi szervezzük a kőművest, a burkolót, a villanyszerelőt és a festőt, egy ütemterv szerint.</p>
+          <p>Ön egy embert hív, ha kérdése van. Engem.</p>
+          <a class="link" href="#ajanlat">Ingyenes felmérést kérek <i class="ic ic-arrow"></i></a>
+        </div>
+        <div class="side">
+          <img class="detail" src="img/detail.jpg" alt="Kéz glettvassal simítja a falat" width="1200" height="1797" loading="lazy">
+          <span class="small">Fix ár tételes költségvetéssel, írásos határidővel.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="areas" id="teruletek" aria-label="Felújítási területek">
+  <div class="areas-head">
+    <div>
+      <span class="lbl">Öt terület, egy szemlélet</span>
+      <h2>Amit <b>kulcsrakészen</b><br>átadunk</h2>
+    </div>
+    <div class="arrows">
+      <button type="button" id="prev" aria-label="Előző"><i class="ic ic-left"></i></button>
+      <button type="button" id="next" aria-label="Következő"><i class="ic ic-arrow"></i></button>
+    </div>
+  </div>
+  <div class="track" id="track">
+    <article class="slide" id="t-lakas">
+      <img src="img/f-lakas.jpg" alt="Felújított, világos nappali kanapéval" width="1200" height="1800" loading="lazy">
+      <div class="txt">
+        <span class="n">1 / 5</span>
+        <h3>Lakásfelújítás</h3>
+        <p>Panel, tégla vagy polgári lakás: új alaprajz, új gépészet, új felületek, egy ütemtervben.</p>
+        <ul><li>Válaszfalbontás, új nyílások</li><li>Villany- és vízhálózat cseréje</li><li>Glettelés, festés, padló</li></ul>
+        <button class="btn laser" data-want="Lakásfelújítás">Ezt kérem <i class="ic ic-arrow"></i></button>
+      </div>
+    </article>
+    <article class="slide" id="t-haz">
+      <img src="img/f-haz.jpg" alt="Modern családi ház kerttel" width="1200" height="801" loading="lazy">
+      <div class="txt">
+        <span class="n">2 / 5</span>
+        <h3>Családi ház</h3>
+        <p>Teljes belső felújítás vagy részleges korszerűsítés, akár beköltözés előtt, akár lakott házban.</p>
+        <ul><li>Szigetelés, nyílászárócsere</li><li>Fűtéskorszerűsítés</li><li>Homlokzat és belső terek</li></ul>
+        <button class="btn laser" data-want="Családi ház">Ezt kérem <i class="ic ic-arrow"></i></button>
+      </div>
+    </article>
+    <article class="slide" id="t-furdo">
+      <img src="img/f-furdo.jpg" alt="Modern fürdőszoba szabadon álló káddal" width="1200" height="1667" loading="lazy">
+      <div class="txt">
+        <span class="n">3 / 5</span>
+        <h3>Fürdőszoba</h3>
+        <p>A legtöbb szakmát egy pár négyzetméteren igénylő munka. Vízszigeteléssel, nem csak csempével.</p>
+        <ul><li>Zuhanyfolyóka, walk-in zuhany</li><li>Kenhető vízszigetelés</li><li>Nagylapos burkolás</li></ul>
+        <button class="btn laser" data-want="Fürdőszoba">Ezt kérem <i class="ic ic-arrow"></i></button>
+      </div>
+    </article>
+    <article class="slide" id="t-konyha">
+      <img src="img/f-konyha.jpg" alt="Sötét és fehér frontos modern konyha" width="1200" height="801" loading="lazy">
+      <div class="txt">
+        <span class="n">4 / 5</span>
+        <h3>Konyha</h3>
+        <p>Előkészítjük a falat, a vizet és az áramot pontosan oda, ahová a bútorterv kéri.</p>
+        <ul><li>Gépészet a bútorterv szerint</li><li>Pultmögötti burkolás</li><li>Világítás, külön körök</li></ul>
+        <button class="btn laser" data-want="Konyha">Ezt kérem <i class="ic ic-arrow"></i></button>
+      </div>
+    </article>
+    <article class="slide" id="t-iroda">
+      <img src="img/f-iroda.jpg" alt="Felújított iroda asztalokkal" width="1200" height="800" loading="lazy">
+      <div class="txt">
+        <span class="n">5 / 5</span>
+        <h3>Iroda, üzlet</h3>
+        <p>Ütemezve, hogy a vállalkozás a lehető legrövidebb ideig álljon. Hétvégi munkavégzés egyeztethető.</p>
+        <ul><li>Gipszkarton, álmennyezet</li><li>Hálózat, világítás</li><li>Ipari padló, festés</li></ul>
+        <button class="btn laser" data-want="Iroda, üzlet">Ezt kérem <i class="ic ic-arrow"></i></button>
+      </div>
+    </article>
+  </div>
+  <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="hint">Húzza oldalra <i class="ic ic-arrow"></i></div>
+</section>
+
+<section class="trades" id="szakagak">
+  <div class="trades-head">
+    <span class="lbl">Szakágak</span>
+    <h2>Hat szakma, <b>egy ütemterv</b></h2>
+  </div>
+  <div class="row"><span class="k">01</span><h3>Bontás és sittszállítás</h3><p>Válaszfalak, burkolatok, régi gépészet. Konténert mi intézünk, a lépcsőházat védjük.</p></div>
+  <div class="row"><span class="k">02</span><h3>Kőműves munkák</h3><p>Falazás, vakolás, aljzatbeton, új nyílások kiváltással.</p></div>
+  <div class="row"><span class="k">03</span><h3>Víz, villany, fűtés</h3><p>Teljes hálózatcsere, új elosztó, padlófűtés. Bevizsgált szakemberekkel.</p></div>
+  <div class="row"><span class="k">04</span><h3>Gipszkarton</h3><p>Álmennyezet, előtétfal, rejtett világítás, beépített szekrény helye.</p></div>
+  <div class="row"><span class="k">05</span><h3>Burkolás</h3><p>Hideg- és melegburkolat, nagylapos csempe, parketta, laminált padló.</p></div>
+  <div class="row"><span class="k">06</span><h3>Glettelés, festés</h3><p>Q3–Q4 minőségű falfelület, ami súrlófényben is egyenes marad.</p></div>
+</section>
+
+<section class="contact-sec" id="ajanlat">
+  <div>
+    <h2>Kérjen<br>felmérést.</h2>
+    <p class="intro">Kimegyünk, felmérjük, és néhány napon belül tételes árajánlatot küldünk. A felmérés díjtalan.</p>
+    <div class="channels">
+      <a href="tel:+36701729355">Hívás <small>+36 70 172 9355</small></a>
+      <a href="#" id="sms" class="sms-only">SMS küldése <small>előre megírva</small></a>
+      <button type="button" id="copy">E-mail-cím másolása <small>baloghpatti2001@gmail.com</small></button>
+    </div>
+  </div>
+  <form id="form" novalidate>
+    <div class="chips" id="chips" aria-label="Mit szeretne felújítani?">
+      <button type="button" aria-pressed="false">Lakásfelújítás</button>
+      <button type="button" aria-pressed="false">Családi ház</button>
+      <button type="button" aria-pressed="false">Fürdőszoba</button>
+      <button type="button" aria-pressed="false">Konyha</button>
+      <button type="button" aria-pressed="false">Iroda, üzlet</button>
+    </div>
+    <div class="f"><label for="nev">Név</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" required></div>
+    <div class="f"><label for="tel">Telefon</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required></div>
+    <div class="f"><label for="hely">Település</label><input id="hely" name="hely" autocomplete="address-level2" enterkeyhint="next"></div>
+    <div class="f"><label for="meret">Alapterület (m²)</label><input id="meret" name="meret" inputmode="numeric" enterkeyhint="next"></div>
+    <div class="f full"><label for="uzenet">Mit szeretne?</label><textarea id="uzenet" name="uzenet" enterkeyhint="send" placeholder="Pl. 56 m²-es panellakás teljes felújítása, tavaszi kezdéssel."></textarea></div>
+    <div class="send">
+      <small>A Küldés gomb megnyitja a levelezőt kitöltött üzenettel a baloghpatti2001@gmail.com címre.</small>
+      <button class="btn" type="submit">Küldés <i class="ic ic-arrow"></i></button>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div class="f-grid">
+    <div><p class="big">Mészáros Dániel<br>Generálfelújítás</p></div>
+    <div><span class="lbl">Kapcsolat</span><a href="tel:+36701729355">+36 70 172 9355</a><a href="mailto:baloghpatti2001@gmail.com">baloghpatti2001@gmail.com</a></div>
+    <div><span class="lbl">Felújítások</span><a href="#t-lakas">Lakás</a><a href="#t-haz">Családi ház</a><a href="#t-furdo">Fürdőszoba</a><a href="#t-konyha">Konyha</a><a href="#t-iroda">Iroda, üzlet</a></div>
+    <div><span class="lbl">Oldal</span><a href="#szakagak">Szakágak</a><a href="#ajanlat">Felmérést kérek</a></div>
+    <div><a href="#top" class="totop">Fel <i class="ic ic-up"></i></a></div>
+  </div>
+  <div class="f-bottom">
+    <span>© 2026 Mészáros Dániel</span>
+    <span>Demó oldal. A fotók illusztrációk (Pexels), nem saját munkák.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const vib=()=>navigator.vibrate&&navigator.vibrate(8);
+/* hero: ÚJRA */
+const words=[...document.querySelectorAll('.word')],pics=[...document.querySelectorAll('.pics img')],cnt=document.getElementById('cnt'),bar=document.getElementById('bar');
+let cur=0,timer;
+const show=i=>{cur=i;words.forEach((w,k)=>{w.classList.toggle('on',k===i);w.setAttribute('aria-selected',k===i)});pics.forEach((p,k)=>p.classList.toggle('on',k===i));cnt.textContent='0'+(i+1);bar.classList.remove('run');void bar.offsetWidth;bar.classList.add('run')};
+const loop=()=>{clearInterval(timer);timer=setInterval(()=>show((cur+1)%4),4200)};
+words.forEach((w,i)=>w.addEventListener('click',()=>{vib();show(i);loop()}));
+show(0);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)loop();
+
+/* slider */
+const track=document.getElementById('track'),slides=[...track.children],dots=[...document.querySelectorAll('#dots i')];
+const step=()=>slides[1].offsetLeft-slides[0].offsetLeft;
+document.getElementById('prev').onclick=()=>track.scrollBy({left:-step(),behavior:'smooth'});
+document.getElementById('next').onclick=()=>track.scrollBy({left:step(),behavior:'smooth'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=slides.indexOf(e.target);dots.forEach((d,k)=>d.classList.toggle('on',k===i))}}),{root:track,threshold:.6});
+slides.forEach(s=>io.observe(s));
+document.querySelectorAll('.focus a,.f-grid a[href^="#t-"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();document.getElementById('teruletek').scrollIntoView({behavior:'smooth'});track.scrollTo({left:t.offsetLeft-slides[0].offsetLeft,behavior:'smooth'})}));
+
+/* chips + "Ezt kérem" */
+const chips=[...document.querySelectorAll('#chips button')];
+const pick=name=>chips.forEach(c=>c.setAttribute('aria-pressed',c.textContent===name?'true':'false'));
+chips.forEach(c=>c.addEventListener('click',()=>{vib();c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true')}));
+document.querySelectorAll('[data-want]').forEach(b=>b.addEventListener('click',()=>{vib();pick(b.dataset.want);document.getElementById('ajanlat').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('nev').focus({preventScroll:true}),700)}));
+
+/* form */
+const form=document.getElementById('form'),fields=[...form.querySelectorAll('input')];
+fields.forEach((f,i)=>f.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(fields[i+1]||document.getElementById('uzenet')).focus()}}));
+const toast=msg=>{const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)};
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  if(!v('nev')||!v('tel')){toast('Kérjük, adja meg a nevét és a telefonszámát.');(v('nev')?document.getElementById('tel'):document.getElementById('nev')).focus();return}
+  const what=chips.filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.textContent).join(', ')||'nincs megadva';
+  const body=`Név: ${v('nev')}\nTelefon: ${v('tel')}\nTelepülés: ${v('hely')}\nAlapterület: ${v('meret')} m²\nFelújítás: ${what}\n\n${v('uzenet')}`;
+  location.href='mailto:baloghpatti2001@gmail.com?subject='+encodeURIComponent('Felmérést kérek – '+what)+'&body='+encodeURIComponent(body);
+});
+/* sms + copy */
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+const smsBody='Jó napot! Generálfelújítás ügyében érdeklődöm, kérnék egy felmérést.';
+document.getElementById('sms').href='sms:+36701729355'+(ios?'&':'?')+'body='+encodeURIComponent(smsBody);
+document.getElementById('copy').addEventListener('click',async()=>{vib();try{await navigator.clipboard.writeText('baloghpatti2001@gmail.com');toast('E-mail-cím a vágólapon')}catch(_){toast('baloghpatti2001@gmail.com')}});
+})();
+</script>
+</body>
+</html>
