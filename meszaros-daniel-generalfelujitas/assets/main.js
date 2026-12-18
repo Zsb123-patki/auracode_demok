@@ -59,4 +59,17 @@ const sms=$('#sms');
 if(sms){const ios=/iP(hone|ad|od)/.test(navigator.userAgent);sms.href='sms:+36701729355'+(ios?'&':'?')+'body='+encodeURIComponent('Jó napot! Generálfelújítás ügyében érdeklődöm, kérnék egy felmérést.')}
 const copy=$('#copy');
 if(copy)copy.addEventListener('click',async()=>{vib();try{await navigator.clipboard.writeText('baloghpatti2001@gmail.com');toast('E-mail-cím a vágólapon')}catch(_){toast('baloghpatti2001@gmail.com')}});
+
+/* előtűnés: egyszer, IntersectionObserverrel; a hero kimarad */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const R=document.documentElement;R.classList.add('rv-on');
+  const add=(sel,cls,stagger)=>document.querySelectorAll(sel).forEach(el=>{if(el.closest('.hero'))return;el.classList.add(cls);if(stagger){const sib=[...el.parentElement.children].filter(c=>c.matches(sel));el.style.setProperty('--d',Math.min(sib.indexOf(el),5)*90+'ms')}});
+  add('.ph-body h1,.ph-body p,.statement h1,.statement .under>div:first-child,.areas-head h2,.trades-head h2,.process .trades-head h2,.cta-band h2,.cta-band .btn,.area-txt h2,.area-txt p,.area-txt .facts,.about .txt','rv',false);
+  add('.row,.step','rv',true);
+  add('.statement .detail,.area-img img,.about img','rv-img',false);
+  const map=new Map();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){(map.get(e.target)||[]).forEach(x=>x.classList.add('in'));io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.05});
+  document.querySelectorAll('.rv,.rv-img').forEach(el=>{const t=el.classList.contains('rv-img')?el.parentElement:el;if(!map.has(t))map.set(t,[]);map.get(t).push(el);io.observe(t)});
+  document.querySelectorAll('.rv-img[loading=lazy]').forEach(i=>i.loading='eager');
+}
 })();
