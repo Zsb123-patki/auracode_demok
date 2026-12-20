@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sétarepülés Veresegyházról | East Line Air Team</title>
+<meta name="description" content="Sétarepülés négyszemélyes Cessnával a veresegyházi repülőtérről: Budapest panoráma, Dunakanyar, Hungaroring. Ajándékutalvány, próbavezetés oktató pilótával.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/budapest-m.webp" media="(max-width:760px)">
+<link rel="preload" as="image" href="img/budapest.webp" media="(min-width:761px)">
+<style>
+:root{
+  --sky:#0F66E0; --sky-d:#0B4FB0; --cream:#F3F0E2; --cream-2:#E9E4CF; --ink:#0C1520; --ink-2:#2B3542;
+  --sun:#FF8A3D; --line:rgba(12,21,32,.16); --line-c:rgba(243,240,226,.28);
+  --pad:clamp(20px,4vw,56px); --r:clamp(28px,4vw,56px);
+  --fd:"Funnel Display",system-ui,sans-serif; --ft:"Funnel Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--ft);font-size:16px;line-height:1.45;color:var(--ink);background:var(--cream);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ico{width:14px;height:14px;flex:none;display:inline-block;background:currentColor;
+  -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.i-arr{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 12 12 4M5.5 4H12v6.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.i-down{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 3v10M3.5 8.5 8 13l4.5-4.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+/* fejléc: tömör háttér, nincs blur */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:14px var(--pad);color:var(--cream);transition:background-color .25s,color .25s}
+.top.solid{background:var(--cream);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.menu-btn{justify-self:start;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;min-height:44px}
+.menu-btn i{width:22px;height:10px;border-top:1.6px solid currentColor;border-bottom:1.6px solid currentColor}
+.brand{font-family:var(--fd);font-weight:600;font-size:19px;letter-spacing:-.02em;text-decoration:none;text-align:center;line-height:1}
+.brand small{display:block;font-family:var(--ft);font-weight:500;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-top:4px}
+.top-cta{justify-self:end;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none;
+  min-height:44px;padding:0 18px;border-radius:99px;border:1.4px solid currentColor}
+.top-cta:active{transform:scale(.97)}
+.drawer{position:fixed;inset:0;z-index:60;background:var(--sky);color:var(--cream);padding:90px var(--pad) 40px;display:none;flex-direction:column;justify-content:space-between}
+.drawer.open{display:flex}
+.drawer nav a{display:block;font-family:var(--fd);font-weight:500;font-size:clamp(36px,7vw,64px);letter-spacing:-.03em;line-height:1.12;text-decoration:none}
+.drawer-close{position:absolute;top:14px;left:var(--pad);min-height:44px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:10px}
+.drawer p{font-size:14px;opacity:.85;max-width:36ch}
+
+/* HERO – magasság JS-ből pixelben */
+.hero{position:relative;min-height:var(--hero-h,640px);border-radius:0 0 var(--r) var(--r);overflow:hidden;color:var(--cream);
+  display:grid;grid-template-rows:1fr auto;background:#5d6b74}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,22,.38) 0%,rgba(8,14,22,0) 26%,rgba(8,14,22,0) 48%,rgba(8,14,22,.62) 100%)}
+.hero-title{position:relative;z-index:2;align-self:end;text-align:center;padding:0 var(--pad);
+  font-family:var(--fd);font-weight:600;font-size:clamp(56px,11vw,168px);line-height:.9;letter-spacing:-.045em}
+.hero-title span{display:block}
+.hero-title span:last-child{font-weight:400;transform:translateX(.42em)}
+.hero-foot{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:20px;padding:34px var(--pad) clamp(26px,3.4vw,44px)}
+.hero-foot p{font-size:14px;max-width:30ch;line-height:1.35}
+.hero-foot .price{justify-self:center;text-align:center;font-size:13px;opacity:.9;white-space:nowrap}
+.hero-foot .price b{display:block;font-family:var(--fd);font-weight:500;font-size:28px;letter-spacing:-.02em;opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;
+  font-weight:600;font-size:15px;text-decoration:none;transition:transform .12s,background-color .2s}
+.btn:active{transform:scale(.97)}
+.btn-sun{background:var(--sun);color:var(--ink)}
+.btn-sun:hover{background:#ff9d5c}
+.hero-foot .btn{justify-self:end}
+
+/* kék szakasz: történet */
+.story{background:var(--sky);color:var(--cream);margin-top:calc(-1 * var(--r));padding:calc(var(--r) + clamp(90px,12vw,170px)) var(--pad) clamp(90px,11vw,160px)}
+.kicker{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.story-lead{font-family:var(--fd);font-weight:500;font-size:clamp(30px,4.6vw,64px);line-height:1.02;letter-spacing:-.035em;max-width:17ch;margin:26px 0 0}
+.story-lead em{font-style:normal;color:#BFD8FF}
+.years{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(70px,9vw,130px);border-top:1px solid var(--line-c)}
+.years div{padding:22px 24px 0 0}
+.years b{display:block;font-family:var(--fd);font-weight:400;font-size:clamp(44px,6vw,92px);letter-spacing:-.05em;line-height:1}
+.years span{display:block;margin-top:10px;font-size:14px;max-width:22ch;opacity:.9}
+.story-sign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--pad);margin-top:clamp(70px,9vw,120px);align-items:end}
+.story-sign p{font-size:clamp(17px,1.6vw,21px);line-height:1.4;max-width:40ch}
+.story-sign .who{font-size:14px;margin-top:18px;opacity:.85}
+
+/* útvonalak – a fő ötlet */
+.routes{padding:clamp(90px,11vw,160px) var(--pad)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--pad);align-items:end;margin-bottom:clamp(40px,5vw,70px)}
+.h2{font-family:var(--fd);font-weight:500;font-size:clamp(40px,5.4vw,80px);line-height:.96;letter-spacing:-.045em}
+.sec-head p{font-size:15px;max-width:42ch;color:var(--ink-2)}
+.route-wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.route-view{position:sticky;top:96px;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#8a97a0}
+.route-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.route-view img.on{opacity:1}
+.route-view figcaption{position:absolute;left:20px;right:20px;bottom:20px;color:var(--cream);display:flex;justify-content:space-between;align-items:end;gap:16px;z-index:2}
+.route-view::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(0deg,rgba(8,14,22,.6),rgba(8,14,22,0))}
+.route-view .rv-name{font-family:var(--fd);font-size:clamp(22px,2.2vw,30px);font-weight:500;letter-spacing:-.025em;line-height:1.05;max-width:16ch}
+.route-view .rv-min{font-family:var(--fd);font-size:clamp(48px,6vw,88px);letter-spacing:-.05em;line-height:.85;font-weight:400}
+.route-view .rv-min small{font-size:16px;letter-spacing:0;margin-left:4px}
+.rail{display:none}
+.rlist{list-style:none;border-top:1px solid var(--line)}
+.rrow{border-bottom:1px solid var(--line)}
+.rbtn{width:100%;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:16px;align-items:baseline;text-align:left;padding:20px 4px;min-height:44px}
+.rbtn .m{font-family:var(--fd);font-size:28px;letter-spacing:-.04em;font-weight:400}
+.rbtn .m small{font-size:12px;letter-spacing:0;margin-left:2px}
+.rbtn .n{font-family:var(--fd);font-size:clamp(18px,1.6vw,22px);font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.rbtn .p{font-size:15px;font-weight:600;white-space:nowrap}
+.rrow.on .rbtn .n,.rrow.on .rbtn .m{color:var(--sky)}
+.rimg{display:none}
+.rmore{display:none;padding:0 4px 22px 78px;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.rrow.on .rmore{display:flex}
+.rmore p{font-size:14px;color:var(--ink-2);max-width:36ch}
+.rmore .btn{min-height:44px;padding:0 20px;font-size:14px}
+.btn-ink{background:var(--ink);color:var(--cream)}
+.rnote{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:13px;color:var(--ink-2)}
+
+/* próbavezetés – aszimmetrikus képpár */
+.fly{background:var(--cream-2);border-radius:var(--r);margin:0 clamp(8px,1.2vw,16px);padding:clamp(80px,10vw,150px) var(--pad)}
+.fly-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2.1fr) minmax(0,1.3fr);gap:clamp(18px,2.4vw,36px);align-items:end}
+.fly-thumb{border-radius:20px;overflow:hidden;align-self:start}
+.fly-thumb img{aspect-ratio:3/4;object-fit:cover;width:100%;height:auto}
+.fly-main{border-radius:28px;overflow:hidden}
+.fly-main img{aspect-ratio:16/9;object-fit:cover;width:100%;height:auto}
+.fly-text .h3{font-family:var(--fd);font-weight:500;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.03em;line-height:1.04;margin:16px 0 16px}
+.fly-text p{font-size:15px;color:var(--ink-2);margin-bottom:12px}
+.ulink{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;text-decoration:none;border-bottom:1.4px solid currentColor;padding:10px 0 4px}
+.steps-mini{list-style:none;margin:18px 0 22px;border-top:1px solid var(--line)}
+.steps-mini li{font-size:14px;padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.steps-mini li b{font-weight:600;min-width:22px;color:var(--sky)}
+
+/* ajándék */
+.gift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:640px;margin:clamp(90px,11vw,160px) 0 0}
+.gift-img{position:relative;border-radius:0 var(--r) var(--r) 0;overflow:hidden;background:#d88a4a}
+.gift-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gift-txt{padding:clamp(30px,5vw,80px) var(--pad);display:flex;flex-direction:column;justify-content:center}
+.gift-txt .h2{max-width:10ch;margin:20px 0 26px}
+.gift-txt > p{font-size:clamp(17px,1.5vw,20px);max-width:36ch;margin-bottom:30px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);margin-bottom:36px}
+.facts div{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.facts b{display:block;font-family:var(--fd);font-weight:500;font-size:20px;letter-spacing:-.02em;color:var(--ink);margin-bottom:2px}
+
+/* program a reptéren – húzható sáv */
+.program{padding:clamp(90px,11vw,160px) 0 clamp(70px,8vw,120px)}
+.program .sec-head{padding:0 var(--pad)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(260px,30vw,420px);gap:clamp(14px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:0 var(--pad) 8px;scroll-padding:0 var(--pad);scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip article{scroll-snap-align:start}
+.strip figure{border-radius:22px;overflow:hidden;background:#9aa6ae}
+.strip img{aspect-ratio:4/5;object-fit:cover;width:100%;height:auto}
+.strip h3{font-family:var(--fd);font-weight:500;font-size:22px;letter-spacing:-.02em;margin:18px 0 6px}
+.strip p{font-size:14px;color:var(--ink-2);max-width:34ch}
+.strip-foot{display:flex;align-items:center;justify-content:space-between;padding:26px var(--pad) 0}
+.dots{display:flex;gap:8px}
+@media (min-width:761px){.dots{visibility:hidden}}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background-color .2s,width .2s}
+.dots i.on{background:var(--ink);width:22px;border-radius:5px}
+.swipe{font-size:13px;color:var(--ink-2);display:flex;align-items:center;gap:8px}
+.other{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pad);margin:clamp(70px,8vw,120px) var(--pad) 0;border-top:1px solid var(--line);padding-top:30px}
+.other h3{font-family:var(--fd);font-weight:500;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.03em;margin:12px 0 10px}
+.other p{font-size:15px;color:var(--ink-2);max-width:44ch}
+.other .pp{display:flex;gap:28px;margin-top:16px;font-size:14px}
+.other .pp b{display:block;font-family:var(--fd);font-weight:500;font-size:26px;letter-spacing:-.03em;color:var(--ink)}
+
+/* foglalás */
+.book{background:var(--ink);color:var(--cream);border-radius:var(--r) var(--r) 0 0;padding:clamp(90px,11vw,150px) var(--pad) clamp(80px,9vw,130px)}
+.book-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,6vw,110px)}
+.book .h2{max-width:9ch;margin:20px 0 30px}
+.info{border-top:1px solid var(--line-c)}
+.info div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line-c);font-size:15px}
+.info dt{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.7;padding-top:3px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;align-content:start}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.w{grid-column:1/-1}
+.f label{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;color:var(--cream);background:transparent;border:0;border-bottom:1.4px solid var(--line-c);
+  padding:10px 0;border-radius:0;min-height:46px;outline:none;-webkit-appearance:none;appearance:none}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' fill='none' stroke='%23F3F0E2' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;background-size:14px;padding-right:24px}
+.f select option{color:var(--ink)}
+.f textarea{min-height:90px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--sun)}
+.pax{display:flex;gap:8px}
+.pax button{flex:1;min-height:46px;border:1.4px solid var(--line-c);border-radius:99px;font-weight:600}
+.pax button[aria-pressed=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.form-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:8px}
+.form-foot small{font-size:13px;opacity:.7;max-width:40ch}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:80;background:var(--cream);color:var(--ink);
+  padding:14px 20px;border-radius:16px;font-size:14px;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* lábléc – kék, nagy linkoszlopok */
+.foot{background:var(--sky);color:var(--cream);padding:clamp(70px,8vw,110px) var(--pad) 30px}
+.foot-cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px}
+.foot-cols h4{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:14px}
+.foot-cols a,.foot-cols span{display:block;font-family:var(--fd);font-size:clamp(18px,1.6vw,22px);font-weight:500;letter-spacing:-.02em;line-height:1.35;text-decoration:none}
+.foot-cols a:hover{text-decoration:underline}
+.foot-mark{font-family:var(--fd);font-weight:600;font-size:clamp(64px,14vw,230px);letter-spacing:-.06em;line-height:.85;margin:clamp(70px,9vw,140px) 0 26px}
+.foot-base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 30px;font-size:12px;opacity:.8;border-top:1px solid var(--line-c);padding-top:18px}
+
+/* tablet */
+@media (max-width:1024px){
+  .years{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+  .fly-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+  .fly-text{grid-column:1/-1;max-width:560px}
+  .foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* mobil */
+@media (max-width:760px){
+  .top{padding:10px 16px}
+  .menu-btn span{display:none}
+  .brand{font-size:17px}
+  .top-cta{padding:0 14px;font-size:13px}
+  .hero{border-radius:0 0 28px 28px}
+  .hero-title{font-size:clamp(54px,17.5vw,92px)}
+  .hero-title span:last-child{transform:translateX(.2em)}
+  .hero-foot{grid-template-columns:minmax(0,1fr) auto;padding:26px 16px 22px;gap:16px}
+  .hero-foot p{grid-column:1/-1;font-size:14px}
+  .hero-foot .price{justify-self:start;text-align:left}
+  .hero-foot .price b{font-size:22px}
+  .route-view{display:none}
+  .rimg{display:block!important;width:100%;border-radius:18px;aspect-ratio:4/3;object-fit:cover;height:auto;margin-bottom:4px}
+  .hero-foot .btn{padding:0 20px}
+  .story-sign,.sec-head,.route-wrap,.gift,.book-grid,.other{grid-template-columns:minmax(0,1fr)}
+  .years div{padding-right:10px}
+  .story-sign{gap:24px}
+  /* ragadós percsín */
+  .rail{display:flex;gap:8px;overflow-x:auto;position:sticky;top:64px;z-index:5;background:var(--cream);padding:10px var(--pad);margin:0 calc(-1 * var(--pad)) 14px;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:1.4px solid var(--line);font-weight:600;font-size:14px;white-space:nowrap}
+  .rail button[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  .route-view{position:relative;top:auto;aspect-ratio:4/3;border-radius:22px}
+  .rbtn{grid-template-columns:52px minmax(0,1fr);gap:12px}
+  .rbtn .p{grid-column:2;font-size:14px}
+  .rbtn .m{font-size:24px}
+  .rmore{padding:0 0 20px 0}
+  .fly{margin:0 8px}
+  .fly-grid{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:12px}
+  .gift{min-height:0}
+  .gift-img{border-radius:0 28px 28px 0;aspect-ratio:4/3;margin-right:16px}
+  .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .strip{grid-auto-columns:78%}
+  form{grid-template-columns:minmax(0,1fr)}
+  .info div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .foot-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .foot-cols > div:first-child{grid-column:1/-1}
+}
+@media (max-width:360px){
+  .brand small{display:none}
+  .top-cta{padding:0 12px}
+  .hero-foot .btn{padding:0 16px;font-size:14px}
+}
+@media (hover:hover){.top-cta:hover{background:currentColor}.top-cta:hover > *{filter:invert(1)}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer"><i></i><span>Menü</span></button>
+  <a class="brand" href="#fooldal">East Line<small>Air Team · Veresegyház</small></a>
+  <a class="top-cta" href="#foglalas">Foglalás</a>
+</header>
+
+<div class="drawer" id="drawer" role="dialog" aria-label="Menü">
+  <button class="drawer-close" id="drawerClose">Bezárás</button>
+  <nav>
+    <a href="#fooldal">Főoldal</a>
+    <a href="#rolunk">Rólunk</a>
+    <a href="#utvonalak">Útvonalak és árak</a>
+    <a href="#vezetes">Próbavezetés</a>
+    <a href="#utalvany">Ajándékutalvány</a>
+    <a href="#program">Program a reptéren</a>
+    <a href="#foglalas">Időpontkérés</a>
+  </nav>
+  <p>Veresegyház, Patak utca – a Medveotthon melletti repülőtér (LHVE).</p>
+</div>
+
+<main id="fooldal">
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<section class="hero" aria-label="Sétarepülés Veresegyházról">
+  <picture>
+    <source media="(max-width:760px)" srcset="img/budapest-m.webp">
+    <img src="img/budapest.webp" width="1800" height="1350" alt="A Duna és a pesti belváros a Cessna ablakából, fölötte a szárny" fetchpriority="high">
+  </picture>
+  <h1 class="hero-title"><span>Budapest.</span><span>Felülről.</span></h1>
+  <div class="hero-foot">
+    <p>Sétarepülés négyszemélyes Cessnával a veresegyházi repülőtérről – Dunakanyar, Hungaroring, Budapest panoráma.</p>
+    <div class="price"><b>6 666 Ft/fő</b>-től, 3 fő esetén</div>
+    <a class="btn btn-sun" href="#utvonalak">Útvonalat választok <span class="ico i-down"></span></a>
+  </div>
+</section>
+
+<section class="story" id="rolunk">
+  <div class="kicker">East Line Air Team · 2009 óta önálló vállalkozás</div>
+  <p class="story-lead">Negyven év a levegőben, <em>több ezer repült óra</em> – most Önt visszük fel.</p>
+  <div class="years">
+    <div><b>1981</b><span>vitorlázó sportrepülés</span></div>
+    <div><b>1989</b><span>motoros repülés</span></div>
+    <div><b>1997</b><span>helikopteres repülés</span></div>
+    <div><b>2011</b><span>sétarepülések a Medveotthon melletti reptérről</span></div>
+  </div>
+  <div class="story-sign">
+    <p>Sétarepüléseinken a legfontosabb szempont a vendégeink biztonsága. Repüléseinket kereskedelmi műveletekre alkalmas repülőgéppel, kizárólag kellő szakmai tapasztalattal rendelkező, hivatásos oktató pilótával végezzük.</p>
+    <div>
+      <p>Nálunk Ön is belekóstolhat a repülés szépségébe, és megajándékozhatja családját, barátait, üzleti partnereit egy csodálatos élménnyel.</p>
+      <p class="who">Csepi László, oktató pilóta · Fly-Coop partner</p>
+    </div>
+  </div>
+</section>
+
+<section class="routes" id="utvonalak">
+  <div class="sec-head">
+    <h2 class="h2">Hat perctől a Dunakanyarig.</h2>
+    <p>Az árak 2 vagy 3 fő részére, a szolgáltatás összes költségét tartalmazzák. Válasszon útvonalat, és megmutatjuk, mit lát majd az ablakból.</p>
+  </div>
+  <div class="route-wrap">
+    <figure class="route-view" id="rview" aria-live="polite">
+      <img class="on" src="img/legi-veresegyhaz.webp" width="1078" height="718" alt="Veresegyház a levegőből" data-k="legi-veresegyhaz">
+      <img src="img/legi-tavak.webp" width="1080" height="810" alt="A veresegyházi tavak felülről" data-k="legi-tavak" loading="lazy">
+      <img src="img/hungaroring.webp" width="1400" height="1050" alt="A Hungaroring a levegőből" data-k="hungaroring" loading="lazy">
+      <img src="img/legi-megyeri-hid.webp" width="1080" height="810" alt="A Megyeri híd a Cessna ablakából" data-k="legi-megyeri-hid" loading="lazy">
+      <img src="img/visegrad.webp" width="1400" height="933" alt="A Dunakanyar Visegrádnál a levegőből" data-k="visegrad" loading="lazy">
+      <img src="img/budapest.webp" width="1800" height="1350" alt="Budapest és a Margitsziget a levegőből" data-k="budapest" loading="lazy">
+      <figcaption><span class="rv-name" id="rvName">Veresegyház – Medveotthon</span><span class="rv-min" id="rvMin">6<small>perc</small></span></figcaption>
+    </figure>
+    <div>
+      <div class="rail" id="rail" aria-label="Ugrás időtartamra"></div>
+      <ul class="rlist" id="rlist"></ul>
+      <div class="rnote"><span>Az utasok összsúlya legfeljebb 220 kg.</span><span>Árak érvényesek: 2025.01.05-től visszavonásig.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="fly" id="vezetes">
+  <div class="fly-grid">
+    <figure class="fly-thumb"><img src="img/pilotafulke.webp" width="448" height="336" alt="Próbavezetés oktató pilótával a pilótafülkében" loading="lazy"></figure>
+    <figure class="fly-main"><img src="img/cessna-utasok.webp" width="896" height="350" alt="Utasok a Cessna mellett a veresegyházi füves pályán" loading="lazy"></figure>
+    <div class="fly-text">
+      <div class="kicker">Próbavezetés</div>
+      <h2 class="h3">Fogja meg a kormányt – az oktató ott ül Ön mellett.</h2>
+      <p>Repülőgépünk duplikált kormányszervekkel rendelkezik. A felszállást és a földközeli repülést mindig az oktató végzi, a biztonságos magasság elérése után közösen irányíthatják a gépet.</p>
+      <ol class="steps-mini">
+        <li><b>01</b>Rövid ismertető a kormányszervekről és a fülke szabályairól</li>
+        <li><b>02</b>Közös repülés előtti ellenőrzés a gépen</li>
+        <li><b>03</b>Repülés, a magasban Ön is vezet</li>
+      </ol>
+      <p>Mellette még két utas is repülhet. Ára megegyezik a sétarepülés árával.</p>
+      <a class="ulink" href="#foglalas" data-pick="Próbavezetés oktató pilótával">Próbavezetést kérek <span class="ico i-arr"></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="gift" id="utalvany">
+  <div class="gift-img"><img src="img/naplemente-szarny.webp" width="896" height="488" alt="Naplemente a repülőgép szárnya alól" loading="lazy"></div>
+  <div class="gift-txt">
+    <div class="kicker">Ajándékutalvány</div>
+    <h2 class="h2">Ajándékba: egy délután az égen.</h2>
+    <p>Karácsonyra, névnapra, születésnapra, évfordulóra. Ön választja ki a repülési időt, az időpontot az utalvány felhasználója egyezteti velünk.</p>
+    <div class="facts">
+      <div><b>E-mailben</b>küldjük el az utalványt</div>
+      <div><b>Fél évig</b>használható fel a kiállítástól</div>
+      <div><b>0 Ft</b>a kiállítás többletköltsége</div>
+      <div><b>Átutalással</b>is fizethető</div>
+    </div>
+    <div><a class="btn btn-ink" href="#foglalas" data-pick="Ajándékutalvány">Utalványt kérek <span class="ico i-arr"></span></a></div>
+  </div>
+</section>
+
+<section class="program" id="program">
+  <div class="sec-head">
+    <h2 class="h2">Egész napos program a reptéren.</h2>
+    <p>Repülőterünk céges rendezvényekre, családi és baráti összejövetelekre is alkalmas. Partnereinkkel szívesen összeállítjuk a programot.</p>
+  </div>
+  <div class="strip" id="strip">
+    <article><figure><img src="img/piknik.webp" width="827" height="928" alt="Piknik és bográcsozás a repülőtér árnyékos részén" loading="lazy"></figure><h3>Piknik, bogrács, csapatépítés</h3><p>Bográcsozás, grillezés, szalonnasütés a repülőtér árnyékos területén, sörpaddal és pavilonnal.</p></article>
+    <article><figure><img src="img/legi-tavak.webp" width="1080" height="810" alt="A veresegyházi tavak a levegőből" loading="lazy"></figure><h3>Medveotthon és farkas kaland</h3><p>A szomszédos Medveotthonban hétvégente bemutató és látványetetés az európai szürke farkasokkal.</p></article>
+    <article><figure><img src="img/cessna-osz.webp" width="896" height="350" alt="A Cessna a füves pályán ősszel" loading="lazy"></figure><h3>Kisvasút és pónikaland</h3><p>Utazás a veresegyházi múzeumvasúttal, pónilovaglás 2–8 éves gyerekeknek a Minifarm közreműködésével.</p></article>
+    <article><figure><img src="img/veresegyhaz-to.webp" width="480" height="320" alt="Veresegyház tava felülről" loading="lazy"></figure><h3>Veresegyház madártávlatból</h3><p>Már egy hatperces repüléssel látható a Medveotthon és a város a tavakkal.</p></article>
+  </div>
+  <div class="strip-foot"><div class="dots" id="dots"></div><div class="swipe">Húzza oldalra <span class="ico i-arr"></span></div></div>
+
+  <div class="other">
+    <div>
+      <div class="kicker">Vitorlázó sétarepülés · Dunakeszi</div>
+      <h3>Motor nélkül, siklásban.</h3>
+      <p>Kétszemélyes motoros vitorlázógéppel: saját motorjával száll fel, a magasban kikapcsolható a motor. Egyszerre egy utas, legfeljebb 90 kg. Költségmegosztásos repülés formájában.</p>
+      <div class="pp"><div><b>36 000 Ft</b>30 perc</div><div><b>66 000 Ft</b>60 perc</div></div>
+    </div>
+    <div>
+      <div class="kicker">Helikopter · Budaörs</div>
+      <h3>Három, négy vagy öt utassal.</h3>
+      <p>Helikopteres sétarepülést partnercégünk biztosít a Budaörsi repülőtérről: Robinson 44, Bell 206 és AS 355 típusokkal. Aktuális árakért kérjen tájékoztatást.</p>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="foglalas">
+  <div class="book-grid">
+    <div>
+      <div class="kicker">Időpontkérés</div>
+      <h2 class="h2">Mikor szállunk fel?</h2>
+      <dl class="info">
+        <div><dt>Repülőtér</dt><dd>Veresegyház, Patak utca – a Medveotthonhoz vezető út mellett, a vasúti átjárónál (LHVE)</dd></div>
+        <div><dt>Mikor</dt><dd>Kedvező időjárásnál tavasztól őszig hétvégén és ünnepnapokon, hétköznap előzetes egyeztetéssel</dd></div>
+        <div><dt>Gép</dt><dd>Négyszemélyes Cessna, 2–3 utas, összsúly max. 220 kg</dd></div>
+        <div><dt>Telefon</dt><dd>[telefonszám helye]</dd></div>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <div class="f w"><label for="fRoute">Útvonal vagy szolgáltatás</label>
+        <select id="fRoute" name="utvonal"></select></div>
+      <div class="f"><label for="fName">Név</label><input id="fName" name="nev" autocomplete="name" enterkeyhint="next" required></div>
+      <div class="f"><label for="fPhone">Telefon</label><input id="fPhone" name="telefon" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></div>
+      <div class="f"><label for="fDate">Kívánt nap</label><input id="fDate" name="datum" type="date" enterkeyhint="next"></div>
+      <div class="f"><label>Utasok száma</label><div class="pax" id="pax"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="true">2</button><button type="button" aria-pressed="false">3</button></div></div>
+      <div class="f w"><label for="fMsg">Megjegyzés</label><textarea id="fMsg" name="uzenet" enterkeyhint="send" placeholder="Pl. születésnapi meglepetés, utalványként kérném"></textarea></div>
+      <div class="form-foot">
+        <small>A végleges időpontot az időjárás függvényében telefonon egyeztetjük.</small>
+        <button class="btn btn-sun" type="submit">Időpontot kérek <span class="ico i-arr"></span></button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-cols">
+    <div><h4>East Line Air Team</h4><span>2112 Veresegyház</span><span>Wesselényi u. 36.</span></div>
+    <div><h4>Repülés</h4><a href="#utvonalak">Útvonalak</a><a href="#vezetes">Próbavezetés</a><a href="#utalvany">Utalvány</a></div>
+    <div><h4>Reptér</h4><a href="#program">Program</a><a href="#foglalas">Időpontkérés</a><span>LHVE</span></div>
+    <div><h4>Kövessen</h4><a href="https://www.facebook.com/profile.php?id=61556442149636" target="_blank" rel="noopener">Facebook</a></div>
+  </div>
+  <div class="foot-mark">East Line</div>
+  <div class="foot-base"><span>© East Line Air Team · Fly-Coop partner</span><span>Demó oldal – fotók a cég korábbi weboldaláról</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const R=[
+ {m:6,n:"Veresegyház – Medveotthon",p:20000,k:"legi-veresegyhaz",d:"A legrövidebb kör: a Medveotthon és a város a tavakkal."},
+ {m:10,n:"Veresegyház panoráma – Medveotthon",p:30000,k:"legi-tavak",d:"Nagyobb ív a város, a tavak és a környező erdők fölött."},
+ {m:15,n:"Veresegyház – Hungaroring – Gödöllő",p:40000,k:"hungaroring",d:"Negyedóra alatt a Hungaroring és a gödöllői Grassalkovich-kastély."},
+ {m:20,n:"Szentendre – Lupa – Megyeri-híd",p:52000,k:"legi-megyeri-hid",d:"A Duna-part, a Lupa-tó és a Megyeri-híd felülről."},
+ {m:25,n:"Szentendre – Lupa – Megyeri-híd – Fót – Hungaroring",p:64000,k:"legi-megyeri-hid",d:"A Duna és a versenypálya egyetlen repülésben."},
+ {m:30,s:"30 p · Visegrád",n:"Dunakanyar – Visegrád",p:76000,k:"visegrad",d:"A Visegrádi vár és a Dunakanyar kanyarulata."},
+ {m:30,s:"30 p · Budapest",n:"Budapest – Margitsziget panoráma",p:76000,k:"budapest",d:"A hidak, a Parlament és a Margitsziget a város fölött."},
+ {m:45,n:"Dunakanyar – Visegrád – Budapest – Margitsziget",p:114000,k:"visegrad",d:"A nagy kör: a Dunakanyartól a budapesti belvárosig."}
+];
+const ft=n=>n.toLocaleString('hu-HU').replace(/\s/g,' ')+' Ft';
+const list=document.getElementById('rlist'),rail=document.getElementById('rail'),sel=document.getElementById('fRoute');
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),3200)};
+const buzz=()=>{if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}};
+R.forEach((r,i)=>{
+  const li=document.createElement('li');li.className='rrow'+(i?'':' on');
+  li.innerHTML=`<button class="rbtn" aria-expanded="${!i}"><span class="m">${r.m}<small>p</small></span><span class="n"></span><span class="p">${ft(r.p)}</span></button><div class="rmore"><img class="rimg" src="img/${r.k}.webp" alt="" loading="lazy"><p></p><a class="btn btn-ink" href="#foglalas">Ezt kérem <span class="ico i-arr"></span></a></div>`;
+  li.querySelector('.n').textContent=r.n;li.querySelector('.rmore p').textContent=r.d+' 2–3 fő esetén '+ft(Math.floor(r.p/3))+'/fő-től.';
+  li.querySelector('.rbtn').addEventListener('click',()=>pick(i,false));
+  li.querySelector('.btn').addEventListener('click',()=>{sel.value=String(i);buzz()});
+  list.appendChild(li);
+  const b=document.createElement('button');b.type='button';b.textContent=r.s||r.m+' perc';b.setAttribute('aria-pressed',!i);
+  b.addEventListener('click',()=>pick(i,true));rail.appendChild(b);
+  const o=document.createElement('option');o.value=i;o.textContent=`${r.m} perc · ${r.n} · ${ft(r.p)}`;sel.appendChild(o);
+});
+[['Próbavezetés oktató pilótával','x1'],['Ajándékutalvány','x2'],['Vitorlázó sétarepülés (Dunakeszi)','x3'],['Céges / családi program a reptéren','x4']].forEach(([t,v])=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)});
+function pick(i,scroll){
+  const rows=list.children;
+  [...rows].forEach((r,j)=>{r.classList.toggle('on',j===i);r.querySelector('.rbtn').setAttribute('aria-expanded',j===i)});
+  [...rail.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  const k=R[i].k;document.querySelectorAll('#rview img').forEach(im=>im.classList.toggle('on',im.dataset.k===k));
+  document.getElementById('rvName').textContent=R[i].n;
+  document.getElementById('rvMin').innerHTML=R[i].m+'<small>perc</small>';
+  rail.children[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  if(scroll)rows[i].scrollIntoView({block:'center',behavior:'smooth'});
+  buzz();
+}
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const t=a.dataset.pick;const o=[...sel.options].find(o=>o.textContent.startsWith(t));if(o)sel.value=o.value;buzz()}));
+
+/* menü */
+const dr=document.getElementById('drawer'),mb=document.getElementById('menuBtn');
+const setDr=o=>{dr.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+mb.addEventListener('click',()=>setDr(true));document.getElementById('drawerClose').addEventListener('click',()=>setDr(false));
+dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setDr(false)));
+
+/* fejléc tömörré válik a hero után – IntersectionObserver, nincs scroll esemény */
+const hdr=document.getElementById('top');
+new IntersectionObserver(([e])=>hdr.classList.toggle('solid',!e.isIntersecting),{rootMargin:'-70px 0px 0px 0px'}).observe(document.querySelector('.hero'));
+
+/* húzható sáv pöttyök */
+const strip=document.getElementById('strip'),dots=document.getElementById('dots');
+[...strip.children].forEach((a,i)=>{const d=document.createElement('i');if(!i)d.className='on';dots.appendChild(d)});
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=[...strip.children].indexOf(e.target);[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i))}}),{root:strip,threshold:.6});
+[...strip.children].forEach(a=>io2.observe(a));
+
+/* utasok */
+const pax=document.getElementById('pax');let paxN=2;
+pax.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{paxN=+b.textContent;pax.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));buzz()}));
+
+/* Enter -> következő mező */
+const fields=[...document.querySelectorAll('#form input')];
+fields.forEach((f,i)=>f.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(fields[i+1]||document.getElementById('fMsg')).focus()}}));
+
+/* demó űrlap: GitHub Pagesen nincs szerver */
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();const n=document.getElementById('fName');
+  if(!n.value.trim()){n.focus();toast('Kérjük, adja meg a nevét.');return}
+  buzz();toast('Köszönjük! Élesítés után a kérés e-mailben érkezik, és telefonon egyeztetjük az időpontot. (Demó)');
+});
+</script>
+</body>
+</html>
