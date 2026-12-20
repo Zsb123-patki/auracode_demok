@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Időpont & kapcsolat – Wilhelm Adél kozmetika, Pécs</title>
+<meta name="description" content="Kérjen időpontot Wilhelm Adél kozmetikus mesterhez Pécs belvárosában, az Irgalmasok útja 6. alatt.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="strip">kozmetikus mester · pécs belváros, irgalmasok útja 6. · head spa kezelések már foglalhatók</div>
+<header class="head">
+  <div class="head-in">
+    <nav class="nav" aria-label="Fő menü"><a href="index.html">Főoldal</a><a href="kezelesek.html">Kezelések</a><a href="rolam.html">Rólam</a><a href="idopont.html" aria-current="page">Időpont & kapcsolat</a></nav>
+    <button class="menu-btn" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
+    <a class="brand" href="index.html" aria-label="Wilhelm Adél kozmetika – főoldal">Wilhelm Adél<small>kozmetika · pécs</small></a>
+    <div class="head-r"><a class="btn v" href="idopont.html">időpontot kérek <span class="ic ic-arr" aria-hidden="true"></span></a></div>
+  </div>
+</header>
+<div class="drawer" aria-label="Mobil menü"><a class="big" href="index.html">Főoldal</a><a class="big" href="kezelesek.html">Kezelések</a><a class="big" href="rolam.html">Rólam</a><a class="big" href="idopont.html" aria-current="page">Időpont & kapcsolat</a><a class="btn v" href="idopont.html">időpontot kérek <span class="ic ic-arr" aria-hidden="true"></span></a></div>
+<main>
+
+<section class="ph">
+  <h1 class="xxl">Időpont</h1>
+  <div class="ph-row"><p class="s mute">(01) &nbsp;foglalás · kapcsolat</p><p>Írja meg, melyik kezelés érdekli és mikor érne rá. Visszahívom, és egyeztetjük a pontos időpontot.</p></div>
+</section>
+<section class="book">
+  <form class="form" id="foglalas" novalidate>
+    <div class="f"><label for="kezeles">kezelés</label><select id="kezeles" name="kezeles" required><option value="" disabled selected>Válasszon kezelést</option><option>Klasszikus arckezelés</option><option>Ultrahangos arckezelés</option><option>Orvosi hámlasztás</option><option>Aranykezelés</option><option>Arclifting</option><option>Bioptron lámpás kezelés</option><option>Sminktetoválás</option><option>Műszempilla</option><option>Mozgásmentes alakformálás</option><option>Aromaterápiás fáslizás</option><option>Ultraton kezelés</option><option>Gyantázás</option><option>Fülbelövés &amp; orrpiercing</option><option>Fogékszer</option><option>Head spa</option><option>Konzultáció</option></select></div>
+    <div class="two">
+      <div class="f"><label for="nev">név</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" required></div>
+      <div class="f"><label for="tel">telefonszám</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="+36" required></div>
+    </div>
+    <div class="f"><label for="nap">melyik napon jó?</label><input id="nap" name="nap" type="date" enterkeyhint="next"></div>
+    <div class="f"><span style="display:block;font-size:var(--f-s);font-weight:600;margin-bottom:8px">napszak</span>
+      <div class="seg" role="radiogroup" aria-label="Napszak"><input type="radio" name="napszak" id="ns1" value="délelőtt" checked><label for="ns1">délelőtt</label><input type="radio" name="napszak" id="ns2" value="délután"><label for="ns2">délután</label><input type="radio" name="napszak" id="ns3" value="mindegy"><label for="ns3">mindegy</label></div></div>
+    <div class="f"><label for="uz">megjegyzés</label><textarea id="uz" name="uz" enterkeyhint="send" placeholder="pl. első alkalom, érzékeny bőr, ajándékutalvány"></textarea></div>
+    <div class="send"><button class="btn v" type="submit">időpontot kérek <span class="ic ic-arr" aria-hidden="true"></span></button><p class="note">Demó: az űrlap itt nem küld el semmit. A végleges oldalon a kérés közvetlenül Adélhoz érkezik.</p></div>
+  </form>
+  <aside class="aside">
+    <figure><img src="img/szalon.webp" width="1024" height="768" alt="Világos, boltíves kezelőszoba ablakkal a belső udvarra" loading="lazy"></figure>
+    <div class="blk"><p class="s mute">cím</p><p class="up">Kék Szalon</p><p>7621 Pécs, Irgalmasok útja 6.<br>Belső udvar, a játékbolt mellett.</p></div>
+    <div class="blk"><p class="s mute">nyitvatartás</p><p>Előzetes bejelentkezéssel.<br>[nyitvatartás helye]</p></div>
+    <div class="blk"><p class="s mute">telefon · e-mail</p><p>[elérhetőség helye]</p></div>
+    <div class="map"><iframe title="Térkép: Pécs, Irgalmasok útja 6." loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=P%C3%A9cs%2C%20Irgalmasok%20%C3%BAtja%206&z=16&output=embed"></iframe></div>
+  </aside>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-top">
+    <div><p class="s" style="color:#a8a29d;margin-bottom:8px">oldalak</p><a href="index.html">Főoldal</a><a href="kezelesek.html">Kezelések</a><a href="rolam.html">Rólam</a><a href="idopont.html">Időpont & kapcsolat</a></div>
+    <div><p class="s" style="color:#a8a29d;margin-bottom:8px">kezelések</p><a href="kezelesek.html#arc">Arckezelések</a><a href="kezelesek.html#szem">Smink & szempilla</a><a href="kezelesek.html#test">Testkezelések</a><a href="kezelesek.html#headspa">Head spa</a></div>
+    <div><p class="s" style="color:#a8a29d;margin-bottom:8px">szalon</p><p>Kék Szalon<br>7621 Pécs, Irgalmasok útja 6.<br>belső udvar, a játékbolt mellett</p></div>
+    <div><p class="s" style="color:#a8a29d;margin-bottom:8px">nyitvatartás</p><p>előzetes bejelentkezéssel<br>[nyitvatartás helye]</p></div>
+  </div>
+  <div class="mark" aria-hidden="true">Wilhelm Adél</div>
+  <div class="legal"><span>© 2026 Wilhelm Adél kozmetikus mester · Pécs</span><span>Demó oldal – AI-val készült illusztrációk, nem a szalon saját fotói · AuraCode</span></div>
+</footer>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
