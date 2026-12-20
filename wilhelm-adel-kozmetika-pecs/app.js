@@ -11,6 +11,11 @@
   const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');document.body.appendChild(toast);
   let tt;window.waToast=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),4200)};
 
+  // hero: három fix keret áttűnéssel
+  const hm=document.querySelector('.hero-main');
+  if(hm){const ims=[...hm.querySelectorAll('img')];const n=hm.querySelector('.hm-n'),c=hm.querySelector('.hm-c');let k=0;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{ims[k].classList.remove('on');k=(k+1)%ims.length;ims[k].classList.add('on');n.textContent='0'+(k+1)+' / 0'+ims.length;c.textContent=ims[k].dataset.cap},3200)}
+
   // húzható kártyasáv pöttyökkel
   document.querySelectorAll('[data-swipe]').forEach(track=>{
     const cards=[...track.children];const dots=document.querySelector(track.dataset.swipe);if(!dots)return;
