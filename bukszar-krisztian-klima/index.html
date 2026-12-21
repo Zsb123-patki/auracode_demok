@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern Klíma – Bukszár Krisztián | Klímatelepítés, karbantartás, tisztítás</title>
+<meta name="description" content="Klímaberendezések telepítése, karbantartása és tisztítása. Bukszár Krisztián – Modern Klíma. Kérjen ajánlatot telefonon vagy e-mailben.">
+<meta name="theme-color" content="#E3EEEE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/klima-egyseg.webp">
+<style>
+:root{
+  --ice:#E3EEEE; --mist:#EEF5F4; --paper:#F8FBFA; --deep:#0B3A44; --deep2:#0F4752;
+  --frost:#2A8592; --ink:#123038; --muted:#55707A; --line:rgba(11,58,68,.14); --heat:#E8643B;
+  --r:10px; --pad:clamp(16px,3vw,40px);
+  --display:'Unbounded',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.ico{width:14px;height:14px;flex:none}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--frost)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding:0 26px;border-radius:6px;font-weight:600;font-size:15px;background:var(--deep);color:var(--ice);border:1px solid var(--deep);transition:background .2s,transform .12s}
+.btn:hover{background:var(--deep2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--deep)}
+.btn.ghost:hover{background:rgba(11,58,68,.06)}
+.btn .ico{transition:transform .25s}
+.btn:hover .ico{transform:translateX(3px)}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding:14px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--ice);border-bottom:1px solid transparent;transition:border-color .2s}
+header.lined{border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.02em;color:var(--deep);text-transform:uppercase}
+.logo svg{width:26px;height:26px}
+.logo small{display:block;font-family:var(--body);font-weight:600;font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:none;margin-top:1px}
+nav.main{display:flex;gap:30px;font-size:14px;font-weight:600}
+nav.main a{position:relative;padding:6px 0}
+nav.main a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--deep);transition:right .25s}
+nav.main a:hover::after,nav.main a.on::after{right:0}
+.hcta{display:flex;gap:10px;align-items:center}
+.hcta .btn{min-height:46px;padding:0 20px}
+.callbtn{display:none}
+
+/* hero */
+.hero{position:relative;min-height:var(--hero-h,760px);background:var(--ice);overflow:hidden;display:flex;flex-direction:column;padding:calc(80px + 2vw) var(--pad) 32px}
+.hero .eyebrow{text-align:center}
+.hero h1{font-family:var(--display);font-weight:800;text-transform:uppercase;color:var(--frost);text-align:center;font-size:clamp(54px,min(11vw,calc(var(--hero-h,760px) * .17)),200px);line-height:.92;letter-spacing:-.035em;margin-top:18px;position:relative;z-index:1}
+.hero h1 span{display:block}
+.unitwrap{position:relative;z-index:3;width:min(44vw,calc(var(--hero-h,760px) * .64),720px);margin:calc(-1 * clamp(30px,4.6vw,80px)) auto 0}
+.unitwrap img{width:100%;filter:drop-shadow(0 30px 34px rgba(11,58,68,.22)) drop-shadow(0 6px 8px rgba(11,58,68,.12))}
+.air{position:absolute;left:50%;top:62%;width:170%;transform:translateX(-50%);z-index:-1;pointer-events:none;overflow:visible}
+.air path{fill:none;stroke:rgba(42,133,146,.55);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:110 330;animation:flow 5.2s linear infinite;opacity:.95}
+.air path:nth-child(2){animation-delay:-1.2s;stroke-width:1.6}
+.air path:nth-child(3){animation-delay:-2.4s}
+.air path:nth-child(4){animation-delay:-3.6s;stroke-width:1.6}
+.air path:nth-child(5){animation-delay:-.6s;stroke:#fff}
+.air path:nth-child(6){animation-delay:-3s;stroke:#fff}
+@keyframes flow{from{stroke-dashoffset:440}to{stroke-dashoffset:0}}
+.hero-foot{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:30px;position:relative;z-index:4;padding-top:24px}
+.temp{display:flex;gap:28px;align-items:flex-end}
+.temp div{display:flex;flex-direction:column}
+.temp b{font-family:var(--display);font-weight:500;font-size:clamp(30px,3.2vw,46px);line-height:1;letter-spacing:-.03em;color:var(--deep)}
+.temp b.hot{color:var(--heat)}
+.temp small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-top:8px}
+.temp .arr{width:28px;height:28px;color:var(--muted);margin-bottom:22px}
+.lead{justify-self:end;max-width:420px}
+.lead p{font-size:17px;color:var(--ink);margin-bottom:20px}
+.lead .row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* services panel */
+.panel-wrap{padding:var(--pad);background:var(--ice)}
+.panel{background:#fff;border-radius:16px;padding:clamp(56px,7vw,110px) var(--pad) var(--pad);position:relative;overflow:hidden}
+.panel-head{text-align:center;margin-bottom:clamp(40px,5vw,70px)}
+.panel-head h2{font-family:var(--display);font-weight:800;text-transform:uppercase;color:var(--frost);font-size:clamp(44px,9.6vw,156px);line-height:.95;letter-spacing:-.04em;margin-top:30px}
+.svc{display:grid;grid-template-columns:5fr 7fr;gap:var(--pad);align-items:stretch}
+.svc-box{background:var(--mist);border-radius:12px;padding:clamp(28px,4vw,60px);display:flex;flex-direction:column;text-align:center}
+.dots{display:flex;justify-content:center;gap:4px;margin-bottom:26px}
+.dots button{width:44px;height:44px;display:grid;place-items:center}
+.dots button i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--frost);transition:background .2s}
+.dots button[aria-selected="true"] i{background:var(--frost)}
+.svc-stage{position:relative;flex:1;display:grid}
+.svc-item{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;display:flex;flex-direction:column;align-items:center}
+.svc-item.on{opacity:1;visibility:visible}
+.svc-item .num{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--muted)}
+.svc-item h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(26px,2.6vw,40px);line-height:1;letter-spacing:-.02em;color:var(--deep);margin:14px 0 20px}
+.svc-item p{color:var(--muted);max-width:420px}
+.svc-item ul{list-style:none;margin:22px 0 28px;display:flex;flex-direction:column;gap:0;width:100%;max-width:380px;text-align:left}
+.svc-item li{padding:11px 0;border-top:1px solid var(--line);font-weight:600;font-size:15px;display:flex;gap:12px;align-items:center}
+.svc-item li:last-child{border-bottom:1px solid var(--line)}
+.svc-item li .ico{color:var(--frost)}
+.svc-item .btn{margin-top:auto}
+.svc-photo{position:relative;border-radius:12px;overflow:hidden;min-height:560px;background:var(--mist)}
+.svc-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.svc-photo img.on{opacity:1}
+.swipe-hint,.mob-dots{display:none}
+
+/* audiences */
+.aud{background:var(--deep);color:var(--ice);padding:clamp(80px,10vw,150px) var(--pad)}
+.aud-grid{display:grid;grid-template-columns:6fr 6fr;gap:clamp(30px,6vw,100px);align-items:start;max-width:1440px;margin:0 auto}
+.aud .eyebrow{color:#8CC6CD}
+.aud h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(30px,4.2vw,64px);line-height:1.08;letter-spacing:-.03em;margin:18px 0 28px}
+.aud-intro{color:#B9D3D6;max-width:460px;font-size:17px}
+.aud-photo{margin-top:44px;border-radius:12px;overflow:hidden;aspect-ratio:4/3;position:relative}
+.aud-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.aud-photo img.on{opacity:1}
+.acc{border-top:1px solid rgba(227,238,238,.2)}
+.acc-item{border-bottom:1px solid rgba(227,238,238,.2)}
+.acc-item button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:30px 0;text-align:left;min-height:44px}
+.acc-item button span{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.02em;line-height:1.05;color:rgba(227,238,238,.45);transition:color .25s}
+.acc-item.open button span,.acc-item button:hover span{color:var(--ice)}
+.acc-item button .pm{width:22px;height:22px;flex:none;position:relative}
+.acc-item button .pm::before,.acc-item button .pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:currentColor;transition:transform .3s}
+.acc-item button .pm::after{transform:rotate(90deg)}
+.acc-item.open button .pm::after{transform:rotate(0)}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.acc-item.open .acc-body{grid-template-rows:1fr}
+.acc-body>div{overflow:hidden}
+.acc-body p{color:#B9D3D6;padding-bottom:30px;max-width:520px}
+.acc-body img{display:none}
+
+/* seasons */
+.seasons{padding:clamp(80px,10vw,150px) var(--pad);max-width:1520px;margin:0 auto}
+.sea-head{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:clamp(40px,5vw,70px)}
+.sea-head h2{font-family:var(--display);font-weight:700;text-transform:uppercase;color:var(--deep);font-size:clamp(30px,4.2vw,64px);line-height:1.08;letter-spacing:-.03em;margin-top:18px}
+.sea-head p{justify-self:end;max-width:400px;color:var(--muted)}
+.sea{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--deep)}
+.sea article{padding:28px 26px 10px 0;border-right:1px solid var(--line);margin-right:26px}
+.sea article:last-child{border-right:0;margin-right:0}
+.sea .m{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sea h3{font-family:var(--display);font-weight:500;font-size:clamp(24px,2.2vw,34px);letter-spacing:-.02em;color:var(--deep);margin:16px 0 14px}
+.sea p{color:var(--muted);font-size:15px}
+.sea .tag{display:inline-block;margin-top:18px;font-weight:700;font-size:14px;color:var(--deep);border-bottom:1.5px solid var(--frost);padding-bottom:2px}
+.sea article.now h3{color:var(--frost)}
+.sea article.now .m{color:var(--heat)}
+
+/* contact */
+.contact{padding:0 var(--pad) var(--pad)}
+.scene{position:relative;border-radius:16px;overflow:hidden;min-height:clamp(420px,46vw,640px);display:flex;align-items:flex-end;padding:var(--pad);background:var(--deep)}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene::after{content:"";position:absolute;inset:0;background:rgba(11,58,68,.22)}
+.scene h2{position:relative;z-index:1;font-family:var(--display);font-weight:800;text-transform:uppercase;color:#fff;font-size:clamp(44px,9.4vw,150px);line-height:1.04;letter-spacing:-.04em}
+.cbox{display:grid;grid-template-columns:5fr 7fr;gap:var(--pad);margin-top:var(--pad)}
+.ccol{background:var(--ice);border-radius:12px;padding:clamp(28px,3.4vw,50px);display:flex;flex-direction:column}
+.ccol h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(22px,2vw,30px);letter-spacing:-.02em;color:var(--deep);margin:14px 0 18px;line-height:1.05}
+.ccol>p{color:var(--muted);margin-bottom:28px}
+.chan{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:auto}
+.chan a,.chan button{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);text-align:left;min-height:56px;width:100%}
+.chan small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.chan b{font-weight:700;font-size:17px;color:var(--deep);word-break:break-all}
+.chan .ico{color:var(--frost);width:16px;height:16px}
+form.quote{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(28px,3.4vw,50px);display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.quote .full{grid-column:1/-1}
+.quote label{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.quote input,.quote select,.quote textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 14px;min-height:52px;outline:none;transition:border-color .2s,background .2s;width:100%}
+.quote textarea{min-height:120px;resize:vertical}
+.quote input:focus,.quote select:focus,.quote textarea:focus{border-color:var(--frost);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{flex-direction:row}
+.chips input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:6px;font-size:14px;font-weight:600;letter-spacing:0;color:var(--ink);cursor:pointer;transition:all .2s}
+.chips input:checked+span{background:var(--deep);border-color:var(--deep);color:var(--ice)}
+.chips input:focus-visible+span{outline:2px solid var(--frost);outline-offset:2px}
+.quote .send{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.quote .send small{color:var(--muted);font-size:13px;max-width:320px}
+
+footer{padding:clamp(60px,8vw,110px) var(--pad) 28px;background:var(--ice)}
+.f-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;padding-bottom:50px}
+.f-top p{color:var(--muted);font-size:15px;max-width:340px}
+.f-top h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.f-top a{display:block;font-weight:600;padding:4px 0}
+.f-big{font-family:var(--display);font-weight:800;text-transform:uppercase;color:var(--frost);font-size:clamp(30px,9vw,160px);line-height:.85;letter-spacing:-.045em;white-space:nowrap;overflow:hidden;padding-top:.14em}
+.f-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;margin-top:30px;font-size:13px;color:var(--muted)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--deep);color:var(--ice);padding:12px 20px;border-radius:8px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:all .3s;z-index:90}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){.air path{animation:none;stroke-dasharray:none;opacity:.5}*{transition:none!important}html{scroll-behavior:auto}}
+
+@media (max-width:1024px){
+  nav.main{display:none}
+  .svc{grid-template-columns:minmax(0,1fr)}
+  .svc-photo{min-height:420px;order:-1}
+  .aud-grid{grid-template-columns:minmax(0,1fr)}
+  .aud-photo{display:none}
+  .acc-body img{display:block;border-radius:10px;aspect-ratio:16/10;object-fit:cover;width:100%;height:auto;margin-bottom:28px}
+  .sea{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sea article:nth-child(2){border-right:0;margin-right:0}
+  .sea article:nth-child(n+3){border-top:1px solid var(--line);margin-top:14px}
+  .cbox{grid-template-columns:minmax(0,1fr)}
+  .f-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .f-top>div:first-child{grid-column:1/-1}
+}
+@media (max-width:720px){
+  header{padding:10px 16px}
+  .hcta .btn:not(.callbtn){display:none}
+  .callbtn{display:inline-flex;min-height:44px;padding:0 16px;font-size:14px}
+  .logo small{display:none}
+  .hero{padding:96px 16px 24px}
+  .hero h1{font-size:clamp(46px,15.4vw,90px);margin-top:14px;line-height:1}
+  .unitwrap{width:92%;margin-top:-4px}
+  .air{width:130%}
+  .hero-foot{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:30px}
+  .lead{justify-self:stretch;max-width:none}
+  .lead .row .btn{flex:1 1 auto}
+  .temp{justify-content:center;gap:18px}
+  .temp div{align-items:center}
+  .panel-wrap{padding:0 10px 10px}
+  .panel{padding:54px 0 26px;border-radius:14px}
+  .panel-head{padding:0 16px}
+  /* service cards become a swipe track */
+  .svc{display:block}
+  .svc-photo,.svc-box .dots{display:none}
+  .svc-box{background:none;padding:0;text-align:left}
+  .svc-stage{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .svc-stage::-webkit-scrollbar{display:none}
+  .svc-item{opacity:1;visibility:visible;flex:0 0 84%;scroll-snap-align:center;background:var(--mist);border-radius:12px;padding:0 0 24px;align-items:stretch;overflow:hidden}
+  .svc-item .mimg{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;margin-bottom:22px}
+  .svc-item .num,.svc-item h3,.svc-item p,.svc-item ul{margin-left:22px;margin-right:22px;width:auto}
+  .svc-item .btn{margin:0 22px}
+  .mob-dots{display:flex;justify-content:center;gap:10px;margin-top:20px}
+  .mob-dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .2s,width .2s}
+  .mob-dots i.on{background:var(--frost);width:22px;border-radius:4px}
+  .swipe-hint{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);margin-top:12px}
+  .sea-head{grid-template-columns:minmax(0,1fr)}
+  .sea-head p{justify-self:start}
+  .sea{grid-template-columns:minmax(0,1fr)}
+  .sea article{border-right:0;margin-right:0;padding-right:0}
+  .sea article+article{border-top:1px solid var(--line);margin-top:0}
+  .contact{padding:0 10px 10px}
+  .scene{min-height:400px;padding:22px}
+  form.quote{grid-template-columns:minmax(0,1fr);padding:26px 20px}
+  .quote .send .btn{width:100%}
+  .f-top{grid-template-columns:minmax(0,1fr)}
+}
+.mimg{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 16 16"><path d="M5.2 1.8 6.6 5 5 6.2a8 8 0 0 0 4.8 4.8L11 9.4l3.2 1.4-.6 2.8c-.1.5-.5.8-1 .8C6.8 14.2 1.8 9.2 1.6 3.4c0-.5.3-.9.8-1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6.5A1.5 1.5 0 0 0 3 11h.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 16 16"><path d="M2 3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v6a1.5 1.5 0 0 1-1.5 1.5H7l-3.5 3v-3H3.5A1.5 1.5 0 0 1 2 9.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 16 16"><path d="M1.5 8h13M4.5 5 1.5 8l3 3M11.5 5l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header id="top-bar">
+  <a href="#top" class="logo" aria-label="Modern Klíma – vissza a tetejére">
+    <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="5" width="24" height="10" rx="3" fill="none" stroke="#0B3A44" stroke-width="2"/><path d="M5 19c2 1.6 4 1.6 6 0s4-1.6 6 0 4 1.6 6 0" fill="none" stroke="#2A8592" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Modern Klíma<small>Bukszár Krisztián</small></span>
+  </a>
+  <nav class="main" aria-label="Fő navigáció">
+    <a href="#szolgaltatasok">Szolgáltatások</a>
+    <a href="#kinek">Kinek</a>
+    <a href="#mikor">Mikor hívjon</a>
+    <a href="#kapcsolat">Kapcsolat</a>
+  </nav>
+  <div class="hcta">
+    <a class="btn callbtn" href="tel:+36205898357"><svg class="ico"><use href="#i-phone"/></svg>Hívás</a>
+    <a class="btn" href="#kapcsolat">Ajánlatot kérek<svg class="ico"><use href="#i-arrow"/></svg></a>
+  </div>
+</header>
+
+<main id="top">
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<section class="hero" aria-label="Bemutatkozás">
+  <p class="eyebrow">Klímatelepítés · Karbantartás · Tisztítás</p>
+  <h1><span>Friss</span><span>levegő</span></h1>
+  <div class="unitwrap">
+    <svg class="air" viewBox="0 0 1200 420" aria-hidden="true" preserveAspectRatio="xMidYMin meet">
+      <path d="M600 20 C 520 90, 380 70, 300 150 S 140 300, 20 260"/>
+      <path d="M610 30 C 560 140, 460 160, 420 250 S 330 380, 220 400"/>
+      <path d="M600 20 C 680 90, 820 70, 900 150 S 1060 300, 1180 260"/>
+      <path d="M590 30 C 640 140, 740 160, 780 250 S 870 380, 980 400"/>
+      <path d="M560 25 C 470 60, 300 30, 180 110 S 60 170, 0 150"/>
+      <path d="M640 25 C 730 60, 900 30, 1020 110 S 1140 170, 1200 150"/>
+    </svg>
+    <img src="img/klima-egyseg.webp" width="1100" height="505" alt="Modern, fehér oldalfali split klíma beltéri egysége">
+  </div>
+  <div class="hero-foot">
+    <div class="temp" aria-label="Kint 34 fok, bent 22 fok">
+      <div><b class="hot" data-count="34">34°</b><small>Kint</small></div>
+      <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg>
+      <div><b data-from="34" data-to="22">22°</b><small>Bent</small></div>
+    </div>
+    <div class="lead">
+      <p>Klímák telepítése, karbantartása és tisztítása lakásba, házba és irodába. Bukszár Krisztián: felmérés, szerelés és szerviz egy kézből.</p>
+      <div class="row">
+        <a class="btn" href="#kapcsolat">Ingyenes felmérést kérek<svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost" href="tel:+36205898357"><svg class="ico"><use href="#i-phone"/></svg>+36 20 589 8357</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="panel-wrap" id="szolgaltatasok">
+  <section class="panel" aria-labelledby="svc-title">
+    <div class="panel-head">
+      <p class="eyebrow">Amit vállalunk</p>
+      <h2 id="svc-title">Egy kézben</h2>
+    </div>
+    <div class="svc">
+      <div class="svc-box">
+        <div class="dots" role="tablist" aria-label="Szolgáltatások">
+          <button role="tab" aria-selected="true" aria-controls="s1" aria-label="Telepítés"><i></i></button>
+          <button role="tab" aria-selected="false" aria-controls="s2" aria-label="Karbantartás"><i></i></button>
+          <button role="tab" aria-selected="false" aria-controls="s3" aria-label="Tisztítás"><i></i></button>
+        </div>
+        <div class="svc-stage" id="svc-track">
+          <article class="svc-item on" id="s1" role="tabpanel">
+            <img class="mimg" src="img/telepites.webp" width="1024" height="1280" alt="Szerelő oldalfali klímát szerel fel egy világos nappaliban" loading="lazy">
+            <span class="num">01 / 03</span>
+            <h3>Telepítés</h3>
+            <p>Helyszíni felméréssel kezdünk: megnézzük, hová kerüljön a beltéri és a kültéri egység, mekkora teljesítmény kell, és merre fusson a csövezés.</p>
+            <ul>
+              <li><svg class="ico"><use href="#i-check"/></svg>Felmérés és gépválasztás</li>
+              <li><svg class="ico"><use href="#i-check"/></svg>Szerelés, vákuumozás, próbaüzem</li>
+              <li><svg class="ico"><use href="#i-check"/></svg>Rendet hagyunk magunk után</li>
+            </ul>
+            <a class="btn" href="#kapcsolat" data-want="Telepítés">Ezt kérem<svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="svc-item" id="s2" role="tabpanel">
+            <img class="mimg" src="img/karbantartas.webp" width="1024" height="1280" alt="Szerelő nyomásmérővel ellenőrzi a kültéri egységet" loading="lazy">
+            <span class="num">02 / 03</span>
+            <h3>Karbantartás</h3>
+            <p>Évente egyszer érdemes átnézetni a rendszert: így a klíma tovább bírja, kevesebbet fogyaszt, és nem a legmelegebb napon hagy cserben.</p>
+            <ul>
+              <li><svg class="ico"><use href="#i-check"/></svg>Hűtőkör és nyomás ellenőrzése</li>
+              <li><svg class="ico"><use href="#i-check"/></svg>Kültéri egység átvizsgálása</li>
+              <li><svg class="ico"><use href="#i-check"/></svg>Hibakeresés, javítás</li>
+            </ul>
+            <a class="btn" href="#kapcsolat" data-want="Karbantartás">Ezt kérem<svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="svc-item" id="s3" role="tabpanel">
+            <img class="mimg" src="img/tisztitas.webp" width="1024" height="1280" alt="Klíma szűrőjének tisztítása kesztyűs kézzel" loading="lazy">
+            <span class="num">03 / 03</span>
+            <h3>Tisztítás</h3>
+            <p>A beltéri egységben megül a por, a pára és a penész. Alapos tisztítás és fertőtlenítés után újra friss, szagmentes levegőt fúj.</p>
+            <ul>
+              <li><svg class="ico"><use href="#i-check"/></svg>Szűrők és lamellák tisztítása</li>
+              <li><svg class="ico"><use href="#i-check"/></svg>Fertőtlenítés, szagtalanítás</li>
+              <li><svg class="ico"><use href="#i-check"/></svg>Kondenzvíz-elvezetés átmosása</li>
+            </ul>
+            <a class="btn" href="#kapcsolat" data-want="Tisztítás">Ezt kérem<svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+        <div class="mob-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        <p class="swipe-hint"><svg class="ico"><use href="#i-swipe"/></svg>Húzza oldalra</p>
+      </div>
+      <div class="svc-photo">
+        <img class="on" src="img/telepites.webp" width="1024" height="1280" alt="" loading="lazy">
+        <img src="img/karbantartas.webp" width="1024" height="1280" alt="" loading="lazy">
+        <img src="img/tisztitas.webp" width="1024" height="1280" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="aud" id="kinek" aria-labelledby="aud-title">
+  <div class="aud-grid">
+    <div>
+      <p class="eyebrow">Kinek dolgozunk</p>
+      <h2 id="aud-title">Minden helyiségbe a megfelelő gép</h2>
+      <p class="aud-intro">Más kell egy hálószobába, ahol a csend a lényeg, és más egy irodába, ahol egész nap többen dolgoznak. Ehhez igazítjuk a gépet és a beépítést.</p>
+      <div class="aud-photo">
+        <img class="on" src="img/nappali.webp" width="1280" height="720" alt="Világos nappali oldalfali klímával" loading="lazy">
+        <img src="img/haloszoba.webp" width="1024" height="1280" alt="Hálószoba klímával esti fényben" loading="lazy">
+        <img src="img/iroda.webp" width="1024" height="1280" alt="Modern iroda kazettás és oldalfali klímával" loading="lazy">
+      </div>
+    </div>
+    <div class="acc">
+      <div class="acc-item open">
+        <button aria-expanded="true"><span>Lakások</span><i class="pm" aria-hidden="true"></i></button>
+        <div class="acc-body"><div>
+          <img src="img/nappali.webp" width="1280" height="720" alt="" loading="lazy">
+          <p>Panel- és téglalakásba is: a kültéri egység helyét a ház szabályaival együtt egyeztetjük, a csöveket a lehető legrövidebb, legrejtettebb úton vezetjük.</p>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <button aria-expanded="false"><span>Családi házak</span><i class="pm" aria-hidden="true"></i></button>
+        <div class="acc-body"><div>
+          <img src="img/haloszoba.webp" width="1024" height="1280" alt="" loading="lazy">
+          <p>Egy szobától a több beltéri egységes (multi split) rendszerig. Hálószobába halk gépet ajánlunk, amely ősszel és tavasszal fűtésre is jól használható.</p>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <button aria-expanded="false"><span>Irodák, üzletek</span><i class="pm" aria-hidden="true"></i></button>
+        <div class="acc-body"><div>
+          <img src="img/iroda.webp" width="1024" height="1280" alt="" loading="lazy">
+          <p>Irodába, üzlethelyiségbe, rendelőbe. A szerelést a nyitvatartáshoz igazítjuk, a rendszeres karbantartásra éves időpontot adunk.</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seasons" id="mikor" aria-labelledby="sea-title">
+  <div class="sea-head">
+    <div>
+      <p class="eyebrow">Mikor hívjon</p>
+      <h2 id="sea-title">Egész évben van dolga a klímának</h2>
+    </div>
+    <p>A legtöbben a hőség első napján telefonálnak. Ha előre tervez, hamarabb kap időpontot, és a gép már akkor hűt, amikor kell.</p>
+  </div>
+  <div class="sea">
+    <article><p class="m">Március – május</p><h3>Tavasz</h3><p>Szezon előtti tisztítás és átvizsgálás, hogy nyáron ne érje meglepetés.</p><a class="tag" href="#kapcsolat" data-want="Tisztítás">Tisztítás</a></article>
+    <article><p class="m">Június – augusztus</p><h3>Nyár</h3><p>Új gép telepítése és gyors hibaelhárítás, ha a klíma nem hűt rendesen.</p><a class="tag" href="#kapcsolat" data-want="Telepítés">Telepítés</a></article>
+    <article><p class="m">Szeptember – november</p><h3>Ősz</h3><p>Fűtési üzem előtti ellenőrzés: átmeneti időben a klíma gazdaságosan fűt.</p><a class="tag" href="#kapcsolat" data-want="Karbantartás">Karbantartás</a></article>
+    <article><p class="m">December – február</p><h3>Tél</h3><p>Nyugodtabb időszak: ilyenkor könnyebb időpontot kapni a jövő nyári telepítésre.</p><a class="tag" href="#kapcsolat" data-want="Telepítés">Felmérés</a></article>
+  </div>
+</section>
+
+<section class="contact" id="kapcsolat" aria-labelledby="c-title">
+  <div class="scene">
+    <img src="img/nappali.webp" width="1280" height="720" alt="Hűvös, világos nappali nyári délutánon" loading="lazy">
+    <h2 id="c-title">Hűvös<br>nyár jön</h2>
+  </div>
+  <div class="cbox">
+    <div class="ccol">
+      <p class="eyebrow">Kapcsolat</p>
+      <h3>Beszéljük meg, mire van szüksége</h3>
+      <p>Hívjon, írjon SMS-t vagy e-mailt. Kiszállás: [település] és környéke.</p>
+      <div class="chan">
+        <a href="tel:+36205898357"><span><small>Telefon</small><b>+36 20 589 8357</b></span><svg class="ico"><use href="#i-phone"/></svg></a>
+        <a href="sms:+36205898357" id="sms"><span><small>SMS</small><b>Visszahívást kérek</b></span><svg class="ico"><use href="#i-sms"/></svg></a>
+        <button type="button" id="copy"><span><small>E-mail (koppintson a másoláshoz)</small><b>modernklima.info@gmail.com</b></span><svg class="ico"><use href="#i-copy"/></svg></button>
+      </div>
+    </div>
+    <form class="quote" id="quote" novalidate>
+      <div class="full">
+        <p class="eyebrow" style="margin-bottom:12px">Ajánlatkérés</p>
+        <div class="chips" role="group" aria-label="Mire van szüksége?">
+          <label><input type="checkbox" name="szolg" value="Telepítés"><span>Telepítés</span></label>
+          <label><input type="checkbox" name="szolg" value="Karbantartás"><span>Karbantartás</span></label>
+          <label><input type="checkbox" name="szolg" value="Tisztítás"><span>Tisztítás</span></label>
+          <label><input type="checkbox" name="szolg" value="Hibaelhárítás"><span>Hibaelhárítás</span></label>
+        </div>
+      </div>
+      <label>Név<input name="nev" autocomplete="name" enterkeyhint="next" required></label>
+      <label>Telefonszám<input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required></label>
+      <label>Település<input name="hely" autocomplete="address-level2" enterkeyhint="next"></label>
+      <label>Helyiség<select name="helyiseg"><option>Lakás</option><option>Családi ház</option><option>Iroda, üzlet</option><option>Egyéb</option></select></label>
+      <label class="full">Üzenet<textarea name="uzenet" enterkeyhint="done" placeholder="Pl. hány szobába, milyen méretű helyiségbe kérne klímát?"></textarea></label>
+      <div class="full send">
+        <small>A Küldés megnyitja a levelezőjét egy előre kitöltött üzenettel.</small>
+        <button class="btn" type="submit">Ajánlatot kérek<svg class="ico"><use href="#i-arrow"/></svg></button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="f-top">
+    <div><p>Modern Klíma – Bukszár Krisztián. Klímaberendezések telepítése, karbantartása és tisztítása.</p></div>
+    <div><h4>Elérhetőség</h4><a href="tel:+36205898357">+36 20 589 8357</a><a href="mailto:modernklima.info@gmail.com">modernklima.info@gmail.com</a></div>
+    <div><h4>Oldal</h4><a href="#szolgaltatasok">Szolgáltatások</a><a href="#kinek">Kinek</a><a href="#mikor">Mikor hívjon</a><a href="#kapcsolat">Kapcsolat</a></div>
+  </div>
+  <div class="f-big" aria-hidden="true">Modern Klíma</div>
+  <div class="f-bot"><span>© 2026 Modern Klíma – Bukszár Krisztián</span><span>Demó oldal. A fotók AI-val készült illusztrációk, nem a cég saját munkái.</span></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200)};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* header line after hero top (IO, no scroll handler) */
+const bar=$('#top-bar');
+new IntersectionObserver(([e])=>bar.classList.toggle('lined',!e.isIntersecting)).observe($('.hero .eyebrow'));
+
+/* temperature count once on load */
+const t=$('[data-from]');
+if(!reduce){let v=34;t.textContent=v+'°';setTimeout(function step(){v--;t.textContent=v+'°';if(v>22)setTimeout(step,90)},700)}
+
+/* services tabs (desktop) */
+const tabs=$$('.dots button'),items=$$('.svc-item'),photos=$$('.svc-photo img');
+const show=i=>{tabs.forEach((b,k)=>b.setAttribute('aria-selected',k===i));items.forEach((el,k)=>el.classList.toggle('on',k===i));photos.forEach((el,k)=>el.classList.toggle('on',k===i))};
+tabs.forEach((b,i)=>b.addEventListener('click',()=>{show(i);buzz()}));
+
+/* services swipe dots (mobile) */
+const track=$('#svc-track'),md=$$('.mob-dots i');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const i=items.indexOf(e.target);md.forEach((d,k)=>d.classList.toggle('on',k===i))}}),{root:track,threshold:[.6]});
+items.forEach(el=>io.observe(el));
+
+/* audiences accordion: only one open */
+const acc=$$('.acc-item'),aph=$$('.aud-photo img');
+acc.forEach((it,i)=>$('button',it).addEventListener('click',()=>{
+  const open=!it.classList.contains('open')||innerWidth>1024;
+  acc.forEach((o,k)=>{const on=k===i&&open;o.classList.toggle('open',on);$('button',o).setAttribute('aria-expanded',on)});
+  aph.forEach((p,k)=>p.classList.toggle('on',k===i));buzz();
+}));
+
+/* "Ezt kérem" prefills form */
+$$('[data-want]').forEach(a=>a.addEventListener('click',()=>{
+  const v=a.dataset.want;$$('.chips input').forEach(c=>{if(c.value===v)c.checked=true});buzz();
+}));
+
+/* SMS body: iOS uses &body, others ?body */
+const msg=encodeURIComponent('Jó napot! Klíma ügyében kérnék visszahívást. Név: ');
+$('#sms').href='sms:+36205898357'+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+msg;
+
+/* copy e-mail */
+$('#copy').addEventListener('click',async()=>{
+  const m='modernklima.info@gmail.com';
+  try{await navigator.clipboard.writeText(m);toast('E-mail-cím kimásolva')}catch(e){location.href='mailto:'+m}
+  buzz();
+});
+
+/* Enter jumps to next field */
+const f=$('#quote'),fields=$$('input:not([type=checkbox]),select,textarea',f);
+fields.forEach((el,i)=>el.addEventListener('keydown',e=>{if(e.key==='Enter'&&el.tagName==='INPUT'){e.preventDefault();(fields[i+1]||el).focus()}}));
+
+/* mailto submit */
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=new FormData(f),nev=(d.get('nev')||'').trim(),tel=(d.get('tel')||'').trim();
+  if(!nev||!tel){toast('Kérjük, adja meg a nevét és a telefonszámát');(nev?f.tel:f.nev).focus();return}
+  const sz=d.getAll('szolg').join(', ')||'nincs megadva';
+  const body=`Név: ${nev}\nTelefon: ${tel}\nTelepülés: ${d.get('hely')||'-'}\nHelyiség: ${d.get('helyiseg')}\nSzolgáltatás: ${sz}\n\n${d.get('uzenet')||''}`;
+  location.href='mailto:modernklima.info@gmail.com?subject='+encodeURIComponent('Ajánlatkérés – '+sz)+'&body='+encodeURIComponent(body);
+  buzz();
+});
+})();
+</script>
+</body>
+</html>
