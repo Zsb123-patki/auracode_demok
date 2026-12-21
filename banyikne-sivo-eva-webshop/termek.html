@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termék – Mancs & Bajusz</title>
+<meta name="description" content="Termék részletei: leírás, méretek, szállítás.">
+<meta name="theme-color" content="#a57df3">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="termek">
+<div class="notice">Ingyenes szállítás 15 000 Ft felett <span class="nt">· személyes tanács: <a href="tel:+36307414990">+36 30 741 4990</a></span></div>
+<header class="site">
+  <div class="bar">
+    <button class="menu-btn" aria-label="Menü" aria-expanded="false" aria-controls="drawer"><span class="ico i-menu"></span></button>
+    <a class="brand" href="index.html">Mancs <em>&amp;</em> Bajusz</a>
+    <nav class="nav" aria-label="Fő menü"><a href="index.html">Főoldal</a><a href="termekek.html?allat=kutya">Kutyáknak</a><a href="termekek.html?allat=macska">Macskáknak</a><a href="termekek.html?kat=vitamin">Vitaminok</a><a href="rolam.html">Rólam</a><a href="rolam.html#kerdes">Kapcsolat</a></nav>
+    <div class="tools">
+      <a class="tel" href="tel:+36307414990" aria-label="Hívás: +36 30 741 4990"><span class="ico i-phone"></span><span>+36 30 741 4990</span></a>
+      <a class="cart-link" href="kosar.html" aria-label="Kosár"><span class="ico i-bag"></span><span class="cart-count" data-n="0"></span></a>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer"><a href="index.html">Főoldal <span class="ico i-arrow"></span></a><a href="termekek.html?allat=kutya">Kutyáknak <span class="ico i-arrow"></span></a><a href="termekek.html?allat=macska">Macskáknak <span class="ico i-arrow"></span></a><a href="termekek.html?kat=vitamin">Vitaminok <span class="ico i-arrow"></span></a><a href="rolam.html">Rólam <span class="ico i-arrow"></span></a><a href="rolam.html#kerdes">Kapcsolat <span class="ico i-arrow"></span></a><a class="btn btn-ink" href="kosar.html">Kosár megnyitása</a></div>
+
+<main>
+<div class="page-head" style="padding-bottom:20px"><p class="crumbs" style="margin:0"><a href="index.html">Főoldal</a> / <a id="crumb-pet" href="termekek.html">Termékek</a> / <span id="crumb-name"></span></p></div>
+<section class="pdp">
+  <div><div class="gallery" id="gallery"></div><div class="dots" id="dots" style="margin-top:12px"></div></div>
+  <div class="buy">
+    <span class="eyebrow" id="p-pet"></span>
+    <h1 id="p-name"></h1>
+    <p class="lead" id="p-lead"></p>
+    <span class="price" id="p-price"></span>
+    <fieldset class="opt" id="p-opt"></fieldset>
+    <div class="qtyrow">
+      <div class="qty"><button id="qm" aria-label="Kevesebb"><span class="ico i-minus"></span></button><output id="q">1</output><button id="qp" aria-label="Több"><span class="ico i-plus"></span></button></div>
+      <button class="btn btn-ink" id="p-add">Kosárba</button>
+    </div>
+    <a class="btn btn-line btn-wide" id="p-ask" href="rolam.html#kerdes">Kérdezek róla</a>
+    <p class="ship-note"><span class="ico i-check"></span> Raktáron · 1–2 munkanapon belül szállítjuk</p>
+    <div class="acc">
+      <details open><summary>Leírás <span class="ico i-plus"></span></summary><div class="body"><p id="p-desc"></p></div></details>
+      <details><summary>Használat és méretezés <span class="ico i-plus"></span></summary><div class="body"><p id="p-use"></p></div></details>
+      <details><summary>Szállítás és visszaküldés <span class="ico i-plus"></span></summary><div class="body"><p>GLS házhoz szállítás 1 490 Ft, Foxpost automata 990 Ft, 15 000 Ft felett ingyenes. Személyes átvétel előre egyeztetve.</p><p>Ha mégsem jó a méret, 14 napon belül cseréljük vagy visszavásároljuk.</p></div></details>
+    </div>
+  </div>
+</section>
+<section class="sec" style="padding-top:20px">
+  <div class="sec-head"><h2>Ez is tetszhet</h2></div>
+  <div class="grid rail" id="rel"></div>
+  <div class="rail-ctl" id="rel-ctl"><button class="prev" aria-label="Előző"><span class="ico i-left"></span></button><span class="count">1/4</span><button class="next" aria-label="Következő"><span class="ico i-right"></span></button></div><span class="hint">Húzd oldalra</span>
+</section>
+<div class="stickybuy" id="stickybuy"><div><b id="sb-name"></b><span id="sb-price"></span></div><button class="btn" id="sb-add">Kosárba</button></div>
+
+</main>
+<footer>
+  <div class="foot">
+    <div>
+      <a class="brand" href="index.html">Mancs <em>&amp;</em> Bajusz</a>
+      <p>Kutya- és macskafelszerelés, játékok, fekhelyek, jutalomfalatok és vitaminok, személyes tanáccsal.</p>
+    </div>
+    <div><h4>Bolt</h4><ul><li><a href="index.html">Főoldal</a></li><li><a href="termekek.html?allat=kutya">Kutyáknak</a></li><li><a href="termekek.html?allat=macska">Macskáknak</a></li><li><a href="termekek.html?kat=vitamin">Vitaminok</a></li></ul></div>
+    <div><h4>Vásárlás</h4><ul><li><a href="kosar.html">Kosár</a></li><li>GLS, Foxpost, személyes átvétel</li><li>Utánvét vagy átutalás</li><li>14 napos visszaküldés</li></ul></div>
+    <div><h4>Elérhetőség</h4><ul><li><a href="tel:+36307414990">+36 30 741 4990</a></li><li><a href="mailto:evahajos2222@gmail.com">evahajos2222@gmail.com</a></li><li><a href="rolam.html">Bányikné Sívó Éva</a></li></ul></div>
+  </div>
+  <div class="legal">© 2026 Mancs &amp; Bajusz · Demó webshop: AuraCode · A termékfotók egy része AI-val készült illusztráció</div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/shop.js"></script>
+</body>
+</html>

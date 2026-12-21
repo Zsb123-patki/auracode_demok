@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rólam és kapcsolat – Mancs & Bajusz</title>
+<meta name="description" content="Bányikné Sívó Éva kisállatboltja: személyes tanács, elérhetőség.">
+<meta name="theme-color" content="#a57df3">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="rolam">
+<div class="notice">Ingyenes szállítás 15 000 Ft felett <span class="nt">· személyes tanács: <a href="tel:+36307414990">+36 30 741 4990</a></span></div>
+<header class="site">
+  <div class="bar">
+    <button class="menu-btn" aria-label="Menü" aria-expanded="false" aria-controls="drawer"><span class="ico i-menu"></span></button>
+    <a class="brand" href="index.html">Mancs <em>&amp;</em> Bajusz</a>
+    <nav class="nav" aria-label="Fő menü"><a href="index.html">Főoldal</a><a href="termekek.html?allat=kutya">Kutyáknak</a><a href="termekek.html?allat=macska">Macskáknak</a><a href="termekek.html?kat=vitamin">Vitaminok</a><a href="rolam.html" aria-current="page">Rólam</a><a href="rolam.html#kerdes">Kapcsolat</a></nav>
+    <div class="tools">
+      <a class="tel" href="tel:+36307414990" aria-label="Hívás: +36 30 741 4990"><span class="ico i-phone"></span><span>+36 30 741 4990</span></a>
+      <a class="cart-link" href="kosar.html" aria-label="Kosár"><span class="ico i-bag"></span><span class="cart-count" data-n="0"></span></a>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer"><a href="index.html">Főoldal <span class="ico i-arrow"></span></a><a href="termekek.html?allat=kutya">Kutyáknak <span class="ico i-arrow"></span></a><a href="termekek.html?allat=macska">Macskáknak <span class="ico i-arrow"></span></a><a href="termekek.html?kat=vitamin">Vitaminok <span class="ico i-arrow"></span></a><a href="rolam.html">Rólam <span class="ico i-arrow"></span></a><a href="rolam.html#kerdes">Kapcsolat <span class="ico i-arrow"></span></a><a class="btn btn-ink" href="kosar.html">Kosár megnyitása</a></div>
+
+<main>
+<section class="about">
+  <div class="copy">
+    <span class="eyebrow">Rólam</span>
+    <h1>Kicsi bolt, nagy figyelem</h1>
+    <p>Bányikné Sívó Éva vagyok. Egész életemben körülvettek az állatok, és most saját boltot indítok, mert tudom, milyen nehéz eligazodni a rengeteg termék között.</p>
+    <p>Nálam kevesebb, de átgondolt termék van a polcon: amit én is szívesen adnék a saját kedvencemnek. Ha nem tudod, melyik méret vagy vitamin kell, írj vagy hívj, és együtt kiválasztjuk.</p>
+    <p class="sign">Bányikné Sívó Éva</p>
+  </div>
+  <div class="photo"><img src="img/felszereles.jpg" width="900" height="600" alt="Kutyafekhely, póráz, játékok és tálak felülnézetből"></div>
+</section>
+<section class="values">
+  <div><b>01</b><h3>Válogatott kínálat</h3><p>Csak olyan terméket árulok, amit kipróbáltam vagy alaposan utánanéztem.</p></div>
+  <div><b>02</b><h3>Személyes tanács</h3><p>Méret, vitamin, első kiskutya – kérdezz bátran, telefonon is.</p></div>
+  <div><b>03</b><h3>Beszerzem</h3><p>Ha valami nincs a polcon, szólj, és megpróbálom beszerezni.</p></div>
+</section>
+<section class="ask" id="kerdes">
+  <div>
+    <h2>Kérdezz bátran</h2>
+    <p class="lead">Írd meg, milyen kedvenced van és mit keresel. Hamarosan válaszolok.</p>
+    <div class="channels">
+      <a href="tel:+36307414990"><span>Hívás<small>+36 30 741 4990</small></span><span class="ico i-arrow"></span></a>
+      <a class="sms-only" id="sms" href="sms:+36307414990"><span>SMS<small>előre megírt üzenettel</small></span><span class="ico i-arrow"></span></a>
+      <button type="button" id="copy"><span>E-mail<small>evahajos2222@gmail.com · koppints a másoláshoz</small></span><span class="ico i-arrow"></span></button>
+    </div>
+  </div>
+  <form id="ask" novalidate>
+    <div class="two">
+      <div class="f"><label for="nev">Neved</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" required></div>
+      <div class="f"><label for="tel">Telefonszámod</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></div>
+    </div>
+    <fieldset class="q" style="margin:0"><legend style="color:var(--muted);font-weight:400">Kinek keresel?</legend><div class="seg">
+      <input type="radio" name="kedvenc" id="k1" value="Kutya" checked><label for="k1">Kutyának</label>
+      <input type="radio" name="kedvenc" id="k2" value="Macska"><label for="k2">Macskának</label>
+      <input type="radio" name="kedvenc" id="k3" value="Mindkettő"><label for="k3">Mindkettőnek</label>
+    </div></fieldset>
+    <div class="f"><label for="msg">Mit keresel?</label><textarea id="msg" name="msg" enterkeyhint="send" placeholder="Pl. hám egy 8 kilós tacskónak"></textarea></div>
+    <div class="form-foot"><button class="btn btn-ink" type="submit">Küldés <span class="ico i-arrow"></span></button><small>A küldés megnyitja a levelezőt, kitöltött levéllel.</small></div>
+  </form>
+</section>
+
+</main>
+<footer>
+  <div class="foot">
+    <div>
+      <a class="brand" href="index.html">Mancs <em>&amp;</em> Bajusz</a>
+      <p>Kutya- és macskafelszerelés, játékok, fekhelyek, jutalomfalatok és vitaminok, személyes tanáccsal.</p>
+    </div>
+    <div><h4>Bolt</h4><ul><li><a href="index.html">Főoldal</a></li><li><a href="termekek.html?allat=kutya">Kutyáknak</a></li><li><a href="termekek.html?allat=macska">Macskáknak</a></li><li><a href="termekek.html?kat=vitamin">Vitaminok</a></li></ul></div>
+    <div><h4>Vásárlás</h4><ul><li><a href="kosar.html">Kosár</a></li><li>GLS, Foxpost, személyes átvétel</li><li>Utánvét vagy átutalás</li><li>14 napos visszaküldés</li></ul></div>
+    <div><h4>Elérhetőség</h4><ul><li><a href="tel:+36307414990">+36 30 741 4990</a></li><li><a href="mailto:evahajos2222@gmail.com">evahajos2222@gmail.com</a></li><li><a href="rolam.html">Bányikné Sívó Éva</a></li></ul></div>
+  </div>
+  <div class="legal">© 2026 Mancs &amp; Bajusz · Demó webshop: AuraCode · A termékfotók egy része AI-val készült illusztráció</div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/shop.js"></script>
+</body>
+</html>
