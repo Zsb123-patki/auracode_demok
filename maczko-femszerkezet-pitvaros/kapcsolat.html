@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kapcsolat és ajánlatkérés – Maczkó Fémszerkezet</title>
+<meta name="description" content="Kérjen ajánlatot kerítésre, kapura, acélszerkezetre, medencefedésre. Telefon: 06 70 583 4922, Pitvaros.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/jel.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top-sentinel" style="position:absolute;top:0;height:8px;width:1px"></div>
+<header class="hd">
+ <div class="wrap">
+  <a class="brand" href="index.html" aria-label="Maczkó Fémszerkezet – Főoldal"><img src="img/jel.png" alt="" width="38" height="38"><span>Maczkó Fémszerkezet<small>Tollból vasba · Pitvaros</small></span></a>
+  <nav class="nav" aria-label="Fő menü"><a href="index.html">Főoldal</a><a href="szolgaltatasok.html">Szolgáltatások</a><a href="medencefedes.html">Medencefedés</a><a href="rolam.html">Rólam</a><a href="kapcsolat.html" aria-current=page>Kapcsolat</a></nav>
+  <div class="hd-r">
+   <a class="round" href="tel:+36705834922" aria-label="Hívás: 06 70 583 4922"><i class="ic ic-tel"></i></a>
+   <a class="btn" href="kapcsolat.html">Ajánlatkérés <i class="ic ic-arr" aria-hidden="true"></i></a>
+   <button class="menu-b" aria-label="Menü" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
+  </div>
+ </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Mobil menü"><a href="index.html">Főoldal</a><a href="szolgaltatasok.html">Szolgáltatások</a><a href="medencefedes.html">Medencefedés</a><a href="rolam.html">Rólam</a><a href="kapcsolat.html">Kapcsolat</a><a class="btn btn-inv" href="tel:+36705834922"><i class="ic ic-tel"></i> 06 70 583 4922</a></nav>
+<main>
+
+<section class="ph"><div class="wrap"><p class="crumbs"><a href="index.html">Főoldal</a> / Kapcsolat</p><h1 class="t-xxl">Kapcsolat</h1><p class="t-l">Minden megkeresést személyesen kezelek, és igyekszem a lehető legrövidebb időn belül válaszolni.</p></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap ct">
+ <form id="ajanlat" novalidate>
+  <p class="mute" style="margin-bottom:30px;max-width:52ch">Érdemes néhány mondatban leírni az elképzelést, és megadni a méreteket, a helyszínt vagy a határidőt.</p>
+  <div class="fr"><div class="f"><label for="nev">Név</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" required></div><div class="f"><label for="tel">Telefonszám</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></div></div>
+  <div class="fr"><div class="f"><label for="email">E-mail-cím</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next"></div><div class="f"><label for="hely">Helyszín (település)</label><input id="hely" name="hely" autocomplete="address-level2" enterkeyhint="next"></div></div>
+  <div class="f"><label for="tema">Miben segíthetek?</label><select id="tema" name="tema"><option value="lakossagi">Kerítés, kapu, korlát, lépcső</option><option value="szerkezetlakatos">Szerkezetlakatos / ipari munka</option><option value="kulteri">Autóbeálló, pavilon, terasz</option><option value="butor">Egyedi fémbútor</option><option value="medence">Medencefedés</option><option value="egyeb">Egyéb</option></select></div>
+  <div class="f"><label>Porfestés színe (ha már tudja)</label><div class="ral"><button type="button" style="--c:#383e42" data-n="RAL 7016 Antracitszürke" aria-pressed="false" aria-label="RAL 7016 Antracitszürke"></button><button type="button" style="--c:#0e0e10" data-n="RAL 9005 Mélyfekete" aria-pressed="false" aria-label="RAL 9005 Mélyfekete"></button><button type="button" style="--c:#f1f0ea" data-n="RAL 9016 Közlekedési fehér" aria-pressed="false" aria-label="RAL 9016 Közlekedési fehér"></button><button type="button" style="--c:#114232" data-n="RAL 6005 Mohazöld" aria-pressed="false" aria-label="RAL 6005 Mohazöld"></button><button type="button" style="--c:#45322e" data-n="RAL 8017 Csokoládébarna" aria-pressed="false" aria-label="RAL 8017 Csokoládébarna"></button><button type="button" style="--c:#6b1c23" data-n="RAL 3004 Bíborvörös" aria-pressed="false" aria-label="RAL 3004 Bíborvörös"></button><button type="button" style="--c:#1a2b3c" data-n="RAL 5011 Acélkék" aria-pressed="false" aria-label="RAL 5011 Acélkék"></button><button type="button" style="--c:#a9aeb0" data-n="Horganyzott, festetlen" aria-pressed="false" aria-label="Horganyzott, festetlen"></button></div><div class="ral-out">Még nem választott színt.</div><div class="ral-prev" aria-hidden="true"></div><input type="hidden" id="szin" name="szin"></div>
+  <div class="f"><label for="uzenet">Elképzelés, méretek, határidő</label><textarea id="uzenet" name="uzenet" enterkeyhint="send"></textarea></div>
+  <button class="btn btn-red" type="submit">Ajánlatkérés küldése <i class="ic ic-arr" aria-hidden="true"></i></button>
+  <p class="t-s mute" style="margin-top:14px">Demó: a küldés a levelezőjét nyitja meg kitöltött üzenettel.</p>
+ </form>
+ <aside>
+  <div class="chan">
+   <a href="tel:+36705834922"><span>06 70 583 4922<small>Hívás egy koppintással</small></span><span class="round"><i class="ic ic-tel"></i></span></a>
+   <a href="#" data-sms="Jó napot! Ajánlatot szeretnék kérni fémszerkezetre. "><span>SMS küldése<small>Előre megírt üzenettel</small></span><span class="round"><i class="ic ic-arr" aria-hidden="true"></i></span></a>
+   <button type="button" data-copy="tollbolvasba@gmail.com"><span>tollbolvasba@gmail.com<small>Koppintson a másoláshoz</small></span><span class="round"><i class="ic ic-plus"></i></span></button>
+   <a href="https://www.facebook.com/tollbolvasba" target="_blank" rel="noopener"><span>Facebook<small>Korábbi munkák képekkel</small></span><span class="round"><i class="ic ic-ne"></i></span></a>
+  </div>
+  <p style="margin-top:36px" class="t-l">Telephely<br><span class="mute">6914 Pitvaros, Rákóczi Ferenc utca 85.</span></p>
+ </aside>
+</div></section>
+</main>
+<footer class="ft">
+ <div class="wrap">
+  <div class="ft-g">
+   <div><img class="jel" src="img/jel.png" alt="Tollból vasba jel" width="86" height="86"><p style="margin-top:22px;max-width:28ch;color:#bbb">Fémbe formált biztonság és minőség. Egyedi fém- és acélszerkezetek 2022 óta.</p></div>
+   <div><h4>Kapcsolat</h4><ul><li><a href="tel:+36705834922">06 70 583 4922</a></li><li><a href="mailto:tollbolvasba@gmail.com">tollbolvasba@gmail.com</a></li><li>6914 Pitvaros,<br>Rákóczi Ferenc utca 85.</li></ul></div>
+   <div><h4>Oldalak</h4><ul><li><a href="index.html">Főoldal</a></li><li><a href="szolgaltatasok.html">Szolgáltatások</a></li><li><a href="medencefedes.html">Medencefedés</a></li><li><a href="rolam.html">Rólam</a></li><li><a href="kapcsolat.html">Kapcsolat</a></li></ul></div>
+   <div><h4>Kövessen</h4><ul><li><a href="https://www.facebook.com/tollbolvasba" target="_blank" rel="noopener">Facebook <i class="ic ic-ne"></i></a></li><li><a href="https://www.instagram.com/istvangabormaczko/" target="_blank" rel="noopener">Instagram <i class="ic ic-ne"></i></a></li><li><a href="https://www.tiktok.com/@istvan.gabor.macko" target="_blank" rel="noopener">TikTok <i class="ic ic-ne"></i></a></li></ul></div>
+  </div>
+  <div class="ft-b"><span>© 2026 Maczkó István Gábor E.V.</span><span>Demó oldal – AuraCode. A fotók egy része AI-val készült illusztráció, nem a vállalkozás saját munkája.</span></div>
+ </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
