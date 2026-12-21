@@ -8,7 +8,7 @@ if(bt&&mn){bt.addEventListener('click',()=>{const o=mn.classList.toggle('open');
 
 /* Rails & panels: dots + arrows (IntersectionObserver, no scroll handlers) */
 $$('[data-track]').forEach(box=>{
-  const track=$('.rail,.panels',box),items=[...track.children],dots=$('.dots',box);
+  const track=$('.rail,.panels,.coll-track',box),items=track.classList.contains('coll-track')?$$('.feat,.row',track):[...track.children],dots=$('.dots',box);
   const prev=$('[data-prev]',box),next=$('[data-next]',box);
   if(dots){dots.innerHTML=items.map(()=>'<i></i>').join('')}
   const vis=new Set();
