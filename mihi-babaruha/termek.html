@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Termék | Mihi babaruha</title>
+<meta name="description" content="Babaruha a Mihi webshopból.">
+<meta name="theme-color" content="#5b1023">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%235b1023'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='21' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="termek">
+<header class="top">
+<button class="burger" aria-label="Menü" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 13h18M3 19h12"/></svg></button>
+<nav class="nav l" aria-label="Fő menü"><a href="index.html">Főoldal</a><a href="termekek.html">Minden ruha</a><a href="termekek.html?kinek=ujszulott">Újszülött</a><a href="termekek.html?kinek=ajandek">Ajándék</a></nav>
+<a class="label" href="index.html" aria-label="Mihi, főoldal">Mihi</a>
+<nav class="nav r" aria-label="Segítség és kosár"><a href="meretek.html">Mérettáblázat</a><a href="rolunk.html">Rólunk</a><a class="cart" href="kosar.html" aria-label="Kosár"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.500 8V6.500a3.500 3.500 0 0 1 7 0V8"/></svg><b></b></a></nav>
+</header>
+<nav class="drawer" aria-label="Mobil menü"><a href="index.html">Főoldal</a><a href="termekek.html">Minden ruha</a><a href="termekek.html?kinek=ujszulott">Újszülött</a><a href="termekek.html?kinek=ajandek">Ajándék</a><a href="termekek.html?kinek=lany">Kislány</a><a href="termekek.html?kinek=fiu">Kisfiú</a><a href="meretek.html">Mérettáblázat</a><a href="rolunk.html">Rólunk</a><p><a href="tel:+36205875459">+36 20 587 5459</a></p></nav>
+<main>
+<div class="pd"><div style="min-width:0"><div class="gal"></div><div class="dots" aria-hidden="true"></div></div>
+<div class="info"><h1 id="n"></h1><p class="pr" id="p"></p><p id="d"></p>
+<div class="row"><span class="cap">Méret</span><a class="link" id="gl" href="meretek.html">Melyik jó?</a></div>
+<div class="sizes" id="sz" role="group" aria-label="Méret"></div><p class="mute" id="ag" role="status" style="margin-top:12px;min-height:27px"></p>
+<button class="btn" id="bt">Kosárba teszem</button>
+<dl><div><dt>Anyag és mosás</dt><dd id="m"></dd></div><div><dt>Szállítás</dt><dd>Házhoz 1 990 Ft, csomagautomatába 1 290 Ft. 25 000 Ft felett ingyenes.</dd></div></dl></div></div>
+<section class="wrap"><div class="head"><h2>Illik hozzá</h2></div><div class="grid rail" id="rel"></div><div class="dots" aria-hidden="true"></div></section>
+<div class="bar"><p><span id="bn"></span><br><span class="mute" id="bp"></span></p><button class="btn" id="bb">Kosárba</button></div>
+</main>
+<footer>
+<div class="c">
+<p class="n">Mihi</p>
+<div><p class="cap">Vásárlás</p><a href="termekek.html?kinek=ujszulott">Újszülött</a><a href="termekek.html?kinek=lany">Kislány</a><a href="termekek.html?kinek=fiu">Kisfiú</a><a href="termekek.html?kinek=ajandek">Ajándék</a></div>
+<div><p class="cap">Segítség</p><a href="meretek.html">Mérettáblázat</a><a href="rolunk.html">Rólunk</a><a href="rolunk.html#kapcsolat">Kapcsolat</a><a href="kosar.html">Kosár</a></div>
+<div><p class="cap">Tamásné Léni Magony</p><a href="tel:+36205875459">+36 20 587 5459</a><a href="mailto:tamasnemagony@gmail.com">tamasnemagony@gmail.com</a></div>
+</div>
+<p class="f">Bemutató webshop: a termékek, árak és szállítási díjak minták, a képek AI-val készült illusztrációk.</p>
+</footer>
+<div class="toast" role="status"></div>
+<script src="assets/shop.js"></script>
+</body>
+</html>

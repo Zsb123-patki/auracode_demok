@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rólunk, kapcsolat | Mihi babaruha</title>
+<meta name="description" content="A Mihi babaruha bolt és elérhetőségei.">
+<meta name="theme-color" content="#5b1023">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%235b1023'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='21' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="rolunk">
+<header class="top">
+<button class="burger" aria-label="Menü" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 13h18M3 19h12"/></svg></button>
+<nav class="nav l" aria-label="Fő menü"><a href="index.html">Főoldal</a><a href="termekek.html">Minden ruha</a><a href="termekek.html?kinek=ujszulott">Újszülött</a><a href="termekek.html?kinek=ajandek">Ajándék</a></nav>
+<a class="label" href="index.html" aria-label="Mihi, főoldal">Mihi</a>
+<nav class="nav r" aria-label="Segítség és kosár"><a href="meretek.html">Mérettáblázat</a><a href="rolunk.html" aria-current=page>Rólunk</a><a class="cart" href="kosar.html" aria-label="Kosár"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.500 8V6.500a3.500 3.500 0 0 1 7 0V8"/></svg><b></b></a></nav>
+</header>
+<nav class="drawer" aria-label="Mobil menü"><a href="index.html">Főoldal</a><a href="termekek.html">Minden ruha</a><a href="termekek.html?kinek=ujszulott">Újszülött</a><a href="termekek.html?kinek=ajandek">Ajándék</a><a href="termekek.html?kinek=lany">Kislány</a><a href="termekek.html?kinek=fiu">Kisfiú</a><a href="meretek.html">Mérettáblázat</a><a href="rolunk.html" aria-current=page>Rólunk</a><p><a href="tel:+36205875459">+36 20 587 5459</a></p></nav>
+<main>
+<div class="ph"><h1>Rólunk</h1></div>
+<img src="img/csomagolas.webp" width="2048" height="1152" alt="Összehajtott kötött babaruhák és egy átkötött ajándékdoboz" style="aspect-ratio:2.2/1;object-fit:cover">
+<section class="wrap two"><h2>Babaruhák, gonddal válogatva</h2><div style="font-size:20px"><p>A Mihi babaruhákkal foglalkozik. A boltot Tamásné Léni Magony viszi, a kérdésedre is Léni válaszol.</p><p>Olyan darabokat keresünk, amelyeket könnyű ráadni, jól bírják a mosást, és egymással is összeöltöztethetők. Ha bizonytalan vagy a méretben, írd meg, hány centi a baba, és segítünk.</p></div></section>
+<section class="wrap two" id="kapcsolat" style="border-top:1px solid var(--line)"><div><h2>Kapcsolat</h2><p style="font:400 20px/1.6 var(--sans)"><a href="tel:+36205875459">+36 20 587 5459</a></p><p style="font:400 20px/1.6 var(--sans);overflow-wrap:anywhere"><a href="mailto:tamasnemagony@gmail.com">tamasnemagony@gmail.com</a></p><p><button class="link" id="cp" style="text-decoration:underline">Cím másolása</button></p></div>
+<form><label>Neved<input name="nev" required autocomplete="name" enterkeyhint="next"></label><label>Telefonszámod<input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label><label>Miben segíthetünk?<textarea name="uzenet" required></textarea></label><button class="btn">E-mail megnyitása</button><p id="msg" hidden style="margin-top:16px" role="status">Az üzenet megnyílt a leveleződben, onnan tudod elküldeni.</p></form></section>
+</main>
+<footer>
+<div class="c">
+<p class="n">Mihi</p>
+<div><p class="cap">Vásárlás</p><a href="termekek.html?kinek=ujszulott">Újszülött</a><a href="termekek.html?kinek=lany">Kislány</a><a href="termekek.html?kinek=fiu">Kisfiú</a><a href="termekek.html?kinek=ajandek">Ajándék</a></div>
+<div><p class="cap">Segítség</p><a href="meretek.html">Mérettáblázat</a><a href="rolunk.html">Rólunk</a><a href="rolunk.html#kapcsolat">Kapcsolat</a><a href="kosar.html">Kosár</a></div>
+<div><p class="cap">Tamásné Léni Magony</p><a href="tel:+36205875459">+36 20 587 5459</a><a href="mailto:tamasnemagony@gmail.com">tamasnemagony@gmail.com</a></div>
+</div>
+<p class="f">Bemutató webshop: a termékek, árak és szállítási díjak minták, a képek AI-val készült illusztrációk.</p>
+</footer>
+<div class="toast" role="status"></div>
+<script src="assets/shop.js"></script>
+</body>
+</html>

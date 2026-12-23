@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pénztár | Mihi babaruha</title>
+<meta name="description" content="Rendelés leadása.">
+<meta name="theme-color" content="#5b1023">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%235b1023'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='21' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="penztar">
+<header class="top">
+<button class="burger" aria-label="Menü" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 13h18M3 19h12"/></svg></button>
+<nav class="nav l" aria-label="Fő menü"><a href="index.html">Főoldal</a><a href="termekek.html">Minden ruha</a><a href="termekek.html?kinek=ujszulott">Újszülött</a><a href="termekek.html?kinek=ajandek">Ajándék</a></nav>
+<a class="label" href="index.html" aria-label="Mihi, főoldal">Mihi</a>
+<nav class="nav r" aria-label="Segítség és kosár"><a href="meretek.html">Mérettáblázat</a><a href="rolunk.html">Rólunk</a><a class="cart" href="kosar.html" aria-label="Kosár"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.500 8V6.500a3.500 3.500 0 0 1 7 0V8"/></svg><b></b></a></nav>
+</header>
+<nav class="drawer" aria-label="Mobil menü"><a href="index.html">Főoldal</a><a href="termekek.html">Minden ruha</a><a href="termekek.html?kinek=ujszulott">Újszülött</a><a href="termekek.html?kinek=ajandek">Ajándék</a><a href="termekek.html?kinek=lany">Kislány</a><a href="termekek.html?kinek=fiu">Kisfiú</a><a href="meretek.html">Mérettáblázat</a><a href="rolunk.html">Rólunk</a><p><a href="tel:+36205875459">+36 20 587 5459</a></p></nav>
+<main>
+<div class="ph"><h1>Pénztár</h1></div><div class="co"><form id="rend">
+<fieldset><legend class="cap">Elérhetőség</legend><label>Név<input name="nev" required autocomplete="name" enterkeyhint="next"></label><div class="g2"><label>Telefon<input name="tel" type="tel" inputmode="tel" required autocomplete="tel" enterkeyhint="next"></label><label>E-mail<input name="email" type="email" inputmode="email" required autocomplete="email" enterkeyhint="next"></label></div></fieldset>
+<fieldset><legend class="cap">Szállítás</legend><label class="op"><input type="radio" name="szallitas" value="Házhozszállítás" checked>Házhozszállítás<span data-c="Házhozszállítás"></span></label><label class="op"><input type="radio" name="szallitas" value="Csomagautomata" >Csomagautomata<span data-c="Csomagautomata"></span></label><label class="op"><input type="radio" name="szallitas" value="Személyes átvétel" >Személyes átvétel<span data-c="Személyes átvétel"></span></label></fieldset>
+<fieldset id="adr"><legend class="cap">Cím</legend><div class="g2"><label>Irányítószám<input name="irsz" required inputmode="numeric" pattern="[0-9]{4}" title="Négy számjegy" autocomplete="postal-code" enterkeyhint="next"></label><label>Település<input name="varos" required autocomplete="address-level2" enterkeyhint="next"></label></div><label>Utca, házszám vagy automata<input name="cim" required autocomplete="street-address" enterkeyhint="next"></label></fieldset>
+<fieldset><legend class="cap">Fizetés</legend><label class="op"><input type="radio" name="fizetes" value="Utánvét" checked>Utánvét</label><label class="op"><input type="radio" name="fizetes" value="Banki átutalás" >Banki átutalás</label></fieldset>
+<label>Megjegyzés, ajándékkártya szövege<textarea name="uzenet"></textarea></label></form>
+<div class="sum"><p class="cap">Rendelésed</p><div id="ol" style="display:block;padding:0"></div><div><span>Szállítás</span><span id="sc"></span></div><div class="T"><span>Összesen</span><span id="tt"></span></div><button class="btn" form="rend">Rendelés elküldése</button><p class="mute" style="margin-top:14px;font-size:15px">A gomb egy kitöltött e-mailt nyit meg, azt elküldve érkezik meg a rendelés.</p></div></div>
+<div class="wrap empty" id="ok" hidden><h2>Már csak el kell küldened</h2><p style="margin-top:16px;max-width:34em">A rendelésed megnyílt a levelezőprogramodban. Küldd el, és hamarosan visszaigazoljuk. Ha nem nyílt meg semmi, próbáld újra.</p><a class="btn" id="again" href="#">E-mail megnyitása újra</a><br><button class="link" id="clr" style="text-decoration:underline;margin-top:16px">Elküldtem, vissza a főoldalra</button></div>
+</main>
+<footer>
+<div class="c">
+<p class="n">Mihi</p>
+<div><p class="cap">Vásárlás</p><a href="termekek.html?kinek=ujszulott">Újszülött</a><a href="termekek.html?kinek=lany">Kislány</a><a href="termekek.html?kinek=fiu">Kisfiú</a><a href="termekek.html?kinek=ajandek">Ajándék</a></div>
+<div><p class="cap">Segítség</p><a href="meretek.html">Mérettáblázat</a><a href="rolunk.html">Rólunk</a><a href="rolunk.html#kapcsolat">Kapcsolat</a><a href="kosar.html">Kosár</a></div>
+<div><p class="cap">Tamásné Léni Magony</p><a href="tel:+36205875459">+36 20 587 5459</a><a href="mailto:tamasnemagony@gmail.com">tamasnemagony@gmail.com</a></div>
+</div>
+<p class="f">Bemutató webshop: a termékek, árak és szállítási díjak minták, a képek AI-val készült illusztrációk.</p>
+</footer>
+<div class="toast" role="status"></div>
+<script src="assets/shop.js"></script>
+</body>
+</html>
