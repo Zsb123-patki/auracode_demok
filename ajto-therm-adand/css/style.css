@@ -149,9 +149,9 @@ h3{font:500 var(--fs-b)/1.4 var(--sans);color:var(--ink)}
 /* munkák */
 .works{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
 .works button{padding:0;border:0;background:var(--pale);cursor:zoom-in;grid-column:span 4}
-.works button:nth-child(7n+1){grid-column:span 8}
+.works button:nth-child(8n+1){grid-column:span 8}
 .works img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
-.works button:nth-child(7n+1) img{aspect-ratio:auto}
+.works button:nth-child(8n+1) img{aspect-ratio:auto}
 .box{border:0;padding:0;background:#0c1417;color:#fff;max-width:none;max-height:none;width:100%;height:100%}
 .box::backdrop{background:#0c1417}
 .box img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -239,7 +239,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
  .cmp[data-c="1"] td:nth-child(2),.cmp[data-c="2"] td:nth-child(3),.cmp[data-c="3"] td:nth-child(4){display:table-cell}
  .trio,.trio--2{grid-template-columns:minmax(0,1fr)}
  .band__in{display:block}.band__in .btn{margin-top:24px}
- .works{gap:8px}.works button{grid-column:span 6}.works button:nth-child(7n+1){grid-column:1/-1}
+ .works{gap:8px}.works button{grid-column:span 6}.works button:nth-child(8n+1),.works button:nth-child(8n+8){grid-column:1/-1}
  form{grid-template-columns:minmax(0,1fr)}
  .pick{grid-template-columns:repeat(2,minmax(0,1fr))}
  .sub .btn{flex:1 1 100%}
@@ -247,3 +247,5 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 }
 .duoh{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+@media(max-width:359px){.railhead{flex-wrap:wrap;gap:8px 24px}}
