@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Időpontkérés | ProfiFitness Vác</title>
+<meta name="description" content="Kérj időpontot masszázsra Vácon: jelöld meg, hol feszül, és mikor érsz rá.">
+<meta name="theme-color" content="#150426">
+<meta property="og:title" content="Időpontkérés | ProfiFitness Vác"><meta property="og:description" content="Kérj időpontot masszázsra Vácon: jelöld meg, hol feszül, és mikor érsz rá."><meta property="og:image" content="https://zsb123-patki.github.io/auracode_demok/profifitness-vac/img/hat.webp">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/caslon-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stilus.css">
+</head>
+<body>
+<a class="ugras" href="#tartalom">Ugrás a tartalomra</a>
+<header class="fej sotet"><div class="belso">
+<a class="nev" href="index.html">ProfiFitness <span>Vác</span></a>
+<button class="nyit" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+<nav class="menu" id="menu" aria-label="Fő menü"><a href="index.html">Főoldal</a><a href="masszazsok.html">Masszázsok</a><a href="elso-alkalom.html">Első alkalom</a><a href="idopont.html" class=fo aria-current=page>Időpontkérés</a></nav>
+</div></header>
+<main id="tartalom">
+
+<section class="oldalfej sotet" style="padding-bottom:0"><div class="belso"><h1>Mikor jössz?</h1><p>Jelöld be, ami neked jó. Visszahívunk, és megbeszéljük a pontos időt.</p></div></section>
+<section class="sotet" style="padding-block:64px 120px"><div class="belso kero">
+<div class="bal"><div class="test" style="container-type:inline-size"><img src="img/test-hideg.webp" width="480" height="1252" alt="Emberi test hátulról, hőkamerás színekben" loading="lazy"></div><ul class="szavak" aria-label="Testrészek"></ul></div>
+<form class="urlap" novalidate>
+<div><b>Hol feszül</b><p id="hol" aria-live="polite"></p></div>
+<fieldset><legend>Melyik masszázs</legend><div class="valaszt"><label><input type="radio" name="masszazs" value="Svédmasszázs" data-id=svedmasszazs><span>Svédmasszázs</span></label><label><input type="radio" name="masszazs" value="Sportmasszázs" data-id=sportmasszazs><span>Sportmasszázs</span></label><label><input type="radio" name="masszazs" value="Nyak, váll, hát" data-id=nyak-vall-hat><span>Nyak, váll, hát</span></label><label><input type="radio" name="masszazs" value="Még nem tudom" data-id=nem><span>Még nem tudom</span></label></div></fieldset>
+<fieldset><legend>Melyik nap</legend><div class="valaszt"><label><input type="checkbox" name="nap" value="Hétfő"><span>Hétfő</span></label><label><input type="checkbox" name="nap" value="Kedd"><span>Kedd</span></label><label><input type="checkbox" name="nap" value="Szerda"><span>Szerda</span></label><label><input type="checkbox" name="nap" value="Csütörtök"><span>Csütörtök</span></label><label><input type="checkbox" name="nap" value="Péntek"><span>Péntek</span></label><label><input type="checkbox" name="nap" value="Szombat"><span>Szombat</span></label></div></fieldset>
+<fieldset><legend>Napszak</legend><div class="valaszt"><label><input type="checkbox" name="szak" value="Délelőtt"><span>Délelőtt</span></label><label><input type="checkbox" name="szak" value="Délután"><span>Délután</span></label><label><input type="checkbox" name="szak" value="Este"><span>Este</span></label></div></fieldset>
+<div><div class="mezok"><div><label class="cim" for="nev">Név</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next"></div><div><label class="cim" for="tel">Telefonszám</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send"></div></div><p class="hiba" role="alert"></p></div>
+<div><label class="cim" for="uzenet">Megjegyzés</label><textarea id="uzenet" name="uzenet" rows="2"></textarea></div>
+<div class="kuldes"><button class="gomb lang">Kérés küldése e-mailben</button><button class="gomb ures" type="button" id="sms">Küldés SMS-ben</button><p>A gomb a saját leveleződet vagy üzenetküldődet nyitja meg, kitöltött szöveggel.</p></div>
+</form></div></section>
+
+</main>
+<footer class="lab"><div class="belso">
+<a class="tel" href="tel:+36304576225">+36 30 457 6225</a>
+<div class="sor">
+<div><b>Szinovszki Tamás</b>ProfiFitness Vác</div>
+<div><b>E-mail</b><a href="mailto:szino@f1gpl.hu">szino@f1gpl.hu</a></div>
+<div><b>Cím</b>Vác, [utca, házszám]</div>
+<div><b>Nyitvatartás</b>[napok, órák]</div>
+</div>
+<small>A képek illusztrációk, AI-val készültek. A hőkamerás ábra nem diagnosztikai felvétel.</small>
+</div></footer>
+<div class="alsav"><a class="gomb ures sotet" href="tel:+36304576225">Hívás</a><a class="gomb lang" href="idopont.html">Időpontot kérek</a></div>
+<script src="oldal.js"></script>
+</body>
+</html>
