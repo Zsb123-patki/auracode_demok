@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pajsán Nagy Nikoletta őstermelő</title>
+<meta name="description" content="Zöldség és gyümölcs a kertből, lekvár, szörp és savanyúság a kamrából. Pajsán Nagy Nikoletta őstermelő és kistermelő.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233b1537'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23fff' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3b1537;--grey:#625a61;--pale:#edf3df;--rule:#ded8dd;--serif:"Libre Caslon Display","Times New Roman",serif;--m:64px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 16px/1.5 "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
+h2{font-size:44px;line-height:1.16}
+h3{font-size:28px;line-height:1.25}
+p{color:var(--grey);text-wrap:pretty}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{padding:0 var(--m)}
+section{scroll-margin-top:90px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 30px;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;text-align:center;transition:background-color .18s,color .18s,transform .12s}
+.btn.line,.btn.on{background:transparent;color:var(--ink)}
+.btn.on{border-color:var(--pale);background:var(--pale)}
+.btn:active{transform:scale(.98)}
+@media(hover:hover){.btn:hover{background:#5a2554;color:#fff}.btn.line:hover{background:var(--ink)}}
+
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--rule)}
+.bar{height:78px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.logo{font-family:var(--serif);font-size:22px;text-decoration:none;white-space:nowrap}
+.logo small{display:block;font:400 14px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:var(--grey)}
+.logo{line-height:1.15}
+nav{display:flex;gap:36px}
+nav a{font-size:16px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:12px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.bar>.btn{justify-self:end}
+.burger{display:none}
+
+/* A név kilenc betűje kilenc sor a kertben */
+.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rows{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
+.row{display:block;border:0;padding:0;background:none;position:relative;min-width:0;-webkit-tap-highlight-color:transparent}
+.ltr{display:block;font-family:var(--serif);font-size:clamp(92px,10.4vw,190px);line-height:1;padding:.2em 0 .17em;text-align:center}
+.row img{width:100%;aspect-ratio:100/238;object-fit:cover;object-position:top;transition:opacity .25s}
+.nm{display:block;padding:14px 4px 12px;font-size:14px;color:var(--grey);border-bottom:2px solid transparent;margin:0 12%}
+.row[aria-pressed=true] .nm{color:var(--ink);font-weight:500;border-color:var(--ink)}
+@media(hover:hover){.rows:hover .row:not(:hover) img{opacity:.42}}
+.row:focus-visible{outline-offset:-3px}
+.info{display:grid;grid-template-columns:minmax(0,382px) minmax(0,1fr) auto;gap:64px;align-items:center;padding-top:34px;padding-bottom:40px}
+.info h2{margin-bottom:4px}
+.year{display:grid;grid-template-columns:repeat(12,1fr);list-style:none;padding:0}
+.year li{font-size:14px;color:var(--grey);text-align:center;padding-top:12px;border-top:1px solid var(--rule);position:relative}
+.year li.in{color:var(--ink);font-weight:500}
+.year li.in::before{content:"";position:absolute;left:0;right:0;top:-4px;height:7px;background:var(--ink)}
+.year li.now{text-decoration:underline;text-underline-offset:5px}
+
+.say{padding-top:104px;padding-bottom:104px;text-align:center}
+.say h2{max-width:900px;margin:0 auto}
+.two{display:grid;grid-template-columns:minmax(0,867fr) minmax(0,421fr);gap:24px}
+.two img{width:100%;height:542px;object-fit:cover}
+.two h2{margin:26px 0 12px}
+.two p{max-width:560px}
+.two .btn{margin-top:28px}
+
+.shelf{padding-top:128px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,421fr);grid-template-columns:minmax(0,867fr) minmax(0,421fr);gap:24px;align-items:end;margin-bottom:44px}
+.jars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;list-style:none;padding:0}
+.jars li{display:flex;flex-direction:column;align-items:flex-start}
+.jars img{width:100%;height:400px;object-fit:contain;object-position:bottom;border-bottom:10px solid var(--ink);margin-bottom:22px}
+.jars li+li img{margin-left:-24px;width:calc(100% + 24px);max-width:none}
+.jars p{margin:6px 0 22px;flex:1}
+.jars .btn{padding:0 20px}
+.dots,.swipe{display:none}
+
+.box{padding-top:128px;display:grid;grid-template-columns:minmax(0,382fr) minmax(0,866fr);gap:64px;align-items:start}
+.box img{width:100%;aspect-ratio:866/600;object-fit:cover}
+.box h2{margin-bottom:16px}
+.box p+p{margin-top:16px}
+.box .btn{margin-top:32px}
+
+.order{padding-top:128px;padding-bottom:128px;display:grid;grid-template-columns:minmax(0,867fr) minmax(0,421fr);gap:24px}
+.panel{background:var(--pale);padding:48px}
+.panel h2{margin-bottom:12px}
+.panel p{color:#4f5149}
+.list{list-style:none;padding:0;margin:24px 0 28px;border-top:1px solid #c9d3b4}
+.list li{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c9d3b4;font-family:var(--serif);font-size:28px;min-height:60px}
+.list button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;margin-right:-12px}
+.list svg{width:16px;height:16px}
+.list:empty{display:none}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;margin-top:28px}
+label{font-size:14px;display:block}
+input,textarea{display:block;width:100%;margin-top:6px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:transparent;padding:9px 0;min-height:46px;font-size:16px}
+textarea{resize:vertical;min-height:80px}
+.full{grid-column:1/-1}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.err{color:#a01c1c;font-size:14px}
+.err:empty{display:none}
+dl{margin-top:24px}
+dt{font-size:14px;color:#4f5149}
+dd{margin:2px 0 22px}
+dd a{display:inline-block;padding:4px 0;text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+dd button{border:0;background:none;padding:0;min-height:44px;display:block;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+
+footer{background:var(--ink);color:#fff;padding-top:84px;padding-bottom:36px}
+.big{display:flex;justify-content:space-between;font-family:var(--serif);font-size:clamp(28px,8.6vw,170px);line-height:1.15}
+.sp{width:.1em}
+.fine{display:flex;justify-content:space-between;gap:24px 48px;border-top:1px solid #6d4a69;margin-top:44px;padding-top:24px;font-size:14px}
+.fine p{color:#d9cbd7;max-width:620px}
+
+.tab{position:fixed;z-index:6;left:12px;right:12px;bottom:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:460px;margin:auto;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 20px;background:var(--ink);color:#fff;text-decoration:none;border-radius:2px;transform:translateY(100px);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}
+.tab.show{transform:none;visibility:visible}
+.tab b{font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:14px}
+
+@media(max-width:1100px){
+ :root{--m:32px}
+ nav{gap:24px}
+ .info{grid-template-columns:minmax(0,1fr) auto;gap:28px 32px} .year{grid-column:1/-1;grid-row:2}
+ .two img{height:420px} .jars img{height:300px} .jars h3{font-size:22px} .jars .btn{padding:0 8px;letter-spacing:.02em;max-width:100%} .jars{gap:16px} .jars li+li img{margin-left:-16px;width:calc(100% + 16px)} .nm{margin:0;padding-left:0;padding-right:0} .row:nth-child(5) .nm{letter-spacing:-.02em}
+ .panel{padding:32px}
+}
+@media(max-width:760px){
+ :root{--m:20px}
+ h2{font-size:34px}
+ .bar{height:64px;grid-template-columns:1fr auto;gap:12px}
+ .logo{font-size:22px}
+ .bar>.btn{display:none}
+ .burger{display:grid;place-items:center;width:48px;height:48px;margin-right:-12px;border:0;background:none}
+ .burger svg{width:24px;height:24px}
+ nav{display:none;position:absolute;left:0;right:0;top:64px;background:#fff;flex-direction:column;gap:0;padding:8px var(--m) 24px;border-bottom:1px solid var(--rule)}
+ nav.open{display:flex}
+ nav a{font:400 28px/1.3 var(--serif);letter-spacing:0;text-transform:none;border-bottom:1px solid var(--rule)}
+ .rows{grid-template-columns:repeat(20,minmax(0,1fr))}
+ .row{grid-column:span 5} .row:nth-child(n+5){grid-column:span 4}
+ .ltr{font-size:78px;padding:.17em 0 .12em}
+ .row img{aspect-ratio:auto;height:172px}
+ .nm{display:none}
+ .row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--ink);transform:scaleX(0);transition:transform .2s}
+ .row[aria-pressed=true]::after{transform:none}
+ .info{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:24px;padding-bottom:12px} .year{grid-row:auto}
+ .info p{min-height:48px}
+ .info .btn{width:100%}
+ .say{padding-top:72px;padding-bottom:72px;text-align:left}
+ .two,.head,.box,.order{grid-template-columns:minmax(0,1fr)}
+ .two{gap:56px} .two img{height:auto;aspect-ratio:350/300} .two div+div img{aspect-ratio:350/420}
+ .shelf,.box{padding-top:88px}
+ .head{gap:12px;margin-bottom:24px}
+ .jars{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--m);margin:0 calc(var(--m)*-1);padding:0 var(--m);scrollbar-width:none}
+ .jars::-webkit-scrollbar{display:none}
+ .jars h3{font-size:28px} .jars .btn{padding:0 20px;letter-spacing:.1em}
+ .jars li{flex:0 0 68%;scroll-snap-align:start;padding-right:24px}
+ .jars img{height:330px;width:calc(100% + 24px);max-width:none}
+ .jars li+li img{margin-left:0;width:calc(100% + 24px)} .jars li:last-child img{width:100%}
+ .under{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+ .swipe{display:block;font-size:14px;color:var(--grey)}
+ .dots{display:flex;gap:8px} .dots i{width:8px;height:8px;border:1px solid var(--ink);border-radius:50%} .dots i.on{background:var(--ink)}
+ .box{gap:32px} .box img{order:-1;width:calc(100% + var(--m));max-width:none;aspect-ratio:370/320}
+ .order{padding:88px 0 0;gap:0} .panel{padding:44px var(--m)} .panel+.panel{border-top:1px solid #c9d3b4;padding-bottom:64px}
+ form{grid-template-columns:minmax(0,1fr)}
+ .acts .btn{flex:1 1 100%}
+ footer{padding-top:60px} .fine{flex-direction:column}
+}
+@media(max-width:380px){.year li{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar wrap">
+<a class="logo" href="#top">Pajsán Nagy Nikoletta<small>őstermelő, kistermelő</small></a>
+<nav id="nav" aria-label="Menü"><a href="#kert">Kert</a><a href="#kamra">Kamra</a><a href="#lada">Heti láda</a><a href="#rendeles">Rendelés</a></nav>
+<a class="btn" href="tel:+36302128377">Hívás</a>
+<button class="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 8.5h24M0 16.5h24"/></svg></button>
+</div></header>
+<main id="top">
+<section class="hero">
+<h1>Pajsán Nagy Nikoletta őstermelő és kistermelő</h1>
+<div class="rows" role="group" aria-label="Válasszon a kert kilenc sorából"><button type="button" class="row" data-k="sparga" aria-pressed="false" aria-label="Spárga"><span class="ltr" aria-hidden="true">N</span><img src="img/sparga.webp" width="480" height="1200" alt=""><span class="nm" aria-hidden="true">Spárga</span></button><button type="button" class="row" data-k="retek" aria-pressed="false" aria-label="Retek"><span class="ltr" aria-hidden="true">I</span><img src="img/retek.webp" width="480" height="1200" alt=""><span class="nm" aria-hidden="true">Retek</span></button><button type="button" class="row" data-k="borso" aria-pressed="false" aria-label="Zöldborsó"><span class="ltr" aria-hidden="true">K</span><img src="img/borso.webp" width="480" height="1200" alt=""><span class="nm" aria-hidden="true">Zöldborsó</span></button><button type="button" class="row" data-k="eper" aria-pressed="false" aria-label="Eper"><span class="ltr" aria-hidden="true">O</span><img src="img/eper.webp" width="480" height="1200" alt=""><span class="nm" aria-hidden="true">Eper</span></button><button type="button" class="row" data-k="kajszi" aria-pressed="false" aria-label="Kajszibarack"><span class="ltr" aria-hidden="true">L</span><img src="img/kajszi.webp" width="480" height="1200" alt=""><span class="nm" aria-hidden="true">Kajszibarack</span></button><button type="button" class="row" data-k="paprika" aria-pressed="false" aria-label="Paprika"><span class="ltr" aria-hidden="true">E</span><img src="img/paprika.webp" width="480" height="1200" alt=""><span class="nm" aria-hidden="true">Paprika</span></button><button type="button" class="row" data-k="paradicsom" aria-pressed="false" aria-label="Paradicsom"><span class="ltr" aria-hidden="true">T</span><img src="img/paradicsom.webp" width="480" height="1200" alt=""><span class="nm" aria-hidden="true">Paradicsom</span></button><button type="button" class="row" data-k="szilva" aria-pressed="false" aria-label="Szilva"><span class="ltr" aria-hidden="true">T</span><img src="img/szilva.webp" width="480" height="1200" alt=""><span class="nm" aria-hidden="true">Szilva</span></button><button type="button" class="row" data-k="sutotok" aria-pressed="false" aria-label="Sütőtök"><span class="ltr" aria-hidden="true">A</span><img src="img/sutotok.webp" width="480" height="1200" alt=""><span class="nm" aria-hidden="true">Sütőtök</span></button></div>
+<div class="info wrap">
+<div aria-live="polite"><h2 id="iN">Sütőtök</h2><p id="iT">Szeptembertől februárig kapható.</p></div>
+<ol class="year" id="year" aria-hidden="true"></ol>
+<button type="button" class="btn" id="iB" data-add="Sütőtök">Kérek belőle</button>
+</div>
+</section>
+
+<section class="say wrap"><h2>Kilenc sor zöldség és gyümölcs, és egy polc mindabból, ami belőlük télire eltehető.</h2></section>
+
+<section class="two wrap" id="kert">
+<div><img src="img/kert.webp" width="1024" height="768" alt="Veteményeskert hosszú sorokkal, háttérben fehérre meszelt ház" loading="lazy"><h2>A kert</h2><p>Az első spárgától az utolsó sütőtökig minden sornak megvan a maga ideje. Azt szedem, ami aznap érett, ezért érdemes egy-két nappal előre szólni.</p><a class="btn line" href="#top">Mi mikor érik?</a></div>
+<div><img src="img/kamra.webp" width="768" height="1024" alt="Lila kamrapolc lekvárral, szörppel és savanyúsággal" loading="lazy"><h2>A kamra</h2><p>Lekvár, szörp és savanyúság, kis tételben. Ha egy fajta elfogy, a következő szezonban lesz újra.</p></div>
+</section>
+
+<section class="shelf wrap" id="kamra">
+<div class="head"><h2>A polcon</h2><p>Az árat és a kiszerelést a rendelés visszaigazolásakor írom meg.</p></div>
+<ul class="jars" id="jars"><li><img src="img/kajszilekvar.webp" width="504" height="1190" loading="lazy" alt="Kajszilekvár"><h3>Kajszilekvár</h3><p>Sűrűre főzve, kenyérre és palacsintába.</p><button type="button" class="btn line" data-add="Kajszilekvár">Kérek belőle</button></li><li><img src="img/szilvalekvar.webp" width="504" height="1190" loading="lazy" alt="Szilvalekvár"><h3>Szilvalekvár</h3><p>Sötét, fanyar, derelyébe való.</p><button type="button" class="btn line" data-add="Szilvalekvár">Kérek belőle</button></li><li><img src="img/meggyszorp.webp" width="504" height="1190" loading="lazy" alt="Meggyszörp"><h3>Meggyszörp</h3><p>Szódával nyáron, forró vízzel télen.</p><button type="button" class="btn line" data-add="Meggyszörp">Kérek belőle</button></li><li><img src="img/savanyu-paprika.webp" width="504" height="1190" loading="lazy" alt="Savanyú paprika"><h3>Savanyú paprika</h3><p>Ropogós, pörkölt mellé.</p><button type="button" class="btn line" data-add="Savanyú paprika">Kérek belőle</button></li><li><img src="img/paradicsomszosz.webp" width="504" height="1190" loading="lazy" alt="Paradicsomszósz"><h3>Paradicsomszósz</h3><p>Tésztára, levesbe, ahogy van.</p><button type="button" class="btn line" data-add="Paradicsomszósz">Kérek belőle</button></li></ul>
+<div class="under"><span class="swipe">Húzza oldalra</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+</section>
+
+<section class="box wrap" id="lada">
+<div><h2>Heti láda</h2><p>Ha nem szeretne válogatni, összeállítom Önnek. Az kerül bele, ami azon a héten a legszebb a kertben, és mellé egy üveg a kamrából.</p><p>Írja meg, hányan vannak otthon, és mi az, amit nem esznek meg.</p><button type="button" class="btn" data-add="Heti láda" data-go>Ládát kérek</button></div>
+<img src="img/lada.webp" width="1024" height="768" loading="lazy" alt="Faláda káposztával, céklával, répával, póréhagymával, almával és egy üveg lekvárral">
+</section>
+
+<section class="order wrap" id="rendeles">
+<div class="panel"><h2>Rendelés</h2><p id="hint">Válasszon a sorokból vagy a polcról, és itt összegyűlik a listája. Vagy írja le egyszerűen, mire van szüksége.</p>
+<ul class="list" id="list"></ul>
+<form id="f" novalidate>
+<label>Név<input name="nev" autocomplete="name" enterkeyhint="next"></label>
+<label>Telefonszám<input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label>
+<label class="full">Mennyit kér, és mikorra?<textarea name="msg" rows="2"></textarea></label>
+<p class="err full" id="err" role="alert"></p>
+<div class="acts full"><button class="btn" type="submit">Küldés e-mailben</button><button class="btn line" type="button" id="sms">Küldés SMS-ben</button></div>
+</form></div>
+<div class="panel"><h2>Átvétel</h2><dl>
+<dt>Hol</dt><dd>[Település, utca, házszám]</dd>
+<dt>Mikor</dt><dd>[Átvételi napok és idősáv]</dd>
+<dt>Telefon</dt><dd><a href="tel:+36302128377">+36 30 212 8377</a></dd>
+<dt>E-mail</dt><dd><a href="mailto:nikolett822@gmail.com">nikolett822@gmail.com</a><button type="button" id="copy">Cím másolása</button></dd></dl></div>
+</section>
+</main>
+<footer class="wrap"><div class="big" role="img" aria-label="Pajsán Nagy"><span>P</span><span>A</span><span>J</span><span>S</span><span>Á</span><span>N</span><span class="sp"></span><span>N</span><span>A</span><span>G</span><span>Y</span></div>
+<div class="fine"><span>Pajsán Nagy Nikoletta, őstermelő és kistermelő</span><p>Bemutató oldal. A termékek és az érési idők mintaadatok, a képek AI-val készült illusztrációk.</p></div></footer>
+<a class="tab" id="tab" href="#rendeles"><span id="tabN"></span><b>Megrendelem</b></a>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const MON=['januártól','februártól','márciustól','áprilistól','májustól','júniustól','júliustól','augusztustól','szeptembertől','októbertől','novembertől','decembertől'];
+const TO=['januárig','februárig','márciusig','áprilisig','májusig','júniusig','júliusig','augusztusig','szeptemberig','októberig','novemberig','decemberig'];
+// kezdő és záró hónap (0 = január)
+const S={sparga:['Spárga',3,5],retek:['Retek',3,5],borso:['Zöldborsó',4,5],eper:['Eper',4,5],kajszi:['Kajszibarack',5,6],paprika:['Paprika',6,9],paradicsom:['Paradicsom',6,8],szilva:['Szilva',7,8],sutotok:['Sütőtök',8,1]};
+const now=new Date().getMonth();
+const inS=(a,b,m)=>a<=b?m>=a&&m<=b:m>=a||m<=b;
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const list=new Set();let inOrder=false;
+$('#year').innerHTML=['jan','feb','már','ápr','máj','jún','júl','aug','sze','okt','nov','dec'].map((m,i)=>`<li${i===now?' class="now"':''}>${m}</li>`).join('');
+const buzz=()=>navigator.vibrate&&navigator.vibrate(8);
+function pick(k){
+ const [n,a,b]=S[k],on=inS(a,b,now);
+ $$('.row').forEach(r=>r.setAttribute('aria-pressed',r.dataset.k===k));
+ $('#iN').textContent=n;
+ $('#iT').textContent=on?`Most szezonja van, ${TO[b]} kapható.`:`${cap(MON[a])} ${TO[b]} érik. Most előre kérheti.`;
+ $$('#year li').forEach((l,i)=>l.classList.toggle('in',inS(a,b,i)));
+ const B=$('#iB');B.dataset.add=n;B.dataset.t=on?'Kérek belőle':'Előre kérem';draw();
+}
+function draw(){
+ $$('[data-add]').forEach(b=>{b.dataset.t??=b.textContent;const on=list.has(b.dataset.add);b.textContent=on?'A listán van':b.dataset.t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ const L=$('#list');L.replaceChildren(...[...list].map(n=>{const li=document.createElement('li');li.append(n);const x=document.createElement('button');x.type='button';x.setAttribute('aria-label',n+' törlése a listáról');x.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg>';x.onclick=()=>{list.delete(n);draw()};li.append(x);return li}));
+ $('#hint').hidden=list.size>0;
+ $('#tabN').textContent=list.size+' tétel a listán';
+ $('#tab').classList.toggle('show',list.size>0&&!inOrder);
+}
+$$('.row').forEach(r=>r.onclick=()=>{pick(r.dataset.k);buzz()});
+$$('[data-add]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.add;if('go' in b.dataset){list.add(n);draw();$('#rendeles').scrollIntoView()}else{list.has(n)?list.delete(n):list.add(n);draw()}buzz()}));
+// induláskor az a sor aktív, amelyiknek épp szezonja van, különben a soron következő
+const ks=Object.keys(S);let first=ks.filter(k=>inS(S[k][1],S[k][2],now)).pop();
+for(let i=1;!first;i++)first=ks.find(k=>S[k][1]===(now+i)%12);
+pick(first);
+
+new IntersectionObserver(e=>{inOrder=e[0].isIntersecting;draw()},{rootMargin:'0px 0px -25% 0px'}).observe($('#rendeles'));
+const J=$('#jars'),D=$$('.dots i');D[0].classList.add('on');
+const io=new IntersectionObserver(es=>es.forEach(e=>D[[...J.children].indexOf(e.target)].classList.toggle('on',e.isIntersecting)),{root:J,threshold:.9});
+[...J.children].forEach(l=>io.observe(l));
+
+const nav=$('#nav'),bg=$('.burger');const menu=o=>{nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
+bg.onclick=()=>menu(!nav.classList.contains('open'));nav.onclick=()=>menu(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+
+const f=$('#f');
+function text(){
+ const v=n=>f.elements[n].value.trim();
+ if(!list.size&&!v('msg')){$('#err').textContent='Válasszon legalább egy tételt, vagy írja le, mit szeretne.';f.elements.msg.focus();return}
+ if(!v('nev')){$('#err').textContent='Kérem, írja be a nevét.';f.elements.nev.focus();return}
+ $('#err').textContent='';
+ return ['Kedves Nikoletta!','',list.size?'Ezeket kérem: '+[...list].join(', '):'',v('msg'),'',v('nev'),v('tel')].filter((x,i,a)=>x||a[i-1]).join('\n');
+}
+f.onsubmit=e=>{e.preventDefault();const t=text();if(t)location.href='mailto:nikolett822@gmail.com?subject='+encodeURIComponent('Rendelés: '+f.elements.nev.value.trim())+'&body='+encodeURIComponent(t)};
+$('#sms').onclick=()=>{const t=text();if(t)location.href='sms:+36302128377'+(/iP(hone|ad|od)/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t)};
+f.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();(e.target.name==='nev'?f.elements.tel:f.elements.msg).focus()});
+$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('nikolett822@gmail.com');b.textContent='Kimásolva'}catch{b.textContent='Nem sikerült, jelölje ki a címet'}setTimeout(()=>b.textContent='Cím másolása',2000)};
+})();
+</script>
+</body>
+</html>
