@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foglalás | Boruzs János szálláshely</title>
+<meta name="description" content="Foglalási kérés a Kisházba vagy a Nagyházba, közvetlenül Boruzs Jánosnak.">
+<meta name="theme-color" content="#e1e4da">
+<link rel="icon" href="assets/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/as-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/stilus.css">
+</head>
+<body>
+<a class="ugras" href="#tartalom">Ugrás a tartalomra</a>
+<header class="fejlec">
+  <nav class="fejlec-nav" aria-label="Főmenü"><a href="index.html">Főoldal</a><a href="kishaz.html">Kisház</a><a href="nagyhaz.html">Nagyház</a><a href="jo-tudni.html">Jó tudni</a></nav>
+  <a class="logo" href="index.html"><svg viewBox="0 0 54 34" width="46" height="29" aria-hidden="true"><path d="M1 33V22l8-8 8 8v11zM22 33V16L37.500 2 53 16v17z" fill="none" stroke="currentColor" stroke-width="1.500"/></svg><span>Boruzs János</span></a>
+  <a class="fejlec-foglalas" href="foglalas.html" aria-current="page">Foglalás</a>
+  <button class="menu-gomb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü megnyitása"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Mobil menü"><a href="index.html">Főoldal</a><a href="kishaz.html">Kisház</a><a href="nagyhaz.html">Nagyház</a><a href="jo-tudni.html">Jó tudni</a><a href="foglalas.html" aria-current="page">Foglalás</a></nav>
+  <p><a href="tel:+36205571489">+36 20 557 1489</a></p>
+</div>
+<main id="tartalom">
+
+<section class="foglalas">
+  <h1>Foglalási kérés</h1>
+  <form id="urlap" novalidate>
+    <fieldset class="hazvalaszto">
+      <legend>Melyik ház?</legend>
+      <label class="v-kis"><input type="radio" name="haz" value="Kisház" checked><span class="orom"><img src="img/kis-halo.webp" width="768" height="1024" alt="" fetchpriority="high"></span><span class="v-nev">Kisház</span></label>
+      <label class="v-nagy"><input type="radio" name="haz" value="Nagyház"><span class="orom"><img src="img/nagy-nappali.webp" srcset="img/nagy-nappali-800.webp 800w, img/nagy-nappali.webp 1600w" sizes="400px" width="1600" height="1200" alt="" fetchpriority="high"></span><span class="v-nev">Nagyház</span></label>
+    </fieldset>
+    <div class="mezok">
+      <div class="mezo"><label for="erk">Érkezés</label><input id="erk" name="erkezes" type="date" required><p class="hiba" id="erk-h"></p></div>
+      <div class="mezo"><label for="tav">Távozás</label><input id="tav" name="tavozas" type="date" required><p class="hiba" id="tav-h"></p></div>
+      <div class="mezo leptetos"><span id="fo-c">Vendégek</span><div class="lepteto" role="group" aria-labelledby="fo-c"><button type="button" data-lep="-1" aria-label="Eggyel kevesebb"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1 8h14" stroke="currentColor"/></svg></button><output id="fo" aria-live="polite">2</output><button type="button" data-lep="1" aria-label="Eggyel több"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1 8h14M8 1v14" stroke="currentColor"/></svg></button></div></div>
+      <p class="tanacs" id="tanacs" aria-live="polite" hidden></p>
+      <div class="mezo"><label for="nev">Név</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" required><p class="hiba" id="nev-h"></p></div>
+      <div class="mezo"><label for="telo">Telefonszám</label><input id="telo" name="telefon" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required><p class="hiba" id="telo-h"></p></div>
+      <div class="mezo teljes"><label for="uz">Megjegyzés (nem kötelező)</label><textarea id="uz" name="uzenet" rows="3" placeholder="Például: kisgyerekkel jövünk"></textarea></div>
+      <div class="kuldes teljes"><button class="gomb" type="submit">Küldés e-mailben <svg class="nyil" viewBox="0 0 28 12" width="28" height="12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></button><button class="szoveggomb" type="button" id="sms">Küldés SMS-ben</button></div>
+      <p class="allapot teljes" id="allapot" role="status"></p>
+      <p class="apro teljes">A gomb megnyitja a levelező- vagy üzenetküldő programot a kitöltött kéréssel. A foglalás akkor érvényes, ha Boruzs János visszaigazolta.</p>
+    </div>
+  </form>
+  <p class="foglalas-tel">Telefonon gyorsabb? <a href="tel:+36205571489">+36 20 557 1489</a></p>
+</section>
+</main>
+<footer class="lablec">
+  <div class="lablec-felso">
+    <a class="logo" href="index.html"><svg viewBox="0 0 54 34" width="46" height="29" aria-hidden="true"><path d="M1 33V22l8-8 8 8v11zM22 33V16L37.500 2 53 16v17z" fill="none" stroke="currentColor" stroke-width="1.500"/></svg><span>Boruzs János</span></a>
+    <nav aria-label="Lábléc menü"><a href="index.html">Főoldal</a><a href="kishaz.html">Kisház</a><a href="nagyhaz.html">Nagyház</a><a href="jo-tudni.html">Jó tudni</a><a href="foglalas.html">Foglalás</a></nav>
+    <p><a href="tel:+36205571489">+36 20 557 1489</a><br><a href="mailto:boruzsjanos63@gmail.com">boruzsjanos63@gmail.com</a></p>
+  </div>
+  <p class="lablec-jegyzet">Bemutató oldal. A <span class="minta">pontozott vonallal</span> jelölt adatok, a házak neve és leírása minta, a tulajdonos véglegesíti. A fotók AI-val készült illusztrációk, nem a valódi szállásokat mutatják.</p>
+</footer>
+<script src="assets/oldal.js"></script>
+</body>
+</html>
