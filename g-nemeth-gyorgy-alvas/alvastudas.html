@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alvástudás | G. Németh György</title>
+<meta name="description" content="Esti menetrend a saját ébredési idejéhez, és tanácsok kánikulára, óraátállításra, szundira, éjszakai ébredésre.">
+<meta name="theme-color" content="#130f1a">
+<meta property="og:title" content="Alvástudás | G. Németh György">
+<meta property="og:description" content="Esti menetrend a saját ébredési idejéhez, és tanácsok kánikulára, óraátállításra, szundira, éjszakai ébredésre.">
+<meta property="og:image" content="https://zsb123-patki.github.io/auracode_demok/g-nemeth-gyorgy-alvas/img/hajnal.webp">
+<link rel="icon" href="img/fazis-3.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,200;0,300;0,400;0,500;1,300&display=swap">
+<link rel="stylesheet" href="stilus.css">
+</head>
+<body>
+<a class="ugras" href="#tartalom">Ugrás a tartalomra</a>
+<header class="fej">
+<a class="nev" href="index.html"><img src="img/fazis-3.webp" width="160" height="160" alt="" fetchpriority="high">G. Németh György</a>
+<nav aria-label="Fő menü"><button class="nyit" type="button" aria-expanded="false" aria-controls="menu">Menü</button><ul class="menu" id="menu"><li><a href="index.html">Főoldal</a></li><li><a href="rolam.html">Rólam</a></li><li><a href="alvastudas.html" aria-current=page>Alvástudás</a></li><li><a href="irasok.html">Írások</a></li><li><a href="alvaskonyv.html">Alváskönyv</a></li><li><a href="kapcsolat.html">Kapcsolat</a></li></ul></nav>
+</header>
+<main id="tartalom">
+
+<section class="cim"><img src="img/hold-30.webp" width="560" height="560" alt="" class="fazis" fetchpriority="high"><h1>Az este órái</h1><p>A jó alvás nem a párnán kezdődik. Adja meg, mikor kell kelnie, és kiszámoljuk, mikor jön az utolsó vacsora, és mikor kerül el a telefon.</p></section>
+<section style="padding-top:0">
+<form class="beall">
+<div><label for="kel">Mikor kel?</label><select id="kel"><option>04:00</option><option>04:15</option><option>04:30</option><option>04:45</option><option>05:00</option><option>05:15</option><option>05:30</option><option>05:45</option><option>06:00</option><option>06:15</option><option selected>06:30</option><option>06:45</option><option>07:00</option><option>07:15</option><option>07:30</option><option>07:45</option><option>08:00</option><option>08:15</option><option>08:30</option><option>08:45</option><option>09:00</option><option>09:15</option><option>09:30</option><option>09:45</option><option>10:00</option><option>10:15</option><option>10:30</option><option>10:45</option><option>11:00</option></select></div>
+<fieldset class="orak"><legend>Hány órát aludna?</legend><div><label><input type="radio" name="ora" value="7">7</label><label><input type="radio" name="ora" value="7.5">7,5</label><label><input type="radio" name="ora" value="8" checked>8</label><label><input type="radio" name="ora" value="8.5">8,5</label><label><input type="radio" name="ora" value="9">9</label></div></fieldset>
+</form>
+<ol class="menet" aria-live="polite">
+<li><img src="img/fazis-0.webp" width="160" height="160" alt="" loading="lazy"><time>15:00</time><h3>Utolsó kávé</h3><p>Délután három után már ne igyon kávét.</p></li>
+<li><img src="img/fazis-1.webp" width="160" height="160" alt="" loading="lazy"><time data-ido="etel">18:30</time><h3>Vacsora vége</h3><p>Az alvásra három-négy óra a rákészülés. Nehéz, zsíros ételt már ne, és közvetlenül lefekvés előtt inni se igyon sokat.</p></li>
+<li><img src="img/fazis-2.webp" width="160" height="160" alt="" loading="lazy"><time data-ido="cigi">21:30</time><h3>Utolsó cigaretta</h3><p>Lefekvés előtt egy órával kerülje a nikotint. Az alkohol elálmosít, de rontja az alvás minőségét.</p></li>
+<li><img src="img/fazis-3.webp" width="160" height="160" alt="" loading="lazy"><time data-ido="kepernyo">22:00</time><h3>Képernyő ki</h3><p>Tévé, laptop, telefon fél órával lefekvés előtt már ne világítson. A kék fény gátolja a melatonin termelődését.</p></li>
+<li><img src="img/fazis-5.webp" width="160" height="160" alt="" loading="lazy"><time data-ido="villany">22:30</time><h3>Villanyoltás</h3><p>Teljes sötét, csend, 18–20 fok. Az utcai lámpa fénye se szűrődjön be.</p></li>
+<li><span class="kelo"></span><time data-ido="ebred">06:30</time><h3>Ébredés</h3><p>Lehetőleg mindennap ugyanakkor. Az első órában menjen természetes fényre, ez állítja be a belső órát.</p></li>
+</ol>
+<p class="apro halk" style="margin-top:36px">A 7–9 óra a 18 és 65 év közötti, egészséges felnőttekre vonatkozó nemzetközi ajánlás. Forrás: G. Németh György interjúi és a Magyar Alvás Szövetség közleményei.</p>
+</section>
+<section class="papir">
+<h2>Amikor <span class="kontur">nem megy</span></h2>
+<div class="hely sav" tabindex="0" role="group" aria-label="Alváshelyzetek">
+<article><img src="img/ablak.webp" width="1024" height="768" alt="Éjszakai szoba nyitott ablakkal, a függönyt mozgatja a szél" loading="lazy"><h3>Kánikulában</h3><p>Az elalváshoz a testnek hőt kell leadnia. Nappal árnyékoljon, éjjel szellőztessen kereszthuzattal, amikor kint már hűvösebb van.</p><p>A ventilátor nem hűti a levegőt, csak segíti az izzadság párolgását. Ne fújja folyamatosan az arcát.</p></article>
+<article><img src="img/telefon.webp" width="900" height="1125" alt="Lefelé fordított telefon az éjjeliszekrényen, kikapcsolt lámpa mellett" loading="lazy"><h3>Éjszakai ébredéskor</h3><p>A 7–9 órát nem feltétlenül kell egyben lealudni. Van, aki éjjel egy-másfél órát fent van, aztán visszaalszik, és ez idősebb korban a természetes működés része lehet.</p></article>
+<article><h3>Óraátállításkor</h3><p>Ősszel az átállás előtti két-három napban feküdjön le és keljen 15–20 perccel később. Utána az ébredést követő első órában menjen ki a fényre.</p></article>
+<article><h3>Napközben, fáradtan</h3><p>Húsz-harminc perc szundi kora délután frissít, de az éjszakai alvást nem pótolja. Állítson hozzá ébresztőt.</p></article>
+</div><div class="pottyok" aria-hidden="true"><i class="be"></i><i></i><i></i><i></i><span>Húzza oldalra</span></div>
+</section>
+<section class="papir" style="padding-top:0"><p class="idezet">Ha három hétig fáradt, ingerlékeny vagy nehezen koncentrál, forduljon szakemberhez.</p><p class="halk">„Ne nyugodjunk bele, ha nem alszunk jól.” G. Németh György, Infostart, 2019</p></section>
+
+</main>
+<footer class="lab">
+<div><p>G. Németh György</p><p class="apro halk">A Magyar Alvás Szövetség elnöke,<br>címzetes egyetemi docens</p></div>
+<div><a href="tel:+36309304124">+36 30 930 4124</a><br><a href="mailto:gngy@gngy.eu">gngy@gngy.eu</a></div>
+<div><ul class="apro"><li><a href="index.html">Főoldal</a></li><li><a href="rolam.html">Rólam</a></li><li><a href="alvastudas.html">Alvástudás</a></li><li><a href="irasok.html">Írások</a></li><li><a href="alvaskonyv.html">Alváskönyv</a></li><li><a href="kapcsolat.html">Kapcsolat</a></li></ul></div>
+<div class="jog apro"><p>Az oldal ismeretterjesztő tartalom, nem helyettesíti az orvosi vizsgálatot. Tartós alvásproblémával forduljon szakorvoshoz.</p><p>A holdat és a hálószobákat ábrázoló képek AI-val készült illusztrációk. A többi fotó és a szövegek forrása: napialvas.hu.</p></div>
+</footer>
+<div class="toast" role="status"></div>
+<script src="oldal.js"></script>
+</body>
+</html>
