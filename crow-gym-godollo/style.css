@@ -40,11 +40,10 @@ header{position:sticky;top:0;z-index:20;background:#fff}
 .burger i{display:block;height:3px;background:var(--ink);transition:transform .2s}.burger i+i{margin-top:7px}
 .open .burger i:first-child{transform:translateY(5px) rotate(45deg)}.open .burger i:last-child{transform:translateY(-5px) rotate(-45deg)}
 /* hero */
-.hero{background:var(--sun);text-align:center;padding-top:clamp(36px,4vw,60px);overflow:hidden}
-.hero h1{font-size:var(--xl);line-height:.98;padding:0 12px}
-.hero p{font-size:20px;font-weight:500;margin:22px auto 24px;padding:0 20px;max-width:38em;text-wrap:balance}
-.hero .btns{justify-content:center;padding:0 20px}
-.hero img{margin-top:8px;aspect-ratio:1280/640;object-fit:cover;object-position:50% 0}
+.hero{background:var(--sun);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;padding:0 var(--pad);gap:24px}
+.hero h1{font-size:clamp(70px,11.6vw,184px);line-height:1}
+.hero p{font-size:20px;font-weight:500;margin:26px 0 28px;max-width:26em;text-wrap:balance}
+.hero img{align-self:end;width:auto;max-width:100%;height:clamp(420px,43vw,640px);aspect-ratio:4/5;object-fit:cover;object-position:50% 100%;justify-self:center}
 /* csempék */
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .tile{position:relative;text-decoration:none;overflow:hidden;display:flex;flex-direction:column}
@@ -140,9 +139,10 @@ footer small{display:block;margin-top:28px;font-size:var(--s)}
 :root{--b:17px}
 .bar .btn{min-height:44px;padding:8px 18px;font-size:15px}
 .logo{font-size:26px}
-.hero h1{font-size:clamp(76px,25.5vw,112px)}
-.hero p{font-size:18px;margin:18px auto 20px}
-.hero img{height:auto;aspect-ratio:1/1.02;object-position:39% 0}
+.hero{grid-template-columns:minmax(0,1fr);padding-top:36px;gap:8px}
+.hero h1{font-size:clamp(72px,24vw,108px)}
+.hero p{font-size:18px;margin:18px 0 22px}
+.hero img{height:340px}
 .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tile div{padding:20px 16px 0;min-height:112px}
 .split,.week,.class,.medals .in{grid-template-columns:minmax(0,1fr)}
