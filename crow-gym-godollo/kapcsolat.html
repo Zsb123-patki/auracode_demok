@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kapcsolat, jelentkezés | Crow Gym Gödöllő</title>
+<meta name="description" content="Jelentkezz edzésre a Crow Gymbe: +36 20 988 8629, 2100 Gödöllő, Dózsa György út 25., Ipartestületi Székház.">
+<meta property="og:title" content="Kapcsolat, jelentkezés | Crow Gym Gödöllő">
+<meta property="og:description" content="Jelentkezz edzésre a Crow Gymbe: +36 20 988 8629, 2100 Gödöllő, Dózsa György út 25., Ipartestületi Székház.">
+<meta property="og:image" content="https://zsb123-patki.github.io/auracode_demok/crow-gym-godollo/img/hero-2.webp">
+<meta name="theme-color" content="#191512">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c3101e'/%3E%3Cpath d='M22 11a7 7 0 1 0 0 10' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/proteststrike-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#fo">Ugrás a tartalomra</a>
+<a class="next" href="orarend.html">Edzések hétfőtől csütörtökig, Gödöllőn</a>
+<header><div class="bar">
+<a class="logo" href="index.html" aria-label="Crow Gym, főoldal">Crow<mark>Gym</mark></a>
+<nav aria-label="Fő menü" id="menu"><a href="index.html">Főoldal</a><a href="edzesek.html">Edzések</a><a href="orarend.html">Órarend</a><a href="rolunk.html">Rólunk</a><a href="eredmenyek.html">Eredmények</a><a href="kapcsolat.html" aria-current=page>Kapcsolat</a></nav>
+<a class="btn" href="kapcsolat.html">Kipróbálom</a>
+<button class="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</div></header>
+<main id="fo">
+
+<section class="phead"><h1>Gyere el <mark>egyszer</mark></h1><p class="lead">Írd meg, melyik edzés érdekel, Varjú László pedig visszahív, és megbeszélitek az első alkalmat.</p></section>
+<section class="wrap split" style="padding-top:0;align-items:start">
+<form class="form" novalidate>
+<fieldset><legend>Melyik edzés?</legend><div class="opts">
+<label><input type="radio" name="edzes" value="box"><span style="--c:var(--red)">Box</span></label><label><input type="radio" name="edzes" value="thaibox"><span style="--c:var(--blue)">Thai box</span></label><label><input type="radio" name="edzes" value="kravmaga"><span style="--c:var(--green)">Krav Maga</span></label><label><input type="radio" name="edzes" value="gyermek"><span style="--c:var(--yellow);--tc:var(--ink)">Gyermek</span></label><label><input type="radio" name="edzes" value="szemelyi"><span style="--c:var(--blue)">Személyi</span></label><label><input type="radio" name="edzes" value="nemtudom" checked><span>Még nem tudom</span></label></div></fieldset>
+<fieldset><legend>Edzettél már ilyet?</legend><div class="opts"><label><input type="radio" name="szint" value="teljesen kezdő" checked><span>Soha</span></label><label><input type="radio" name="szint" value="egy kicsit"><span>Egy kicsit</span></label><label><input type="radio" name="szint" value="rendszeresen edzett"><span>Rendszeresen</span></label></div></fieldset>
+<div><label for="nev">Neved</label><input type="text" id="nev" name="nev" autocomplete="name" enterkeyhint="next"></div>
+<div><label for="tel">Telefonszámod</label><input type="tel" id="tel" name="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></div>
+<div><label for="uz">Üzenet, ha van</label><textarea id="uz" name="uzenet" rows="3"></textarea></div>
+<p class="err" role="alert"></p>
+<div class="btns"><button class="btn" type="submit">Küldés e-mailben</button><button class="btn o" type="button" id="sms">Küldés SMS-ben</button></div>
+</form>
+<div class="info">
+<div><h3>Hívj fel</h3><a class="d big" href="tel:+36209888629">+36 20 988 8629</a><p style="margin-top:4px">Varjú László</p></div>
+<div><h3>Írj</h3><a class="d big" href="mailto:varju71@gmail.com">varju71@gmail.com</a><br><button class="linkb" id="masol" type="button">E-mail-cím másolása</button></div>
+<div><h3>Itt edzünk</h3><p style="margin-top:8px">Ipartestületi Székház<br>2100 Gödöllő, Dózsa György út 25.</p><br><a href="https://www.google.com/maps/search/?api=1&amp;query=2100+G%C3%B6d%C3%B6ll%C5%91+D%C3%B3zsa+Gy%C3%B6rgy+%C3%BAt+25" target="_blank" rel="noopener">Útvonal a térképen</a></div>
+<img src="img/terem-6.webp" width="800" height="533" alt="Az edzőterem zsákokkal és tükörfallal" loading=lazy>
+</div>
+</section>
+
+</main>
+<footer>
+<p class="d addr">Gödöllő,<br>Dózsa György út 25.</p>
+<div class="cols">
+<div><p>Ipartestületi Székház, 2100 Gödöllő</p><a href="https://www.google.com/maps/search/?api=1&amp;query=2100+G%C3%B6d%C3%B6ll%C5%91+D%C3%B3zsa+Gy%C3%B6rgy+%C3%BAt+25" target="_blank" rel="noopener">Útvonal a térképen</a></div>
+<div><a href="tel:+36209888629">+36 20 988 8629</a><br><a href="mailto:varju71@gmail.com">varju71@gmail.com</a></div>
+<nav aria-label="Lábléc"><a href="index.html">Főoldal</a><a href="edzesek.html">Edzések</a><a href="orarend.html">Órarend</a><a href="rolunk.html">Rólunk</a><a href="eredmenyek.html">Eredmények</a><a href="kapcsolat.html" aria-current=page>Kapcsolat</a></nav>
+</div>
+<small>Gödöllői Muay Thai, Krav Maga és Box Sportegyesület, 2010 óta. A színes stúdióképek AI-val készült illusztrációk, a terem és az edzők fotói a klub saját képei.</small>
+</footer>
+</body>
+</html>

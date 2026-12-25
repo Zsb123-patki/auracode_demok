@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vágó Tamás kertész, Szihalom | Kertápolás, kertgondozás</title>
+<meta name="description" content="Vágó Tamás kertész, Szihalom és 55 km-es körzete: füvesítés, gyepszőnyeg, öntözőrendszer, gyepszellőztetés, sövényvágás, metszés, ágdarálás. Ingyenes felmérés után árajánlat.">
+<meta name="theme-color" content="#f2f5ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23173424'/%3E%3Cpath d='M16 26V12M16 17C10 17 8 13 8 8c5 0 8 3 8 9zm0-3c0-5 3-8 8-8 0 5-2 8-8 8z' fill='none' stroke='%23dde8bd' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ysabeau:ital,wght@0,250..700;1,300..500&display=swap" rel="stylesheet">
+<style>
+@property --a{syntax:'<percentage>';inherits:true;initial-value:25%}
+@property --b{syntax:'<percentage>';inherits:true;initial-value:50%}
+@property --c{syntax:'<percentage>';inherits:true;initial-value:75%}
+:root{
+  --paper:#f2f5ee; --ink:#14241a; --soft:#50604f; --pine:#173424; --lichen:#dde8bd; --aster:#7a1f58; --line:#c3ccba;
+  --m:clamp(20px,3.35vw,56px);
+  --t1:clamp(3.1rem,10.1vw,12rem); --t2:clamp(2.35rem,5.1vw,5.4rem); --t3:clamp(1.4rem,1.9vw,1.85rem); --t4:1.125rem; --t5:.95rem;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 var(--t4)/1.5 Ysabeau,"Gill Sans",Optima,sans-serif;font-feature-settings:"lnum";-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;background:none;border:0;padding:0;text-align:left}
+:focus-visible{outline:2px solid var(--aster);outline-offset:4px}
+h1,h2{font-weight:300;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+h2{font-size:var(--t2)}
+section{scroll-margin-top:24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:20px;top:10px;background:#fff;padding:10px;z-index:9}
+
+/* fejléc */
+header{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:30px var(--m) 0}
+.name{white-space:nowrap;font-size:var(--t3);text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;gap:clamp(20px,2.6vw,40px)}
+nav a{text-decoration:none;padding:10px 0}
+nav a:hover{text-decoration:underline}
+nav a:last-child{color:var(--aster);font-weight:600}
+
+/* hero */
+h1{font-size:var(--t1);padding:clamp(24px,2.6vw,42px) var(--m) clamp(30px,3.5vw,56px);margin-left:-.045em;letter-spacing:-.05em;line-height:.9;white-space:nowrap}
+.year{margin:0 var(--m);--a:25%;--b:50%;--c:75%;transition:--a .9s var(--ease),--b .9s var(--ease),--c .9s var(--ease)}
+.year[data-on="0"]{--a:67%;--b:78%;--c:89%}
+.year[data-on="1"]{--a:11%;--b:78%;--c:89%}
+.year[data-on="2"]{--a:11%;--b:22%;--c:89%}
+.year[data-on="3"]{--a:11%;--b:22%;--c:33%}
+.stage{position:relative;aspect-ratio:2.62;overflow:hidden;background:var(--lichen)}
+.stage picture,.stage img{position:absolute;inset:0;width:100%;height:100%}
+.stage img{object-fit:cover;object-position:50% 38%}
+.stage picture:nth-child(1){clip-path:inset(0 calc(100% - var(--a)) 0 0)}
+.stage picture:nth-child(2){clip-path:inset(0 calc(100% - var(--b)) 0 var(--a))}
+.stage picture:nth-child(3){clip-path:inset(0 calc(100% - var(--c)) 0 var(--b))}
+.stage picture:nth-child(4){clip-path:inset(0 0 0 var(--c))}
+.hit{position:absolute;inset:0;display:grid;grid-template-columns:var(--a) calc(var(--b) - var(--a)) calc(var(--c) - var(--b)) 1fr}
+.hit button{height:100%;min-width:0}
+.hit button:focus-visible{outline-offset:-6px;outline-color:#fff}
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;padding-top:16px}
+.seasons button{padding:4px 0 10px;align-self:start}
+.seasons b{display:block;font-weight:400;font-size:var(--t3);line-height:1.25}
+.seasons span{display:block;color:var(--soft);font-size:var(--t5);line-height:1.4;max-width:17em}
+.seasons button[aria-pressed=true] b{color:var(--aster);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
+
+/* Sarud */
+.sarud{padding:clamp(110px,14vw,220px) var(--m) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,40px)}
+.sarud h2{grid-column:1/9}
+.sarud .lead{grid-column:9/13;align-self:end;max-width:25em}
+figure figcaption{padding-top:12px;font-size:var(--t5);line-height:1.4;color:var(--soft)}
+figcaption b{display:block;font-size:var(--t4);font-weight:400;color:var(--ink)}
+.sarud .old{grid-column:1/5;margin-top:clamp(36px,5vw,76px);align-self:end}
+.sarud .new{grid-column:5/13;margin-top:clamp(36px,5vw,76px)}
+
+/* munkák */
+.diary{padding:clamp(110px,14vw,220px) 0 0}
+.diary .top{padding:0 var(--m);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,40px);align-items:end}
+.diary h2{grid-column:1/9}.diary .top p{grid-column:9/13;max-width:25em}
+.months{list-style:none;padding:clamp(40px,5vw,76px) var(--m) 0;columns:3;column-gap:clamp(28px,5.1vw,84px)}
+.months li{break-inside:avoid;padding-bottom:clamp(44px,5vw,78px)}
+.months h3{font-weight:300;font-size:var(--t3);letter-spacing:-.01em;padding-bottom:10px}
+.dots{display:none}
+
+/* választó */
+.pick{background:var(--pine);color:var(--paper);margin-top:clamp(70px,8vw,120px);padding:clamp(80px,9vw,150px) var(--m)}
+.pick p.how{max-width:26em;padding-bottom:clamp(30px,3.4vw,52px)}
+.words{font-weight:300;font-size:var(--t2);line-height:1.2;letter-spacing:-.03em}
+.words button{display:inline;font-weight:inherit;letter-spacing:inherit;line-height:inherit;color:#a9bda0;border-bottom:1px solid transparent;transition:color .2s}
+.words button[aria-pressed=true]{color:var(--lichen);border-color:var(--lichen)}
+.words i{font-style:normal;color:#5d7a63}
+@media(hover:hover){.words button:hover{color:var(--paper)}}
+.go{margin-top:clamp(34px,4vw,60px);display:flex;gap:16px 30px;align-items:center;flex-wrap:wrap;min-height:56px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;background:var(--aster);color:#fff;text-decoration:none;font-weight:500;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:#651747}}
+
+/* tanács */
+.ask{background:var(--lichen);padding:clamp(80px,9vw,150px) var(--m);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,40px)}
+.ask .q{grid-column:1/5;max-width:21em}
+.ask blockquote{grid-column:5/13;font-weight:300;font-size:var(--t2);line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+.ask cite{display:block;font-style:normal;font-weight:400;font-size:var(--t5);letter-spacing:0;line-height:1.4;padding-top:28px;color:#435239}
+
+/* kapcsolat */
+.contact{padding:clamp(100px,12vw,190px) var(--m) clamp(60px,7vw,110px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,40px);row-gap:clamp(44px,5vw,80px)}
+.contact .tel{grid-column:1/13;font-weight:300;font-size:var(--t1);line-height:.95;letter-spacing:-.055em;text-decoration:none;white-space:nowrap;margin-left:-.03em}
+@media(hover:hover){.contact .tel:hover{color:var(--aster)}}
+.where{grid-column:1/5;max-width:23em}
+.where p+p{margin-top:1.1em}
+.mail{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;overflow-wrap:anywhere}
+form{grid-column:6/13;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px}
+label{display:block;font-size:var(--t5);color:var(--soft)}
+input,textarea{display:block;width:100%;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;padding:8px 0;min-height:46px;font-size:var(--t4);color:var(--ink)}
+textarea{resize:vertical;min-height:84px}
+input:focus,textarea:focus{outline:0;border-bottom:2px solid var(--aster);margin-bottom:-1px}
+.wide{grid-column:1/-1}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+.send button.sms{min-height:44px;text-decoration:underline;text-underline-offset:.22em}
+.msg{flex-basis:100%;font-size:var(--t5);color:var(--soft);min-height:1.4em}
+footer{border-top:1px solid var(--line);margin:0 var(--m);padding:24px 0 40px;display:flex;justify-content:space-between;gap:12px 60px;font-size:var(--t5);line-height:1.45;color:var(--soft)}
+footer p{max-width:46em}
+
+@media(max-width:760px){
+  header{padding-top:18px;gap:12px}
+  .name{font-size:min(1.4rem,6vw)}
+  nav a:not(:last-child){display:none}
+  nav a{padding:12px 0}
+  h1{white-space:normal;font-size:clamp(3.6rem,19.6vw,6.6rem);line-height:.86;padding-bottom:32px}
+  .year{margin:0}
+  .stage{aspect-ratio:.96}
+  .stage img{object-position:46% 50%}
+  .seasons{padding:8px var(--m) 0;gap:0 10px;grid-template-columns:repeat(4,auto);justify-content:space-between}
+  .seasons button{min-height:44px;position:static}
+  .seasons b{font-size:1.3rem}
+  .seasons{position:relative;padding-bottom:62px}
+  .seasons span{position:absolute;left:var(--m);right:var(--m);top:60px;max-width:none;font-size:1rem;visibility:hidden}
+  .seasons button[aria-pressed=true] span{visibility:visible}
+  .year:not([data-on]) .seasons::after{content:"Koppintson egy évszakra.";position:absolute;left:var(--m);top:60px;color:var(--soft);font-size:1rem}
+  .sarud{display:block;padding-left:0;padding-right:0;padding-top:96px}
+  .sarud h2,.sarud .lead,.sarud figcaption{padding-left:var(--m);padding-right:var(--m)}
+  .sarud .lead{padding-top:22px;max-width:none}
+  .sarud .old{width:62%;margin-top:38px}
+  .sarud .old figcaption{padding-right:0}
+  .sarud .new{margin-top:26px}
+  .sarud .new img{aspect-ratio:1.15;object-fit:cover;object-position:35% 50%}
+  .diary{padding-top:100px}
+  .diary .top{display:block}.diary .top p{padding-top:20px}
+  .months{columns:auto;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--m);padding-top:34px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .months::-webkit-scrollbar{display:none}
+  .months li{flex:0 0 76vw;scroll-snap-align:start;padding-bottom:0}
+  .months img{aspect-ratio:.82;object-fit:cover}
+  .dots{display:flex;align-items:center;gap:7px;padding:22px var(--m) 0;color:var(--soft);font-size:var(--t5)}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s}
+  .dots i.on{background:var(--aster)}
+  .dots span{margin-left:auto}
+  .words{font-size:2.05rem;line-height:1.5}
+  .words button{min-height:44px}
+  .ask{display:block}.ask .q{padding-bottom:26px}
+  .ask blockquote{font-size:2.35rem}
+  .contact{display:block}
+  .contact .tel{display:block;font-size:14.3vw;padding:8px 0 34px}
+  form{grid-template-columns:minmax(0,1fr);padding-top:48px}
+  .send .btn{width:100%}
+  footer{display:block}footer p+p{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#munkak">Ugrás a munkákhoz</a>
+<header id="top">
+  <a class="name" href="#top">Vágó Tamás kertész</a>
+  <nav aria-label="Fő menü">
+    <a href="#sarud">Sarudi kert</a><a href="#munkak">Munkáim</a><a href="#kerem">Mit vállalok</a><a href="#kapcsolat">Ajánlatkérés</a>
+  </nav>
+</header>
+
+<main>
+<h1>Négy évszak, egy&nbsp;kertész.</h1>
+<div class="year" id="year">
+  <div class="stage">
+    <picture><source media="(max-width:760px)" srcset="img/tavasz-m.webp"><img src="img/tavasz.webp" width="1760" height="990" alt="Kert tavasszal, virágzó almafával"></picture>
+    <picture><source media="(max-width:760px)" srcset="img/nyar-m.webp"><img src="img/nyar.webp" width="1760" height="990" alt="Ugyanaz a kert nyáron, csíkosra nyírt gyeppel"></picture>
+    <picture><source media="(max-width:760px)" srcset="img/osz-m.webp"><img src="img/osz.webp" width="1760" height="990" alt="Ugyanaz a kert ősszel, sárga nyírfával"></picture>
+    <picture><source media="(max-width:760px)" srcset="img/tel-m.webp"><img src="img/tel.webp" width="1760" height="990" alt="Ugyanaz a kert télen, dérrel és hóval"></picture>
+    <div class="hit" aria-hidden="true"><button tabindex="-1"></button><button tabindex="-1"></button><button tabindex="-1"></button><button tabindex="-1"></button></div>
+  </div>
+  <div class="seasons" role="group" aria-label="Évszakok">
+    <button aria-pressed="false"><b>Tavasz</b><span>Gyepszellőztetés, műtrágyázás, gyepszőnyeg, az öntözés beindítása.</span></button>
+    <button aria-pressed="false"><b>Nyár</b><span>Fűnyírás, öntözés, és az új kertek építése.</span></button>
+    <button aria-pressed="false"><b>Ősz</b><span>Füvesítés, faültetés, ágdarálás.</span></button>
+    <button aria-pressed="false"><b>Tél</b><span>Öntözőrendszer téliesítése, gyümölcsfák metszése, favágás.</span></button>
+  </div>
+</div>
+
+<section class="sarud" id="sarud">
+  <h2>Sarud, két hónap alatt</h2>
+  <p class="lead">Júliusban még gaz és földkupac volt a nádfedeles ház előtt. Szeptember közepére kész lett a kert, a növények pedig azóta megerősödtek.</p>
+  <figure class="old"><img src="img/sarud_elotte.webp" width="590" height="444" loading="lazy" alt="Elgazosodott udvar földkupacokkal egy nádfedeles ház előtt"><figcaption><b>2025. július</b>A munka első napjai.</figcaption></figure>
+  <figure class="new"><img src="img/sarud_utana.webp" width="960" height="540" loading="lazy" alt="Ugyanaz az udvar gyeppel, évelőágyással, téglaúttal és medencével"><figcaption><b>2026. november</b>Ugyanaz a ház, a második őszén.</figcaption></figure>
+</section>
+
+<section class="diary" id="munkak">
+  <div class="top"><h2>Egy év munkái, hónapról hónapra</h2><p>Mind saját munka, Szihalom környékéről. A képek a helyszínen, munka közben készültek.</p></div>
+  <ul class="months" id="months">
+    <li><h3>Február</h3><figure><img src="img/almafa.webp" width="444" height="590" loading="lazy" alt="Létra a frissen metszett almafák között"><figcaption><b>Almafák metszése</b>Még rügyfakadás előtt.</figcaption></figure></li>
+    <li><h3>Március</h3><figure><img src="img/kerites.webp" width="590" height="443" loading="lazy" alt="Diófa színű lemezkerítés zöld udvarban"><figcaption><b>Diófa színű lemezkerítés</b>Fém tartóvázon.</figcaption></figure></li>
+    <li><h3>Április</h3><figure><img src="img/gyepszonyeg.webp" width="590" height="443" loading="lazy" alt="Frissen lerakott gyepszőnyeg virágzó fák között"><figcaption><b>270 m² gyepszőnyeg</b>Virágzó gyümölcsfák közé.</figcaption></figure></li>
+    <li><h3>Április</h3><figure><img src="img/hunter.webp" width="444" height="590" loading="lazy" alt="Hunter X-Core öntözésvezérlő a falon"><figcaption><b>Hunter öntözőrendszer</b>X-Core vezérlővel.</figcaption></figure></li>
+    <li><h3>Május</h3><figure><img src="img/levendula.webp" width="444" height="590" loading="lazy" alt="Frissen ültetett levendulák mulcsozott ágyásban"><figcaption><b>Levendulaültetés</b>Egy elgazosodott ágyás helyére.</figcaption></figure></li>
+    <li><h3>Május</h3><figure><img src="img/ontozes.webp" width="590" height="444" loading="lazy" alt="Öntözött gyep kanyargó térkő út mellett"><figcaption><b>Gyepszellőztetés, műtrágya, locsolás</b>Sarud.</figcaption></figure></li>
+    <li><h3>Szeptember</h3><figure><img src="img/sarud_nyar.webp" width="590" height="332" loading="lazy" alt="Frissen nyírt gyep nádfedeles ház mellett"><figcaption><b>Fűnyírás, ágyások rendben tartása</b>A sarudi kert egy évvel később.</figcaption></figure></li>
+    <li><h3>Október</h3><figure><img src="img/agdaralas.webp" width="443" height="590" loading="lazy" alt="Gallyak darálása egy őszi kertben"><figcaption><b>Ágdarálás</b>Poroszló.</figcaption></figure></li>
+    <li><h3>December</h3><figure><img src="img/teliesites.webp" width="332" height="590" loading="lazy" alt="Öntözőfej kifúvatása ködös futballpályán"><figcaption><b>Öntözőrendszer téliesítése</b>Poroszló, a sportegyesület pályája.</figcaption></figure></li>
+  </ul>
+  <div class="dots" id="dots" aria-hidden="true"><span>Húzza oldalra</span></div>
+</section>
+
+<section class="pick" id="kerem">
+  <p class="how">Ezeket a munkákat vállalom. Válassza ki, amelyikre szüksége van, és bekerül az ajánlatkérésbe.</p>
+  <div class="words" id="words"></div>
+  <div class="go"><a class="btn" href="#kapcsolat">Ajánlatot kérek</a><span id="count" aria-live="polite"></span></div>
+</section>
+
+<section class="ask">
+  <p class="q">Egy kerttulajdonos novemberben kérdezte: ültesse el most a kajszi- és mandulafáit, vagy várjon tavaszig?</p>
+  <blockquote>„Ősszel a legjobb. Tökéletes az idő rá, nincs elkésve. Megfelelő méretű gödröt kell neki ásni. Víz+trágya.”
+    <cite>Vágó Tamás válasza a JóSzaki oldalán, 2023. november</cite></blockquote>
+</section>
+
+<section class="contact" id="kapcsolat">
+  <a class="tel" href="tel:+36703271711">+36 70 327 1711</a>
+  <div class="where">
+    <p>Először megnézem a kertet. A felmérés ingyenes, utána kap árajánlatot.</p>
+    <p>Szihalomból indulok, és 55 kilométeres körzetben vállalok munkát: többek között Mezőkövesden, Egerben, Poroszlón és Sarudon.</p>
+    <p><a class="mail" href="mailto:vago.tamas.kert@gmail.com">vago.tamas.kert@gmail.com</a><br>
+    <a class="mail" href="https://www.facebook.com/profile.php?id=100078267892544" target="_blank" rel="noopener">Kertápolás Kertgondozás a Facebookon</a></p>
+  </div>
+  <form id="form" novalidate>
+    <div class="wide"><label for="f1">Milyen munkára van szüksége?</label><input id="f1" name="munka" autocomplete="off" enterkeyhint="next" placeholder="például gyepszőnyeg"></div>
+    <div><label for="f2">Neve</label><input id="f2" name="nev" autocomplete="name" enterkeyhint="next" required></div>
+    <div><label for="f3">Telefonszáma</label><input id="f3" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required></div>
+    <div class="wide"><label for="f4">Település</label><input id="f4" name="hely" autocomplete="address-level2" enterkeyhint="next"></div>
+    <div class="wide"><label for="f5">Mekkora a kert, és mi a gond vele?</label><textarea id="f5" name="leiras" rows="3"></textarea></div>
+    <div class="send"><button class="btn" type="submit">Ajánlatkérés e-mailben</button><button class="sms" type="button" id="sms">Inkább SMS-ben küldöm</button><p class="msg" id="msg" role="status"></p></div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p>Vágó Tamás e.v., Szihalom</p>
+  <p>A nyitókép négy évszaka AI-val készült illusztráció. A többi fotó Vágó Tamás saját munkáiról készült. Demó oldal: AuraCode.</p>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* évszakok: ugyanaz a kert, csak a határok mozdulnak */
+const year=$('#year'),lab=$$('.seasons button'),hit=$$('.hit button');
+function season(i,toggle){
+  const off=i<0||(toggle&&year.dataset.on===String(i));
+  if(off)delete year.dataset.on;else year.dataset.on=i;
+  lab.forEach((b,k)=>b.setAttribute('aria-pressed',!off&&k===i));
+}
+const canHover=matchMedia('(hover:hover)').matches;
+[lab,hit].forEach(set=>set.forEach((b,i)=>b.addEventListener('click',()=>{season(i,!canHover);navigator.vibrate&&navigator.vibrate(8)})));
+if(canHover){
+  lab.forEach((b,i)=>b.addEventListener('pointerenter',()=>season(i)));
+  hit.forEach((b,i)=>b.addEventListener('pointerenter',()=>season(i)));
+  year.addEventListener('pointerleave',()=>season(-1));
+}
+/* lapozópöttyök */
+const list=$('#months'),dots=$('#dots'),items=[...list.children];
+const d=items.map(()=>{const i=document.createElement('i');dots.insertBefore(i,dots.lastElementChild);return i});
+d[0].className='on';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)d.forEach((x,k)=>x.className=items[k]===e.target?'on':'')}),{root:list,threshold:.75});
+items.forEach(i=>io.observe(i));
+/* munkák kiválasztása */
+const W=['gyepszőnyeg','füvesítés','öntözőrendszer','téliesítés','gyepszellőztetés','műtrágyázás','fűnyírás','sövényvágás','metszés','növényültetés','favágás','ágdarálás','lemezkerítés'],box=$('#words'),on=new Set;
+W.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i?w:w[0].toUpperCase()+w.slice(1);b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{on.has(w)?on.delete(w):on.add(w);b.setAttribute('aria-pressed',on.has(w));$('#f1').value=W.filter(x=>on.has(x)).join(', ');$('#count').textContent=on.size?on.size+' munka kiválasztva':'';navigator.vibrate&&navigator.vibrate(8)};
+  box.append(b);const s=document.createElement('i');s.textContent=i<W.length-1?', ':'.';box.append(s)});
+/* ajánlatkérés: e-mail vagy SMS */
+const form=$('#form'),msg=$('#msg');
+function text(){
+  const v=Object.fromEntries(new FormData(form));
+  for(const [k,t] of [['nev','Kérem, írja be a nevét.'],['tel','Kérem, írja be a telefonszámát, hogy vissza tudjam hívni.']])if(!v[k].trim()){msg.textContent=t;form.elements[k].focus();return}
+  return ['Jó napot kívánok! Ajánlatot szeretnék kérni.',v.munka&&'Munka: '+v.munka,'Név: '+v.nev,'Telefon: '+v.tel,v.hely&&'Település: '+v.hely,v.leiras&&'A kertről: '+v.leiras].filter(Boolean).join('\n');
+}
+form.addEventListener('submit',e=>{e.preventDefault();const t=text();if(!t)return;
+  location.href='mailto:vago.tamas.kert@gmail.com?subject='+encodeURIComponent('Ajánlatkérés')+'&body='+encodeURIComponent(t);msg.textContent='Megnyílik a levelezője a kitöltött levéllel. Ott nyomja meg a küldést.'});
+$('#sms').onclick=()=>{const t=text();if(!t)return;
+  location.href='sms:+36703271711'+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t);msg.textContent='Megnyílik az üzenetküldő a kitöltött SMS-sel.'};
+form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();const f=[...form.querySelectorAll('input,textarea')];f[f.indexOf(e.target)+1].focus()}});
+</script>
+</body>
+</html>

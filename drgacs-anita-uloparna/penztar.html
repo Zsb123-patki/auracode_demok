@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pénztár | Drgacs Anita</title>
+<meta name="description" content="Rendelés leadása.">
+<meta name="theme-color" content="#f3cfd3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3cfd3'/%3E%3Cpath d='M5 12c0-5 6-6 8-4 1 1 0 6 3 6s2-5 3-6c2-2 8-1 8 4 0 9-3 13-11 13S5 21 5 12z' fill='%23aa362e'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/outfit-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="penztar">
+<a class="skip" href="#tartalom">Ugrás a tartalomra</a>
+<header class="top"><a class="wm" href="index.html">drgacs anita</a><nav class="nav" aria-label="Fő menü"><a href="index.html">Főoldal</a><a href="termekek.html">Ülőpárnák</a><a href="utmutato.html">Útmutató</a><a href="rolam.html">Rólam</a></nav>
+<a class="tel" href="tel:+36306226691">+36 30 622 6691</a><a class="cart" href="kosar.html">Kosár <b>0</b></a>
+<button class="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></header>
+<nav class="drawer" id="menu" aria-label="Mobil menü"><a href="index.html">Főoldal</a><a href="termekek.html">Ülőpárnák</a><a href="utmutato.html">Útmutató</a><a href="rolam.html">Rólam</a><a class="s" href="tel:+36306226691">+36 30 622 6691</a></nav>
+<main id="tartalom">
+<div class="ph1"><h1>pénztár</h1></div><div class="co"><form id="rend">
+<fieldset><legend>elérhetőség</legend><label>Név<input name="nev" required autocomplete="name" enterkeyhint="next"></label><div class="g2"><label>Telefon<input name="tel" type="tel" inputmode="tel" required autocomplete="tel" enterkeyhint="next"></label><label>E-mail<input name="email" type="email" inputmode="email" required autocomplete="email" enterkeyhint="next"></label></div></fieldset>
+<fieldset><legend>szállítás</legend><label class="op"><input type="radio" name="szallitas" value="Házhozszállítás" checked><span>Házhozszállítás</span><span data-c="Házhozszállítás"></span></label><label class="op"><input type="radio" name="szallitas" value="Csomagautomata"><span>Csomagautomata</span><span data-c="Csomagautomata"></span></label><label class="op"><input type="radio" name="szallitas" value="Személyes átvétel"><span>Személyes átvétel</span><span data-c="Személyes átvétel"></span></label></fieldset>
+<fieldset id="adr"><legend>cím</legend><div class="g2"><label>Irányítószám<input name="irsz" required inputmode="numeric" pattern="[0-9]{4}" title="Négy számjegy" autocomplete="postal-code" enterkeyhint="next"></label><label>Település<input name="varos" required autocomplete="address-level2" enterkeyhint="next"></label></div><label>Utca, házszám vagy automata<input name="cim" required autocomplete="street-address" enterkeyhint="next"></label></fieldset>
+<fieldset><legend>fizetés</legend><label class="op"><input type="radio" name="fizetes" value="Utánvét" checked><span>Utánvét</span></label><label class="op"><input type="radio" name="fizetes" value="Banki átutalás"><span>Banki átutalás</span></label></fieldset>
+<label>Megjegyzés<textarea name="uzenet" rows="3"></textarea></label></form>
+<div class="sum"><div id="ol"></div><div><span>Szállítás</span><span id="sc"></span></div><div class="T"><span>Összesen</span><span id="tt"></span></div><button class="btn" form="rend">Rendelés elküldése</button><p>A gomb egy kitöltött e-mailt nyit meg. A rendelés akkor érkezik meg, ha azt elküldöd.</p></div></div>
+<div class="empty" id="ok" hidden><h2>már csak el kell küldened</h2><p>A rendelésed megnyílt a levelezőprogramodban. Ha nem nyílt meg semmi, próbáld újra, vagy hívj: <a href="tel:+36306226691">+36 30 622 6691</a>.</p><a class="btn" id="again" href="#">E-mail megnyitása újra</a><button class="lnk" id="clr">Elküldtem, kosár ürítése</button></div>
+</main>
+<footer><div class="fg">
+<div><p class="cap">Ülőpárnák</p><a href="termekek.html?hol=iroda">irodába</a><a href="termekek.html?hol=auto">autóba</a><a href="termekek.html?hol=otthon">otthonra</a><a href="termekek.html?hol=lelato">lelátóra</a><a href="termekek.html">mind</a></div>
+<div><p class="cap">Segítség</p><a href="utmutato.html">melyik fér a székemre?</a><a href="utmutato.html#mosas">mosás és ápolás</a><a href="kosar.html">kosár</a></div>
+<div><p class="cap">Drgacs Anita</p><a href="tel:+36306226691">+36 30 622 6691</a><a href="mailto:gacsanita1@gmail.com">gacsanita1@gmail.com</a><a href="rolam.html">rólam</a></div></div>
+<p class="fine">Bemutató webshop: a termékek, méretek, árak és szállítási díjak minták, a képek AI-val készült illusztrációk. Panasz, sérülés vagy műtét után kérdezd meg az orvosodat vagy a gyógytornászodat, melyik forma jó neked.</p></footer>
+<div class="toast" role="status"></div>
+<script src="assets/shop.js"></script>
+</body>
+</html>
