@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProfiFitness Vác | Masszázs</title>
+<meta name="description" content="Masszázs Vácon. Jelöld meg a testen, hol feszül, és kérj időpontot.">
+<meta name="theme-color" content="#150426">
+<meta property="og:title" content="ProfiFitness Vác | Masszázs"><meta property="og:description" content="Masszázs Vácon. Jelöld meg a testen, hol feszül, és kérj időpontot."><meta property="og:image" content="https://zsb123-patki.github.io/auracode_demok/profifitness-vac/img/hat.webp">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/caslon-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stilus.css">
+</head>
+<body>
+<a class="ugras" href="#tartalom">Ugrás a tartalomra</a>
+<header class="fej sotet"><div class="belso">
+<a class="nev" href="index.html">ProfiFitness <span>Vác</span></a>
+<button class="nyit" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+<nav class="menu" id="menu" aria-label="Fő menü"><a href="index.html" aria-current=page>Főoldal</a><a href="masszazsok.html">Masszázsok</a><a href="elso-alkalom.html">Első alkalom</a><a href="idopont.html" class=fo>Időpontkérés</a></nav>
+</div></header>
+<main id="tartalom">
+
+<script>{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}</script>
+<section class="hero sotet">
+<div class="hat"><img src="img/hero-hideg.webp" width="740" height="720" alt=""><img class="meleg" src="img/hero-meleg.webp" width="1110" height="1080" alt="Férfi háta hőkamerás színekben, két meleg kéznyommal a lapockákon"></div>
+<div class="belso"><h1>Meleg kéz,<br>laza hát.</h1><p>Masszázs Vácon, edzés után, munka után, vagy ha már ülni is rossz.</p><a class="gomb lang" href="idopont.html">Időpontot kérek</a></div>
+</section>
+<section class="szakasz"><div class="belso">
+<div class="fejsor"><h2>Három masszázs,<br>három nyomás</h2><p>Nem kell előre tudnod, melyik kell. Ha bizonytalan vagy, jelöld meg lejjebb, hol feszül.</p></div>
+<div class="jegyek"><article class="jegy"><img src="img/hat.webp" width="1024" height="768" alt="Hosszú, simító fogások az egész háton" loading="lazy">
+<h3>Svédmasszázs</h3><p>Hosszú simítások, gyúrás, egyenletes tempó. Ha általában vagy fáradt, és nem egyetlen pont zavar.</p><dl><div><dt>Időtartam</dt><dd>60 perc</dd></div><div><dt>Nyomás</dt><dd>közepes</dd></div></dl>
+<a class="gomb" href="idopont.html?m=svedmasszazs">Ezt kérem</a></article><article class="jegy"><img src="img/vadli.webp" width="1024" height="768" alt="Hüvelykujjas nyomás a vádlin" loading="lazy">
+<h3>Sportmasszázs</h3><p>Mélyebb, célzott munka azon az izmon, amit a legtöbbet terhelsz. Edzés utánra vagy pihenőnapra.</p><dl><div><dt>Időtartam</dt><dd>45 perc</dd></div><div><dt>Nyomás</dt><dd>erős</dd></div></dl>
+<a class="gomb" href="idopont.html?m=sportmasszazs">Ezt kérem</a></article><article class="jegy"><img src="img/nyak.webp" width="1024" height="768" alt="Kéz a nyak tövén, a csuklyásizmon" loading="lazy">
+<h3>Nyak, váll, hát</h3><p>Rövidebb alkalom csak a felső hátra. Belefér egy ebédszünetbe vagy munka utánra.</p><dl><div><dt>Időtartam</dt><dd>30 perc</dd></div><div><dt>Nyomás</dt><dd>közepes</dd></div></dl>
+<a class="gomb" href="idopont.html?m=nyak-vall-hat">Ezt kérem</a></article></div>
+<div class="pottyok" aria-hidden="true"><i class="itt"></i><i></i><i></i><span>Húzd oldalra</span></div>
+</div></section>
+<section class="szakasz sotet"><div class="belso terkep">
+<div class="bev"><h2>Mutasd meg, hol feszül</h2><p>Amit kijelölsz, átkerül az időpontkérésbe, így nem telefonban kell elmagyarázni.</p></div>
+<div class="test" style="container-type:inline-size"><img src="img/test-hideg.webp" width="480" height="1252" alt="Emberi test hátulról, hőkamerás színekben" loading="lazy"></div>
+<div class="javas-kozos"><ul class="szavak" aria-label="Testrészek"></ul>
+<div class="javaslat"><p id="javaslat" aria-live="polite"></p><a class="gomb lang" href="idopont.html">Ezekkel kérek időpontot</a></div></div>
+</div></section>
+<section class="szoba"><img src="img/szoba.webp" width="1280" height="720" alt="Masszázságy meleg, narancsos lámpafényben" loading="lazy">
+<div class="belso"><div><h2>Először jössz?</h2><p>Leírtuk, mit hozz, mi történik az ágyon, és mikor jobb elhalasztani.</p><a class="gomb ures" href="elso-alkalom.html">Az első alkalom</a></div></div></section>
+
+</main>
+<footer class="lab"><div class="belso">
+<a class="tel" href="tel:+36304576225">+36 30 457 6225</a>
+<div class="sor">
+<div><b>Szinovszki Tamás</b>ProfiFitness Vác</div>
+<div><b>E-mail</b><a href="mailto:szino@f1gpl.hu">szino@f1gpl.hu</a></div>
+<div><b>Cím</b>Vác, [utca, házszám]</div>
+<div><b>Nyitvatartás</b>[napok, órák]</div>
+</div>
+<small>A képek illusztrációk, AI-val készültek. A hőkamerás ábra nem diagnosztikai felvétel.</small>
+</div></footer>
+<div class="alsav"><a class="gomb ures sotet" href="tel:+36304576225">Hívás</a><a class="gomb lang" href="idopont.html">Időpontot kérek</a></div>
+<script src="oldal.js"></script>
+</body>
+</html>
