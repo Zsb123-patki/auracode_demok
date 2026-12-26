@@ -126,8 +126,8 @@ section{position:relative;padding:clamp(88px,12vw,190px) var(--szel)}
 .pottyok{display:none}
 
 .adat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px}
-.adat dl{grid-column:4/12}
-.adat dl>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:26px 0;border-top:1px solid var(--vonal-p)}
+.adat dl{grid-column:4/13}
+.adat dl>div{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding:26px 0;border-top:1px solid var(--vonal-p)}
 .adat dt{font-weight:300;font-size:clamp(28px,2.8vw,40px);line-height:1.1}
 .adat dd{margin:0}
 .adat h2{grid-column:1/12;margin-bottom:64px}
@@ -200,3 +200,53 @@ section{position:relative;padding:clamp(88px,12vw,190px) var(--szel)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .beall option{font-size:18px;color:#1b1624;background:#fff}
+
+/* legördülő csoportok */
+.csop{position:relative}
+.csop>button{font:400 14px var(--ff);letter-spacing:.08em;color:inherit;background:none;border:0;border-bottom:1px solid transparent;padding:12px 0 8px;cursor:pointer;line-height:1.7;min-height:44px}
+.csop>button.itt,.csop>button:hover{border-color:var(--hajnal)}
+.csop ul{list-style:none;padding:0}
+@media(min-width:901px){
+ .menu{align-items:center}
+ .csop ul{position:absolute;top:100%;left:-28px;min-width:270px;background:var(--ej);padding:16px 28px 24px;border-bottom:1px solid var(--hajnal);visibility:hidden;opacity:0;transition:opacity .18s,visibility .18s}
+ .csop:hover ul,.csop>[aria-expanded=true]+ul{visibility:visible;opacity:1}
+ .csop ul a{display:block;padding:9px 0;border:0;white-space:nowrap}
+ .csop ul a:hover,.csop ul a[aria-current]{color:var(--hajnal)}
+}
+/* hosszabb szövegek */
+.cikk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;padding:clamp(36px,4.4vw,64px) 0;border-top:1px solid var(--vonal)}
+.papir .cikk{border-color:var(--vonal-p)}
+.cikk>:first-child{grid-column:1/6}.cikk>div:last-child{grid-column:6/12}
+.cikk h2{font-size:clamp(30px,3.2vw,48px);line-height:1.12}
+.cikk p+p{margin-top:20px}
+.cikk-vege{margin-left:calc((100% + 24px)*5/12);padding-top:12px;max-width:620px}
+.orvos img{width:200px;border-radius:50%;margin-bottom:28px}.orvos p{margin-top:12px}
+.idezet+p{margin-top:30px}
+.sorok.utak a{grid-template-columns:minmax(0,5fr) minmax(0,5fr)}
+.sorok.utak h3{font-size:clamp(26px,2.8vw,40px);font-weight:300;line-height:1.2}
+.archiv{margin-top:clamp(40px,5vw,72px);border-bottom:1px solid var(--vonal-p)}
+.archiv summary{display:flex;align-items:baseline;gap:24px;padding:18px 0;border-top:1px solid var(--vonal-p);cursor:pointer;list-style:none}
+.archiv summary::-webkit-details-marker{display:none}
+.archiv b{font-weight:300;font-size:clamp(30px,3.2vw,48px);line-height:1.15}
+.archiv summary:hover b,.archiv [open] b{color:var(--hajnal-p)}
+.archiv ul{list-style:none;padding:6px 0 36px;margin-left:calc((100% + 24px)*3/12)}
+.archiv li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:baseline}
+.archiv li a{padding:8px 0;text-decoration-line:none}.archiv li a:hover{text-decoration-line:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.lab .labmenu{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-bottom:1px solid var(--vonal);padding-bottom:40px}
+.lab .labmenu ul{columns:1}
+@media(max-width:900px){
+ .menu{justify-content:flex-start;padding-top:12px}
+ .menu a{font-size:28px;padding:8px 0}
+ .csop>button{font-size:14px;color:var(--halk);padding:18px 0 0;pointer-events:none;border:0!important;min-height:0}
+ .csop ul a{font-size:22px;padding:7px 0}
+ .csop ul{padding-bottom:10px}
+ .cikk>:first-child,.cikk>div:last-child{grid-column:1/-1}.cikk>div:last-child{margin-top:20px}
+ .cikk-vege,.archiv ul{margin-left:0}
+ .adat>p.apro{grid-column:1/-1!important}
+ .sorok.utak a{grid-template-columns:minmax(0,1fr)}
+ .archiv li{grid-template-columns:56px minmax(0,1fr)}
+ .lab .labmenu{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lab .labmenu a{padding:10px 0}
+}
+.napok{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:clamp(4px,.8vw,14px);margin-bottom:clamp(56px,7vw,100px)}
+@media(max-width:900px){.napok{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}}

@@ -19,7 +19,7 @@
 <a class="ugras" href="#tartalom">Ugrás a tartalomra</a>
 <header class="fej">
 <a class="nev" href="index.html"><img src="img/fazis-3.webp" width="160" height="160" alt="" fetchpriority="high">G. Németh György</a>
-<nav aria-label="Fő menü"><button class="nyit" type="button" aria-expanded="false" aria-controls="menu">Menü</button><ul class="menu" id="menu"><li><a href="index.html" aria-current=page>Főoldal</a></li><li><a href="rolam.html">Rólam</a></li><li><a href="alvastudas.html">Alvástudás</a></li><li><a href="irasok.html">Írások</a></li><li><a href="alvaskonyv.html">Alváskönyv</a></li><li><a href="kapcsolat.html">Kapcsolat</a></li></ul></nav>
+<nav aria-label="Fő menü"><button class="nyit" type="button" aria-expanded="false" aria-controls="menu">Menü</button><ul class="menu" id="menu"><li><a href="index.html" aria-current=page>Főoldal</a></li><li><a href="rolam.html">Rólam</a></li><li class="csop"><button type="button" aria-expanded="false" aria-controls="al-alvaszavarok">Rosszul alszom</button><ul id="al-alvaszavarok"><li><a href="alvaszavarok.html">Alvászavarok</a></li><li><a href="alvasgyogyitas.html">Alvásgyógyítás</a></li><li><a href="alvasnaplo.html">Alvásnapló</a></li><li><a href="gyogyitoink.html">Gyógyítóink</a></li></ul></li><li class="csop"><button type="button" aria-expanded="false" aria-controls="al-alvastudas">Tanácsok</button><ul id="al-alvastudas"><li><a href="alvastudas.html">Esti menetrend</a></li><li><a href="tippek.html">Tippek a jó alvásért</a></li><li><a href="ebredes-utan.html">Ébredés után</a></li><li><a href="kismamaknak.html">Kismamáknak</a></li></ul></li><li class="csop"><button type="button" aria-expanded="false" aria-controls="al-magyar-alvas-szovetseg">Szövetség</button><ul id="al-magyar-alvas-szovetseg"><li><a href="magyar-alvas-szovetseg.html">Magyar Alvás Szövetség</a></li><li><a href="hungarian-sleep-association.html" lang=en>Hungarian Sleep Association</a></li><li><a href="alvas-vilagnapja.html">Alvás Világnapja</a></li><li><a href="alvaskonyv.html">Magyar Alváskönyv</a></li></ul></li><li><a href="irasok.html">Írások</a></li><li><a href="kapcsolat.html">Kapcsolat</a></li></ul></nav>
 </header>
 <main id="tartalom">
 <script>{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}</script>
@@ -58,9 +58,20 @@
 <p><a class="link" href="alvastudas.html">Állítsa be a saját estéjét</a></p></div>
 </section>
 <section class="papir" style="padding-top:0">
+<h2>Miben segíthetünk?</h2>
+<ul class="sorok utak">
+<li><a href="alvaszavarok.html"><h3>Rosszul alszom</h3><p>Mi az alvászavar, és mi áll mögötte</p></a></li>
+<li><a href="alvasnaplo.html"><h3>Nem tudom, mi a baj</h3><p>Két-három hét alvásnapló kiadja a mintát</p></a></li>
+<li><a href="gyogyitoink.html"><h3>Orvost keresek</h3><p>Szakrendelés, időpontok, bejelentkezés</p></a></li>
+<li><a href="tippek.html"><h3>Jobban szeretnék aludni</h3><p>Alvástippek, magnézium, izomrángás</p></a></li>
+<li><a href="ebredes-utan.html"><h3>Reggel nyűgös vagyok</h3><p>Hogyan kezdődjön jobban a nap</p></a></li>
+<li><a href="kismamaknak.html"><h3>A babám nem alszik</h3><p>Tévhitek a babák alvásáról</p></a></li>
+</ul>
+</section>
+<section class="papir" style="padding-top:0">
 <h2>Friss írások</h2>
 <ul class="sorok"><li><a href="https://www.napialvas.hu/miert-allt-meg-az-ido-az-eu-ban/"><time class="apro halk" datetime="2026-10-19">2026. október</time><h3>Miért állt meg az idő az EU-ban?</h3><p>Az Európai Parlament 2019-ben megszavazta az óraátállítás eltörlését, a javaslat mégis elakadt a Tanácsban. Mit jelent ez az alvásunknak?</p></a></li><li><a href="https://www.napialvas.hu/a-magyar-alvas-szovetseg-orszagos-kotelezo-es-betartando-alvasbiztonsagi-szurest-kovetel-a-hivatasos-jarmuvezetoknel/"><time class="apro halk" datetime="2026-08-19">2026. augusztus</time><h3>Kötelező alvásbiztonsági szűrést a hivatásos sofőröknek</h3><p>A papíron betartott pihenőidő nem garantálja, hogy a sofőr kipihent. A szövetség cselekvési tervet javasolt a minisztériumnak.</p></a></li><li><a href="https://www.napialvas.hu/a-termeszet-ereje-segit-a-jobb-alvasban/"><time class="apro halk" datetime="2026-07-29">2026. július</time><h3>A természet ereje segít a jobb alvásban</h3><p>Alvásprogram indult Kozárdon, a Kelet-Cserhát egyik völgyében, a szövetség szakmai támogatásával.</p></a></li><li><a href="https://www.napialvas.hu/hostressz-ellen-alvas-kanikulaban/"><time class="apro halk" datetime="2026-06-29">2026. június</time><h3>Hőstressz ellen: alvás kánikulában</h3><p>A meleg éjszakákon a testnek nehezebb hőt leadnia. Árnyékolás, keresztszellőztetés, ventilátor: mi mire való?</p></a></li></ul>
-<p><a class="link" href="irasok.html">Minden írás</a></p>
+<p><a class="link" href="irasok.html">Mind a 281 írás</a></p>
 </section>
 <section class="papir konyv ket" style="padding-top:0">
 <img src="img/konyvbemutato.webp" width="950" height="793" alt="G. Németh György a Magyar Alváskönyv második kiadását mutatja fel a pódiumon" loading="lazy">
@@ -70,10 +81,12 @@
 
 </main>
 <footer class="lab">
+<nav class="labmenu apro" aria-label="Minden oldal"><ul><li><a href="index.html">Főoldal</a></li><li><a href="rolam.html">Rólam</a></li><li><a href="irasok.html">Írások</a></li><li><a href="kapcsolat.html">Kapcsolat</a></li></ul><ul><li><a href="alvaszavarok.html">Alvászavarok</a></li><li><a href="alvasgyogyitas.html">Alvásgyógyítás</a></li><li><a href="alvasnaplo.html">Alvásnapló</a></li><li><a href="gyogyitoink.html">Gyógyítóink</a></li></ul><ul><li><a href="alvastudas.html">Esti menetrend</a></li><li><a href="tippek.html">Tippek a jó alvásért</a></li><li><a href="ebredes-utan.html">Ébredés után</a></li><li><a href="kismamaknak.html">Kismamáknak</a></li></ul><ul><li><a href="magyar-alvas-szovetseg.html">Magyar Alvás Szövetség</a></li><li><a href="hungarian-sleep-association.html">Hungarian Sleep Association</a></li><li><a href="alvas-vilagnapja.html">Alvás Világnapja</a></li><li><a href="alvaskonyv.html">Magyar Alváskönyv</a></li></ul></nav>
 <div><p>G. Németh György</p><p class="apro halk">A Magyar Alvás Szövetség elnöke,<br>címzetes egyetemi docens</p></div>
 <div><a href="tel:+36309304124">+36 30 930 4124</a><br><a href="mailto:gngy@gngy.eu">gngy@gngy.eu</a></div>
-<div><ul class="apro"><li><a href="index.html">Főoldal</a></li><li><a href="rolam.html">Rólam</a></li><li><a href="alvastudas.html">Alvástudás</a></li><li><a href="irasok.html">Írások</a></li><li><a href="alvaskonyv.html">Alváskönyv</a></li><li><a href="kapcsolat.html">Kapcsolat</a></li></ul></div>
-<div class="jog apro"><p>Az oldal ismeretterjesztő tartalom, nem helyettesíti az orvosi vizsgálatot. Tartós alvásproblémával forduljon szakorvoshoz.</p><p>A holdat és a hálószobákat ábrázoló képek AI-val készült illusztrációk. A többi fotó és a szövegek forrása: napialvas.hu.</p></div>
+<div><p>Bejelentkezés alvásvizsgálatra</p><a href="tel:+3617863045">+36 1 786 3045</a><br><a href="mailto:info@orvosikozpont.hu">info@orvosikozpont.hu</a></div>
+
+<div class="jog apro"><p>Az oldal ismeretterjesztő tartalom, nem helyettesíti az orvosi vizsgálatot. Tartós alvásproblémával forduljon szakorvoshoz.</p><p>A holdat, a hálószobákat és a tárgyakat ábrázoló képek AI-val készült illusztrációk. A többi fotó és a szövegek forrása: napialvas.hu.</p></div>
 </footer>
 <div class="toast" role="status"></div>
 <script src="oldal.js"></script>

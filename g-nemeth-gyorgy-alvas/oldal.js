@@ -6,6 +6,11 @@ const allit=v=>{document.documentElement.classList.toggle('nyitva',v);nyit.setAt
 nyit.addEventListener('click',()=>allit(nyit.getAttribute('aria-expanded')!=='true'));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nyit.getAttribute('aria-expanded')==='true'){allit(false);nyit.focus()}});
 matchMedia('(min-width:901px)').addEventListener('change',()=>allit(false));
+// legördülő menücsoportok
+const cs=$$('.csop>button'),zar=k=>cs.forEach(b=>b!==k&&b.setAttribute('aria-expanded',false));
+cs.forEach(b=>b.addEventListener('click',()=>{zar(b);b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')}));
+addEventListener('click',e=>{if(!e.target.closest('.csop'))zar()});
+addEventListener('keydown',e=>{if(e.key==='Escape')zar()});
 // húzható sávok lapozópöttyei
 $$('.sav').forEach(s=>{const p=s.nextElementSibling;if(!p||!p.classList.contains('pottyok'))return;
  const d=$$('i',p),k=[...s.children];
