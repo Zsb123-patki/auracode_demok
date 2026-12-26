@@ -1,0 +1,240 @@
+:root{--ink:#201815;--terra:#b04e33;--okker:#e6b04c;--zold:#214b40;--pad:clamp(20px,2.6vw,38px);--serif:"Young Serif",Georgia,serif;--sans:"Urbanist",system-ui,sans-serif;
+--s:14px;--m:17px;--l:clamp(24px,2.3vw,34px);--xl:clamp(34px,3.9vw,56px);--xxl:clamp(42px,7.4vw,112px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{font:500 var(--m)/1.55 var(--sans);color:var(--ink);background:#fff;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--okker);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:99}
+
+/* fejléc */
+.top{position:fixed;inset:0 0 auto;z-index:20;height:72px;padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#fff}
+.top.over{background:none;color:#fff}
+.logo{font:400 21px/1 var(--serif);text-decoration:none;white-space:nowrap;justify-self:start;padding:12px 0}
+.top nav{display:flex;gap:28px}
+.top nav a{font-size:15px;font-weight:600;text-decoration:none;padding:12px 0}
+.top nav a[aria-current],.top nav a:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1.5px}
+.bench{justify-self:end;display:inline-flex;gap:10px;align-items:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:0 18px;height:44px;border-radius:4px}
+.over .bench{background:#fff;color:var(--ink)}
+.bench svg{width:18px;height:18px}
+.burger{display:none}
+
+/* alap elemek */
+.go{display:inline-flex;align-items:center;gap:18px;font-weight:700;font-size:var(--m);text-decoration:none;border:0;border-bottom:2px solid;background:none;padding:10px 0 7px;min-height:44px}
+.go svg{width:14px;height:14px;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.go:hover svg{transform:translate(3px,-3px)}}
+.go:active,.bench:active,.btn:active{transform:scale(.98)}
+.cap{font-size:var(--s);line-height:1.4;margin-top:9px}
+.say{padding:clamp(110px,14vw,210px) var(--pad);text-align:center}
+.say h1,.say h2{font-size:var(--xxl);max-width:12.5em;margin:auto}
+.say p{max-width:34em;margin:34px auto 0}
+.say .go{margin-top:44px}
+.say h2 a,.say h1 em{color:var(--terra);font-style:normal;text-decoration:none}
+.egy{white-space:nowrap}
+@media(hover:hover){.say h2 a:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em}}
+.say i{display:inline-block;width:.86em;height:.86em;vertical-align:-.1em;margin-right:.18em;background-size:cover;background-position:center;border-radius:.05em}
+.lap{background-size:100% 100%;background-blend-mode:multiply}
+
+/* főoldal: hero */
+.hero{position:relative;height:clamp(560px,var(--hero-h,760px),940px);background:#b4654d url(img/hero.webp) 100% 40%/cover;color:#fff}
+.cim{position:absolute;left:clamp(20px,10.7vw,154px);top:clamp(110px,25%,230px)}
+.cim h1{font-size:var(--xl);max-width:10.5em;margin-bottom:26px}
+.hero figure{position:absolute;right:var(--pad);bottom:-150px;width:min(40vw,600px);color:var(--ink)}
+.intro{display:grid;grid-template-columns:30vw minmax(0,30em);column-gap:8.5vw;padding:0 var(--pad);align-items:end}
+.intro figure{margin-top:-90px;position:relative}
+.intro div{padding-top:270px}
+.intro div p+p{margin-top:1em}
+
+/* kínálat */
+.kin{padding:0 var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.kin a{text-decoration:none}
+.kin a:nth-child(1){grid-column:1/6}.kin a:nth-child(2){grid-column:7/10;margin-top:190px}.kin a:nth-child(3){grid-column:10/13;margin-top:-40px}
+.kin h3{font-size:var(--l);margin:18px 0 6px}
+.kin img{width:100%;object-fit:cover}
+.kin a:nth-child(1) img{aspect-ratio:4/5}.kin a:nth-child(2) img,.kin a:nth-child(3) img{aspect-ratio:2/3}
+.kin span{display:block;max-width:24em}
+
+/* lapmező */
+.mezo{overflow:hidden;margin-top:clamp(110px,13vw,200px)}
+.mezo .racs{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(10px,1.8vw,26px);width:106%;margin-left:-3%}
+.mezo .racs a{aspect-ratio:1;display:block;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.mezo .racs a:hover{transform:scale(1.06)}}
+.mezo .al{display:flex;justify-content:space-between;gap:40px;align-items:end;padding:44px var(--pad) 0}
+.mezo h2{font-size:var(--xl);max-width:13em}
+
+/* anyag */
+.anyag{background:var(--okker);margin-top:clamp(110px,13vw,200px);padding:clamp(80px,9vw,140px) var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+.anyag figure:nth-of-type(1){grid-column:1/5}
+.anyag figure:nth-of-type(2){grid-column:10/13;align-self:start}
+.anyag figure img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.anyag div{grid-column:5/9;padding-left:3vw}
+.anyag h2{font-size:var(--l);margin-bottom:10px}.anyag p+h2{margin-top:44px}
+
+/* zöld tömb */
+.hiv{display:grid;grid-template-columns:46vw minmax(0,30vw);justify-content:space-between;align-items:center;padding:clamp(110px,13vw,190px) 8.5vw 0 var(--pad)}
+.hiv>div{background:var(--zold);color:#fff;border-radius:4px;padding:clamp(60px,9vw,140px) 24px;text-align:center}
+.hiv h2{font-size:var(--l);line-height:1.25;max-width:15em;margin:0 auto 34px}
+.btns{display:grid;gap:10px;width:min(300px,100%);margin:auto}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:4px;border:0;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;padding:0 20px}
+.hiv .btn{background:#fff;color:var(--ink)}
+.btn.b2,.hiv .btn.b2{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}
+
+/* tovább + lábléc */
+.next{display:block;text-align:center;text-decoration:none;padding:clamp(110px,14vw,210px) 20px clamp(100px,12vw,180px)}
+.next small{font-size:var(--m);font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.next b{display:block;font:400 var(--xxl)/1.08 var(--serif);letter-spacing:-.015em}
+@media(hover:hover){.next:hover b{color:var(--terra)}}
+footer{padding:0 var(--pad) 34px;font-size:var(--s);display:flex;justify-content:space-between;gap:16px 40px;flex-wrap:wrap}
+footer nav{display:flex;gap:4px 24px;flex-wrap:wrap}
+footer a{text-decoration:none;font-weight:600}footer a:hover{text-decoration:underline}
+footer p{width:100%;color:#655b56}
+
+/* burkolólapok */
+.szinsor{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:center;padding:0 var(--pad) 60px;border:0}
+.szin{background:none;border:0;display:inline-flex;gap:10px;align-items:center;min-height:44px;font-weight:600;padding:0 2px;border-bottom:2px solid transparent;white-space:nowrap}
+.szin i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
+.szin[aria-pressed=true]{border-color:currentColor}
+.formak{padding:0 var(--pad);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:80px 24px}
+.formak>a{text-decoration:none}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);background:#4a3a33}
+.mini i{aspect-ratio:1;display:block;transition:background-color .25s}
+.formak h3{font-size:var(--l);margin:18px 0 4px}
+.par{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:clamp(120px,14vw,220px) var(--pad) 0}
+.par h2{font-size:var(--l);margin:22px 0 8px}.par p{max-width:30em}
+.par img{width:100%;object-fit:cover}
+.par>*:nth-child(1){grid-column:1/8}.par>*:nth-child(2){grid-column:9/13;margin-top:240px}
+.par>*:nth-child(1) img{aspect-ratio:4/3}.par>*:nth-child(2) img{aspect-ratio:3/4}
+
+/* járdalapok */
+.kot{display:grid;grid-template-columns:minmax(0,1fr) 34vw;column-gap:5vw;padding:0 var(--pad);align-items:center}
+.kot .kep{position:relative;aspect-ratio:4/3}
+.kot .kep img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.kot .kep img.be{opacity:1}
+.kot button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1.5px solid var(--ink);padding:18px 0}
+.kot button b{font:400 var(--xl)/1.1 var(--serif);display:block;color:#9b8f88;letter-spacing:-.015em}
+.kot button span{display:block;height:0;overflow:hidden;visibility:hidden}
+.kot button[aria-pressed=true] b{color:var(--terra)}
+.kot button[aria-pressed=true] span{height:auto;visibility:visible;padding-top:6px}
+@media(hover:hover){.kot button:hover b{color:var(--ink)}}
+.hely{padding:clamp(120px,14vw,220px) var(--pad) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.hely figure:nth-child(1){grid-column:1/6}.hely figure:nth-child(2){grid-column:7/10;margin-top:220px}.hely figure:nth-child(3){grid-column:10/13}
+.hely img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.hely h2,.db h2{font-size:var(--l);margin:18px 0 6px}
+.kell{margin:clamp(120px,14vw,220px) 0 0;background:var(--okker);padding:clamp(80px,9vw,140px) var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.kell h2{font-size:var(--xl);max-width:9em}
+.kell ul{list-style:none;padding:0;font-size:var(--l);font-family:var(--serif);line-height:1.25}
+.kell li{padding:18px 0;border-bottom:1.5px solid}
+.kell .go{margin-top:34px}
+
+/* vázák */
+.db{padding:0 var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:110px 24px;align-items:start}
+.db img{width:100%;object-fit:cover}
+.db p{max-width:26em}
+.db .a{grid-column:1/5}.db .a img{aspect-ratio:2/3}
+.db .b{grid-column:6/13;margin-top:160px}.db .b img{aspect-ratio:4/3}
+.db .c{grid-column:3/7}.db .c img{aspect-ratio:4/5}
+.db .d{grid-column:9/13;margin-top:120px}.db .d img{aspect-ratio:4/5}
+
+/* mintaasztal */
+.asztal{padding:110px var(--pad) 0;display:grid;grid-template-columns:min(48vw,680px) minmax(0,1fr);column-gap:6vw;align-items:start}
+.asztal h1{font-size:var(--xl);margin-bottom:12px}
+.board{display:grid;grid-template-columns:repeat(6,1fr);background:#4a3a33;touch-action:manipulation}
+.board button{aspect-ratio:1;border:0;padding:0;border-radius:0}
+.board button:focus-visible{outline-offset:-4px}
+.pal h2{font-size:var(--m);font-family:var(--sans);font-weight:700;letter-spacing:0;margin:26px 0 10px}
+.fr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:560px}
+.fr button{border:0;background:none;padding:0;font-size:var(--s);font-weight:600}
+.fr i{display:block;aspect-ratio:1;margin-bottom:7px;outline:0 solid var(--ink);outline-offset:0}
+.fr button[aria-pressed=true] i{outline:3px solid var(--ink);outline-offset:3px}
+.pal .szinsor{justify-content:start;padding:0;gap:4px 24px}
+.pre{display:flex;flex-wrap:wrap;gap:4px 24px}
+.pre button{background:none;border:0;padding:0;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.pal .btns{grid-template-columns:1fr 1fr;width:min(480px,100%);margin:30px 0 0}
+
+/* kapcsolat */
+.kap{display:grid;grid-template-columns:minmax(0,1fr) 46vw;column-gap:7vw;padding:120px var(--pad) 0;align-items:start}
+.kap h1{font-size:var(--xxl)}
+.kap dl{margin-top:44px;max-width:26em}
+.kap dt{font-size:var(--s);font-weight:600;margin-top:22px}
+.kap dd{margin:0;font:400 var(--l)/1.25 var(--serif);overflow-wrap:anywhere}
+.kap dd a{text-decoration:none}.kap dd a:hover{color:var(--terra)}
+.kap dd.ures{color:#7b706a}
+.masol{background:none;border:0;padding:0;min-height:44px;font-weight:600;font-size:var(--s);text-decoration:underline;text-underline-offset:4px}
+form{background:var(--zold);color:#fff;border-radius:4px;padding:clamp(26px,4.4vw,64px)}
+form label{display:block;font-weight:600;margin-bottom:20px}
+form input[type=text],form input[type=tel],textarea{display:block;width:100%;margin-top:8px;border:0;border-radius:3px;background:#ffffff24;color:#fff;min-height:54px;padding:13px 15px;font-size:17px}
+textarea{min-height:130px;resize:vertical}
+form ::placeholder{color:#ffffffa8}
+fieldset{border:0;padding:0;margin-bottom:22px}legend{font-weight:600;padding:0;margin-bottom:10px}
+.valaszt{display:flex;flex-wrap:wrap;gap:8px}
+.valaszt label{margin:0}
+.valaszt input{position:absolute;opacity:0}
+.valaszt span{display:flex;align-items:center;min-height:46px;padding:0 16px;border-radius:3px;box-shadow:inset 0 0 0 1.5px #ffffff8c;cursor:pointer}
+.valaszt input:checked+span{background:#fff;color:var(--ink)}
+.valaszt input:focus-visible+span{outline:3px solid var(--okker);outline-offset:2px}
+form .btns{width:100%;grid-template-columns:1.4fr 1fr}
+form .btn{background:#fff;color:var(--ink)}form .btn.b2{color:#fff}
+.sajat{display:grid;grid-template-columns:130px 1fr;gap:20px;align-items:center;margin-bottom:26px}
+.sajat[hidden]{display:none}.sajat a{font-weight:700}
+.sajat .board button{pointer-events:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:4px;opacity:0;visibility:hidden;transition:.2s;z-index:40;font-weight:600}
+.toast.be{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.pont{display:none}
+
+@media(max-width:1020px){.top nav{gap:18px}.top nav a{font-size:14px}}
+@media(max-width:860px){
+ .top{height:64px;grid-template-columns:1fr auto auto;gap:8px}
+ .top nav{position:fixed;inset:0;background:var(--terra);color:#fff;flex-direction:column;justify-content:center;gap:4px;padding:80px 20px 40px;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s;overflow:auto}
+ .top nav a{font:400 36px/1.15 var(--serif);padding:10px 0}
+ .menu .top nav{visibility:visible;opacity:1}
+ .menu{overflow:hidden}
+ .menu .top{color:#fff;background:none}.menu .logo,.menu .burger{position:relative;z-index:2}.menu .bench{visibility:hidden}
+ .burger{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;margin-right:-8px}
+ .burger svg{width:28px}
+ .bench{padding:0 13px;font-size:14px}
+ .hero{height:clamp(540px,var(--hero-h,700px),860px);background-image:url(img/hero-m.webp);background-position:50% 30%}
+ .cim{top:104px;right:20px}.cim h1{font-size:38px;text-wrap:wrap}
+ .hero figure{width:78vw;bottom:-90px}
+ .intro{display:block}.intro div{padding:40px 0 0}
+ .intro figure{margin:0;padding-top:170px;width:62vw}
+ .say{padding-block:110px}
+ .say h1,.say h2{font-size:clamp(38px,11.4vw,64px)}
+ /* húzható sávok */
+ .kin,.hely{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;scrollbar-width:none;align-items:start}
+ .kin::-webkit-scrollbar,.hely::-webkit-scrollbar{display:none}
+ .kin>*,.hely>*{flex:0 0 74vw;scroll-snap-align:start;margin:0!important}
+ .kin a img,.hely figure img{aspect-ratio:4/5!important}
+ .pont{display:flex;gap:8px;padding:22px 20px 0}
+ .pont i{width:26px;height:3px;background:#d9d2ce}.pont i.be{background:var(--terra)}
+ .mezo .racs{grid-template-columns:repeat(6,1fr);width:116%;margin-left:-8%}
+ .mezo .racs a:nth-child(n+31){display:none}
+ .mezo .al{display:block}.mezo .al .go{margin-top:22px}
+ .anyag{display:flex;flex-direction:column;align-items:stretch;gap:36px}
+ .anyag div{order:-1;padding:0}
+ .anyag figure:nth-of-type(1){width:72vw}.anyag figure:nth-of-type(2){width:52vw;align-self:end;margin-top:-90px}
+ .hiv{display:block;padding:100px 20px 0}.hiv img{width:62vw;margin:24px 0 0 auto}
+ .hiv>div{padding:64px 20px}
+ .szinsor{padding-bottom:40px}
+ body:not(.p-asztal) .szinsor{position:sticky;top:64px;z-index:5;background:#fff;flex-wrap:nowrap;overflow-x:auto;justify-content:start;padding:6px 20px;margin-bottom:26px;scrollbar-width:none}
+ .formak{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 14px}
+ .mini{grid-template-columns:repeat(2,1fr)}.mini i:nth-child(4n+3),.mini i:nth-child(4n){display:none}.mini i:nth-child(n+9){display:none}
+ .par{display:block}.par>*+*{margin:70px 0 0 18vw!important}
+ .kot{display:block}.kot>div+div{margin-top:14px}
+ .kot button{padding:14px 0}.kot button b{font-size:30px}
+ .kell{display:block}.kell h2{margin-bottom:18px}.kell ul{margin-top:26px}
+ .db{gap:64px 14px}
+ .db .a{grid-column:1/10}.db .b{grid-column:1/13;margin:0}.db .c{grid-column:4/13}.db .d{grid-column:1/10;margin:0}
+ .asztal{display:block;padding-top:64px}
+ .asztal h1{font-size:34px}
+ .board-w{margin:0 calc(-1*var(--pad)) 28px}
+ .pal .szinsor{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;scrollbar-width:none}
+ .fr{gap:8px;font-size:12px}.fr button{min-width:0}
+ .kap{display:block;padding-top:100px}.kap form{margin:50px calc(-1*var(--pad)) 0;border-radius:0;padding:44px 20px}
+}
+@media(max-width:350px){.bench svg{display:none}.top{gap:2px}}
+@media(max-width:400px){.logo{font-size:18px}.bench{padding:0 10px;gap:7px}form .btns{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
