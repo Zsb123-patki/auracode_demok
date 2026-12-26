@@ -13,7 +13,7 @@
 :root{
   --steel:#E7E9ED;--ink:#15171C;--mute:#565C66;--gate:#474F59;--blue:#2140C8;--red:#C4202B;
   --tint:linear-gradient(115deg,#8A2A7E,#4A2BB0 45%,#1F62E6);
-  --xl:clamp(1.62rem,4.45vw,4.1rem);--l:clamp(1.5rem,2.9vw,2.6rem);--m:1.3rem;--b:1.0625rem;--s:.875rem;
+  --xl:clamp(2.5rem,5.3vw,5.6rem);--l:clamp(1.5rem,2.9vw,2.6rem);--m:1.3rem;--b:1.0625rem;--s:.875rem;
   --pad:clamp(20px,5.6vw,88px)
 }
 *{box-sizing:border-box;margin:0}
@@ -46,15 +46,15 @@ header nav a:hover{color:var(--red)}
 .tel{margin-left:auto;font-weight:600;text-decoration:none;letter-spacing:.03em;padding:12px 0}
 .menu{display:none}
 
-/* nyitókép: szemből a kipufogóvég */
-.hero{position:relative;height:clamp(560px,calc(var(--hero-h,800px) - 64px),960px);overflow:hidden;background:var(--steel);display:grid;place-items:center;text-align:center;isolation:isolate}
-.hero picture{position:absolute;z-index:-1;left:50%;top:50%;width:clamp(900px,84vw,1420px);aspect-ratio:1;transform:translate(-50%,-49%)}
-.hero img{width:100%;height:100%;animation:heat 2.2s .15s cubic-bezier(.3,0,.2,1) both}
-@keyframes heat{from{filter:saturate(0) brightness(1.08)}to{filter:none}}
-.hero div{color:#fff;width:min(50vw,820px);display:grid;justify-items:center;gap:26px}
-h1{font-size:var(--xl);letter-spacing:.06em;line-height:1.24}
-.hero p{max-width:31em;text-wrap:balance}
-@media(prefers-reduced-motion:reduce){.hero img{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+/* nyitókép: bal oldalt szöveg, jobbra ferdén vágott fotó */
+.hero{position:relative;height:clamp(560px,calc(var(--hero-h,800px) - 64px),940px);background:var(--steel);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
+.hero picture{position:absolute;right:0;top:0;bottom:0;width:56%;clip-path:polygon(24% 0,100% 0,100% 100%,0 100%)}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero div{grid-column:1;align-self:center;padding:40px 0 0 var(--pad);display:grid;justify-items:start;gap:28px}
+h1{font-size:var(--xl);letter-spacing:.03em;line-height:1.12}
+h1 span{display:block}
+.hero p{max-width:25em}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* két fél */
 .duo{padding:clamp(72px,9vw,136px) var(--pad);text-align:center}
@@ -164,11 +164,12 @@ footer p{max-width:60em}
   header nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;padding:26px var(--pad) 24px;gap:0;flex-direction:column}
   header nav.open{display:flex}
   header nav a{font-size:var(--m);padding:14px 0;border-bottom:1px solid #d5d8de}
-  .hero{height:clamp(500px,calc(var(--hero-h,720px) - 64px - 60px),700px)}
-  .hero picture{width:max(150vw,560px);transform:translate(-50%,-50%) rotate(90deg)}
-  .hero div{width:min(80vw,350px);gap:18px}
-  .hero p{line-height:1.5;max-width:17em}
-  .hero .btn{min-height:54px;padding:0 20px;gap:18px}
+  .hero{display:block;height:auto}
+  .hero div{padding:46px var(--pad) 30px;gap:18px}
+  .hero p{line-height:1.5}
+  .hero .btn{min-height:56px}
+  .hero picture{position:static;display:block;width:100%;clip-path:polygon(0 15vw,100% 0,100% 100%,0 100%);margin-top:-6vw}
+  .hero img{height:auto}
   .pair{grid-template-columns:minmax(0,1fr)}
   .duo h2{margin-bottom:32px;text-align:left}
   .pair figure+figure{margin:-1px 0 0}
@@ -210,12 +211,12 @@ footer p{max-width:60em}
 {const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
 </script>
 <section class="hero">
-  <picture><source media="(max-width:800px)" srcset="img/cso-m.webp"><img src="img/cso.webp" width="1600" height="1600" alt="" fetchpriority="high"></picture>
   <div>
-    <h1>Zörög, füstöl, lyukas?</h1>
+    <h1><span>Zörög,</span> <span>füstöl,</span> <span>lyukas?</span></h1>
     <p>Kipufogójavítás és autószerelés Győrben, az Illyés Gyula úti garázssoron.</p>
-    <a class="btn" href="#idopont">Időpontot kérek</a>
+    <a class="btn red" href="#idopont">Időpontot kérek</a>
   </div>
+  <picture><source media="(max-width:800px)" srcset="img/nyito-m.webp" width="1000" height="1155"><img src="img/nyito.webp" width="1500" height="2250" alt="Szerelő egy emelőn álló autó alatt, a kipufogó mellett" fetchpriority="high"></picture>
 </section>
 
 <section class="duo">
@@ -310,7 +311,7 @@ footer p{max-width:60em}
   </div>
 </section>
 </main>
-<footer><p>Tóth Kipufogó és Gyorsszerviz, Győr</p><p>A műhelyről, a garázssorról és a kipufogóvégekről készült fotók a szerviz sajátjai. A nyitókép és a szolgáltatások képei AI-val készült illusztrációk.</p></footer>
+<footer><p>Tóth Kipufogó és Gyorsszerviz, Győr</p><p>A műhelyről, a garázssorról és a kipufogóvégekről készült fotók a szerviz sajátjai. A nyitókép illusztráció (Pexels), a szolgáltatások képei AI-val készültek.</p></footer>
 <div class="toast" role="status"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
