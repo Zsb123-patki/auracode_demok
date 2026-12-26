@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Járdalapok betonból | Jancsó Sándor</title><meta name="description" content="Beton járdalapok kerti útra, teraszra, udvarra, négyféle kirakási mintában."><meta name="theme-color" content="#b04e33">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700&family=Young+Serif&display=swap"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b04e33'/%3E%3Cpath d='M0 20A20 20 0 0 0 20 0M0 11A11 11 0 0 0 11 0' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+</head><body class=""><a class="skip" href="#tartalom">Ugrás a tartalomhoz</a>
+<header class="top"><a class="logo" href="index.html">Jancsó Sándor</a><nav id="menu" aria-label="Főmenü"><a href="index.html">Főoldal</a><a href="burkololapok.html">Burkolólapok</a><a href="jardalapok.html" aria-current=page>Járdalapok</a><a href="vazak-es-kert.html">Vázák és kert</a><a href="kapcsolat.html">Kapcsolat</a></nav>
+<a class="bench" href="mintaasztal.html"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 1.5h15v15h-15zM9 1.5v15M1.5 9h15"/></svg>Mintaasztal</a>
+<button class="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 28 20" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 3h28M0 10h28M0 17h28"/></svg></button></header>
+<main id="tartalom">
+
+<section class="say"><h1>Az út is lehet <em>szép</em> a kapuig.</h1><p>Betonból öntött járdalapok, anyagukban színezve. Nézze meg, mennyit változtat ugyanazon az udvaron a kirakás.</p></section>
+<section class="kot"><div class="kep"><img src="img/p-halo.webp" alt="Háló kirakás látványterve" width="1200" height="900" class=be><img src="img/p-kotes.webp" alt="Kötésben kirakás látványterve" width="1200" height="900"><img src="img/p-halszalka.webp" alt="Halszálka kirakás látványterve" width="1200" height="900"><img src="img/p-meheszet.webp" alt="Méhsejt kirakás látványterve" width="1200" height="900"></div>
+<div role="group" aria-label="Kirakási minta"><button type="button" aria-pressed="true"><b>Háló</b><span>Egyenes fugák, nyugodt felület. A négyzetes laphoz ez a legegyszerűbb.</span></button><button type="button" aria-pressed="false"><b>Kötésben</b><span>A sorok fél lappal eltolva futnak, mint a téglafalban.</span></button><button type="button" aria-pressed="false"><b>Halszálka</b><span>Egymásba kapaszkodó téglalapok, kocsibeállóra is ezt szokták választani.</span></button><button type="button" aria-pressed="false"><b>Méhsejt</b><span>Hatszögletű lapok, szabadon keverhető színekkel.</span></button></div></section>
+<section class="hely" data-sav><figure><img src="img/fu.webp" alt="Négyzetes lapok a gyepben, sakktábla rendben" width="933" height="1400" loading="lazy"><h2>Lapok a fűben</h2><p>A gyep a fugában nő tovább, a fűnyíró átmegy rajta.</p></figure>
+<figure><img src="img/kanyar.webp" alt="Kanyargó kerti út széles betonlapokból, kavicságyban" width="933" height="1400" loading="lazy"><h2>Kerti út</h2><p>Lépésnyi távolságra rakott lapok kavicságyban.</p></figure>
+<figure><img src="img/udvar.webp" alt="Homokszínű térburkolat fakerítés mellett" width="933" height="1400" loading="lazy"><h2>Udvar, terasz</h2><p>Teljes felületen, szűk fugával.</p></figure></section>
+<section class="kell"><h2>Három adatból már tudok árat mondani.</h2><div><ul><li>Hány négyzetméter</li><li>Gyalogos vagy autó is járja</li><li>Melyik kirakás és szín tetszik</li></ul><a class="go" href="kapcsolat.html?t=jarda">Megírom az adatokat<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8"/></svg></a></div></section>
+</main>
+<a class="next" href="vazak-es-kert.html"><small>Tovább</small><b>Vázák és kert</b></a>
+<footer><span>Jancsó Sándor, beton és gipsz elemek</span><nav aria-label="Lábléc"><a href="index.html">Főoldal</a><a href="burkololapok.html">Burkolólapok</a><a href="jardalapok.html" aria-current=page>Járdalapok</a><a href="vazak-es-kert.html">Vázák és kert</a><a href="kapcsolat.html">Kapcsolat</a><a href="tel:+36308347311">+36 30 834 7311</a></nav>
+<p>Bemutató oldal. A lapminták számítógépes látványtervek, a fotók illusztrációk (Pexels, az öntés képe AI-val készült), nem a műhely saját munkái.</p></footer>
+<script src="lapok.js"></script><script>
+const kepek=[...document.querySelectorAll('.kot .kep img')],gombok=[...document.querySelectorAll('.kot button')];
+gombok.forEach((g,i)=>g.onclick=()=>{rezeg();gombok.forEach((x,j)=>x.setAttribute('aria-pressed',i===j));kepek.forEach((k,j)=>k.classList.toggle('be',i===j))});</script>
+</body></html>

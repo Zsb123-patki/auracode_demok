@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kapcsolat, ajánlatkérés | Jancsó Sándor</title><meta name="description" content="Kérjen árat burkolólapra, járdalapra, vázára vagy kerti kiegészítőre. Telefon: +36 30 834 7311."><meta name="theme-color" content="#b04e33">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700&family=Young+Serif&display=swap"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b04e33'/%3E%3Cpath d='M0 20A20 20 0 0 0 20 0M0 11A11 11 0 0 0 11 0' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+</head><body class=""><a class="skip" href="#tartalom">Ugrás a tartalomhoz</a>
+<header class="top"><a class="logo" href="index.html">Jancsó Sándor</a><nav id="menu" aria-label="Főmenü"><a href="index.html">Főoldal</a><a href="burkololapok.html">Burkolólapok</a><a href="jardalapok.html">Járdalapok</a><a href="vazak-es-kert.html">Vázák és kert</a><a href="kapcsolat.html" aria-current=page>Kapcsolat</a></nav>
+<a class="bench" href="mintaasztal.html"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 1.5h15v15h-15zM9 1.5v15M1.5 9h15"/></svg>Mintaasztal</a>
+<button class="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 28 20" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 3h28M0 10h28M0 17h28"/></svg></button></header>
+<main id="tartalom">
+
+<section class="kap"><div><h1>Mit öntsek Önnek?</h1><dl><dt>Telefon</dt><dd><a href="tel:+36308347311">+36 30 834 7311</a></dd>
+<dt>E-mail</dt><dd><a href="mailto:jancsosanyi2334@gmail.com">jancsosanyi2334<wbr>@gmail.com</a></dd><dd style="font:inherit"><button class="masol" type="button">Cím másolása</button></dd>
+<dt>Műhely</dt><dd class="ures">[település, utca, házszám]</dd><dt>Átvétel</dt><dd class="ures">[napok, időpont]</dd></dl></div>
+<form id="urlap"><div class="sajat" id="sajat" hidden><div class="board" aria-hidden="true"></div><p>Csatoljuk a kirakott mintáját.<br><a href="mintaasztal.html">Módosítom</a></p></div>
+<fieldset><legend>Mire van szüksége?</legend><div class="valaszt"><label><input type="radio" name="mi" value="Burkolólap" checked><span>Burkolólap</span></label><label><input type="radio" name="mi" value="Járdalap"><span>Járdalap</span></label><label><input type="radio" name="mi" value="Váza, kaspó"><span>Váza, kaspó</span></label><label><input type="radio" name="mi" value="Kerti kiegészítő"><span>Kerti kiegészítő</span></label></div></fieldset>
+<label>Név<input type="text" name="nev" autocomplete="name" enterkeyhint="next" required></label>
+<label>Telefonszám<input type="tel" name="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" required></label>
+<label>Felület, darabszám, település<textarea name="msg" placeholder="Például: 12 m² nappalifal, Szeged"></textarea></label>
+<div class="btns"><button class="btn" type="submit">Küldés e-mailben</button><button class="btn b2" type="button" id="sms">SMS-ben küldöm</button></div>
+<p class="cap">A gomb az Ön levelezőjét nyitja meg, kitöltött levéllel.</p></form></section>
+</main>
+<div style="height:110px"></div>
+<footer><span>Jancsó Sándor, beton és gipsz elemek</span><nav aria-label="Lábléc"><a href="index.html">Főoldal</a><a href="burkololapok.html">Burkolólapok</a><a href="jardalapok.html">Járdalapok</a><a href="vazak-es-kert.html">Vázák és kert</a><a href="kapcsolat.html" aria-current=page>Kapcsolat</a><a href="tel:+36308347311">+36 30 834 7311</a></nav>
+<p>Bemutató oldal. A lapminták számítógépes látványtervek, a fotók illusztrációk (Pexels, az öntés képe AI-val készült), nem a műhely saját munkái.</p></footer>
+<script src="lapok.js"></script><script>
+const q=new URLSearchParams(location.search),u=document.getElementById('urlap'),m=dekodol(q.get('m'));
+const ti={jarda:1,vaza:2,kert:3}[q.get('t')];if(ti)u.mi[ti].checked=true;
+if(m){const s=document.getElementById('sajat'),b=s.querySelector('.board');s.hidden=false;s.querySelector('a').href='mintaasztal.html?m='+q.get('m');m.forEach(l=>{const x=document.createElement('button');x.type='button';x.tabIndex=-1;lapStilus(x,l.f,l.r,l.c);b.append(x)})}
+const szoveg=hossz=>[`Tisztelt Jancsó Sándor!`,``,`Ajánlatot szeretnék kérni: ${u.mi.value}.`,u.msg.value,...(m?[``,hossz?`Kirakott minta (6 x 6 lap):\n${osszegzes(m)}`:`Kirakott minta:`,new URL('mintaasztal.html?m='+q.get('m'),location.href).href]:[]),``,u.nev.value,u.tel.value].join('\n');
+u.onsubmit=e=>{e.preventDefault();location.href='mailto:jancsosanyi2334@gmail.com?subject='+encodeURIComponent('Ajánlatkérés: '+u.mi.value)+'&body='+encodeURIComponent(szoveg(true))};
+document.getElementById('sms').onclick=()=>{if(!u.reportValidity())return;const ios=/iP(hone|ad|od)/.test(navigator.userAgent);location.href='sms:+36308347311'+(ios?'&':'?')+'body='+encodeURIComponent(szoveg(false))};
+u.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='radio'){e.preventDefault();const k=[u.nev,u.tel,u.msg];k[k.indexOf(e.target)+1]?.focus()}});
+document.querySelector('.masol').onclick=async()=>{try{await navigator.clipboard.writeText('jancsosanyi2334@gmail.com');toast('E-mail-cím a vágólapon.')}catch(e){toast('jancsosanyi2334@gmail.com')}};</script>
+</body></html>
