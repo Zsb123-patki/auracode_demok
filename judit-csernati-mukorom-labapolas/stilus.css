@@ -54,14 +54,6 @@ details[open] summary,summary:hover{color:var(--ink)}
 details p{padding-bottom:12px;color:var(--halk)}
 .ketto .gomb{margin-top:24px}
 
-.mintak{grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 12px}
-.mintak button{display:block;text-align:center;font-size:15px}
-.korom{display:block;position:relative;width:min(74%,150px);margin:0 auto 6px;aspect-ratio:420/640;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.korom i,.korom img{position:absolute;inset:0;width:100%;height:100%}
-.korom i{background:var(--m) 50% 75.5%/64% 79.6% no-repeat;-webkit-mask:url(img/fazon-mandula.webp) 0 0/100% 100%;mask:url(img/fazon-mandula.webp) 0 0/100% 100%}
-@media(hover:hover){.mintak button:hover .korom{transform:translateY(-6px)}}
-.mintak span:last-child{display:inline-block;padding:3px 10px}
-.mintak [aria-pressed=true] span:last-child{background:var(--vaj);font-weight:600}
 
 .foglalas{background:var(--par);margin-top:clamp(72px,8vw,120px);padding-top:clamp(56px,6vw,90px);padding-bottom:clamp(48px,5vw,80px)}
 .nezet{display:flex;border:1px solid var(--ink)}
@@ -99,7 +91,6 @@ legend b{font:italic 300 26px/1 var(--serif)}
 .l3 input{display:block;width:100%;height:44px;border:0;border-bottom:1px solid var(--ink);border-radius:0;font-size:18px;background:none;color:var(--ink);outline-offset:4px}
 .l3 input:focus-visible{outline:0;box-shadow:0 2px 0 var(--ink)}
 .ossz{border-left:3px solid var(--ink);padding-left:14px;margin-bottom:22px;min-height:48px}
-.ossz button{text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:28px}
 .hiba{color:#a3164a;font-size:15px;min-height:24px}
 .l3 .gomb{width:100%}
 .vissza{display:none}
@@ -151,9 +142,6 @@ footer .apro{grid-column:1/-1;font-size:14px;color:#c3b6d2;max-width:60em;margin
   .sav{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scroll-padding:0 var(--pad);scrollbar-width:none}
   .sav::-webkit-scrollbar{display:none}
   .szolg button{flex:0 0 72%;scroll-snap-align:start}
-  .mintak{display:grid;grid-template-columns:none;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:29%;gap:22px 4px}
-  .mintak button{scroll-snap-align:start}
-  .korom{width:86%}
   .ketto{grid-template-columns:minmax(0,1fr);padding:72px 0 0;gap:32px}
   .ketto>img{height:auto;aspect-ratio:1/1}
   .ketto>div{padding:0 var(--pad)}

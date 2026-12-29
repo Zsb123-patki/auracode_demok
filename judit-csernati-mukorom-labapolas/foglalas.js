@@ -5,7 +5,6 @@ const SRV=[
   {k:'toltes',n:'Töltés',p:90,kep:'sz-toltes',alt:'Lila körmű kéz sárga boglárkával'},
   {k:'lab',n:'Speciális lábápolás',p:60,kep:'sz-lab',alt:'Két ápolt láb a levegőben'},
   {k:'kezlab',n:'Kéz és láb együtt',p:150,kep:'sz-kezlab',alt:'Rózsaszín, csillámos körmök egy virág mellett'}];
-const MINTA=[['Francia','francia'],['Babyboomer','babyboomer'],['Macskaszem','macskaszem'],['Króm','krom'],['Márvány','marvany'],['Leopárd','leopard'],['Teknőspáncél','teknos'],['Virágos','viragos'],['Csillám','csillam'],['Aura','aura'],['Kockás','kockas'],['Hullám','hullam']];
 const HO=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
 const NAP=['vasárnap','hétfő','kedd','szerda','csütörtök','péntek','szombat'],NAPON=['vasárnap','hétfőn','kedden','szerdán','csütörtökön','pénteken','szombaton'];
 const UNNEP=['01-01','03-15','05-01','08-20','10-23','11-01','12-24','12-25','12-26'],ELORE=60,NYIT=540,ZAR=1080;
@@ -33,7 +32,7 @@ function szabad(d,p){
   for(let t=ny[0];t+p<=ny[1];t+=30)if(t>=min&&!f.some(x=>t<x.t+x.p&&x.t<t+p))ki.push(t);
   return ki}
 
-const A={srv:null,nap:null,t:null,minta:null,ho:new Date(ma().getFullYear(),ma().getMonth(),1),het:null};
+const A={srv:null,nap:null,t:null,ho:new Date(ma().getFullYear(),ma().getMonth(),1),het:null};
 const form=$('form.panel'),mobil=matchMedia('(max-width:820px)');
 const srv=()=>SRV.find(s=>s.k===A.srv);
 const rezg=()=>navigator.vibrate&&navigator.vibrate(8);
@@ -41,7 +40,6 @@ const napSzoveg=d=>`${HO[d.getMonth()]} ${d.getDate()}., ${NAP[d.getDay()]}`;
 
 $('.szolg').innerHTML=SRV.map(s=>`<button type="button" data-foglal="${s.k}"><span class="k"><img src="img/${s.kep}.webp" width="900" height="1125" loading="lazy" alt="${s.alt}"></span><b>${s.n}</b><small>kb. ${s.p} perc <u>Időpontok</u></small></button>`).join('');
 $('.srv').innerHTML=SRV.map(s=>`<label><input type="radio" name="srv" value="${s.k}"><span>${s.n}<small>${s.p} perc</small></span></label>`).join('');
-$('.mintak').innerHTML=MINTA.map(([n,k])=>`<button type="button" aria-pressed="false" data-minta="${n}"><span class="korom"><i style="--m:url(img/minta-${k}.webp)"></i><img src="img/fazon-mandula-feny.webp" width="420" height="640" alt=""></span><span>${n}</span></button>`).join('');
 
 function lepes(n){form.dataset.lepes=n;if(mobil.matches)$('#vendeg').scrollIntoView({block:'start'})}
 function valaszt(k){A.srv=k;A.t=null;$$('.srv input').forEach(i=>i.checked=i.value===k);if(A.nap&&!szabad(A.nap,srv().p).length)A.nap=null;if(!A.nap)elsoNap();rajz()}
@@ -57,8 +55,7 @@ function rajz(){
   $('.napcim').textContent=A.nap?napSzoveg(A.nap).replace(/^./,c=>c.toUpperCase()):'Válassz egy napot.';
   $('.orak').innerHTML=A.nap?szabad(A.nap,p).map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===A.t}">${ido(t)}</button>`).join(''):'';
   const s=srv();
-  $('.ossz').innerHTML=(s?`<b>${s.n}</b><br>`:'Válassz szolgáltatást és időpontot.')+(s&&A.nap&&A.t!=null?`${napSzoveg(A.nap)}, ${ido(A.t)}–${ido(A.t+s.p)}`:s?'Még nincs időpont kiválasztva.':'')+(A.minta?`<br>Minta: ${A.minta.toLowerCase()} <button type="button" data-mintatorol>törlöm</button>`:'');
-  $$('[data-minta]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.minta===A.minta));
+  $('.ossz').innerHTML=(s?`<b>${s.n}</b><br>`:'Válassz szolgáltatást és időpontot.')+(s&&A.nap&&A.t!=null?`${napSzoveg(A.nap)}, ${ido(A.t)}–${ido(A.t+s.p)}`:s?'Még nincs időpont kiválasztva.':'');
   enyem()}
 function kovetkezo(){for(let i=0;i<=ELORE;i++){const d=plusz(ma(),i),s=szabad(d,60);if(s.length){$('.kovetkezo').textContent=`Legközelebbi szabad időpont: ${i===0?'ma':i===1?'holnap':napSzoveg(d)}, ${ido(s[0])}`;return}}}
 function enyem(){
@@ -66,8 +63,8 @@ function enyem(){
   $('.enyem').innerHTML=l.length?'<h3>Foglalásaid</h3>'+l.map(f=>`<div><span>${napSzoveg(datum(f.d))}, ${ido(f.t)} · ${esc(f.n)}</span><button type="button" data-lemond="${f.id}">Lemondom</button></div>`).join(''):''}
 function kesz(f){
   const d=datum(f.d);form.hidden=true;const k=$('.kesz');k.hidden=false;
-  const sms=`Szia Judit! ${napSzoveg(d)}, ${ido(f.t)}: ${f.n}${f.m?', minta: '+f.m.toLowerCase():''}. ${f.nev}, ${f.tel}${f.megj?'. '+f.megj:''}`;
-  k.innerHTML=`<div><h3>Várunk ${NAPON[d.getDay()]} <i>${ido(f.t)}-kor</i></h3><p>${esc(f.n)}, ${napSzoveg(d)}, kb. ${f.p} perc.${f.m?' Minta: '+esc(f.m.toLowerCase())+'.':''}</p></div>
+  const sms=`Szia Judit! ${napSzoveg(d)}, ${ido(f.t)}: ${f.n}. ${f.nev}, ${f.tel}${f.megj?'. '+f.megj:''}`;
+  k.innerHTML=`<div><h3>Várunk ${NAPON[d.getDay()]} <i>${ido(f.t)}-kor</i></h3><p>${esc(f.n)}, ${napSzoveg(d)}, kb. ${f.p} perc.</p></div>
   <div class="g"><button type="button" class="gomb" data-ics="${f.id}">Naptáramba teszem</button><button type="button" class="gomb vil" data-nezet2="judit">Megnézem Judit naptárában</button><a class="gomb vil" href="sms:+36301901701${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(sms)}">SMS-ben is megírom</a><button type="button" class="gomb vil" data-uj>Új foglalás</button></div>`;
   k.focus({preventScroll:true});$('#foglalas').scrollIntoView()}
 function ics(f){
@@ -89,7 +86,7 @@ function naptar(){
     const vege=ny?ny[1]:NYIT;if(vege<ZAR)h+=`<div class="zar" style="height:${(ZAR-vege)*PX}px"></div>`;
     if(ny)for(let t=ny[0];t<ny[1];t+=30)if(!f.some(x=>t<x.t+x.p&&x.t<t+30))h+=`<button type="button" class="ures" data-zar="${iso(d)}|${t}" style="top:${(t-NYIT)*PX}px;height:${30*PX}px" aria-label="${napSzoveg(d)} ${ido(t)} lezárása"></button>`;
     for(const x of f){const st=`top:${(x.t-NYIT)*PX+1}px;height:${x.p*PX-3}px`;
-      h+=x.blokk?`<button type="button" class="blokk" data-nyit="${x.id}" style="${st}" aria-label="${napSzoveg(d)} ${ido(x.t)} megnyitása"></button>`:`<div class="f ${x.minta?'':'uj'}" style="${st}"><b>${ido(x.t)} ${x.minta?'Foglalt':esc(x.nev)}</b>${esc(x.n)}${x.m?', '+esc(x.m.toLowerCase()):''}${x.tel?'<br>'+esc(x.tel):''}</div>`}
+      h+=x.blokk?`<button type="button" class="blokk" data-nyit="${x.id}" style="${st}" aria-label="${napSzoveg(d)} ${ido(x.t)} megnyitása"></button>`:`<div class="f ${x.minta?'':'uj'}" style="${st}"><b>${ido(x.t)} ${x.minta?'Foglalt':esc(x.nev)}</b>${esc(x.n)}${x.tel?'<br>'+esc(x.tel):''}</div>`}
     h+='</div>'}
   $('.racs').innerHTML=h}
 function nezet(n){$('#vendeg').hidden=n!=='vendeg';$('#judit').hidden=n!=='judit';$$('[data-nezet]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nezet===n));
@@ -100,8 +97,6 @@ const uj=()=>{form.hidden=false;$('.kesz').hidden=true;A.t=null;form.dataset.lep
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const x=b.dataset;
   if(x.foglal){uj();nezet('vendeg');valaszt(x.foglal);form.dataset.lepes=2;$('#foglalas').scrollIntoView()}
-  else if(x.minta){A.minta=A.minta===x.minta?null:x.minta;rezg();rajz()}
-  else if('mintatorol'in x){A.minta=null;rajz()}
   else if(x.ho){A.ho=new Date(A.ho.getFullYear(),A.ho.getMonth()+ +x.ho,1);rajz()}
   else if(x.nap){A.nap=datum(x.nap);A.t=null;rezg();rajz();$(`[data-nap="${x.nap}"]`).focus({preventScroll:true})}
   else if(x.t){if(!A.srv){A.srv=SRV[2].k;$$('.srv input')[2].checked=true}A.t=+x.t;rezg();rajz();mobil.matches?lepes(3):form.nev.focus({preventScroll:true})}
@@ -120,8 +115,8 @@ form.onsubmit=e=>{e.preventDefault();
   const s=srv(),nev=form.nev.value.trim(),tel=form.tel.value.trim();
   const h=!s||!A.nap||A.t==null?'Előbb válassz szolgáltatást és időpontot.':!nev?'Írd be a neved.':tel.replace(/\D/g,'').length<8?'Írj be egy telefonszámot, ahol elérünk.':!szabad(A.nap,s.p).includes(A.t)?'Ez az időpont közben elkelt, válassz másikat.':'';
   $('.hiba').textContent=h;if(h){if(s&&A.t!=null)(!nev?form.nev:form.tel).focus();return}
-  const f={id:'f'+Date.now(),d:iso(A.nap),t:A.t,p:s.p,n:s.n,m:A.minta,nev,tel,megj:form.megj.value.trim()};
-  ment([...olvas(),f]);form.megj.value='';A.minta=null;A.t=null;rajz();kovetkezo();kesz(f)};
+  const f={id:'f'+Date.now(),d:iso(A.nap),t:A.t,p:s.p,n:s.n,nev,tel,megj:form.megj.value.trim()};
+  ment([...olvas(),f]);form.megj.value='';A.t=null;rajz();kovetkezo();kesz(f)};
 form.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.type==='radio'||!e.target.matches('.l3 input'))return;const l=$$('.l3 input'),i=l.indexOf(e.target);if(i<2){e.preventDefault();l[i+1].focus()}});
 form.addEventListener('input',()=>{$('.hiba').textContent=''});
 valaszt('epites');kovetkezo();
