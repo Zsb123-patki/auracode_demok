@@ -124,8 +124,6 @@ form fieldset{margin:0}
 .days button[aria-pressed=true]{background:var(--ink);color:#fff}
 @media(hover:hover){.days button:not(:disabled):not([aria-pressed=true]):hover{background:rgba(255,255,255,.55)}}
 .slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.slots .o input:disabled{cursor:default}
-.slots .o input:disabled+span{border-color:transparent;color:#61747f;text-decoration:line-through}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 #go{width:100%}.msg{margin-top:12px}
 .done:focus{outline:0}
@@ -299,17 +297,14 @@ document.querySelectorAll('.panel input[type=radio]').forEach(i=>i.addEventListe
 $('#hossz').addEventListener('input',e=>{st.hossz=+e.target.value;upd()});
 cmp.addEventListener('click',()=>{const off=cmp.getAttribute('aria-pressed')!=='true';if(off){e1.set(null);cmp.setAttribute('aria-pressed','true');cmp.textContent='Szettel'}else upd(true)});
 document.querySelectorAll('[data-try]').forEach(b=>b.addEventListener('click',()=>{st.szett=b.dataset.try;$(`input[name=szett][value=${st.szett}]`).checked=true;$('#proba').scrollIntoView();upd(true)}));
-/* Foglaló (bemutató): a szabad időpontok kitaláltak, a foglalás csak ebben a böngészőablakban él */
+/* Foglaló (bemutató): minden nyitvatartási óra szabad, a foglalást nem menti */
 const HO=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'],NAP=['vasárnap','hétfő','kedd','szerda','csütörtök','péntek','szombat'];
 const ALK={uj:['Új szett',120],toltes:['Töltés',90],levetel:['Levétel',30]};
 const UNNEP=['1-1','3-15','5-1','8-20','10-23','11-1','12-24','12-25','12-26','12-31'];
-const bk={alk:'uj',d:null,t:null},mine=new Set(),now=new Date(),day0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-const kulcs=(d,t)=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()} ${t}`;
-const hash=x=>{let h=2166136261;for(const c of x)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>13;h=Math.imul(h,1540483477);return(h^h>>>15)>>>0};
+const bk={alk:'uj',d:null,t:null},now=new Date(),day0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const nyitva=d=>d>day0&&d.getDay()!==0&&!UNNEP.includes(`${d.getMonth()+1}-${d.getDate()}`);
 const orak=d=>d.getDay()===6?['9:00','11:00','13:00']:['9:00','11:00','13:30','15:30','17:30'];
-const szabad=(d,t)=>!mine.has(kulcs(d,t))&&hash(kulcs(d,t))%100>=58;
-const vanhely=d=>nyitva(d)&&orak(d).some(t=>szabad(d,t));
+const vanhely=nyitva;
 const datum=d=>`${HO[d.getMonth()]} ${d.getDate()}., ${NAP[d.getDay()]}`,nagy=x=>x[0].toUpperCase()+x.slice(1);
 $('#f-alk').innerHTML=Object.entries(ALK).map(([v,[n]])=>`<label class="o"><input type="radio" name="alk" value="${v}"${v===bk.alk?' checked':''}><span>${n}</span></label>`).join('');
 let ho=0;
@@ -320,7 +315,7 @@ function naptar(){const m=new Date(day0.getFullYear(),day0.getMonth()+ho,1),n=ne
   $('#days').innerHTML=Array.from({length:n},(_,i)=>{const d=new Date(m.getFullYear(),m.getMonth(),i+1),ok=vanhely(d),on=bk.d&&+bk.d===+d;
     return`<button type="button" data-d="${i+1}"${i?'':` style="grid-column:${(d.getDay()+6)%7+1}"`} aria-label="${datum(d)}${ok?'':', nincs szabad időpont'}" aria-pressed="${!!on}"${ok?'':' disabled'}>${i+1}</button>`}).join('')}
 function oralista(){const d=bk.d;$('#slotl').textContent=d?nagy(datum(d)):'Válassz napot';
-  $('#slots').innerHTML=d?orak(d).map(t=>{const ok=szabad(d,t);return`<label class="o"><input type="radio" name="ora" value="${t}"${ok?'':' disabled'}${bk.t===t?' checked':''}${ok?'':` aria-label="${t}, foglalt"`}><span>${t}</span></label>`}).join(''):''}
+  $('#slots').innerHTML=d?orak(d).map(t=>`<label class="o"><input type="radio" name="ora" value="${t}"><span>${t}</span></label>`).join(''):''}
 function ujra(){bk.d=elso();bk.t=null;ho=bk.d?(bk.d.getFullYear()-day0.getFullYear())*12+bk.d.getMonth()-day0.getMonth():0;naptar();oralista();sumup()}
 $('#mp').onclick=()=>{ho--;naptar()};$('#mn').onclick=()=>{ho++;naptar()};
 $('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bk.d=new Date(day0.getFullYear(),day0.getMonth()+ho,+b.dataset.d);bk.t=null;
@@ -342,7 +337,6 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData
   if(!bk.t){m.textContent='Válassz egy szabad órát.';const o=$('#slots input:not(:disabled)');o&&o.focus();return}
   if(!nev){m.textContent='Írd be a nevedet.';$('[name=nev]').focus();return}
   if(tel.replace(/\D/g,'').length<8){m.textContent='Adj meg egy telefonszámot, amin elérünk.';$('[name=tel]').focus();return}
-  mine.add(kulcs(bk.d,bk.t));
   $('#dn').textContent=`${nev}, várunk szeretettel:`;$('#dw').textContent=`${nagy(HO[bk.d.getMonth()])} ${bk.d.getDate()}.\n${bk.t}`;
   $('#dd').textContent=`${nagy(NAP[bk.d.getDay()])}. ${ALK[bk.alk][0]}, kb. ${ALK[bk.alk][1]} perc.`+(bk.alk==='levetel'?'':` ${text()}.`);
   $('#form').hidden=true;$('#done').hidden=false;$('#done').focus({preventScroll:true});$('#done').scrollIntoView({block:'center'})});
