@@ -4,242 +4,95 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Judit Csernati | Műkörömépítés és speciális lábápolás</title>
-<meta name="description" content="Műkörömépítés és speciális lábápolás Judit Csernatinál. Válassz formát és színt, és kérj időpontot.">
+<meta name="description" content="Műkörömépítés és speciális lábápolás Judit Csernatinál. Nézd meg a szabad időpontokat, és foglalj online.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/level.webp">
-<style>
-:root{--lakk:#a3112e;--meggy:#a3112e;--eg:#f5dfdb;--ink:#15171a;--halk:#5d666c;--vonal:#d9dfe2;--pad:16px;--cim:Gabarito,sans-serif}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%}
-body{font:400 15px/1.45 Figtree,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
-img{display:block;max-width:100%}
-a{color:inherit}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:0;padding:0}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.kicsi{font-size:12px;line-height:1.5}
-.k20{font-size:20px;line-height:1.3;font-weight:400}
-.nagy{font-size:clamp(32px,4.3vw,62px);line-height:1.1;letter-spacing:-.025em;font-weight:400;text-wrap:balance}
-.szo{font-family:var(--cim);font-weight:700;letter-spacing:-.045em;line-height:.74;white-space:nowrap;display:block}
-
-header{position:sticky;top:0;z-index:20;background:#fff;height:52px;display:flex;align-items:center;gap:28px;padding:0 var(--pad)}
-.logo{font:700 21px/1 var(--cim);letter-spacing:-.02em;text-decoration:none;margin-right:auto}
-header nav{display:flex;gap:26px}
-header a:not(.logo){text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-header a:not(.logo):hover{text-decoration:underline;text-underline-offset:4px}
-
-.gomb{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;transition:transform .12s ease-out}
-.gomb.vil{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.gomb:active{transform:scale(.97)}
-
-.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--eg);height:calc(var(--hero-h,800px) - 52px);min-height:500px;max-height:880px}
-.hero>div{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(24px,3vw,48px) var(--pad) 24px}
-.hero h1{font:700 clamp(56px,10.2vw,196px)/.9 var(--cim);letter-spacing:-.045em;color:var(--meggy);margin-left:-.04em}
-.hero h1 span{display:block;white-space:nowrap}
-.hero .also{display:flex;align-items:end;justify-content:space-between;gap:24px;padding-right:16px}
-.hero .also p{max-width:19em}
-.hero .gomb{flex:none}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;min-height:0}
-.szinek{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));max-width:980px;margin:0 -10px}
-.szinek button{height:58px;display:grid;place-items:center;position:relative}
-.szinek i{width:30px;height:44px;background:var(--c) var(--m,none) 50% 0/100% 100%;border-radius:15px 15px 11px 11px/24px 24px 11px 11px;box-shadow:inset 0 0 0 1px rgba(21,23,26,.14);transition:transform .18s ease-out}
-.szinek button[aria-pressed=true]::after{content:"";position:absolute;left:50%;width:26px;margin-left:-13px;bottom:0;height:2px;background:var(--ink)}
-.szinek button:active i{transform:scale(.93)}
-.szinsor{margin-bottom:6px}
-.valaszto{margin-bottom:28px}
-
-section{padding:0 var(--pad)}
-.par{display:grid;grid-template-columns:7fr 5fr;gap:16px;margin-top:16px}
-.par figure{display:flex;flex-direction:column}
-.par img{width:100%;height:clamp(420px,46vw,700px);object-fit:cover}
-.par figcaption{padding-top:14px;max-width:46ch}
-.par figcaption p{color:var(--halk);margin-top:4px}
-.par figcaption a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
-
-.formak{margin-top:110px}
-.fej{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
-.sav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.forma{text-align:left;display:block}
-.keret{display:block;background:#f4f2f1;padding:36px 0 40px;transition:background-color .25s ease}
-.korom{display:block;position:relative;width:62%;margin:auto;aspect-ratio:420/640;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.korom i,.korom img{position:absolute;inset:0;width:100%;height:100%}
-.korom i{background:var(--lakk) var(--minta,none) 50% var(--y)/64% var(--h) no-repeat;-webkit-mask:var(--m) 0 0/100% 100%;mask:var(--m) 0 0/100% 100%;transition:background-color .35s ease}
-.forma[aria-pressed=true] .keret{background:var(--eg)}
-.forma .nev{display:flex;justify-content:space-between;padding-top:12px;font-weight:500}
-.forma .nev em{font-style:normal;font-weight:400;opacity:0}
-.forma[aria-pressed=true] .nev em{opacity:1}
-.forma .le{display:block;color:var(--halk);padding-right:8px}
-@media(hover:hover){.forma:hover .korom{transform:translateY(-8px)}}
-.jelzo{display:none}
-
-.labak{position:relative;overflow:hidden;background:var(--meggy);margin-top:120px;padding:0;height:max(660px,58vw)}
-.labak .szo{position:absolute;left:-.03em;top:.12em;font-size:37.5vw;color:#fff}
-.labak>img{position:absolute;right:-3vw;bottom:0;width:66vw;height:auto}
-.labkartya{position:absolute;left:var(--pad);bottom:var(--pad);width:348px;background:#fff;padding:18px}
-.labkartya h2{margin-bottom:4px}
-.labkartya p{color:var(--halk)}
-.labkartya label{display:flex;align-items:center;gap:12px;min-height:46px;border-top:1px solid var(--vonal);cursor:pointer}
-.labkartya label:first-of-type{margin-top:14px}
-.labkartya input{appearance:none;width:18px;height:18px;border:1px solid var(--ink);margin:0;flex:none;display:grid;place-items:center}
-.labkartya input:checked{background:var(--ink)}
-.labkartya input:checked::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
-.labkartya .gomb{width:100%;margin-top:12px}
-
-.kero{padding-top:110px;padding-bottom:120px;display:grid;grid-template-columns:7fr 5fr;gap:16px}
-.mondat{max-width:17em}
-.mondat select{appearance:none;border:0;border-bottom:.055em solid var(--lakk);border-radius:0;background:none;padding:0;letter-spacing:inherit;line-height:1.1;cursor:pointer;field-sizing:content;transition:border-color .35s ease;max-width:100%}
-.mondat [hidden]{display:none}
-.mezok{align-self:end;display:grid;gap:18px}
-.mezok label{display:block}
-.mezok input{width:100%;height:46px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;font-size:20px;padding:0;outline-offset:6px}
-.mezok input::placeholder{color:#737c82}
-.mezok .hiba{color:#b3122b;min-height:18px}
-.ketgomb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.elerheto{grid-column:1/-1;display:grid;grid-template-columns:7fr 5fr;gap:16px;margin-top:80px;border-top:1px solid var(--ink);padding-top:16px}
-.elerheto a{text-decoration:none;display:block;min-height:44px}
-.elerheto a:hover{text-decoration:underline;text-underline-offset:5px}
-.elerheto a.k20{overflow-wrap:anywhere}
-
-footer{background:var(--eg);position:relative;overflow:hidden;padding:20px var(--pad) 0}
-footer p{max-width:62ch;color:#5a4644}
-footer .szo{font-size:26.6vw;color:#fff;margin:64px 0 -.12em -.05em;line-height:.8}
-
-@media(max-width:820px){
-  header{gap:18px}
-  header nav{display:none}
-  .hero{display:flex;flex-direction:column;height:calc(var(--hero-h,740px) - 52px);min-height:580px;max-height:800px}
-  .hero>div{gap:18px;padding:20px var(--pad) 20px;flex:none}
-  .hero h1{font-size:17.6vw}
-  .hero .also{flex-direction:column;align-items:stretch;gap:16px;padding:0}
-  .hero .also p{max-width:none}
-  .hero img{flex:1 1 0;object-position:50% 40%}
-  .szinek{grid-template-columns:repeat(6,minmax(0,1fr));margin:0 -8px}
-  .valaszto{padding:0 var(--pad);margin-bottom:24px}
-  .par{grid-template-columns:minmax(0,1fr);gap:36px}
-  .par img{height:auto;aspect-ratio:1/1.05}
-  .formak{margin-top:84px;padding:0}
-  .fej{display:block;padding:0 var(--pad);margin-bottom:20px}
-  .fej p{margin-top:10px}
-  .sav{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);padding:0 var(--pad);scrollbar-width:none}
-  .sav::-webkit-scrollbar{display:none}
-  .forma{flex:0 0 68%;scroll-snap-align:start}
-  .jelzo{display:flex;margin:20px var(--pad) 0;background:var(--vonal);height:2px}
-  .jelzo i{flex:1;transition:background-color .2s}
-  .jelzo i.be{background:var(--ink)}
-  .labak{height:auto;margin-top:88px;padding:0 var(--pad) var(--pad)}
-  .labak .szo{font-size:38vw;top:.16em}
-  .labak>img{position:relative;width:118vw;max-width:none;right:auto;left:-16vw;margin-top:21vw}
-  .labkartya{position:relative;left:0;bottom:0;width:auto}
-  .kero{grid-template-columns:minmax(0,1fr);padding-top:80px;padding-bottom:80px;gap:44px}
-  .elerheto{grid-template-columns:minmax(0,1fr);margin-top:20px}
-}
-@media(max-width:350px){.ketgomb{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Playfair:ital,opsz,wdth,wght@0,5..1200,87.5..112.5,300..900;1,5..1200,87.5..112.5,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stilus.css">
 </head>
 <body>
 <header>
   <a class="logo" href="#top">Judit Csernati</a>
-  <nav aria-label="Menü"><a href="#top">Főoldal</a><a href="#formak">Körömformák</a><a href="#labapolas">Lábápolás</a><a href="#idopont">Időpont</a></nav>
-  <a href="tel:+36301901701">+36 30 190 1701</a>
+  <nav aria-label="Menü"><a href="#top">Főoldal</a><a href="#szolgaltatasok">Szolgáltatások</a><a href="#labapolas">Lábápolás</a><a href="#mintak">Minták</a><a href="#kapcsolat">Kapcsolat</a></nav>
+  <a class="gomb" href="#foglalas">Foglalás</a>
 </header>
 <script>{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}</script>
 <main id="top">
 <div class="hero">
-  <div>
-    <h1><span>Szép kéz,</span><span>könnyű láb.</span></h1>
-    <div class="also"><p>Műkörömépítés és speciális lábápolás Judit Csernatinál.</p><a class="gomb" href="#idopont">Időpontot kérek</a></div>
+  <picture><source media="(max-width:820px)" srcset="img/nyito-mobil.webp" width="1100" height="1237"><img src="img/nyito.webp" width="2400" height="1350" fetchpriority="high" alt="Nő lila pulóverben, arca elé tett kezén tíz különböző pasztellszínű köröm"></picture>
+  <div class="hero-sz">
+    <h1>Kezed, lábad <i>jó kezekben</i></h1>
+    <p>Műkörömépítés és speciális lábápolás, online időpontfoglalással.</p>
+    <a class="gomb" href="#foglalas">Időpontot foglalok</a>
+    <p class="kovetkezo"></p>
   </div>
-  <img src="img/level.webp" width="1500" height="1688" fetchpriority="high" alt="Két kéz piros körmökkel egy nagy, sötétzöld levélen">
 </div>
 
-<section class="par">
-  <figure><img src="img/kezek.webp" width="1100" height="1283" loading="lazy" alt="Két kéz piros körmökkel, fehér törölközőn">
-    <figcaption><h2 class="k20">Műkörömépítés</h2><p>Építés, töltés, formázás. A hosszt és a fazont a kezedhez és a hétköznapjaidhoz igazítjuk.</p><a href="#formak">Formát választok</a></figcaption></figure>
-  <figure><img src="img/pedikur.webp" width="1100" height="1283" loading="lazy" alt="Lábápolás közben, kesztyűben dolgozó szakember">
-    <figcaption><h2 class="k20">Speciális lábápolás</h2><p>Amikor a láb többet kér, mint egy réteg lakk: kemény bőr, repedezett sarok, makacs köröm.</p><a href="#labapolas">Megnézem, miben segít</a></figcaption></figure>
+<section id="szolgaltatasok">
+  <div class="fej"><h2>Szolgáltatások</h2><p>Válaszd ki, és már nézheted is a szabad időpontokat.</p></div>
+  <div class="sav szolg"></div>
 </section>
 
-<section class="formak" id="formak">
-  <div class="fej"><h2 class="nagy">Forma és minta</h2><p>Amit kiválasztasz, bekerül az időpontkérésedbe.</p></div>
-  <div class="valaszto"><p class="szinsor kicsi">Szín vagy minta: <b id="szinnev" aria-live="polite">Meggy</b></p><div class="szinek" role="group" aria-label="Szín vagy minta"></div></div>
-  <div class="sav" role="group" aria-label="Körömforma"></div>
-  <div class="jelzo" aria-hidden="true"></div>
-</section>
-
-<section class="labak" id="labapolas">
-  <span class="szo" aria-hidden="true">Lábak</span>
-  <img src="img/labak.webp" width="1420" height="900" loading="lazy" alt="Négy ápolt láb a levegőben, felhajtott farmerben">
-  <div class="labkartya">
-    <h2 class="k20">Mi bántja a lábad?</h2>
-    <p>Jelöld be, és Judit már erre készül.</p>
-    <label><input type="checkbox" value="bőrkeményedés">Bőrkeményedés</label>
-    <label><input type="checkbox" value="repedezett sarok">Repedezett sarok</label>
-    <label><input type="checkbox" value="tyúkszem">Tyúkszem</label>
-    <label><input type="checkbox" value="benőtt vagy vastag köröm">Benőtt vagy vastag köröm</label>
-    <a class="gomb" href="#idopont" id="labgomb">Lábápolást kérek</a>
+<section class="ketto" id="labapolas">
+  <img src="img/pedikur.webp" width="1100" height="1145" loading="lazy" alt="Lábápolás közben, kesztyűben és maszkban dolgozó szakember">
+  <div>
+    <h2 class="nagy">Speciális <i>lábápolás</i></h2>
+    <p class="bev">Amikor a láb többet kér, mint egy réteg lakk. Írd meg foglaláskor, mi bánt, és Judit arra készül.</p>
+    <details name="lab" open><summary>Bőrkeményedés</summary><p>A vastag, kemény réteget fokozatosan vékonyítjuk, a végén bőrpuhító krémmel.</p></details>
+    <details name="lab"><summary>Repedezett sarok</summary><p>A sarok széleit elsimítjuk, és megmutatjuk, mivel tartsd otthon puhán.</p></details>
+    <details name="lab"><summary>Tyúkszem</summary><p>Kíméletesen eltávolítjuk, és megnézzük, melyik cipő nyomhatja.</p></details>
+    <details name="lab"><summary>Benőtt vagy vastag köröm</summary><p>Helyes formára igazítjuk. Ha gyulladt, előbb orvosnak kell látnia.</p></details>
+    <button class="gomb" type="button" data-foglal="lab">Lábápolást foglalok</button>
   </div>
 </section>
 
-<section id="idopont"><form class="kero" novalidate>
-  <p class="nagy mondat">Szia Judit, <select id="mit" aria-label="Szolgáltatás"><option value="k">műkörmöt</option><option value="l">lábápolást</option><option value="m">műkörmöt és lábápolást</option></select> szeretnék<span id="kezresz">, <select id="forma" aria-label="Forma"></select> formában, <select id="szin" aria-label="Szín vagy minta"></select> <span id="rag">színben</span></span>.<span id="labresz" hidden></span></p>
-  <div class="mezok">
-    <label><span class="kicsi">Neved</span><input name="nev" autocomplete="name" enterkeyhint="next" placeholder="Kovács Anna"></label>
-    <label><span class="kicsi">Telefonszámod</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="+36 30 123 4567"></label>
-    <label><span class="kicsi">Mikor lenne jó?</span><input name="mikor" enterkeyhint="done" placeholder="Hétköznap délután"></label>
-    <p class="hiba kicsi" role="alert"></p>
-    <div class="ketgomb"><button class="gomb" type="submit">Küldés e-mailben</button><button class="gomb vil" type="button" id="sms">Küldés SMS-ben</button></div>
+<section id="mintak">
+  <div class="fej"><h2>Minták</h2><p>Bökj rá arra, amelyik tetszik, és odaírjuk a foglalásodhoz.</p></div>
+  <div class="sav mintak" role="group" aria-label="Körömminták"></div>
+</section>
+
+<section class="foglalas" id="foglalas">
+  <div class="fej"><h2 class="nagy">Foglalj <i>időpontot</i></h2>
+    <div class="nezet" role="group" aria-label="Nézet"><button type="button" aria-pressed="true" data-nezet="vendeg">Vendégként</button><button type="button" aria-pressed="false" data-nezet="judit">Judit naptára</button></div></div>
+
+  <div id="vendeg">
+    <form class="panel" data-lepes="1" novalidate>
+      <fieldset class="l1"><legend><b>1</b> Mit szeretnél?</legend><div class="srv"></div></fieldset>
+      <fieldset class="l2"><legend><b>2</b> Mikor jönnél?</legend>
+        <div class="honap"><button type="button" class="nyil" data-ho="-1" aria-label="Előző hónap"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><span aria-live="polite"></span><button type="button" class="nyil" data-ho="1" aria-label="Következő hónap"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div>
+        <div class="napnev" aria-hidden="true"><span>H</span><span>K</span><span>Sze</span><span>Cs</span><span>P</span><span>Szo</span><span>V</span></div>
+        <div class="napok"></div>
+        <p class="napcim" aria-live="polite"></p><div class="orak"></div>
+      </fieldset>
+      <fieldset class="l3"><legend><b>3</b> Kit várunk?</legend>
+        <p class="ossz"></p>
+        <label>Neved<input name="nev" autocomplete="name" enterkeyhint="next"></label>
+        <label>Telefonszámod<input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label>
+        <label>Megjegyzés, ha van<input name="megj" enterkeyhint="done"></label>
+        <p class="hiba" role="alert"></p>
+        <button class="gomb" type="submit">Lefoglalom</button>
+      </fieldset>
+      <button type="button" class="vissza">Vissza</button>
+    </form>
+    <div class="kesz panel" hidden tabindex="-1"></div>
+    <div class="enyem"></div>
   </div>
-  <div class="elerheto"><div><p class="kicsi">Hívj</p><a class="k20" href="tel:+36301901701">+36 30 190 1701</a></div><div><p class="kicsi">Írj</p><a class="k20" href="mailto:jcsernati@gmail.com">jcsernati@gmail.com</a></div></div>
-</form></section>
+
+  <div id="judit" hidden>
+    <div class="panel">
+      <div class="honap het"><button type="button" class="nyil" data-het="-1" aria-label="Előző hét"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><span aria-live="polite"></span><button type="button" class="nyil" data-het="1" aria-label="Következő hét"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div>
+      <div class="racs-kulso"><div class="racs"></div></div>
+      <p class="halk">Üres helyre koppintva Judit lezárhat egy fél órát, lezártra koppintva újra megnyitja. A halvány foglalások mintaadatok.</p>
+    </div>
+  </div>
+  <p class="demo">Ez egy kipróbálható demó: a foglalás csak ebben a böngészőben tárolódik, Judit nem kap róla értesítést.</p>
+</section>
 </main>
-<footer>
-  <p class="kicsi">Judit Csernati, műkörömépítés és speciális lábápolás. Bemutató oldal, a fotók illusztrációk (Pexels), nem Judit saját munkái. A körömformák számítógépes képek.</p>
-  <span class="szo" aria-hidden="true">Csernati</span>
+<footer id="kapcsolat">
+  <p class="fel">Inkább <i>telefonálnál?</i></p>
+  <div><a href="tel:+36301901701">+36 30 190 1701</a><a href="mailto:jcsernati@gmail.com">jcsernati@gmail.com</a></div>
+  <p class="apro">Judit Csernati, műkörömépítés és speciális lábápolás. Bemutató oldal: a fotók illusztrációk (Pexels), nem Judit munkái. A minták számítógépes képek, a nyitvatartás és az időtartamok példák.</p>
 </footer>
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const SZIN=[['Meggy','#a3112e'],['Korall','#d9452f'],['Fahéj','#a9624c'],['Mályva','#8a3f74'],['Éjkék','#20306b'],['Fekete','#17181b']].map(([n,c])=>({n,c}));
-// n: név, k: képfájl, c: kísérőszín
-const MINTA=[['Francia','francia','#a8564c'],['Babyboomer','babyboomer','#b0605a'],['Macskaszem','macskaszem','#0f5a4e'],['Króm','krom','#6d5478'],['Márvány','marvany','#4a4d55'],['Leopárd','leopard','#8a4f22'],['Teknőspáncél','teknos','#7a3510'],['Virágos','viragos','#3f7a5c'],['Csillám','csillam','#9c5a3c'],['Aura','aura','#c2185f'],['Kockás','kockas','#c01945'],['Hullám','hullam','#8c1f45']].map(([n,k,c])=>({n,k,c}));
-const MIND=[...SZIN,...MINTA];
-const FORMA=[['Mandula','mandula','Karcsúsít, nyújtja az ujjakat.'],['Ovális','ovalis','Rövid körmön is szép, nem akad.'],['Kocka','kocka','Egyenes él, határozott forma.'],['Balerina','balerina','Hosszú, a végén levágott.'],['Stiletto','stiletto','Hegyes, a legfeltűnőbb.']];
-// a minta magassága és helye az egyes formákon belül
-const H={mandula:[79.6,75.5],ovalis:[63.7,86.2],kocka:[62.1,86.8],balerina:[79.6,75.5],stiletto:[86,64.3]};
-const rezg=()=>navigator.vibrate&&navigator.vibrate(8);
-const gomb=({n,k,c})=>`<button type="button" aria-label="${n}" title="${n}" style="--c:${c}${k?`;--m:url(img/minta-${k}.webp)`:''}"><i></i></button>`;
-$('.szinek').innerHTML=MIND.map(gomb).join('');
-$('.sav').innerHTML=FORMA.map(([n,k,l])=>`<button type="button" class="forma"><span class="keret"><span class="korom"><i style="--m:url(img/fazon-${k}.webp);--h:${H[k][0]}%;--y:${H[k][1]}%"></i><img src="img/fazon-${k}-feny.webp" width="420" height="640" loading="lazy" alt=""></span></span><span class="nev">${n}<em>Ezt kérem</em></span><span class="le">${l}</span></button>`).join('');
-$('.jelzo').innerHTML='<i></i>'.repeat(FORMA.length);
-$('#forma').innerHTML=FORMA.map(f=>`<option>${f[0].toLowerCase()}</option>`).join('');
-{const o=a=>a.map(f=>`<option>${f.n.toLowerCase()}</option>`).join('');$('#szin').innerHTML=`<optgroup label="Színek">${o(SZIN)}</optgroup><optgroup label="Minták">${o(MINTA)}</optgroup>`}
-const sz=$$('.szinek button'),fo=$$('.forma');
-let kert=0;
-function szin(i){
-  const m=MIND[i],r=document.documentElement.style,be=()=>{if(kert!==i)return;r.setProperty('--lakk',m.c);m.k?r.setProperty('--minta',`url(img/minta-${m.k}.webp)`):r.removeProperty('--minta')};
-  kert=i;$('#szinnev').textContent=m.n;$('#szin').selectedIndex=i;$('#rag').textContent=m.k?'mintával':'színben';sz.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
-  // előbb betöltjük a képet, hogy váltáskor ne villanjon
-  if(!m.k)return be();const g=new Image;g.src=`img/minta-${m.k}.webp`;g.decode().catch(()=>{}).then(be)}
-function forma(i){$('#forma').selectedIndex=i;fo.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
-function mit(v){if(v)$('#mit').value=v;v=$('#mit').value;$('#kezresz').hidden=v==='l';const p=$$('.labkartya input:checked').map(x=>x.value);const s=p.length>1?p.slice(0,-1).join(', ')+' és '+p.at(-1):p[0];$('#labresz').hidden=v==='k'||!s;$('#labresz').textContent=s?' Ami bánt: '+s+'.':''}
-sz.forEach((b,i)=>b.onclick=()=>{szin(i);rezg()});
-fo.forEach((b,i)=>b.onclick=()=>{forma(i);if($('#mit').value==='l')mit('m');rezg()});
-$('#szin').onchange=e=>szin(e.target.selectedIndex);$('#forma').onchange=e=>forma(e.target.selectedIndex);$('#mit').onchange=()=>mit();
-$$('.labkartya input').forEach(x=>x.onchange=()=>{mit($$('.labkartya input:checked').length&&$('#mit').value==='k'?'m':'')});
-$('#labgomb').onclick=()=>{mit('l')};
-szin(0);forma(0);mit();
-const F=$('.kero');
-function szoveg(){
-  const v=$('#mit').value,o=s=>s.options[s.selectedIndex].text;
-  const h=!F.nev.value.trim()?['nev','Írd be a neved, hogy tudjuk, kit várunk.']:F.tel.value.replace(/\D/g,'').length<8?['tel','Írj be egy telefonszámot, ezen kapsz választ.']:0;
-  $('.hiba').textContent=h?h[1]:'';if(h){F[h[0]].focus();return}
-  return `Szia Judit! ${o($('#mit')).replace(/^./,c=>c.toUpperCase())} szeretnék${v==='l'?'':`, ${o($('#forma'))} formában, ${o($('#szin'))} ${$('#rag').textContent}`}.${$('#labresz').hidden?'':$('#labresz').textContent}${F.mikor.value.trim()?` Nekem ez lenne jó: ${F.mikor.value.trim()}.`:''}\n\n${F.nev.value.trim()}\n${F.tel.value.trim()}`}
-F.onsubmit=e=>{e.preventDefault();const t=szoveg();if(t)location.href='mailto:jcsernati@gmail.com?subject='+encodeURIComponent('Időpontkérés: '+F.nev.value.trim())+'&body='+encodeURIComponent(t)};
-$('#sms').onclick=()=>{const t=szoveg();if(t)location.href='sms:+36301901701'+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(t)};
-$$('.mezok input').forEach((x,i,a)=>x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();a[i+1]?a[i+1].focus():x.blur()}});
-const io=new IntersectionObserver(es=>es.forEach(e=>$$('.jelzo i')[fo.indexOf(e.target)].classList.toggle('be',e.intersectionRatio>.7)),{root:$('.sav'),threshold:[.7]});fo.forEach(b=>io.observe(b));
-</script>
+<script src="foglalas.js"></script>
 </body>
 </html>
