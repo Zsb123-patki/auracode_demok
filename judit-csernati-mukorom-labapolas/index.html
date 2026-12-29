@@ -5,38 +5,36 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Judit Csernati | Műkörömépítés és speciális lábápolás</title>
 <meta name="description" content="Műkörömépítés és speciális lábápolás Judit Csernatinál. Nézd meg a szabad időpontokat, és foglalj online.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#e9e4e0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Playfair:ital,opsz,wdth,wght@0,5..1200,87.5..112.5,300..900;1,5..1200,87.5..112.5,300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stilus.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..600&family=Newsreader:ital,opsz,wght@0,6..72,200..400;1,6..72,200..400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stilus.css?v=6">
 </head>
 <body>
 <header>
-  <a class="logo" href="#top">Judit Csernati</a>
   <nav aria-label="Menü"><a href="#top">Főoldal</a><a href="#szolgaltatasok">Szolgáltatások</a><a href="#labapolas">Lábápolás</a><a href="#kapcsolat">Kapcsolat</a></nav>
+  <a class="logo" href="#top">Judit Csernati</a>
   <a class="gomb" href="#foglalas">Foglalás</a>
 </header>
 <script>{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}</script>
 <main id="top">
 <div class="hero">
-  <picture><source media="(max-width:820px)" srcset="img/nyito-mobil.webp" width="1100" height="1237"><img src="img/nyito.webp" width="2400" height="1350" fetchpriority="high" alt="Nő lila pulóverben, arca elé tett kezén tíz különböző pasztellszínű köröm"></picture>
+  <picture><source media="(max-width:820px)" srcset="img/hero-mobil.webp" width="1100" height="1977"><img src="img/hero.webp" width="2600" height="1300" fetchpriority="high" alt="Nő bordó selyemruhában, kulcscsontjára tett kezein hosszú, bordó műkörmök és ezüstgyűrűk"></picture>
   <div class="hero-sz">
     <h1>Kezed, lábad <i>jó kezekben</i></h1>
     <p>Műkörömépítés és speciális lábápolás, online időpontfoglalással.</p>
-    <a class="gomb" href="#foglalas">Időpontot foglalok</a>
-    <p class="kovetkezo"></p>
+    <div class="sor"><a class="gomb vilagos" href="#foglalas">Időpontot foglalok</a><p class="kovetkezo"></p></div>
   </div>
 </div>
 
-<section id="szolgaltatasok">
-  <div class="fej"><h2>Szolgáltatások</h2><p>Válaszd ki, és már nézheted is a szabad időpontokat.</p></div>
-  <div class="sav szolg"></div>
+<section class="szolg-sz" id="szolgaltatasok">
+  <div class="belso"><h2>Szolgáltatások</h2><div class="szolg"></div></div>
 </section>
 
-<section class="ketto" id="labapolas">
-  <img src="img/pedikur.webp" width="1100" height="1145" loading="lazy" alt="Lábápolás közben, kesztyűben és maszkban dolgozó szakember">
-  <div>
-    <h2 class="nagy">Speciális <i>lábápolás</i></h2>
+<section class="lab" id="labapolas">
+  <picture><source media="(max-width:1240px)" srcset="img/lab-mobil.webp" width="1100" height="830"><img src="img/lab-szeles.webp" width="2600" height="1207" loading="lazy" alt="Ápolt, mezítlábas lábak világosszürke háttér előtt"></picture>
+  <div class="lab-sz">
+    <h2>Speciális <i>lábápolás</i></h2>
     <p class="bev">Amikor a láb többet kér, mint egy réteg lakk. Írd meg foglaláskor, mi bánt, és Judit arra készül.</p>
     <details name="lab" open><summary>Bőrkeményedés</summary><p>A vastag, kemény réteget fokozatosan vékonyítjuk, a végén bőrpuhító krémmel.</p></details>
     <details name="lab"><summary>Repedezett sarok</summary><p>A sarok széleit elsimítjuk, és megmutatjuk, mivel tartsd otthon puhán.</p></details>
@@ -47,25 +45,25 @@
 </section>
 
 <section class="foglalas" id="foglalas">
-  <div class="fej"><h2 class="nagy">Foglalj <i>időpontot</i></h2>
+  <div class="fej"><h2>Foglalj <i>időpontot</i></h2>
     <div class="nezet" role="group" aria-label="Nézet"><button type="button" aria-pressed="true" data-nezet="vendeg">Vendégként</button><button type="button" aria-pressed="false" data-nezet="judit">Judit naptára</button></div></div>
 
   <div id="vendeg">
     <form class="panel" data-lepes="1" novalidate>
-      <fieldset class="l1"><legend><b>1</b> Mit szeretnél?</legend><div class="srv"></div></fieldset>
-      <fieldset class="l2"><legend><b>2</b> Mikor jönnél?</legend>
+      <fieldset class="l1"><legend>Mit szeretnél?</legend><div class="srv"></div></fieldset>
+      <fieldset class="l2"><legend>Mikor jönnél?</legend>
         <div class="honap"><button type="button" class="nyil" data-ho="-1" aria-label="Előző hónap"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><span aria-live="polite"></span><button type="button" class="nyil" data-ho="1" aria-label="Következő hónap"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div>
         <div class="napnev" aria-hidden="true"><span>H</span><span>K</span><span>Sze</span><span>Cs</span><span>P</span><span>Szo</span><span>V</span></div>
         <div class="napok"></div>
         <p class="napcim" aria-live="polite"></p><div class="orak"></div>
       </fieldset>
-      <fieldset class="l3"><legend><b>3</b> Kit várunk?</legend>
+      <fieldset class="l3"><legend>Kit várunk?</legend>
         <p class="ossz"></p>
         <label>Neved<input name="nev" autocomplete="name" enterkeyhint="next"></label>
         <label>Telefonszámod<input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label>
         <label>Megjegyzés, ha van<input name="megj" enterkeyhint="done"></label>
         <p class="hiba" role="alert"></p>
-        <button class="gomb" type="submit">Lefoglalom</button>
+        <button class="gomb vilagos" type="submit">Lefoglalom</button>
       </fieldset>
       <button type="button" class="vissza">Vissza</button>
     </form>
@@ -84,10 +82,11 @@
 </section>
 </main>
 <footer id="kapcsolat">
+  <img src="img/zaro.webp" width="1100" height="1320" loading="lazy" alt="Csukott szemű nő bordó ruhában, bordó körmökkel, fekete háttér előtt">
   <p class="fel">Inkább <i>telefonálnál?</i></p>
   <div><a href="tel:+36301901701">+36 30 190 1701</a><a href="mailto:jcsernati@gmail.com">jcsernati@gmail.com</a></div>
   <p class="apro">Judit Csernati, műkörömépítés és speciális lábápolás. Bemutató oldal: a fotók illusztrációk (Pexels), nem Judit munkái. A nyitvatartás és az időtartamok példák.</p>
 </footer>
-<script src="foglalas.js?v=5"></script>
+<script src="foglalas.js?v=6"></script>
 </body>
 </html>

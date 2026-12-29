@@ -1,10 +1,10 @@
 // Demó foglalási rendszer. Minden adat a böngésző localStorage-ában marad, szerver nincs mögötte.
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const SRV=[
-  {k:'epites',n:'Műkörömépítés',p:120,kep:'sz-epites',alt:'Összetett kezek pasztellszínű körmökkel'},
-  {k:'toltes',n:'Töltés',p:90,kep:'sz-toltes',alt:'Lila körmű kéz sárga boglárkával'},
-  {k:'lab',n:'Speciális lábápolás',p:60,kep:'sz-lab',alt:'Két ápolt láb a levegőben'},
-  {k:'kezlab',n:'Kéz és láb együtt',p:150,kep:'sz-kezlab',alt:'Rózsaszín, csillámos körmök egy virág mellett'}];
+  {k:'epites',n:'Műkörömépítés',p:120,kep:'k-epites',alt:'Két kéz hosszú, bordó műkörmökkel és ezüstgyűrűkkel'},
+  {k:'toltes',n:'Töltés',p:90,kep:'k-toltes',alt:'Bordó körmű kéz egy nyitott könyvön'},
+  {k:'lab',n:'Speciális lábápolás',p:60,kep:'k-lab',alt:'Két kéz egy lábfejet masszíroz'},
+  {k:'kezlab',n:'Kéz és láb együtt',p:150,kep:'k-kezlab',alt:'Bordó selyemruha derekán nyugvó kezek bordó körmökkel'}];
 const HO=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
 const NAP=['vasárnap','hétfő','kedd','szerda','csütörtök','péntek','szombat'],NAPON=['vasárnap','hétfőn','kedden','szerdán','csütörtökön','pénteken','szombaton'];
 const UNNEP=['01-01','03-15','05-01','08-20','10-23','11-01','12-24','12-25','12-26'],ELORE=60,NYIT=540,ZAR=1080;
@@ -38,7 +38,8 @@ const srv=()=>SRV.find(s=>s.k===A.srv);
 const rezg=()=>navigator.vibrate&&navigator.vibrate(8);
 const napSzoveg=d=>`${HO[d.getMonth()]} ${d.getDate()}., ${NAP[d.getDay()]}`;
 
-$('.szolg').innerHTML=SRV.map(s=>`<button type="button" data-foglal="${s.k}"><span class="k"><img src="img/${s.kep}.webp" width="900" height="1125" loading="lazy" alt="${s.alt}"></span><b>${s.n}</b><small>kb. ${s.p} perc <u>Időpontok</u></small></button>`).join('');
+$('.szolg').innerHTML=SRV.map((s,i)=>`<button type="button" data-foglal="${s.k}" class="${i?'':'akt'}"><span class="k"><img src="img/${s.kep}.webp" width="1100" height="1375" loading="lazy" alt="${s.alt}"></span><b>${s.n}</b><small>${s.p} perc</small></button>`).join('');
+$$('.szolg button').forEach(b=>['pointerenter','focus'].forEach(t=>b.addEventListener(t,()=>$$('.szolg button').forEach(x=>x.classList.toggle('akt',x===b)))));
 $('.srv').innerHTML=SRV.map(s=>`<label><input type="radio" name="srv" value="${s.k}"><span>${s.n}<small>${s.p} perc</small></span></label>`).join('');
 
 function lepes(n){form.dataset.lepes=n;if(mobil.matches)$('#vendeg').scrollIntoView({block:'start'})}
@@ -65,7 +66,7 @@ function kesz(f){
   const d=datum(f.d);form.hidden=true;const k=$('.kesz');k.hidden=false;
   const sms=`Szia Judit! ${napSzoveg(d)}, ${ido(f.t)}: ${f.n}. ${f.nev}, ${f.tel}${f.megj?'. '+f.megj:''}`;
   k.innerHTML=`<div><h3>Várunk ${NAPON[d.getDay()]} <i>${ido(f.t)}-kor</i></h3><p>${esc(f.n)}, ${napSzoveg(d)}, kb. ${f.p} perc.</p></div>
-  <div class="g"><button type="button" class="gomb" data-ics="${f.id}">Naptáramba teszem</button><button type="button" class="gomb vil" data-nezet2="judit">Megnézem Judit naptárában</button><a class="gomb vil" href="sms:+36301901701${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(sms)}">SMS-ben is megírom</a><button type="button" class="gomb vil" data-uj>Új foglalás</button></div>`;
+  <div class="g"><button type="button" class="gomb vilagos" data-ics="${f.id}">Naptáramba teszem</button><button type="button" class="gomb vil" data-nezet2="judit">Megnézem Judit naptárában</button><a class="gomb vil" href="sms:+36301901701${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(sms)}">SMS-ben is megírom</a><button type="button" class="gomb vil" data-uj>Új foglalás</button></div>`;
   k.focus({preventScroll:true});$('#foglalas').scrollIntoView()}
 function ics(f){
   const z=(d,t)=>f.d.replace(/-/g,'')+'T'+ketto(Math.floor(t/60))+ketto(t%60)+'00';
