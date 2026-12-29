@@ -22,7 +22,7 @@ header nav a:hover{text-decoration:underline;text-underline-offset:6px;text-deco
 header .gomb{justify-self:end;height:72px;padding:0 40px}
 
 .hero{position:relative;height:calc(var(--hero-h,820px) - 72px);min-height:480px;max-height:min(920px,56vw);background:#3a3431;overflow:hidden;color:var(--feher)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 88%}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 45%}
 .hero-sz{position:absolute;left:var(--pad);bottom:clamp(34px,4vw,64px);width:50%}
 .hero h1{font-size:clamp(60px,8vw,152px);line-height:.88;letter-spacing:-.04em}
 .hero h1 i{display:block;white-space:nowrap}

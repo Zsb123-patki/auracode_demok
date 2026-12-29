@@ -4,7 +4,7 @@ const SRV=[
   {k:'epites',n:'Műkörömépítés',p:120,kep:'k-epites',alt:'Két kéz hosszú, bordó műkörmökkel és ezüstgyűrűkkel'},
   {k:'toltes',n:'Töltés',p:90,kep:'k-toltes',alt:'Bordó körmű kéz egy nyitott könyvön'},
   {k:'lab',n:'Speciális lábápolás',p:60,kep:'k-lab',alt:'Két kéz egy lábfejet masszíroz'},
-  {k:'kezlab',n:'Kéz és láb együtt',p:150,kep:'k-kezlab',alt:'Bordó selyemruha derekán nyugvó kezek bordó körmökkel'}];
+  {k:'kezlab',n:'Kéz és láb együtt',p:150,kep:'k-kezlab',alt:'Mellkasra tett kezek hosszú, bordó körmökkel'}];
 const HO=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
 const NAP=['vasárnap','hétfő','kedd','szerda','csütörtök','péntek','szombat'],NAPON=['vasárnap','hétfőn','kedden','szerdán','csütörtökön','pénteken','szombaton'];
 const UNNEP=['01-01','03-15','05-01','08-20','10-23','11-01','12-24','12-25','12-26'],ELORE=60,NYIT=540,ZAR=1080;
@@ -38,7 +38,7 @@ const srv=()=>SRV.find(s=>s.k===A.srv);
 const rezg=()=>navigator.vibrate&&navigator.vibrate(8);
 const napSzoveg=d=>`${HO[d.getMonth()]} ${d.getDate()}., ${NAP[d.getDay()]}`;
 
-$('.szolg').innerHTML=SRV.map((s,i)=>`<button type="button" data-foglal="${s.k}" class="${i?'':'akt'}"><span class="k"><img src="img/${s.kep}.webp" width="1100" height="1375" loading="lazy" alt="${s.alt}"></span><b>${s.n}</b><small>${s.p} perc</small></button>`).join('');
+$('.szolg').innerHTML=SRV.map((s,i)=>`<button type="button" data-foglal="${s.k}" class="${i?'':'akt'}"><span class="k"><img src="img/${s.kep}.webp?v=8" width="1100" height="1375" loading="lazy" alt="${s.alt}"></span><b>${s.n}</b><small>${s.p} perc</small></button>`).join('');
 $$('.szolg button').forEach(b=>['pointerenter','focus'].forEach(t=>b.addEventListener(t,()=>$$('.szolg button').forEach(x=>x.classList.toggle('akt',x===b)))));
 $('.srv').innerHTML=SRV.map(s=>`<label><input type="radio" name="srv" value="${s.k}"><span>${s.n}<small>${s.p} perc</small></span></label>`).join('');
 
