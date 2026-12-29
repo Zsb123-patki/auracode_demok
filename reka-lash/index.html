@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réka Lash | Szempillaépítés szálról szálra</title>
+<meta name="description" content="Réka Lash szempillaépítés. Próbáld fel a szetteket egy valódi szemfotón, állítsd be a formát, a hosszt és a színt, és kérj vele időpontot.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600&family=Imbue:opsz,wght@10..100,300..500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0d11;--soft:#59636d;--line:#d5dce1;--pale:#f3f6f8;--ice:#bccdd8;--blue:#1c2fc4;--pad:36px;--s:14px;--m:16px;--l:22px;--xl:clamp(52px,6.4vw,92px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{font:400 var(--m)/1.6 "Bai Jamjuree",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2.big{font-family:Imbue,serif;font-weight:300;font-optical-sizing:auto;line-height:.92;letter-spacing:-.015em}
+h2.big{font-size:var(--xl)}
+h3{font-size:var(--l);font-weight:600;line-height:1.15}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 28px;border:1px solid currentColor;font-size:var(--s);font-weight:500;transition:background-color .18s,color .18s,transform .12s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:14px;height:14px;flex:none}
+.fill{background:var(--blue);border-color:var(--blue);color:#fff}
+@media(hover:hover){.fill:hover{background:var(--ink);border-color:var(--ink)}.line:hover{background:var(--ink);border-color:var(--ink);color:#fff}.nav a:hover,.foot a:hover{text-decoration:underline;text-underline-offset:5px}}
+
+/* fejléc */
+.top{position:sticky;top:0;z-index:20;height:64px;margin-bottom:-64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--pad);background:#fff;border-bottom:1px solid var(--line)}
+.top.over{background:none;border-color:transparent;color:#fff}
+.nav{display:flex;gap:28px;font-size:var(--s)}
+.nav a,.tel{display:inline-flex;align-items:center;min-height:44px}
+.logo{font:400 36px/1 Imbue,serif;letter-spacing:.01em;white-space:nowrap}
+.tel{justify-self:end;font-size:var(--s);gap:10px}
+.tel svg{width:16px;height:16px}
+
+/* hero */
+.hero{position:relative;height:calc(var(--hero-h,860px)*.9);min-height:560px;max-height:980px;overflow:hidden;color:#fff;background:#8f8d8b}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 22%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,22,28,.62),rgba(18,22,28,.28) 34%,transparent 52%),linear-gradient(rgba(18,22,28,.5),transparent 130px)}
+.hero div{position:absolute;z-index:1;left:var(--pad);bottom:52px}
+.hero h1{font-size:clamp(110px,15.5vw,236px);line-height:.8;margin-left:-.03em}
+.hero p{font-size:var(--l);line-height:1.35;margin:36px 0 28px;max-width:19em}
+
+/* próba */
+.try{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(320px,1fr);padding-top:36px}
+.view{position:relative;overflow:hidden;background:#c9b3a3;aspect-ratio:3/2}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage{padding-left:var(--pad)}
+.stage .in{position:relative}
+.cmp{position:absolute;right:16px;bottom:16px;background:#fff;min-height:44px;padding:0 18px;font-size:var(--s);font-weight:500}
+.cmp[aria-pressed=true]{background:var(--ink);color:#fff}
+.panel{padding:4px var(--pad) 0 44px;align-self:center}
+.panel>p{color:var(--soft);margin:18px 0 26px;max-width:34em}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
+legend,.lab{font-size:var(--s);font-weight:600;margin-bottom:8px;padding:0;display:flex;justify-content:space-between;width:100%}
+.lab output{font-weight:400}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.t{grid-template-columns:repeat(3,minmax(0,1fr))}
+.o{position:relative}
+.o input{position:absolute;z-index:1;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.o span{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid #aeb9c1;font-size:var(--s);text-align:center;padding:0 6px;transition:border-color .15s}
+.o input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.o input:focus-visible+span,.sw input:focus-visible+span{outline:2px solid var(--blue);outline-offset:3px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);display:block}
+.sws{display:flex;gap:6px;margin-left:-8px}
+.sw{position:relative;width:44px;height:44px}
+.sw input{position:absolute;z-index:1;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.sw span{position:absolute;inset:8px;border-radius:50%;background:var(--c)}
+.sw input:checked+span{box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--ink)}
+.panel .btn{width:100%}
+
+#szettek,#alkalom{scroll-margin-top:-70px}
+/* szettek */
+.sets{padding:150px 0 0}
+.head{display:flex;justify-content:space-between;align-items:end;padding:0 var(--pad);margin-bottom:36px;gap:24px}
+.arr{display:flex;gap:8px}
+.arr button{width:48px;height:48px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center}
+.arr button:disabled{opacity:.3;cursor:default}
+.arr svg{width:14px;height:14px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3.3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad);scroll-padding:0 var(--pad);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;display:flex;flex-direction:column}
+.card canvas{width:100%;height:auto;aspect-ratio:4/5;display:block;background:linear-gradient(160deg,#fafbfc,#d3dee5)}
+.card h3{margin:18px 0 6px}
+.card p{color:var(--soft);max-width:30em;margin-bottom:12px}
+.card button{margin-top:auto;align-self:start;min-height:44px;font-size:var(--s);font-weight:500;text-decoration:underline;text-underline-offset:5px;padding:0}
+.dots{display:none}
+
+/* alkalom */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.72fr);padding-top:150px}
+.txt{padding:0 44px 0 var(--pad)}
+.txt>div{position:sticky;top:112px;padding-bottom:40px}
+.txt h2{margin-bottom:44px}
+.txt h3{margin-bottom:6px}
+.txt p{color:var(--soft);margin-bottom:28px;max-width:32em}
+.mos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mos img{aspect-ratio:4/5;object-fit:cover}
+
+/* időpont */
+.book{background:var(--ice);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;padding:110px var(--pad);align-items:start}
+.pick{margin-top:40px}
+.pick .view{max-width:560px}
+.pick p{margin-top:16px;font-weight:500;max-width:35em}
+.pick a{font-size:var(--s);text-decoration:underline;text-underline-offset:5px;display:inline-flex;align-items:center;min-height:44px}
+form{display:grid;gap:22px}
+form label.f{display:block;font-size:var(--s);font-weight:600}
+form input[type=text],form input[type=tel],form textarea{display:block;width:100%;height:52px;margin-top:4px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;font-size:var(--m);font-weight:400;padding:0}
+form textarea{height:84px;padding-top:12px;resize:vertical}
+form fieldset{margin:0}
+.book .o span{border-color:#6d818e}
+.send{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.msg{font-size:var(--s);min-height:1.6em}
+
+/* lábléc */
+.foot{padding:64px var(--pad) 28px;overflow:hidden}
+.cols{display:flex;flex-wrap:wrap;gap:24px 72px;font-size:var(--s)}
+.cols b{display:block;font-weight:600}
+.cols a{display:inline-flex;align-items:center;min-height:44px}
+.cols span{display:inline-flex;align-items:center;min-height:44px;color:var(--soft)}
+.mark{font:300 38vw/.8 Imbue,serif;letter-spacing:-.02em;white-space:nowrap;margin:56px 0 40px -.02em}
+.cred{font-size:var(--s);color:var(--soft);max-width:60em}
+
+@media(max-width:900px){
+:root{--pad:16px}
+html{scroll-padding-top:60px}
+#szettek,#alkalom{scroll-margin-top:-40px}
+.nav{display:none}
+.top{grid-template-columns:1fr auto;height:60px;margin-bottom:-60px}
+.logo{font-size:32px}
+.hero{height:calc(var(--hero-h,740px)*.86);max-height:760px;min-height:480px}
+.hero img{object-position:50% 0}
+.hero:after{background:linear-gradient(rgba(18,22,28,.5),transparent 110px),linear-gradient(transparent 42%,rgba(18,22,28,.78))}
+.hero div{bottom:28px;right:16px}
+.hero h1{font-size:clamp(88px,29vw,190px)}
+.hero p{margin:22px 0 20px;font-size:18px}
+.try{display:block;padding-top:0}
+.stage{position:sticky;top:60px;z-index:5;padding:0;background:#fff}
+.cmp{right:8px;bottom:8px}
+.panel{padding:32px 16px 0}
+.panel>p{margin:14px 0 22px}
+.sets{padding-top:96px}
+.arr{display:none}
+.head{margin-bottom:24px}
+.rail{grid-auto-columns:76%;gap:12px}
+.dots{display:flex;gap:4px;padding:20px 16px 0}
+.dots i{flex:1;height:2px;background:var(--line);transition:background-color .2s}
+.dots i.on{background:var(--ink)}
+.visit{display:block;padding-top:96px}
+.txt{padding:0 16px}.txt>div{position:static;padding-bottom:12px}
+.txt h2{margin-bottom:28px}
+.book{grid-template-columns:minmax(0,1fr);gap:40px;padding:72px 16px}
+.pick{margin-top:24px}
+.foot{padding-top:48px}
+}
+@media(max-width:360px){.opts.t .o span{font-size:13px;padding:0 2px}.send{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top over" id="top">
+  <nav class="nav" aria-label="Menü"><a href="#proba">Próba</a><a href="#szettek">Szettek</a><a href="#alkalom">Az alkalom</a><a href="#idopont">Időpont</a></nav>
+  <a class="logo" href="#fooldal">Réka Lash</a>
+  <a class="tel" href="tel:+36205417541"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 1.8h2.6l1.2 3.4-1.7 1.2a8.6 8.6 0 0 0 4.5 4.5l1.2-1.7 3.4 1.2V13c0 .8-.6 1.4-1.4 1.4C6.6 14.4 1.6 9.4 1.6 3.2 1.6 2.4 2.2 1.8 3 1.8z"/></svg>+36 20 541 7541</a>
+</header>
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<main id="fooldal">
+<section class="hero" id="hero">
+  <picture><source media="(max-width:900px)" srcset="img/hero-m.webp"><img src="img/hero.webp" width="2000" height="1362" alt="Ezüstszőke nő lesütött szemmel, hosszú, dús szempillával" fetchpriority="high"></picture>
+  <div>
+    <h1>Szálról<br>szálra</h1>
+    <p>Szempillaépítés a te szemedhez igazítva.</p>
+    <a class="btn" href="#proba">Felpróbálom</a>
+  </div>
+</section>
+
+<section class="try" id="proba">
+  <div class="stage"><div class="in">
+    <div class="view" id="eye1"><img src="img/szem.webp" srcset="img/szem-m.webp 900w,img/szem.webp 1600w" sizes="(max-width:900px) 100vw,62vw" width="1600" height="1066" alt="Kék szem közelről, rajta a kiválasztott szempillaszett"></div>
+    <button class="cmp" id="cmp" type="button" aria-pressed="false">Szett nélkül</button>
+  </div></div>
+  <div class="panel">
+    <h2 class="big">Próbáld fel</h2>
+    <p>Állítsd össze a szettet, és nézd meg egy valódi szemen. Az időpontkéréssel együtt elküldheted.</p>
+    <fieldset><legend>Szett</legend><div class="opts" id="f-szett"></div></fieldset>
+    <fieldset><legend>Forma</legend><div class="opts t" id="f-forma"></div></fieldset>
+    <label class="lab" for="hossz">Hossz <output id="hout">11 mm</output></label>
+    <input type="range" id="hossz" min="8" max="14" step="1" value="11">
+    <fieldset style="margin-top:12px"><legend>Szín <span id="szout" style="font-weight:400">Fekete</span></legend><div class="sws" id="f-szin"></div></fieldset>
+    <a class="btn fill" href="#idopont">Ezzel kérek időpontot</a>
+  </div>
+</section>
+
+<section class="sets" id="szettek">
+  <div class="head"><h2 class="big">Négy szett</h2>
+    <div class="arr"><button type="button" id="prev" aria-label="Előző szett" disabled><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 2 4 7l5 5"/></svg></button><button type="button" id="next" aria-label="Következő szett"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m5 2 5 5-5 5"/></svg></button></div></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Szempillaszettek, oldalra húzható">
+    <article class="card"><canvas data-m="klasszikus" role="img" aria-label="Három különálló műszempilla szál"></canvas><h3>Klasszikus</h3><p>Egy saját pillára egy műszál kerül. Olyan, mintha szempillaspirált viselnél.</p><button type="button" data-try="klasszikus">Felpróbálom</button></article>
+    <article class="card"><canvas data-m="volumen" role="img" aria-label="Két háromszálas legyező"></canvas><h3>3D volumen</h3><p>Három vékony szál egy legyezőben. Dúsabb, de nappalra is hordható.</p><button type="button" data-try="volumen">Felpróbálom</button></article>
+    <article class="card"><canvas data-m="mega" role="img" aria-label="Egy sűrű, sokszálas legyező"></canvas><h3>Mega volumen</h3><p>Sok, egészen finom szál legyezőnként. Sötét, tömör pillasor.</p><button type="button" data-try="mega">Felpróbálom</button></article>
+    <article class="card"><canvas data-m="wispy" role="img" aria-label="Rövid szálak között hosszú tüskék"></canvas><h3>Wispy</h3><p>Rövidebb alap, közte hosszú tüskék. Szellős és játékos.</p><button type="button" data-try="wispy">Felpróbálom</button></article>
+  </div>
+  <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+</section>
+
+<section class="visit" id="alkalom">
+  <div class="txt"><div>
+    <h2 class="big">Az alkalom</h2>
+    <h3>Előtte</h3><p>Smink nélkül gyere, a kontaktlencsét vedd ki. Ha volt már allergiás reakciód ragasztóra, írd meg előre.</p>
+    <h3>Közben</h3><p>Fekszel, csukott szemmel. Az alsó pillákat tapasz védi, a szálak egyenként kerülnek fel.</p>
+    <h3>Utána</h3><p>Az első napon kerüld a vizet, a gőzt és az olajos sminklemosót. Fésüld át minden reggel, és pár hetente jöhet a töltés.</p>
+  </div></div>
+  <div class="mos">
+    <img src="img/csipesz.webp" width="900" height="1125" loading="lazy" alt="Szempillaépítés két csipesszel, ezüst körmökkel">
+    <img src="img/tapasz.webp" width="900" height="1125" loading="lazy" alt="Kész pillasor tapaszon, fekete-fehér közeli">
+    <img src="img/munka.webp" width="900" height="1125" loading="lazy" alt="Műszálak felhelyezése a pillasorra">
+    <img src="img/kesz.webp" width="900" height="1125" loading="lazy" alt="Nyitott szem dús, ívelt szempillával">
+  </div>
+</section>
+
+<section class="book" id="idopont">
+  <div>
+    <h2 class="big">Kérj időpontot</h2>
+    <div class="pick"><div class="view" id="eye2"><img src="img/szem-m.webp" width="900" height="600" loading="lazy" alt="Az összeállított szett előnézete"></div>
+    <p id="sum"></p><a href="#proba">Módosítom</a></div>
+  </div>
+  <form id="form" novalidate>
+    <label class="f">Neved<input type="text" name="nev" autocomplete="name" enterkeyhint="next"></label>
+    <label class="f">Telefonszámod<input type="tel" name="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next"></label>
+    <fieldset><legend>Mikor lenne jó?</legend><div class="opts t">
+      <label class="o"><input type="checkbox" name="mikor" value="délelőtt"><span>Délelőtt</span></label>
+      <label class="o"><input type="checkbox" name="mikor" value="délután"><span>Délután</span></label>
+      <label class="o"><input type="checkbox" name="mikor" value="hétvégén"><span>Hétvégén</span></label></div></fieldset>
+    <label class="f">Megjegyzés<textarea name="uzenet"></textarea></label>
+    <div><div class="send"><button class="btn fill" type="submit" value="sms">Küldés SMS-ben</button><button class="btn line" type="submit" value="mail">Küldés e-mailben</button></div>
+    <p class="msg" id="msg" role="status" style="margin-top:12px">A gomb megnyitja a kitöltött üzenetet, te csak elküldöd.</p></div>
+  </form>
+</section>
+</main>
+<footer class="foot">
+  <div class="cols">
+    <div><b>Telefon</b><a href="tel:+36205417541">+36 20 541 7541</a></div>
+    <div><b>E-mail</b><a href="mailto:rekahugyecznevarga@gmail.com">rekahugyecznevarga@gmail.com</a></div>
+    <div><b>Szalon</b><span>[a szalon címe]</span></div>
+    <div><b>Nyitvatartás</b><span>[nyitvatartás]</span></div>
+  </div>
+  <div class="mark" aria-hidden="true">Réka Lash</div>
+  <p class="cred">Varga Réka, szempillaépítés. Illusztrációs fotók: Pexels, nem a szalon saját munkái. A szempillapróba szemléltető rajz, a végeredmény a saját pilláidtól függ.</p>
+</footer>
+<script src="pilla.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const N={szett:{klasszikus:'Klasszikus',volumen:'3D volumen',mega:'Mega volumen',wispy:'Wispy'},forma:{termeszetes:'Természetes',cicaszem:'Cicaszem',babaszem:'Babaszem'},szin:{fekete:['Fekete','#0e0c0f'],barna:['Barna','#4a2a1c'],kek:['Kék','#1c2fc4'],lila:['Lila','#5c1e96'],bordo:['Bordó','#840e34']}};
+const st={szett:'volumen',forma:'cicaszem',hossz:11,szin:'fekete'};
+for(const k of['szett','forma'])$('#f-'+k).innerHTML=Object.entries(N[k]).map(([v,t])=>`<label class="o"><input type="radio" name="${k}" value="${v}"${st[k]===v?' checked':''}><span>${t}</span></label>`).join('');
+$('#f-szin').innerHTML=Object.entries(N.szin).map(([v,t])=>`<label class="sw"><input type="radio" name="szin" value="${v}" aria-label="${t[0]}"${st.szin===v?' checked':''}><span style="--c:${t[1]}"></span></label>`).join('');
+const e1=Pilla.eye($('#eye1')),e2=Pilla.eye($('#eye2')),cmp=$('#cmp');
+const text=()=>`${N.szett[st.szett]}, ${N.forma[st.forma].toLowerCase()} forma, ${st.hossz} mm, ${N.szin[st.szin][0].toLowerCase()}`;
+function upd(anim){cmp.setAttribute('aria-pressed','false');cmp.textContent='Szett nélkül';e1.set(st,anim);e2.set(st);$('#hout').textContent=st.hossz+' mm';$('#szout').textContent=N.szin[st.szin][0];$('#sum').textContent=text()}
+document.querySelectorAll('.panel input[type=radio]').forEach(i=>i.addEventListener('change',()=>{st[i.name]=i.value;navigator.vibrate&&navigator.vibrate(8);upd(i.name!=='szin')}));
+$('#hossz').addEventListener('input',e=>{st.hossz=+e.target.value;upd()});
+cmp.addEventListener('click',()=>{const off=cmp.getAttribute('aria-pressed')!=='true';if(off){e1.set(null);cmp.setAttribute('aria-pressed','true');cmp.textContent='Szettel'}else upd(true)});
+document.querySelectorAll('[data-try]').forEach(b=>b.addEventListener('click',()=>{st.szett=b.dataset.try;$(`input[name=szett][value=${st.szett}]`).checked=true;$('#proba').scrollIntoView();upd(true)}));
+upd();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;upd()}});
+new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){o.disconnect();upd(true)}},{threshold:.5}).observe($('#eye1'));
+document.querySelectorAll('[data-m]').forEach(c=>Pilla.macro(c,c.dataset.m));
+new IntersectionObserver(e=>$('#top').classList.toggle('over',e[0].isIntersecting),{rootMargin:'-90px 0px 0px'}).observe($('#hero'));
+const rail=$('#rail'),cards=[...rail.children],step=()=>cards[1].offsetLeft-cards[0].offsetLeft;
+$('#next').onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});$('#prev').onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});
+const vis=new Set(),io=new IntersectionObserver(en=>{en.forEach(e=>e.isIntersecting?vis.add(cards.indexOf(e.target)):vis.delete(cards.indexOf(e.target)));if(!vis.size)return;
+  const a=Math.min(...vis);[...$('#dots').children].forEach((d,i)=>d.classList.toggle('on',i===a));$('#prev').disabled=vis.has(0);$('#next').disabled=vis.has(cards.length-1)},{root:rail,threshold:.9});
+cards.forEach(c=>io.observe(c));
+$('#form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[type=text],input[type=tel]')){e.preventDefault();(e.target.name==='nev'?$('[name=tel]'):$('[name=uzenet]')).focus()}});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),nev=f.get('nev').trim(),tel=f.get('tel').trim(),m=$('#msg');
+  if(!nev||!tel){m.textContent=nev?'Add meg a telefonszámodat, hogy vissza tudjunk hívni.':'Írd be a nevedet.';$(nev?'[name=tel]':'[name=nev]').focus();return}
+  const b=`Szia Réka! Időpontot szeretnék kérni.\nSzett: ${text()}\nNév: ${nev}\nTelefon: ${tel}`+(f.getAll('mikor').length?`\nNekem jó: ${f.getAll('mikor').join(', ')}`:'')+(f.get('uzenet').trim()?`\nMegjegyzés: ${f.get('uzenet').trim()}`:'');
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent),sms=!e.submitter||e.submitter.value==='sms';
+  m.textContent=sms?'Megnyitottuk az SMS-t. Ha nem történt semmi, küldd e-mailben.':'Megnyitottuk az e-mailt, már csak el kell küldened.';
+  location.href=sms?`sms:+36205417541${ios?'&':'?'}body=${encodeURIComponent(b)}`:`mailto:rekahugyecznevarga@gmail.com?subject=${encodeURIComponent('Időpontkérés: '+nev)}&body=${encodeURIComponent(b)}`});
+</script>
+</body>
+</html>
