@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Egyedi kép | Urmai László</title><meta name="description" content="Egyedi festmény megrendelése Urmai Lászlótól.">
+<meta property="og:title" content="Egyedi kép | Urmai László"><meta property="og:image" content="https://zsb123-patki.github.io/auracode_demok/urmai-laszlo-festeszet/img/hero.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23a197b0' d='M0 0h16v7H0z'/%3E%3Cpath fill='%23f3cb00' d='M0 7h16v9H0z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Ysabeau:ital,wght@0,200..500;1,200..500&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="ugro" href="#tartalom">Ugrás a tartalomra</a>
+<header class="fej"><nav aria-label="Fő menü"><a href="index.html"><span>Főoldal</span></a><a href="festmenyek.html"><span>Festmények</span></a><a href="grafika.html"><span>Grafika</span></a></nav><a class="jel" href="index.html">Urmai László</a><nav aria-label="Kapcsolat menü"><a href="egyedi-kep.html" aria-current=page><span>Egyedi kép</span></a><a href="kapcsolat.html"><span>Kapcsolat</span></a></nav><button class="menugomb" type="button">Menü</button></header>
+<dialog class="menu" aria-label="Menü"><div class="menufej"><button type="button" class="menugomb">Bezárás</button></div><a href="index.html"><span>Főoldal</span></a><a href="festmenyek.html"><span>Festmények</span></a><a href="grafika.html"><span>Grafika</span></a><a href="egyedi-kep.html" aria-current=page><span>Egyedi kép</span></a><a href="kapcsolat.html"><span>Kapcsolat</span></a><br><a class="alul" href="tel:+36202174121">+36 20 217 4121</a><a class="alul" href="mailto:urmaigrafika@gmail.com">urmaigrafika@gmail.com</a></dialog>
+<main id="tartalom">
+<section class="lapcim" style="--szin:#a79db6"><div><h1>Egyedi kép</h1><p>Egy hely, ahová visszavágyik. Valaki, akit szeret. Vagy csak egy szín, ami hiányzik a szobából.</p></div><figure><img src="img/repce.webp" width="1024" height="768" alt="Kis fehér ház sárga repceföldön, lila ég alatt"><figcaption>Repceföld, mintakép</figcaption></figure></section>
+<form data-targy="Egyedi kép" style="max-width:none;gap:0">
+<section class="sor" style="padding-bottom:0"><p class="kozep">Méret</p><div class="jobb"><fieldset class="meretek"><legend>Mekkora férne el Önnél? Nem kell pontosnak lennie.</legend><label><input type="radio" name="meret" value="40×50">40 × 50 cm</label><label><input type="radio" name="meret" value="60×80">60 × 80 cm</label><label><input type="radio" name="meret" value="100×70">100 × 70 cm</label><label><input type="radio" name="meret" value="90×120" checked>90 × 120 cm</label><label><input type="radio" name="meret" value="160×90">160 × 90 cm</label></fieldset></div></section>
+<div class="szobakeret"><div class="szoba" style="--w:90;--h:120"><img src="img/szoba.webp" width="1600" height="1134" alt="Kanapé egy üres fal előtt, fölötte a választott méretű vászon" loading=lazy><div class="vaszon" aria-hidden="true">90×120 cm</div></div></div>
+<section class="sor"><p class="kozep">Elképzelés</p><div class="jobb" style="display:grid;gap:28px;max-width:640px">
+<label class="mezo">Mi legyen a képen?<textarea name="uzenet" rows="3" required enterkeyhint="next"></textarea></label>
+<label class="mezo">Név<input name="nev" required autocomplete="name" enterkeyhint="next"></label>
+<label class="mezo">Telefonszám vagy e-mail-cím<input name="elerheto" autocomplete="tel" enterkeyhint="send"></label>
+<div class="gombok"><button class="gomb" value="mail">Küldés e-mailben</button><button class="gomb keret" value="sms">Küldés SMS-ben</button></div>
+<p class="apro">A gomb a saját levelező- vagy üzenetküldő programját nyitja meg, a kész szöveggel.</p></div></section></form>
+</main>
+<footer class="lab"><h2>Beszéljünk a képekről</h2><br>
+<a class="szam" href="tel:+36202174121">+36 20 217 4121</a>
+<a class="szam mail" href="mailto:urmaigrafika@gmail.com">urmaigrafika@gmail.com</a>
+<div class="labalul"><p>Az oldalon látható művek mintaképek. Urmai László saját festményei és grafikái kerülnek a helyükre.</p><p>Urmai László, festészet</p></div></footer>
+<div class="jelzes" role="status"></div>
+<script src="script.js"></script>
+</body></html>

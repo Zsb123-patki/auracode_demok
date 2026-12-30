@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kapcsolat, ajánlatkérés – Isztujka Máté</title>
+<meta name="description" content="Hívd Mátét, vagy küldd el a listát SMS-ben, e-mailben.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231e3fae'/%3E%3Crect x='13.5' y='7' width='5' height='18' fill='%23fad450'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..600&family=Funnel+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#tartalom">Ugrás a tartalomra</a>
+<header class="top w">
+<a class="logo" href="index.html">Isztujka Máté<span>lomtalanítás</span></a>
+<nav class="nav" id="menu" aria-label="Menü"><a href="index.html">Főoldal</a><a href="lomtalanitas.html">Lomtalanítás</a><a href="sitt-elszallitas.html">Sittszállítás</a><a href="pinceurites.html">Pinceürítés</a><a href="kapcsolat.html" aria-current=page>Kapcsolat</a><a class="only" href="tel:+36204963998">06 20 496 3998</a></nav>
+<div class="right"><a class="btn p" href="kapcsolat.html" data-n>Ajánlatot kérek</a><button class="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+</header>
+<main id="tartalom">
+<section class="sub" style="--c:var(--coral)"><div class="w" style="padding-block:72px"><h1 class="lead" style="font-size:clamp(22px,2.2vw,32px);letter-spacing:-.01em;margin:0 0 20px">Hívd Mátét</h1><a class="tel" href="tel:+36204963998">06 20 496 3998</a></div></section>
+<section class="sec w" style="background:var(--sky)"><div class="form">
+<div><h2>A listád</h2><ul class="pick" hidden></ul><p class="lead" id="ures" style="margin:26px 0">Még üres. Írd le mellette pár szóban, mit kell elvinni, vagy válogass a listából.</p><a class="ln" href="lomtalanitas.html#lista">Hozzáadok még</a></div>
+<form novalidate>
+<label class="full">Mit kell elvinni?<textarea name="megj" placeholder="Például: egy szoba bútor és két zsák ruha"></textarea></label>
+<label>Település<input name="hely" autocomplete="address-level2" enterkeyhint="next"></label>
+<label>Honnan kell lehozni?<select name="hol"><option value="">Válassz</option><option>Pince</option><option>Földszint, udvar</option><option>Emelet, van lift</option><option>Emelet, nincs lift</option><option>Padlás</option></select></label>
+<label class="full">Meg lehet állni a ház előtt?<select name="auto"><option value="">Válassz</option><option>Igen, közvetlenül előtte</option><option>Csak távolabb</option><option>Nem tudom</option></select></label>
+<label>Neved<input name="nev" autocomplete="name" enterkeyhint="next"></label>
+<label>Telefonszámod<input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label>
+<div class="full act"><button class="btn p" type="submit">Küldés SMS-ben</button><button class="btn" type="button" id="mail">Küldés e-mailben</button></div>
+<small class="full">A gomb megnyitja az üzenetküldődet a kész szöveggel. Fotót ott tudsz mellé tenni.</small>
+</form></div></section>
+</main>
+<footer class="w">
+<div class="g">
+<div><h3>Hívj, vagy írj</h3><p><a class="big" href="tel:+36204963998">06 20 496 3998</a></p><br><p><a class="big" href="mailto:www.imate.80@gmail.com">www.imate.80@gmail.com</a></p></div>
+<div><h3>Oldalak</h3><ul><li><a href="index.html">Főoldal</a></li><li><a href="lomtalanitas.html">Lomtalanítás</a></li><li><a href="sitt-elszallitas.html">Sittszállítás</a></li><li><a href="pinceurites.html">Pinceürítés</a></li><li><a href="kapcsolat.html">Kapcsolat</a></li></ul></div>
+<div><h3>Isztujka Máté</h3><p>Lomtalanítás, sittszállítás, pinceürítés</p></div>
+</div>
+<p class="s">A képek AI-val készült illusztrációk, nem Máté saját munkái.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
