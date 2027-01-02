@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fanni Büfé – helyben készült szendvicsek</title>
+<meta name="description" content="Fanni Büfé: szendvicsek, amelyek helyben, a pult mögött készülnek, friss alapanyagból. Érdeklődjön telefonon vagy SMS-ben.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#3f7d3a; --pink:#f7b6c2; --crust:#f6e7c8; --ink:#1e1a17; --paper:#fffdf8;
+  --line:1.5px solid var(--ink);
+  --fs-xl:clamp(52px,7.2vw,104px);
+  --fs-l:clamp(30px,3.3vw,48px);
+  --fs-m:clamp(19px,1.7vw,24px);
+  --fs-s:16px;
+  --fs-xs:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"DM Sans",system-ui,sans-serif;font-size:var(--fs-s);line-height:1.5;color:var(--ink);background:var(--paper)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.disp{font-family:"Bagel Fat One",system-ui,sans-serif;font-weight:400;line-height:.92;letter-spacing:-.01em}
+.cap{font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.ico{width:16px;height:16px;flex:none}
+
+/* top bar */
+.topbar{background:var(--green);color:#fff;text-align:center;padding:9px 16px;font-size:13px;letter-spacing:.06em}
+.topbar a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:var(--line)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;padding:0 24px}
+.hd nav{display:flex;gap:28px}
+.hd nav a{text-decoration:none;font-size:15px;font-weight:500}
+.hd nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.logo{font-family:"Bagel Fat One",system-ui,sans-serif;font-size:30px;text-decoration:none;line-height:1;color:var(--green)}
+.logo span{color:var(--ink)}
+.hd-act{display:flex;justify-content:flex-end;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:4px;font:500 15px/1 "DM Sans",sans-serif;text-decoration:none;border:var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:transform .12s ease}
+.btn:active{transform:translateY(2px)}
+.btn.g{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn .lbl-s{display:none}
+
+/* tile grid */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:var(--line)}
+.tile{position:relative;aspect-ratio:3/4;overflow:hidden;border-right:var(--line)}
+.tile:last-child{border-right:0}
+.tile>img.full{width:100%;height:100%;object-fit:cover}
+.t-crust{background:var(--crust)}
+.t-pink{background:var(--pink)}
+.t-green{background:var(--green);color:#fff}
+
+/* hero tile 1 */
+.t1{display:flex;flex-direction:column}
+.t1 .txt{padding:40px 36px 28px}
+.t1 h1{font-size:var(--fs-xl);color:var(--green)}
+.t1 h1 span{display:block;color:var(--ink)}
+.t1 p{margin-top:18px;max-width:30ch}
+.t1 .ph{flex:1;min-height:0;border-top:var(--line)}
+.t1 .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.tag{position:absolute;left:16px;bottom:16px;background:#fff;border:var(--line);padding:6px 10px;border-radius:4px}
+.corner{position:absolute;right:16px;bottom:16px}
+
+/* pink tile */
+.t3{display:flex;flex-direction:column;justify-content:space-between;padding:40px 36px 32px}
+.t3 h2{font-size:var(--fs-l)}
+.t3 .num{font-size:var(--fs-m);font-weight:700;text-decoration:none;display:inline-block;margin-top:22px;border-bottom:2px solid var(--ink)}
+.t3 .acts{display:flex;flex-wrap:wrap;gap:10px}
+
+/* hatch strip */
+.hatch{border-bottom:var(--line);padding:22px 24px;text-align:center;font-size:15px;background:
+  repeating-linear-gradient(135deg,transparent 0 9px,rgba(30,26,23,.13) 9px 10px),var(--paper)}
+.hatch b{font-weight:700}
+
+/* caption strip tile */
+.t4{display:flex;flex-direction:column}
+.t4 .ph{flex:1;min-height:0}
+.t4 .ph img{width:100%;height:100%;object-fit:cover}
+.strip{background:var(--green);color:#fff;padding:16px 20px 18px;border-top:var(--line)}
+.strip h3{font-size:22px;font-weight:500;line-height:1.2}
+.strip p{font-size:14px;opacity:.9;margin-top:2px}
+.strip.p{background:var(--pink);color:var(--ink)}
+
+.t5{padding:40px 36px;display:flex;flex-direction:column;justify-content:space-between}
+.t5 h2{font-size:var(--fs-l)}
+.t5 p{font-size:var(--fs-m);line-height:1.35;max-width:22ch}
+
+/* mood cards */
+.mood{border-bottom:var(--line)}
+.mood-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:56px 24px 28px;border-bottom:var(--line)}
+.mood-hd h2{font-size:var(--fs-xl);color:var(--green)}
+.mood-hd p{max-width:36ch;font-size:15px}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{aspect-ratio:4/5;border-right:var(--line);padding:28px 26px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.card:last-child{border-right:0}
+.card .disp{font-size:var(--fs-l)}
+.card p{font-size:15px;max-width:24ch}
+.card .cap{opacity:.75}
+.c1{background:var(--green);color:#fff}
+.c2{background:var(--pink)}
+.c3{background:var(--crust)}
+.c4{background:#fff}
+.swipe{display:none}
+
+/* contact block */
+.find{background:var(--green);color:#fff;padding:72px 60px 80px;border-bottom:var(--line)}
+.find h2{font-weight:300;font-size:var(--fs-xl);letter-spacing:-.02em;line-height:1}
+.find ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px;margin-top:56px}
+.find li .cap{opacity:.75;display:block;margin-bottom:10px}
+.find li a,.find li span.v{font-size:var(--fs-m);text-decoration:none;font-weight:500;word-break:break-word}
+.find li a{border-bottom:1.5px solid rgba(255,255,255,.55)}
+.find .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:56px}
+.find .btn{border-color:#fff}
+
+/* about */
+.about{background:var(--crust);padding:64px 40px 72px;border-bottom:var(--line)}
+.about h2{font-size:var(--fs-xl)}
+.about p{font-size:var(--fs-m);line-height:1.5;margin-top:28px;max-width:62ch}
+
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 24px;font-size:14px}
+footer a{text-decoration:none}
+
+/* tablet */
+@media (max-width:980px){
+  .hd nav{display:none}
+  .hd{grid-template-columns:auto 1fr;padding:0 16px}
+  .logo{grid-column:1}
+  .t1 .txt,.t3,.t5{padding:28px 24px}
+  .rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card:nth-child(2){border-right:0}
+  .card:nth-child(-n+2){border-bottom:var(--line)}
+  .find{padding:56px 24px 64px}
+}
+/* mobile */
+@media (max-width:640px){
+  .hd{height:60px}
+  .logo{font-size:25px}
+  .btn{padding:0 14px}
+  .hd-act .btn .lbl{display:none}
+  .hd-act .btn{width:44px;padding:0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid .tile{aspect-ratio:1/1;border-bottom:var(--line)}
+  .grid .tile:nth-child(odd){border-right:var(--line)}
+  .grid .tile:nth-child(even){border-right:0}
+  .grid .wide{grid-column:1/-1;aspect-ratio:auto;border-right:0!important}
+  .grid .tile:last-child{border-bottom:0}
+  .hero .t1 .ph{height:300px;flex:none}
+  .tb-x{display:none}
+  .hero .t3{aspect-ratio:auto;grid-column:1/-1;order:2;border-right:0!important;gap:28px}
+  .hero .t2{grid-column:1/-1;order:3;aspect-ratio:16/9;border-right:0!important}
+  .hero .t1{order:1}
+  .t3 h2{font-size:40px}
+  .row2 .t5{aspect-ratio:auto;gap:28px;grid-column:1/-1;border-right:0!important}
+  .row2 .t4{grid-column:1/-1;aspect-ratio:4/3;border-right:0!important}
+  .row2 .t6{grid-column:1/-1;aspect-ratio:auto;border-right:0!important}
+  .mood-hd{flex-direction:column;align-items:flex-start;padding:44px 16px 22px}
+  .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0}
+  .rail::-webkit-scrollbar{display:none}
+  .card{flex:0 0 78%;scroll-snap-align:start;aspect-ratio:auto;min-height:340px;border-bottom:0!important;border-right:var(--line)!important}
+  .card:last-child{border-right:0!important}
+  .swipe{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-top:var(--line)}
+  .dots{display:flex;gap:8px}
+  .dots button{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;padding:0;cursor:pointer}
+  .dots button[aria-current="true"]{background:var(--ink)}
+  .swipe .cap{display:flex;align-items:center;gap:6px}
+  .find ul{grid-template-columns:minmax(0,1fr);gap:28px}
+  .find .btn{flex:1 1 auto}
+  .about{padding:48px 16px 56px}
+  .hatch{padding:18px 16px;font-size:14px}
+  footer{padding:20px 16px;flex-direction:column}
+}
+@media (hover:hover){.btn:hover{filter:brightness(.95)}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><span class="tb-x">Helyben készült szendvicsek &middot; </span>Érdeklődjön: <a href="tel:+36708573546">+36 70 857 3546</a></div>
+
+<header>
+  <div class="hd">
+    <nav aria-label="Fő navigáció">
+      <a href="#mi-kerulhet-bele">Mi kerülhet bele?</a>
+      <a href="#rendeles">Rendelés</a>
+      <a href="#elerhetoseg">Elérhetőség</a>
+    </nav>
+    <a class="logo" href="#top" aria-label="Fanni Büfé – vissza a tetejére">Fanni <span>Büfé</span></a>
+    <div class="hd-act">
+      <a class="btn js-sms" href="sms:+36708573546" aria-label="SMS küldése">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="lbl">SMS</span>
+      </a>
+      <a class="btn g" href="tel:+36708573546" aria-label="Hívás: +36 70 857 3546">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="lbl">Hívás</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="grid hero" aria-label="Bemutatkozás">
+    <div class="tile t-crust t1 wide">
+      <div class="txt">
+        <h1 class="disp">Fanni <span>Büfé</span></h1>
+        <p>Szendvicsek, amelyek itt, a pult mögött készülnek – friss alapanyagból, nem napokkal korábban.</p>
+      </div>
+      <div class="ph"><img src="https://images.pexels.com/photos/5006444/pexels-photo-5006444.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="933" alt="Hármas szendvics salátával és paradicsommal narancssárga háttér előtt" fetchpriority="high"></div>
+    </div>
+    <div class="tile t2">
+      <img class="full" src="https://images.pexels.com/photos/7223295/pexels-photo-7223295.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="933" alt="Uborka-, paradicsom- és répaszeletek sorba rendezve">
+      <span class="tag cap">Friss alapanyag</span>
+    </div>
+    <div class="tile t-pink t3">
+      <div>
+        <h2 class="disp">Mi készül ma? Kérdezze meg!</h2>
+        <a class="num" href="tel:+36708573546">+36 70 857 3546</a>
+      </div>
+      <div>
+        <div class="acts">
+          <a class="btn k" href="tel:+36708573546">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Hívom
+          </a>
+          <a class="btn js-sms" href="sms:+36708573546">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>SMS-t írok
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hatch"><b>Nyitvatartás:</b> hamarosan &middot; a napi kínálatról telefonon vagy üzenetben érdeklődhet</div>
+
+  <section class="grid row2" id="rendeles" aria-label="Rendelés">
+    <div class="tile t4">
+      <div class="ph"><img src="https://images.pexels.com/photos/2161636/pexels-photo-2161636.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="933" alt="Frissen összerakott szendvicsek egy fa pulton"></div>
+      <div class="strip">
+        <h3>Helyben készül</h3>
+        <p>Rendelésre rakjuk össze, nem polcról veszi le.</p>
+      </div>
+    </div>
+    <div class="tile t-green t5">
+      <h2 class="disp">Rendelne SMS-ben?</h2>
+      <p>Írja meg SMS-ben, mit és hány darabot kér, és mikorra jönne érte. Visszajelzünk.</p>
+      <div><a class="btn js-sms" href="sms:+36708573546">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Rendelést írok
+      </a></div>
+    </div>
+    <div class="tile t-crust t5 t6">
+      <h2 class="disp">Több darab egyszerre?</h2>
+      <p>Irodába, megbeszélésre, útra – hívja fel, és megbeszéljük, mit tudunk összerakni.</p>
+      <div><a class="btn k" href="tel:+36708573546">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Felhívom
+      </a></div>
+    </div>
+  </section>
+
+  <section class="mood" id="mi-kerulhet-bele" aria-label="Mi kerülhet bele">
+    <div class="mood-hd">
+      <h2 class="disp">Mi kerülhet bele?</h2>
+      <p>Hangulatkártyák – illusztráció, nem étlap. Hogy aznap pontosan mi van a pultban, kérdezze meg telefonon vagy SMS-ben.</p>
+    </div>
+    <div class="rail" id="rail">
+      <article class="card c1">
+        <span class="cap">Illusztráció</span>
+        <div><div class="disp">Ropogós zöldség</div></div>
+        <p>Uborka, saláta, paradicsom – frissen szeletelve.</p>
+      </article>
+      <article class="card c2">
+        <span class="cap">Illusztráció</span>
+        <div><div class="disp">Sonka &amp; sajt</div></div>
+        <p>A klasszikus páros, ahogy a legtöbben szeretik.</p>
+      </article>
+      <article class="card c3">
+        <span class="cap">Illusztráció</span>
+        <div><div class="disp">Puha kenyér</div></div>
+        <p>Ami egy jó szendvics alapja.</p>
+      </article>
+      <article class="card c4">
+        <span class="cap">Illusztráció</span>
+        <div><div class="disp">Az Ön kérése</div></div>
+        <p>Valamit kihagyna vagy duplán kérne? Szóljon előre.</p>
+      </article>
+    </div>
+    <div class="swipe" aria-hidden="false">
+      <span class="cap"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Húzza oldalra</span>
+      <div class="dots" id="dots" role="tablist" aria-label="Kártyák"></div>
+    </div>
+  </section>
+
+  <section class="find" id="elerhetoseg" aria-label="Elérhetőség">
+    <h2>elérhetőség</h2>
+    <ul>
+      <li><span class="cap">Telefon</span><a href="tel:+36708573546">+36 70 857 3546</a></li>
+      <li><span class="cap">E-mail</span><a href="mailto:fannibulyaki9287@gmail.com?subject=%C3%89rdekl%C5%91d%C3%A9s%20%E2%80%93%20Fanni%20B%C3%BCf%C3%A9&body=Kedves%20Fanni%20B%C3%BCf%C3%A9!%0A%0AA%20szendvicsekr%C5%91l%20szeretn%C3%A9k%20%C3%A9rdekl%C5%91dni%3A%0A%0A">fannibulyaki9287@gmail.com</a></li>
+      <li><span class="cap">Nyitvatartás</span><span class="v">hamarosan</span></li>
+    </ul>
+    <div class="acts">
+      <a class="btn" href="tel:+36708573546">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Hívás
+      </a>
+      <a class="btn js-sms" href="sms:+36708573546">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>SMS
+      </a>
+    </div>
+  </section>
+
+  <section class="about" aria-label="Rólunk">
+    <h2 class="disp">fanni büfé</h2>
+    <p>Egy büfé, ahol a szendvics nem dobozból kerül elő: helyben kenjük, rakjuk össze és csomagoljuk. Friss alapanyag, egyszerű, jól ismert ízek, és ha valamit másképp kér, azt is megbeszéljük. Ugorjon be, vagy előtte kérdezze meg, mi készül éppen.</p>
+  </section>
+</main>
+
+<footer>
+  <span>&copy; 2026 Fanni Büfé</span>
+  <span><a href="tel:+36708573546">+36 70 857 3546</a> &middot; <a href="mailto:fannibulyaki9287@gmail.com?subject=%C3%89rdekl%C5%91d%C3%A9s%20%E2%80%93%20Fanni%20B%C3%BCf%C3%A9">fannibulyaki9287@gmail.com</a></span>
+</footer>
+
+<script>
+(function(){
+  // előre kitöltött SMS (iOS: &body=, máshol ?body=)
+  var body='Jó napot! Érdeklődnék, milyen szendvicsek vannak ma. Szeretnék rendelni: ';
+  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var href='sms:+36708573546'+(ios?'&':'?')+'body='+encodeURIComponent(body);
+  document.querySelectorAll('.js-sms').forEach(function(a){a.href=href});
+  // finom rezgés érintésre
+  document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('click',function(){if(navigator.vibrate)navigator.vibrate(8)})});
+  // kártyasáv lapozópöttyök
+  var rail=document.getElementById('rail'),dots=document.getElementById('dots');
+  var cards=[].slice.call(rail.children);
+  cards.forEach(function(c,i){
+    var d=document.createElement('button');d.type='button';d.setAttribute('aria-label',(i+1)+'. kártya');
+    d.addEventListener('click',function(){rail.scrollTo({left:c.offsetLeft-rail.offsetLeft,behavior:'smooth'})});
+    dots.appendChild(d);
+  });
+  var btns=[].slice.call(dots.children);
+  function mark(i){btns.forEach(function(b,k){b.setAttribute('aria-current',k===i?'true':'false')})}
+  mark(0);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.6)mark(cards.indexOf(e.target))});
+    },{root:rail,threshold:[.6]});
+    cards.forEach(function(c){io.observe(c)});
+  }
+})();
+</script>
+</body>
+</html>

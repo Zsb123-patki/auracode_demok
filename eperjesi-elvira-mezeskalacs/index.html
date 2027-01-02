@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eperjesi Elvira – Mézeskalács</title>
+<meta name="description" content="Kézzel sütött és díszített mézeskalács ünnepekre, családi alkalmakra és ajándéknak. Egyedi rendelés Eperjesi Elviránál.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6EFEA;
+  --paper:#FCF8F5;
+  --ink:#3A2114;
+  --muted:#76584A;
+  --bordo:#74202F;
+  --bordo-d:#5A1723;
+  --honey:#A9773A;
+  --line:rgba(58,33,20,.16);
+  --serif:"Italiana","Didot","Bodoni 72",Georgia,serif;
+  --sans:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --w:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.08;letter-spacing:.01em}
+p{margin:0}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 32px}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--honey)}
+.ico{width:14px;height:14px;flex:none}
+
+/* sáv + fejléc */
+.bar{background:var(--ink);color:#F1E4D8;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:10px 16px}
+.bar a{text-decoration:none;border-bottom:1px solid rgba(241,228,216,.4)}
+header.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:92px}
+.nav{display:flex;gap:30px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.nav a{text-decoration:none;padding:12px 0}
+.nav a:hover{color:var(--bordo)}
+.brand{text-align:center;text-decoration:none;line-height:1}
+.brand b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:.04em}
+.brand small{display:block;margin-top:7px;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--honey);font-weight:600;padding-left:.42em}
+.top-r{display:flex;justify-content:flex-end;align-items:center;gap:22px}
+.tel-link{font-size:14px;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 28px;background:var(--bordo);color:#fff;border:1px solid var(--bordo);font-family:var(--sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,transform .1s}
+.btn:hover{background:var(--bordo-d)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn.sm{min-height:44px;padding:0 20px}
+
+/* hero */
+.hero{padding:84px 0 0;text-align:center}
+.hero h1{font-size:96px;margin:22px auto 0;max-width:13ch}
+.hero .lead{font-size:22px;line-height:1.5;color:var(--muted);max-width:34ch;margin:26px auto 0}
+.hero .cta{margin-top:38px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.stage{margin-top:84px;display:grid;grid-template-columns:minmax(0,1fr) 440px minmax(0,1fr);gap:56px;align-items:end;text-align:left}
+.arch{border-radius:220px 220px 0 0;overflow:hidden;background:#d9cbbf}
+.arch img{width:100%;aspect-ratio:440/600;object-fit:cover;object-position:50% 40%;height:auto}
+.side{padding-bottom:40px;border-top:1px solid var(--line);padding-top:22px}
+.side h3{font-size:22px;margin-bottom:10px}
+.side p{color:var(--muted)}
+.side.r{text-align:right}
+
+/* értékek */
+.values{padding:110px 0 100px;border-bottom:1px solid var(--line)}
+.values .row{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;text-align:center}
+.values .row svg{width:34px;height:34px;color:var(--honey);margin:0 auto 18px;display:block}
+.values h3{font-size:22px;margin-bottom:8px}
+.values h3+p{color:var(--muted);font-size:17px}
+.dots{display:none}
+.hint{display:none}
+
+/* alkalmak */
+.occ{padding:110px 0}
+.head{text-align:center;max-width:720px;margin:0 auto 64px}
+.head h2{font-size:48px;margin-top:16px}
+.occ .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.card{background:var(--paper);padding:20px 20px 28px;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;height:auto}
+.card h3{font-size:30px;margin:26px 0 10px}
+.card p{color:var(--muted);flex:1}
+.card .more{margin-top:22px;align-self:flex-start;background:none;border:0;border-bottom:1px solid var(--ink);padding:10px 0 6px;font-family:var(--sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--ink);cursor:pointer;display:inline-flex;gap:10px;align-items:center;min-height:44px}
+.card .more:hover{color:var(--bordo);border-color:var(--bordo)}
+.card .more:active{transform:translateY(1px)}
+.note{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.06em;margin-top:28px}
+
+/* kijelentés */
+.statement{position:relative;background:#2a170d;color:#fff;overflow:hidden}
+.statement img{width:100%;height:560px;object-fit:cover;object-position:50% 38%;opacity:.55}
+.statement .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.statement .eyebrow{color:#E8CFA8}
+.statement h2{font-size:64px;max-width:16ch;margin-top:18px}
+
+/* rólam */
+.about{padding:120px 0;text-align:center}
+.about .txt{max-width:660px;margin:0 auto}
+.about h2{font-size:48px;margin:16px 0 30px}
+.about h2~p{font-size:17px;color:var(--muted)}
+.about h2~p+p{margin-top:18px}
+
+/* rendelés */
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--paper);border-top:1px solid var(--line)}
+.order .pic img{width:100%;height:100%;min-height:640px;object-fit:cover;object-position:50% 55%}
+.order .form{padding:90px 72px;max-width:640px}
+.order h2{font-size:48px;margin:16px 0 18px}
+.order .intro{color:var(--muted);margin-bottom:36px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 24px}
+label{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:6px}
+.f-full{grid-column:1/-1}
+input,select,textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(58,33,20,.35);border-radius:0;padding:10px 0;min-height:44px;-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%233A2114' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;padding-right:24px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--bordo);box-shadow:0 1px 0 var(--bordo)}
+.send{grid-column:1/-1;display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.send small{color:var(--muted);font-size:12px}
+.channels{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:15px}
+.channels a,.channels button{display:inline-flex;align-items:center;gap:9px;text-decoration:none;background:none;border:0;padding:0;font:inherit;color:var(--ink);cursor:pointer;min-height:44px}
+.channels a:hover,.channels button:hover{color:var(--bordo)}
+
+footer{background:var(--ink);color:#E9DACD;padding:64px 0 40px;text-align:center}
+footer .brand b{color:#fff}
+footer .brand small{color:#D2AE7A}
+footer .c{margin-top:28px;display:flex;justify-content:center;gap:12px 34px;flex-wrap:wrap;font-size:15px}
+footer .c a{text-decoration:none}
+footer .copy{margin-top:40px;font-size:12px;letter-spacing:.08em;color:#B79F8E}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* tablet */
+@media (max-width:1080px){
+  .hero h1{font-size:76px}
+  .stage{grid-template-columns:minmax(0,1fr) 360px minmax(0,1fr);gap:32px}
+  .arch{border-radius:180px 180px 0 0}
+  .order .form{padding:72px 44px}
+  .nav{gap:20px}
+}
+@media (max-width:900px){
+  .nav,.tel-link{display:none}
+  .top .wrap{grid-template-columns:44px minmax(0,1fr) auto;height:76px}
+  .top .brand{grid-column:2}
+  .stage{grid-template-columns:minmax(0,1fr);gap:0;max-width:460px;margin-left:auto;margin-right:auto}
+  .side{display:none}
+  .order{grid-template-columns:minmax(0,1fr)}
+  .order .pic img{min-height:0;height:380px}
+  .order .form{max-width:none}
+}
+/* mobil */
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .bar{font-size:11px;letter-spacing:.08em}
+  .brand b{font-size:24px}
+  .brand small{font-size:9px}
+  .top-r .btn{display:none}
+  .icon-btn{display:inline-flex}
+  .hero{padding-top:52px}
+  .hero h1{font-size:54px}
+  .hero .lead{font-size:18px}
+  .hero .cta .btn{flex:1 1 100%}
+  .stage{margin-top:52px}
+  .arch{border-radius:999px 999px 0 0}
+  .values{padding:72px 0 64px}
+  .head{margin-bottom:36px}
+  .head h2{font-size:36px}
+  .occ{padding:72px 0}
+  /* húzható sávok */
+  .swipe{display:grid;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:82%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:0 20px;scroll-padding:0 20px}
+  .swipe::-webkit-scrollbar{display:none}
+  .swipe>*{scroll-snap-align:start}
+  .values .swipe{grid-auto-columns:66%;text-align:left}
+  .values .swipe>div{background:var(--paper);padding:26px 22px}
+  .values .row svg{margin:0 0 16px}
+  .dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+  .dots i{width:22px;height:2px;background:var(--line);transition:background .2s}
+  .dots i.on{background:var(--bordo)}
+  .hint{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .statement img{height:420px}
+  .statement h2{font-size:40px}
+  .about{padding:80px 0}
+  .about h2{font-size:36px}
+  .order .pic img{height:300px}
+  .order .form{padding:56px 20px 64px}
+  .order h2{font-size:36px}
+  form{grid-template-columns:minmax(0,1fr)}
+  .send .btn{flex:1 1 100%}
+  .channels{flex-direction:column;gap:4px}
+}
+@media (max-width:380px){.hero h1{font-size:46px}.values .swipe{grid-auto-columns:80%}.statement h2{font-size:34px}}
+.icon-btn{display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.icon-btn:active{transform:scale(.95)}
+.icon-btn svg{width:16px;height:16px}
+@media (max-width:900px){.top-r .icon-btn{display:inline-flex}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="1"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></symbol>
+</svg>
+
+<div class="bar">Egyedi rendelés előzetes egyeztetéssel &middot; <a href="tel:+36306186049">+36 30 618 6049</a></div>
+
+<header class="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Fő menü">
+      <a href="#alkalmak">Alkalmak</a>
+      <a href="#rolam">Rólam</a>
+      <a href="#rendeles">Rendelés</a>
+    </nav>
+    <a class="brand" href="#" aria-label="Eperjesi Elvira – Mézeskalács, az oldal teteje">
+      <b>Eperjesi Elvira</b>
+      <small>Mézeskalács</small>
+    </a>
+    <div class="top-r">
+      <a class="tel-link" href="tel:+36306186049"><svg class="ico"><use href="#i-phone"/></svg>+36 30 618 6049</a>
+      <a class="btn sm" href="#rendeles">Ajánlatkérés</a>
+      <a class="icon-btn" href="tel:+36306186049" aria-label="Hívás"><svg><use href="#i-phone"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Kézzel sütve &middot; kézzel díszítve</p>
+    <h1>Mézeskalács, amit ajándékba szánnak</h1>
+    <p class="lead">Fűszeres, mézes tészta és finom cukormáz-rajzolat – ünnepekre, családi alkalmakra és mindenkinek, akit meg szeretne lepni.</p>
+    <div class="cta">
+      <a class="btn" href="#rendeles">Ajánlatot kérek <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a class="btn ghost" href="#alkalmak">Alkalmak</a>
+    </div>
+    <div class="stage">
+      <div class="side">
+        <h3>Minden darab kézzel</h3>
+        <p>A sütéstől az utolsó cukormáz-pöttyig minden mozdulat kézzel készül, ezért két darab sosem egyforma.</p>
+      </div>
+      <div class="arch">
+        <img src="https://images.pexels.com/photos/14747076/pexels-photo-14747076.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="2100" alt="Fehér cukormázzal díszített mézeskalács házikók tányéron, fenyőágak között" fetchpriority="high">
+      </div>
+      <div class="side r">
+        <h3>Az Ön elképzelése szerint</h3>
+        <p>Mondja el, milyen alkalomra, hány darabra és milyen hangulatban gondolta – a részleteket együtt beszéljük meg.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values" aria-label="Amit a mézeskalácsról tudni érdemes">
+  <div class="wrap">
+    <div class="row swipe" id="valStrip">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2 2.5-5 3.5-5 7a5 5 0 0 0 10 0c0-3.5-3-4.5-5-7z"/><path d="M9 20h6"/></svg>
+        <h3>Mézes tészta</h3>
+        <p>Fűszeres, illatos alap, ami az ünnepek ízét hozza.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-1 6-4 7-7l6-6 2 2-6 6c-3 1-6 3-7 7"/><path d="M15 5l4 4"/></svg>
+        <h3>Kézi díszítés</h3>
+        <p>Cukormáz-rajzolat, vonalról vonalra, kézzel.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>
+        <h3>Egyedi minták</h3>
+        <p>Forma, szín és díszítés az alkalomhoz igazítva.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/></svg>
+        <h3>Ajándéknak</h3>
+        <p>Szép gesztus családnak, vendégeknek, kollégáknak.</p>
+      </div>
+    </div>
+    <div class="dots" data-for="valStrip" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="hint"><svg class="ico"><use href="#i-swipe"/></svg>Húzza oldalra</p>
+  </div>
+</section>
+
+<section class="occ" id="alkalmak">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Alkalmak</p>
+      <h2>Mire kérhet mézeskalácsot?</h2>
+    </div>
+    <div class="grid swipe" id="occStrip">
+      <article class="card">
+        <img src="https://images.pexels.com/photos/19572160/pexels-photo-19572160.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="2100" alt="Díszített mézeskalácsok tálban, karácsonyi fények mellett" loading="lazy">
+        <h3>Karácsony és advent</h3>
+        <p>Az ünnepi asztalra, a fára akasztva vagy apró ajándéknak a szeretteinek.</p>
+        <button class="more" type="button" data-occ="Karácsony, advent">Ezt kérem <svg class="ico"><use href="#i-arrow"/></svg></button>
+      </article>
+      <article class="card">
+        <img src="https://images.pexels.com/photos/19572158/pexels-photo-19572158.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="2100" alt="Csengő, hópehely és házikó formájú díszített mézeskalácsok terítőn" loading="lazy">
+        <h3>Családi ünnepek</h3>
+        <p>Esküvő, keresztelő, születésnap – köszönőajándéknak vagy az asztalra a vendégeknek.</p>
+        <button class="more" type="button" data-occ="Családi ünnep (esküvő, keresztelő, születésnap)">Ezt kérem <svg class="ico"><use href="#i-arrow"/></svg></button>
+      </article>
+      <article class="card">
+        <img src="https://images.pexels.com/photos/19572152/pexels-photo-19572152.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="2100" alt="Mézeskalácsok rekeszes ajándékdobozban, fenyőág mellett" loading="lazy">
+        <h3>Ajándék és céges figyelmesség</h3>
+        <p>Dobozban vagy egyenként – partnereknek, kollégáknak, év végi köszönetként.</p>
+        <button class="more" type="button" data-occ="Ajándék, céges figyelmesség">Ezt kérem <svg class="ico"><use href="#i-arrow"/></svg></button>
+      </article>
+    </div>
+    <div class="dots" data-for="occStrip" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <p class="hint"><svg class="ico"><use href="#i-swipe"/></svg>Húzza oldalra</p>
+    <p class="note">A képek hangulatillusztrációk.</p>
+  </div>
+</section>
+
+<section class="statement" aria-label="Gondolat">
+  <img src="https://images.pexels.com/photos/19572156/pexels-photo-19572156.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="2100" alt="" loading="lazy">
+  <div class="in">
+    <p class="eyebrow">Lassan, gondosan</p>
+    <h2>Egy jó mézeskalácshoz idő és türelem kell</h2>
+  </div>
+</section>
+
+<section class="about" id="rolam">
+  <div class="wrap txt">
+    <p class="eyebrow">Rólam</p>
+    <h2>Eperjesi Elvira</h2>
+    <p>Mézeskalácsot sütök és díszítek. Számomra ez nem gyors munka: a tészta pihentetése, a sütés, majd a díszítés, amikor a cukormáz vonalai egyenként kerülnek a helyükre – mind türelmet kíván.</p>
+    <p>Ha rendelni szeretne, írja meg, milyen alkalomra, nagyjából hány darabra és mikorra lenne szüksége. Visszajelzek, és együtt megbeszéljük a formákat, a díszítést és az átvétel módját.</p>
+  </div>
+</section>
+
+<section class="order" id="rendeles">
+  <div class="pic">
+    <img src="https://images.pexels.com/photos/19572154/pexels-photo-19572154.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="2100" alt="Szív, hópehely és csengő formájú díszített mézeskalácsok terítőn" loading="lazy">
+  </div>
+  <div class="form">
+    <p class="eyebrow">Rendelés</p>
+    <h2>Kérjen ajánlatot</h2>
+    <p class="intro">Töltse ki röviden – a gomb megnyitja a levelezőjét egy előre megírt üzenettel, amit Ön küld el.</p>
+    <form id="orderForm" novalidate>
+      <div class="f-full">
+        <label for="f-name">Név</label>
+        <input id="f-name" name="name" autocomplete="name" enterkeyhint="next" required>
+      </div>
+      <div class="f-full">
+        <label for="f-occ">Alkalom</label>
+        <select id="f-occ" name="occ">
+          <option>Karácsony, advent</option>
+          <option>Családi ünnep (esküvő, keresztelő, születésnap)</option>
+          <option>Ajándék, céges figyelmesség</option>
+          <option>Egyéb</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-qty">Kb. darabszám</label>
+        <input id="f-qty" name="qty" inputmode="numeric" autocomplete="off" enterkeyhint="next">
+      </div>
+      <div>
+        <label for="f-date">Mikorra?</label>
+        <input id="f-date" name="date" autocomplete="off" enterkeyhint="next" placeholder="pl. december 15.">
+      </div>
+      <div class="f-full">
+        <label for="f-msg">Elképzelés</label>
+        <textarea id="f-msg" name="msg" enterkeyhint="enter" placeholder="Formák, színek, felirat, csomagolás…"></textarea>
+      </div>
+      <div class="send">
+        <button class="btn" type="submit">Levél megírása <svg class="ico"><use href="#i-arrow"/></svg></button>
+        <small>Vagy hívjon: <a href="tel:+36306186049">+36 30 618 6049</a></small>
+      </div>
+    </form>
+    <div class="channels">
+      <a href="tel:+36306186049"><svg class="ico"><use href="#i-phone"/></svg>Hívás</a>
+      <a id="smsLink" href="sms:+36306186049?body=Kedves%20Elvira!%20M%C3%A9zeskal%C3%A1csot%20szeretn%C3%A9k%20rendelni."><svg class="ico"><use href="#i-sms"/></svg>SMS küldése</a>
+      <button type="button" id="copyMail"><svg class="ico"><use href="#i-copy"/></svg>eperjesi.elvira@gmail.com</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#"><b>Eperjesi Elvira</b><small>Mézeskalács</small></a>
+    <div class="c">
+      <a href="tel:+36306186049">+36 30 618 6049</a>
+      <a href="mailto:eperjesi.elvira@gmail.com">eperjesi.elvira@gmail.com</a>
+    </div>
+    <p class="copy">&copy; <span id="yr">2026</span> Eperjesi Elvira</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var MAIL='eperjesi.elvira@gmail.com';
+  var toastEl=document.getElementById('toast'),tt;
+  function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on')},2200)}
+  function buzz(){if(navigator.vibrate)navigator.vibrate(8)}
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // iOS-en & a body elválasztó
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)){var s=document.getElementById('smsLink');s.href=s.href.replace('?body=','&body=')}
+
+  // húzható sávok pöttyei
+  document.querySelectorAll('.dots').forEach(function(d){
+    var strip=document.getElementById(d.dataset.for),dots=d.querySelectorAll('i');
+    if(!('IntersectionObserver' in window))return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.6){var i=[].indexOf.call(strip.children,e.target);dots.forEach(function(x,j){x.classList.toggle('on',j===i)})}})},{root:strip,threshold:[.6]});
+    [].forEach.call(strip.children,function(c){io.observe(c)});
+  });
+
+  // „Ezt kérem” -> előtölti az űrlapot
+  var occ=document.getElementById('f-occ');
+  document.querySelectorAll('[data-occ]').forEach(function(b){
+    b.addEventListener('click',function(){
+      occ.value=b.dataset.occ;buzz();
+      document.getElementById('rendeles').scrollIntoView({behavior:'smooth',block:'start'});
+      setTimeout(function(){document.getElementById('f-name').focus({preventScroll:true})},600);
+      toast('Alkalom kiválasztva: '+b.dataset.occ);
+    });
+  });
+
+  // Enter -> következő mező
+  var form=document.getElementById('orderForm');
+  var fields=[].slice.call(form.querySelectorAll('input'));
+  fields.forEach(function(f){f.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();var all=[].slice.call(form.querySelectorAll('input,select,textarea'));var n=all[all.indexOf(f)+1];if(n)n.focus()}
+  })});
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(id){return document.getElementById(id).value.trim()};
+    if(!v('f-name')){document.getElementById('f-name').focus();toast('Kérem, adja meg a nevét.');return}
+    var subj='Mézeskalács rendelés – '+v('f-occ');
+    var body='Kedves Elvira!\n\nMézeskalácsot szeretnék rendelni.\n\n'+
+      'Név: '+v('f-name')+'\nAlkalom: '+v('f-occ')+
+      '\nKb. darabszám: '+(v('f-qty')||'–')+'\nMikorra: '+(v('f-date')||'–')+
+      '\n\nElképzelés:\n'+(v('f-msg')||'–')+'\n\nKöszönöm!';
+    buzz();
+    location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  });
+
+  // e-mail cím másolása
+  document.getElementById('copyMail').addEventListener('click',function(){
+    buzz();
+    var done=function(){toast('E-mail-cím kimásolva')};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(MAIL).then(done,function(){location.href='mailto:'+MAIL})}
+    else{location.href='mailto:'+MAIL}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangó Kovácsoltvas – kerítések, kapuk, ajtók</title>
+<meta name="description" content="Kovácsoltvas kerítések, kapuk, ajtók és egyedi vasmunkák egyedi tervezéssel. Kérjen ajánlatot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceeed;--ink:#17191b;--soft:#5d6366;--line:#c9cdcc;--patina:#2f6b5e;--white:#fbfbfa;--pad:clamp(18px,4vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 16px/1.6 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.ic{width:14px;height:14px;flex:none}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+
+header{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);color:var(--white)}
+.logo{font:400 26px/1 "Instrument Serif",Georgia,serif;letter-spacing:.01em}
+.logo i{font-style:italic}
+header nav{display:flex;gap:32px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+header nav a{padding:8px 0}
+header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+
+.hero{position:relative;min-height:var(--hero-h,680px);display:grid;place-items:center;text-align:center;color:var(--white);overflow:hidden;background:#2a2c2d}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
+.slides img.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(18,20,21,.42)}
+.hero-c{position:relative;z-index:2;padding:0 var(--pad)}
+.hero small{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:22px}
+.hero h1{font:400 clamp(64px,11vw,168px)/.88 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+.hero h1 i{font-style:italic}
+.sdots{position:absolute;z-index:2;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+.sdots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.sdots button::before{content:"";width:28px;height:2px;background:rgba(255,255,255,.45)}
+.sdots button.on::before{background:#fff}
+
+.intro{padding:clamp(80px,11vw,168px) var(--pad);text-align:center}
+.intro p{max-width:1040px;margin:0 auto;font:400 clamp(28px,3.6vw,52px)/1.14 "Instrument Serif",Georgia,serif}
+.intro p i{color:var(--patina)}
+.intro a{display:inline-flex;align-items:center;gap:10px;margin-top:40px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding:10px 0}
+
+.works{padding:0 var(--pad) clamp(80px,11vw,160px)}
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.work{position:relative;overflow:hidden;background:#cfd3d2;color:var(--white)}
+.work img{width:100%;aspect-ratio:4/5.4;height:auto;object-fit:cover;transition:transform .8s ease}
+.work:hover img{transform:scale(1.04)}
+.work::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(10,12,13,.55))}
+.work h2{position:absolute;z-index:2;left:24px;right:24px;bottom:22px;font:400 clamp(32px,3vw,46px)/1 "Instrument Serif",Georgia,serif}
+.work span{display:block;margin-top:8px;font:500 12px/1.4 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.hint,.tdots{display:none}
+
+.process{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,110px);align-items:center;padding:0 var(--pad) clamp(80px,11vw,160px)}
+.process figure img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover}
+.process h2{font:400 clamp(44px,5.6vw,84px)/.95 "Instrument Serif",Georgia,serif;margin-bottom:28px}
+.process h2 i{font-style:italic}
+.process p{max-width:560px;color:#33383a;font-size:17px}
+.process p+p{margin-top:16px}
+.process dl{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.process dt{font:400 24px/1.1 "Instrument Serif",Georgia,serif;padding-top:16px}
+.process dd{font-size:14px;color:var(--soft);padding-right:16px;margin-top:6px}
+.process dl div{padding-right:12px}
+
+.close{background:var(--ink);color:var(--white);padding:clamp(80px,11vw,160px) var(--pad)}
+.close h2{text-align:center;font:400 clamp(52px,8.4vw,128px)/.92 "Instrument Serif",Georgia,serif}
+.close h2 i{color:#8fbfb2}
+.close-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px);max-width:1120px;margin:clamp(56px,7vw,96px) auto 0;border-top:1px solid #34383a;padding-top:40px}
+.close-grid p{color:#b9bfbf;max-width:340px}
+.lines{margin-top:28px;display:flex;flex-direction:column}
+.lines a{display:flex;justify-content:space-between;align-items:center;min-height:54px;border-bottom:1px solid #34383a;font-size:17px}
+.lines a:active{opacity:.7}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 20px}
+label{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fa6a6}
+label.full{grid-column:1/-1}
+input,select,textarea{font:400 17px Manrope,sans-serif;color:var(--white);background:transparent;border:0;border-bottom:1px solid #4a4f52;padding:10px 0;min-height:46px;border-radius:0;width:100%}
+select option{color:#111}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#8fbfb2}
+.send{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 28px;background:var(--white);color:var(--ink);border:0;font:600 14px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:transform .1s}
+.send:active{transform:scale(.97)}
+footer{background:var(--ink);color:#7f8787;border-top:1px solid #2b2f31;padding:24px var(--pad);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mcall{display:none}
+
+@media (max-width:860px){
+ header nav{display:none}
+ .process{grid-template-columns:minmax(0,1fr)}
+ .close-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+ .works{padding-left:0;padding-right:0}
+ .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 var(--pad);scroll-padding:0 var(--pad);scrollbar-width:none}
+ .track::-webkit-scrollbar{display:none}
+ .work{flex:0 0 80%;scroll-snap-align:start}
+ .hint{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad) 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+ .tdots{display:flex;gap:6px}
+ .tdots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+ .tdots i.on{background:var(--ink)}
+ .process dl{grid-template-columns:minmax(0,1fr)}
+ .process dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding:4px 0 14px}
+ form{grid-template-columns:minmax(0,1fr)}
+ .send{justify-self:stretch;justify-content:center}
+ .mcall{display:flex;position:fixed;right:14px;bottom:14px;z-index:20;gap:8px}
+ .mcall a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--patina);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+ .mcall a:active{transform:scale(.94)}
+ .mcall .ic{width:18px;height:18px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+ <symbol id="tel" viewBox="0 0 16 16"><path d="M5.2 1.8 3 2.4c-.7.2-1.1.9-1 1.6.6 5 4 8.4 9 9 .7.1 1.4-.3 1.6-1l.6-2.2-3-1.4-1.3 1.3C7.3 9.1 6.9 8.7 6.3 7.1l1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+ <symbol id="msg" viewBox="0 0 16 16"><path d="M2 3h12v8H6l-3 2.5V11H2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header>
+ <a href="#" class="logo">Bangó <i>Kovácsoltvas</i></a>
+ <nav><a href="#munkak">Kínálat</a><a href="#folyamat">Folyamat</a><a href="#ajanlat">Ajánlatkérés</a></nav>
+</header>
+
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<section class="hero">
+ <div class="slides" id="slides">
+  <img class="on" src="https://images.pexels.com/photos/37499985/pexels-photo-37499985.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Díszes kovácsoltvas kapu" width="1800" height="1200">
+  <img src="https://images.pexels.com/photos/36712371/pexels-photo-36712371.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Indás mintájú fehér vasajtó" width="1800" height="1200" loading="lazy">
+  <img src="https://images.pexels.com/photos/20796312/pexels-photo-20796312.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Izzó vas az üllőn" width="1800" height="1200" loading="lazy">
+ </div>
+ <div class="hero-c">
+  <h1>Vasból,<br><i>kézzel</i> formálva</h1>
+ </div>
+ <div class="sdots" id="sdots"><button class="on" aria-label="1. kép"></button><button aria-label="2. kép"></button><button aria-label="3. kép"></button></div>
+</section>
+
+<section class="intro">
+ <p>Kovácsoltvas kerítéseket, kapukat és ajtókat készítünk – az Ön házához, kertjéhez és ízléséhez igazítva. <i>Minden darab egyedi terv alapján</i> születik, a felméréstől a beépítésig.</p>
+ <a href="#ajanlat">Ajánlatot kérek <svg class="ic"><use href="#arr"/></svg></a>
+</section>
+
+<section class="works" id="munkak">
+ <div class="track" id="track">
+  <a class="work" href="#ajanlat" data-pick="Kerítés"><img src="https://images.pexels.com/photos/2315987/pexels-photo-2315987.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Csigavonalas kovácsoltvas kerítéselem" width="1000" height="1350" loading="lazy"><h2>Kerítések<span>Telekhatár, előkert, korlát</span></h2></a>
+  <a class="work" href="#ajanlat" data-pick="Kapu"><img src="https://images.pexels.com/photos/15015933/pexels-photo-15015933.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Kovácsoltvas kertkapu kőoszlopok között" width="1000" height="1350" loading="lazy"><h2>Kapuk<span>Kertkapu, kocsibejáró</span></h2></a>
+  <a class="work" href="#ajanlat" data-pick="Ajtó"><img src="https://images.pexels.com/photos/36712371/pexels-photo-36712371.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Díszes vasajtó indás mintával" width="1000" height="1350" loading="lazy"><h2>Ajtók és egyebek<span>Bejárati ajtó, rács, egyedi elem</span></h2></a>
+ </div>
+ <div class="hint"><span>Húzza oldalra</span><span class="tdots" id="tdots"><i class="on"></i><i></i><i></i></span></div>
+</section>
+
+<section class="process" id="folyamat">
+ <figure><img src="https://images.pexels.com/photos/34495354/pexels-photo-34495354.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Kovács kalapáccsal dolgozik az üllőn" width="1200" height="1500" loading="lazy"></figure>
+ <div>
+  <h2>Egy beszélgetéssel <i>kezdődik</i></h2>
+  <p>Minden munka azzal indul, hogy meghallgatjuk, mire van szüksége: milyen a ház stílusa, mekkora a nyílás, mennyire legyen díszes vagy letisztult a kialakítás.</p>
+  <p>Ebből születik a terv, amelyet együtt véglegesítünk. Ezután készül el a darab, és a helyszínen beépítjük.</p>
+  <dl>
+   <div><dt>Felmérés</dt><dd>méretek, igények, stílus</dd></div>
+   <div><dt>Terv</dt><dd>minta és kialakítás egyeztetése</dd></div>
+   <div><dt>Elkészítés</dt><dd>gyártás és beépítés</dd></div>
+  </dl>
+ </div>
+</section>
+
+<section class="close" id="ajanlat">
+ <h2>Tervezzük meg<br><i>együtt</i></h2>
+ <div class="close-grid">
+  <div>
+   <p>Írja meg röviden, mit szeretne. Ha van fotója a helyszínről vagy egy mintáról, amely tetszik, küldje el e-mailben is.</p>
+   <div class="lines">
+    <a href="tel:+36307204764">+36 30 720 4764 <svg class="ic"><use href="#tel"/></svg></a>
+    <a href="mailto:istvanbango92@gmail.com">istvanbango92@gmail.com <svg class="ic"><use href="#arr"/></svg></a>
+   </div>
+  </div>
+  <form id="f">
+   <label>Név<input name="nev" autocomplete="name" enterkeyhint="next" required></label>
+   <label>Telefon<input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label>
+   <label>Mit szeretne?<select name="tipus" id="tipus"><option>Kerítés</option><option>Kapu</option><option>Ajtó</option><option>Egyéb vasmunka</option></select></label>
+   <label>Település<input name="hely" autocomplete="address-level2" enterkeyhint="next"></label>
+   <label class="full">Méretek, elképzelés<textarea name="msg" enterkeyhint="done" placeholder="Pl. 12 méter utcafronti kerítés, letisztult mintával"></textarea></label>
+   <button class="send" type="submit">Ajánlatkérés küldése <svg class="ic"><use href="#arr"/></svg></button>
+  </form>
+ </div>
+</section>
+<footer><span>Bangó Kovácsoltvas · kerítések, kapuk, ajtók</span><span>+36 30 720 4764 · istvanbango92@gmail.com</span></footer>
+
+<div class="mcall"><a href="#" id="sms" aria-label="SMS küldése"><svg class="ic"><use href="#msg"/></svg></a><a href="tel:+36307204764" aria-label="Hívás"><svg class="ic"><use href="#tel"/></svg></a></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// hero crossfade (time-based)
+{const imgs=$$('#slides img'),ds=$$('#sdots button');let i=0,t;const go=n=>{i=n;imgs.forEach((im,k)=>im.classList.toggle('on',k===i));ds.forEach((d,k)=>d.classList.toggle('on',k===i))};
+ const run=()=>{clearInterval(t);t=setInterval(()=>go((i+1)%imgs.length),6000)};ds.forEach((d,k)=>d.addEventListener('click',()=>{go(k);run()}));run()}
+// track dots
+{const tr=$('#track'),ds=$$('#tdots i');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=[...tr.children].indexOf(e.target);ds.forEach((d,j)=>d.classList.toggle('on',j===k))}}),{root:tr,threshold:.6});[...tr.children].forEach(c=>io.observe(c))}
+// prefill
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{$('#tipus').value=a.dataset.pick;try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}));
+$$('#f input').forEach((inp,i,all)=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(all[i+1]||$('#f textarea')).focus()}}));
+{const ios=/iPad|iPhone|iPod/.test(navigator.userAgent);$('#sms').href='sms:+36307204764'+(ios?'&':'?')+'body='+encodeURIComponent('Jó napot! Kovácsoltvas munkával kapcsolatban érdeklődnék.')}
+$('#f').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const body=`Név: ${f.nev.value}\nTelefon: ${f.tel.value}\nTípus: ${f.tipus.value}\nTelepülés: ${f.hely.value}\n\n${f.msg.value}`;
+ location.href='mailto:istvanbango92@gmail.com?subject='+encodeURIComponent('Ajánlatkérés – '+f.tipus.value)+'&body='+encodeURIComponent(body)});
+</script>
+</body>
+</html>

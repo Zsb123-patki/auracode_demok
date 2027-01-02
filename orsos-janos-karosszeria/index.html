@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orsós János – karosszéria, régi autók</title>
+<meta name="description" content="Régi autók karosszériamunkái: rozsdajavítás, lemezelés, fényezés-előkészítés. Írja meg, milyen autóról van szó.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@300;400&family=Manrope:wght@300;400;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --alu:#eceeef;      /* alumínium alap */
+  --white:#ffffff;
+  --ink:#2a2e32;
+  --soft:#5d646b;
+  --line:#c9ced2;
+  --green:#1f4d36;    /* brit versenyzöld – csak a fontos elemeken */
+  --green-d:#163a29;
+  --pad:clamp(16px,4vw,56px);
+  --disp:"Saira Extra Condensed","Arial Narrow",sans-serif;
+  --body:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--alu);color:var(--ink);font:300 16px/1.6 var(--body);letter-spacing:.01em;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ico{width:14px;height:14px;flex:none}
+
+/* betűméretek (5): 76 / 46 / 18 / 16 / 13 */
+.disp{font:300 clamp(46px,7vw,76px)/1 var(--disp);text-transform:uppercase;letter-spacing:.005em;color:var(--ink)}
+.h2{font:300 clamp(40px,5vw,62px)/1 var(--disp);text-transform:uppercase;color:var(--ink)}
+.lead{font-size:18px;line-height:1.55}
+.small{font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:400;color:var(--soft)}
+
+/* fejléc */
+.top{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
+.top .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:60px;padding:0 var(--pad)}
+.mark{justify-self:center;text-decoration:none;font:400 22px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.mark span{color:var(--soft)}
+.top nav{display:flex;gap:28px}
+.top nav a{text-decoration:none;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:400;color:var(--soft)}
+.top nav a:hover{color:var(--ink)}
+.top .cta{justify-self:end;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--ink);text-decoration:none;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:400}
+.top .cta:hover{background:var(--ink);color:var(--white)}
+
+/* nyitó: középre zárt cím, sok üres tér (a referencia második szekciójának rendszere) */
+.intro{text-align:center;padding:clamp(72px,11vw,150px) var(--pad) clamp(48px,6vw,80px)}
+.intro .small{margin-bottom:28px}
+.intro h1{max-width:14ch;margin:0 auto}
+.intro p{max-width:34em;margin:28px auto 0;color:var(--soft)}
+.links{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:30px;font-size:16px}
+.links a{text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.links i{width:1px;height:16px;background:var(--line)}
+
+/* panoráma */
+.pano{position:relative;margin:0}
+.pano img{width:100%;aspect-ratio:21/9;object-fit:cover}
+.cap{padding:10px var(--pad);font-size:13px;color:var(--soft);display:flex;justify-content:space-between;gap:16px}
+
+/* húzható részletsáv (a referencia széleken kilógó körhintája) */
+.strip-h{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:clamp(72px,9vw,130px) var(--pad) 28px}
+.strip-h p{max-width:30em;color:var(--soft)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(260px,34vw,460px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;background:var(--white)}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.card div{padding:16px 16px 20px}
+.card h3{font:400 26px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.card p{font-size:16px;color:var(--soft);margin-top:8px}
+.card button{margin-top:14px;display:inline-flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;border-bottom:1px solid var(--ink);cursor:pointer;font-size:16px;padding:0}
+.card button:active{transform:translateY(1px)}
+.ctrl{display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad) 0}
+.dots{display:flex;gap:6px}
+.dots b{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s}
+.dots b.on{background:var(--ink)}
+.arrows{display:flex;gap:6px}
+.arrows button{width:44px;height:44px;display:grid;place-items:center;background:var(--ink);color:var(--white);border:0;cursor:pointer}
+.arrows button:active{background:var(--green)}
+.hint{display:none;font-size:13px;color:var(--soft);align-items:center;gap:8px}
+
+/* „minden részlet” – cím balra, apró szöveg jobbra */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:start;padding:clamp(96px,12vw,170px) var(--pad)}
+.split p{color:var(--soft);max-width:34em}
+.split p+p{margin-top:14px}
+
+/* munkalap: kép + űrlap, cím fent, link lent (a referencia osztott blokkja) */
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--white)}
+.job figure{position:relative;margin:0;min-height:100%}
+.job figure img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.job figure figcaption{position:absolute;left:12px;bottom:12px;background:var(--white);padding:4px 8px;font-size:13px;color:var(--soft)}
+.sheet{padding:clamp(32px,5vw,72px);display:flex;flex-direction:column;gap:28px}
+.sheet .h2{max-width:10ch}
+.spec{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:14px 0 12px;min-height:76px}
+.spec .small{display:block;margin-bottom:6px}
+.spec output{display:block;font:300 clamp(30px,3.6vw,46px)/1 var(--disp);text-transform:uppercase;color:var(--ink);overflow-wrap:anywhere}
+.spec output.empty{color:var(--line)}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,.8fr);gap:12px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:400;color:var(--soft)}
+.f input,.f textarea{border:0;border-bottom:1px solid var(--line);background:transparent;padding:8px 0;font-size:16px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink);border-radius:0;outline:none;min-height:44px}
+.f textarea{resize:vertical;min-height:96px}
+.f input:focus,.f textarea:focus{border-bottom-color:var(--green)}
+fieldset{border:0}
+legend{font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:400;color:var(--soft);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);font-size:16px;font-weight:400;transition:background .15s,border-color .15s}
+.chips input:checked+span{background:var(--green);border-color:var(--green);color:var(--white)}
+.chips input:focus-visible+span{outline:2px solid var(--green);outline-offset:2px}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:var(--green);color:var(--white);border:0;cursor:pointer;font-size:16px;font-weight:600;letter-spacing:.02em}
+.btn:hover{background:var(--green-d)}
+.btn:active{transform:translateY(1px)}
+.note{font-size:13px;color:var(--soft);max-width:30em;line-height:1.5}
+
+/* elérhetőség + lábléc */
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);padding:clamp(96px,12vw,170px) var(--pad) clamp(64px,8vw,110px)}
+.ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.ch a,.ch button{display:flex;flex-direction:column;gap:6px;padding:18px 16px 18px 0;text-decoration:none;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;min-height:44px}
+.ch .v{font-size:16px;font-weight:400;overflow-wrap:anywhere}
+.ch a:hover .v,.ch button:hover .v{color:var(--green)}
+.ch a:active,.ch button:active{transform:translateY(1px)}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px var(--pad) 32px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--white);padding:12px 18px;font-size:16px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .top .in{grid-template-columns:1fr auto}
+  .mark{justify-self:start}
+  .split,.contact{grid-template-columns:minmax(0,1fr)}
+  .job{grid-template-columns:minmax(0,1fr)}
+  .job figure img{min-height:0;aspect-ratio:4/3;height:auto}
+  .strip-h{flex-direction:column;align-items:start}
+}
+@media (max-width:600px){
+  .mark{font-size:19px;letter-spacing:.1em}
+  .top .cta{padding:0 12px}
+  .top .cta .t{display:none}
+  .pano img{aspect-ratio:4/5}
+  .cap span:last-child{display:none}
+  .strip{grid-auto-columns:78%}
+  .arrows{display:none}
+  .hint{display:inline-flex}
+  .row3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .row3 .yr{grid-column:1/-1}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .ch{grid-template-columns:minmax(0,1fr)}
+  .links{gap:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arr" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-left" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 16 16"><path d="M5.5 1.5 3 2c-.6.2-1 .7-1 1.3C2.3 9 7 13.7 12.7 14c.6 0 1.1-.4 1.3-1l.5-2.5-3-1.5-1.4 1.5C8.3 9.8 6.2 7.7 5.5 5.9L7 4.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 16 16"><path d="M1 8h14M4 5 1 8l3 3M12 5l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="in">
+    <nav aria-label="Fő menü">
+      <a href="#munkak">Munkák</a>
+      <a href="#munkalap">Ajánlatkérés</a>
+      <a href="#elerhetoseg">Elérhetőség</a>
+    </nav>
+    <a class="mark" href="#top" aria-label="Orsós János karosszéria – vissza a tetejére">Orsós <span>János</span></a>
+    <a class="cta" href="tel:+36305394692" aria-label="Hívás: +36 30 539 4692"><svg class="ico"><use href="#i-phone"/></svg><span class="t">+36 30 539 4692</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="intro">
+    <p class="small">Karosszéria · régi autók</p>
+    <h1 class="disp">A régi autó lemeze is újrakezdheti</h1>
+    <p class="lead">Régi autók karosszériamunkái: rozsdajavítás, lemezelés és a fényezés előkészítése. Írja meg, milyen autóról van szó, küldjön róla fotót, és visszajelzek.</p>
+    <div class="links">
+      <a href="#munkalap">Ajánlatot kérek</a><i aria-hidden="true"></i><a href="#munkak">Munkák</a>
+    </div>
+  </section>
+
+  <figure class="pano">
+    <img src="https://images.pexels.com/photos/1592384/pexels-photo-1592384.jpeg?auto=compress&cs=tinysrgb&w=1800" width="1800" height="771" alt="Kék klasszikus sportautó őszi úton">
+    <figcaption class="cap"><span>Illusztráció</span><span>Ide kerülnek majd a saját munkák fotói</span></figcaption>
+  </figure>
+
+  <section id="munkak" aria-labelledby="munkak-c">
+    <div class="strip-h">
+      <h2 id="munkak-c" class="h2">Amivel<br>foglalkozom</h2>
+      <p>Válassza ki, melyik munkáról kérdezne. A gomb bejelöli az ajánlatkérőben, és odaviszi.</p>
+    </div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Munkák, oldalra húzható">
+      <article class="card">
+        <img src="https://images.pexels.com/photos/2808317/pexels-photo-2808317.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="600" alt="Rozsdás, régi autó karosszériája" loading="lazy">
+        <div><h3>Rozsdajavítás</h3><p>A rozsdás részek feltárása, kivágása és pótlása.</p>
+        <button type="button" data-work="Rozsdajavítás">Erről kérdeznék <svg class="ico"><use href="#i-arr"/></svg></button></div>
+      </article>
+      <article class="card">
+        <img src="https://images.pexels.com/photos/1145434/pexels-photo-1145434.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="600" alt="Fémcsiszolás szikrákkal" loading="lazy">
+        <div><h3>Lemezelés</h3><p>Sérült vagy hiányzó lemezrészek javítása, pótlása.</p>
+        <button type="button" data-work="Lemezelés">Erről kérdeznék <svg class="ico"><use href="#i-arr"/></svg></button></div>
+      </article>
+      <article class="card">
+        <img src="https://images.pexels.com/photos/4480505/pexels-photo-4480505.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="600" alt="Piros klasszikus autó egy műhelyben" loading="lazy">
+        <div><h3>Fényezés-előkészítés</h3><p>A karosszéria felkészítése a fényezésre.</p>
+        <button type="button" data-work="Fényezés-előkészítés">Erről kérdeznék <svg class="ico"><use href="#i-arr"/></svg></button></div>
+      </article>
+      <article class="card">
+        <img src="https://images.pexels.com/photos/627681/pexels-photo-627681.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="600" alt="Piros, nyitott, klasszikus roadster" loading="lazy">
+        <div><h3>Egyéb munka</h3><p>Más karosszériamunka? Írja le, és megbeszéljük.</p>
+        <button type="button" data-work="Egyéb karosszériamunka">Erről kérdeznék <svg class="ico"><use href="#i-arr"/></svg></button></div>
+      </article>
+    </div>
+    <div class="ctrl">
+      <div class="dots" id="dots" aria-hidden="true"><b class="on"></b><b></b><b></b><b></b></div>
+      <span class="hint"><svg class="ico"><use href="#i-swipe"/></svg>Húzza oldalra</span>
+      <div class="arrows">
+        <button type="button" id="prev" aria-label="Előző"><svg class="ico"><use href="#i-left"/></svg></button>
+        <button type="button" id="next" aria-label="Következő"><svg class="ico"><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" aria-labelledby="reszlet-c">
+    <h2 id="reszlet-c" class="h2">Minden autó<br>más történet</h2>
+    <div>
+      <p class="lead">Egy régi autónál a munka a lemez alatt kezdődik: ami kívülről apró folt, az belül sokszor több.</p>
+      <p>Ezért az ajánlat előtt az autót kell látni. Fotók alapján már az első levélben el tudjuk dönteni, hogyan érdemes továbblépni.</p>
+    </div>
+  </section>
+
+  <section class="job" id="munkalap" aria-labelledby="munkalap-c">
+    <figure>
+      <img src="https://images.pexels.com/photos/4489731/pexels-photo-4489731.jpeg?auto=compress&cs=tinysrgb&w=1200" width="1200" height="800" alt="Fémmunka szikrákkal egy műhelyben, piros autó mellett" loading="lazy">
+      <figcaption>Illusztráció</figcaption>
+    </figure>
+    <form class="sheet" id="form" novalidate>
+      <h2 id="munkalap-c" class="h2">Milyen autóról van szó?</h2>
+
+      <div class="spec" aria-live="polite">
+        <span class="small">Munkalap</span>
+        <output id="spec" class="empty">Márka · típus · évjárat</output>
+      </div>
+
+      <div class="row3">
+        <label class="f">Márka<input name="marka" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="pl. Volkswagen"></label>
+        <label class="f">Típus<input name="tipus" autocomplete="off" enterkeyhint="next" placeholder="pl. Bogár"></label>
+        <label class="f yr">Évjárat<input name="ev" inputmode="numeric" maxlength="4" autocomplete="off" enterkeyhint="next" placeholder="pl. 1972"></label>
+      </div>
+
+      <fieldset>
+        <legend>Milyen munkára gondol?</legend>
+        <div class="chips" id="chips">
+          <label><input type="checkbox" name="munka" value="Rozsdajavítás"><span>Rozsdajavítás</span></label>
+          <label><input type="checkbox" name="munka" value="Lemezelés"><span>Lemezelés</span></label>
+          <label><input type="checkbox" name="munka" value="Fényezés-előkészítés"><span>Fényezés-előkészítés</span></label>
+          <label><input type="checkbox" name="munka" value="Egyéb karosszériamunka"><span>Egyéb</span></label>
+        </div>
+      </fieldset>
+
+      <label class="f">Mit lát az autón?<textarea name="leiras" enterkeyhint="next" placeholder="Hol rozsdás, mi sérült, mióta áll…"></textarea></label>
+
+      <div class="row2">
+        <label class="f">Név<input name="nev" autocomplete="name" enterkeyhint="next"></label>
+        <label class="f">Telefon<input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send"></label>
+      </div>
+
+      <div class="send">
+        <button class="btn" type="submit">Levél megnyitása <svg class="ico"><use href="#i-arr"/></svg></button>
+        <p class="note">A levelezője nyílik meg kitöltött üzenettel. Az autóról készült fotókat ehhez a levélhez csatolhatja.</p>
+      </div>
+    </form>
+  </section>
+
+  <section class="contact" id="elerhetoseg" aria-labelledby="kapcs-c">
+    <h2 id="kapcs-c" class="h2">Elérhetőség</h2>
+    <div class="ch">
+      <a href="tel:+36305394692"><span class="small">Hívás</span><span class="v">+36 30 539 4692</span></a>
+      <a id="sms" href="sms:+36305394692?body=J%C3%B3%20napot!%20R%C3%A9gi%20aut%C3%B3%20karossz%C3%A9riamunk%C3%A1j%C3%A1r%C3%B3l%20%C3%A9rdekl%C5%91dn%C3%A9k."><span class="small">SMS, előre megírva</span><span class="v">Üzenet küldése</span></a>
+      <button type="button" id="copy"><span class="small">E-mail, koppintásra másolja</span><span class="v">orsosjanos0404@gmail.com</span></button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Orsós János – karosszéria</span>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+  const EMAIL='orsosjanos0404@gmail.com';
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+  const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)};
+
+  /* iOS-en &body=, máshol ?body= */
+  const sms=$('#sms');
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent))sms.href=sms.href.replace('?body=','&body=');
+
+  /* e-mail másolása */
+  $('#copy').addEventListener('click',async()=>{
+    buzz();
+    try{await navigator.clipboard.writeText(EMAIL);toast('E-mail-cím kimásolva')}
+    catch(e){location.href='mailto:'+EMAIL}
+  });
+
+  /* húzható sáv: pöttyök IntersectionObserverrel, a sáv a root */
+  const strip=$('#strip'), cards=$$('.card'), dots=$$('#dots b');
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const i=cards.indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('on',j===i))}})},{root:strip,threshold:[.6]});
+  cards.forEach(c=>io.observe(c));
+  const step=d=>{const w=cards[0].getBoundingClientRect().width+12;strip.scrollBy({left:d*w,behavior:'smooth'})};
+  $('#prev').addEventListener('click',()=>step(-1));
+  $('#next').addEventListener('click',()=>step(1));
+
+  /* munkalap élő sora */
+  const f=$('#form'), spec=$('#spec');
+  const upd=()=>{
+    const parts=[f.marka.value.trim(),f.tipus.value.trim(),f.ev.value.trim()].filter(Boolean);
+    spec.textContent=parts.length?parts.join(' · '):'Márka · típus · évjárat';
+    spec.classList.toggle('empty',!parts.length);
+  };
+  ['marka','tipus','ev'].forEach(n=>f[n].addEventListener('input',upd));
+  f.ev.addEventListener('input',()=>{f.ev.value=f.ev.value.replace(/\D/g,'').slice(0,4);upd()});
+
+  /* „Erről kérdeznék” → bejelöli és odagörget */
+  $$('[data-work]').forEach(b=>b.addEventListener('click',()=>{
+    buzz();
+    const box=$$('#chips input').find(i=>i.value===b.dataset.work);
+    if(box)box.checked=true;
+    $('#munkalap').scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(()=>f.marka.focus({preventScroll:true}),500);
+  }));
+  $$('#chips input').forEach(i=>i.addEventListener('change',buzz));
+
+  /* Enter → következő mező */
+  const order=[f.marka,f.tipus,f.ev,f.leiras,f.nev,f.tel];
+  order.forEach((el,i)=>el.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'||e.shiftKey)return;
+    if(el.tagName==='TEXTAREA'&&!e.ctrlKey&&!e.metaKey)return;
+    e.preventDefault();
+    if(order[i+1])order[i+1].focus();else f.requestSubmit();
+  }));
+
+  /* mailto */
+  f.addEventListener('submit',e=>{
+    e.preventDefault();buzz();
+    const auto=[f.marka.value.trim(),f.tipus.value.trim(),f.ev.value.trim()].filter(Boolean).join(' ');
+    const munka=$$('#chips input:checked').map(i=>i.value).join(', ')||'–';
+    const subj='Ajánlatkérés'+(auto?' – '+auto:'');
+    const body=`Jó napot!\n\nKarosszériamunka miatt írok.\n\nAutó: ${auto||'–'}\nMunka: ${munka}\n\nMit látok az autón:\n${f.leiras.value.trim()||'–'}\n\nNév: ${f.nev.value.trim()||'–'}\nTelefon: ${f.tel.value.trim()||'–'}\n\n(Fotókat csatolok.)`;
+    location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

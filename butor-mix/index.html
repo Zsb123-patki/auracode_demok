@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bútor Mix – kanapék és bútorok</title>
+<meta name="description" content="Bútor Mix: kanapék és bútorok. Írja meg, milyen kanapét keres, és visszajelzünk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#efe7dc; --paper:#f8f4ee; --tile:#e7ddd0;
+  --wine:#4a1420; --wine-2:#5e1b29; --ink:#211417; --muted:#6d5d5a;
+  --line:rgba(33,20,23,.16); --line-l:rgba(239,231,220,.24);
+  --serif:"Bodoni Moda",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
+  --pad:24px; --head:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+.ico{width:14px;height:14px;flex:none}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);height:var(--head)}
+.top .in{height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);gap:24px}
+.logo{font:500 28px/1 var(--serif);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.logo i{font-style:italic;font-weight:400}
+.nav{display:flex;gap:28px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+.nav a:hover,.nav a.on{border-color:currentColor}
+.tel{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;min-height:44px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid currentColor;background:transparent;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .1s}
+.btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn.fill{background:var(--wine);color:var(--sand);border-color:var(--wine)}
+.btn.fill:hover{background:var(--ink);border-color:var(--ink)}
+.on-wine .btn:hover{background:var(--sand);color:var(--wine);border-color:var(--sand)}
+
+/* hero: split like a catalogue spread */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:calc(var(--hero-h,700px) - var(--head));max-height:900px}
+.hero figure{position:relative;overflow:hidden;background:var(--tile)}
+.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .txt{display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad) var(--pad) 40px 48px;background:var(--sand)}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:400 88px/.98 var(--serif);letter-spacing:-.025em;margin:0 0 28px}
+h1 em,h2 em{font-style:italic}
+.hero p{max-width:34ch;color:var(--muted);margin-bottom:28px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* section heads */
+.sec{padding:96px var(--pad)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px}
+h2{font:400 56px/1.02 var(--serif);letter-spacing:-.02em}
+.note{font-size:12px;color:var(--muted);letter-spacing:.02em}
+
+/* strip */
+.strip-wrap{position:relative}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/4.4);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.strip::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;position:relative;aspect-ratio:2/3;overflow:hidden;background:var(--tile);text-decoration:none;color:var(--paper)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover img,.card.tap img{transform:scale(1.03)}
+.card span{position:absolute;left:16px;bottom:14px;font:400 28px/1.1 var(--serif);text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.card::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(20,10,12,.45));pointer-events:none}
+.card span{z-index:1}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border:1px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer}
+.arrows button:hover{border-color:var(--ink)}
+.dots,.swipe{display:none}
+
+/* wine spread */
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--wine);color:var(--sand)}
+.spread .txt{padding:96px 48px 48px var(--pad);display:flex;flex-direction:column;justify-content:flex-end;gap:24px}
+.spread .txt p{max-width:40ch;color:rgba(239,231,220,.78)}
+.spread figure{min-height:640px;position:relative;overflow:hidden}
+.spread figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.spread .eyebrow{color:rgba(239,231,220,.6)}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-l);margin-top:24px}
+.ways div{padding:20px 20px 0 0}
+.ways b{display:block;font:400 28px/1.1 var(--serif);margin-bottom:8px}
+.ways small{font-size:12px;color:rgba(239,231,220,.7);display:block;max-width:24ch}
+
+/* forms grid */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.item .ph{background:var(--tile);aspect-ratio:4/5;overflow:hidden;display:grid;place-items:center}
+.item .ph img{width:100%;height:100%;object-fit:cover}
+.item h3{font:500 16px/1.3 var(--sans);margin:16px 0 4px}
+.item p{font-size:12px;color:var(--muted);min-height:38px;margin-bottom:16px}
+.item .btn{width:100%}
+
+/* inquiry */
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;background:var(--sand)}
+.ask .lead p{color:var(--muted);max-width:36ch;margin-top:24px}
+.chan{margin-top:40px;display:grid;gap:0;border-top:1px solid var(--line)}
+.chan a,.chan button{display:flex;justify-content:space-between;align-items:center;min-height:56px;border:0;border-bottom:1px solid var(--line);background:none;text-decoration:none;cursor:pointer;text-align:left;font-size:16px;width:100%}
+.chan a:active,.chan button:active{background:rgba(33,20,23,.04)}
+.chan span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;align-content:start}
+.f{display:grid;gap:6px}
+.f.w{grid-column:1/-1}
+label,.lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+input,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--ink);padding:10px 0;font-size:16px;border-radius:0;outline:none}
+input:focus,textarea:focus{border-color:var(--wine);box-shadow:0 1px 0 var(--wine)}
+textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:16px}
+.chips button[aria-pressed="true"]{background:var(--wine);color:var(--sand);border-color:var(--wine)}
+.send{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:8px}
+.send small{font-size:12px;color:var(--muted);max-width:40ch}
+
+/* footer */
+footer{background:var(--wine);color:var(--sand);padding:56px var(--pad) 32px}
+footer .big{font:400 88px/.95 var(--serif);letter-spacing:-.025em}
+footer .big i{font-style:italic}
+footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:48px;padding-top:20px;border-top:1px solid var(--line-l);font-size:12px;letter-spacing:.04em}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:12px 18px;font-size:12px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){
+  h1{font-size:64px} h2{font-size:44px} footer .big{font-size:64px}
+  .strip{grid-auto-columns:calc((100% - 48px)/3.2)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  :root{--pad:16px;--head:56px}
+  .nav{display:none}
+  .logo{font-size:24px}
+  .tel b{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);max-height:none;min-height:0}
+  .hero figure{aspect-ratio:4/5;min-height:0}
+  .hero .txt{padding:28px var(--pad) 32px;gap:40px}
+  h1{font-size:48px;margin-bottom:20px}
+  h2{font-size:36px}
+  .sec{padding:64px var(--pad)}
+  .sh{margin-bottom:24px}
+  .arrows{display:none}
+  .strip{grid-auto-columns:76%;gap:12px;margin:0 calc(var(--pad) * -1);padding:0 var(--pad);scroll-padding:0 var(--pad)}
+  .dots{display:flex;gap:8px;margin-top:16px;align-items:center}
+  .dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s,width .2s}
+  .dots i.on{background:var(--ink);width:18px;border-radius:3px}
+  .swipe{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:12px;color:var(--muted)}
+  .spread{grid-template-columns:minmax(0,1fr)}
+  .spread figure{min-height:0;aspect-ratio:1/1;order:-1}
+  .spread .txt{padding:40px var(--pad) 48px}
+  .ways{grid-template-columns:minmax(0,1fr)}
+  .ways div{padding:16px 0;border-bottom:1px solid var(--line-l);display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+  .ways b{font-size:24px;margin:0}
+  .ways small{text-align:right}
+  .grid{gap:24px 12px}
+  .item p{min-height:0}
+  .item .btn{padding:0 8px}
+  .ask{grid-template-columns:minmax(0,1fr);gap:40px}
+  form{grid-template-columns:minmax(0,1fr)}
+  footer .big{font-size:44px}
+}
+@media (max-width:360px){
+  h1{font-size:42px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .item .ph{aspect-ratio:1/1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="logo" href="#top" aria-label="Bútor Mix – vissza a tetejére">Bútor <i>Mix</i></a>
+    <nav class="nav" aria-label="Fő menü">
+      <a href="#stilusok">Stílusok</a>
+      <a href="#formak">Formák</a>
+      <a href="#erdeklodes">Érdeklődés</a>
+    </nav>
+    <a class="tel" href="tel:+36706061640">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+      <b>+36 70 606 1640</b>
+    </a>
+  </div>
+</header>
+
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<main id="top">
+<section class="hero">
+  <figure>
+    <img src="https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Konyakbarna bőrkanapé világos szobában" width="1400" height="1050" fetchpriority="high">
+  </figure>
+  <div class="txt">
+    <span class="eyebrow">Bútor Mix · kanapék és bútorok</span>
+    <div>
+      <h1>A kanapé,<br>ami köré <em>a nappali</em> épül.</h1>
+      <p>Kanapét vagy más bútort keres? Írja meg, milyen méretre, formára és színre gondolt, és visszajelzünk.</p>
+      <div class="row">
+        <a class="btn fill" href="#erdeklodes">Érdeklődöm
+          <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="stilusok">
+  <div class="sh">
+    <div>
+      <span class="eyebrow">Stílusok</span>
+      <h2>Melyik <em>hangulat</em> az öné?</h2>
+    </div>
+    <div class="arrows">
+      <button type="button" data-dir="-1" aria-label="Előző">
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg>
+      </button>
+      <button type="button" data-dir="1" aria-label="Következő">
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="strip" id="strip">
+    <a class="card" href="#erdeklodes" data-pick="Bársony kanapé"><img src="https://images.pexels.com/photos/5824901/pexels-photo-5824901.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Zöld bársonykanapé nappaliban" width="900" height="1350" loading="lazy"><span>Bársony</span></a>
+    <a class="card" href="#erdeklodes" data-pick="Hűvös tónusú kanapé"><img src="https://images.pexels.com/photos/1457842/pexels-photo-1457842.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Kék kanapé világos nappaliban" width="900" height="600" loading="lazy"><span>Hűvös tónusok</span></a>
+    <a class="card" href="#erdeklodes" data-pick="Világos, natúr kanapé"><img src="https://images.pexels.com/photos/4352247/pexels-photo-4352247.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Világos kárpitos pihenőkanapé fapadlón" width="900" height="1350" loading="lazy"><span>Natúr, világos</span></a>
+    <a class="card" href="#erdeklodes" data-pick="Íves, modern kanapé"><img src="https://images.pexels.com/photos/6908500/pexels-photo-6908500.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Íves krémszínű kanapé kőfal előtt" width="900" height="1245" loading="lazy"><span>Íves vonalak</span></a>
+    <a class="card" href="#erdeklodes" data-pick="Színes fotelek"><img src="https://images.pexels.com/photos/6969831/pexels-photo-6969831.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Türkiz és bordó forgófotel" width="900" height="600" loading="lazy"><span>Bátor színek</span></a>
+  </div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <p class="note" style="margin-top:16px;display:flex;align-items:center;gap:12px">Hangulatképek, a választást segítik. Koppintson arra, amelyik tetszik: beírjuk az érdeklődésbe.
+    <span class="swipe"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M10 4l4 4-4 4"/></svg>Húzza oldalra</span>
+  </p>
+</section>
+
+<section class="spread on-wine">
+  <div class="txt">
+    <span class="eyebrow">Hogyan dönthet könnyen</span>
+    <h2>Három dolog,<br>amit <em>érdemes</em> megírnia.</h2>
+    <p>Egy jó kanapé a szobához igazodik. Ha ezt a hármat tudjuk, sokkal gyorsabban tudunk pontos választ adni.</p>
+    <div class="ways">
+      <div><b>Méret</b><small>A fal vagy a sarok hossza centiben.</small></div>
+      <div><b>Forma</b><small>Egyenes, sarok, kanapéágy vagy fotel.</small></div>
+      <div><b>Szín</b><small>Világos, sötét, vagy egy bátor szín.</small></div>
+    </div>
+  </div>
+  <figure><img src="https://images.pexels.com/photos/3757055/pexels-photo-3757055.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Fehér steppelt kanapé világos fal előtt" width="1400" height="924" loading="lazy"></figure>
+</section>
+
+<section class="sec" id="formak">
+  <div class="sh">
+    <div>
+      <span class="eyebrow">Formák</span>
+      <h2>Mire gondolt?</h2>
+    </div>
+    <span class="note">Illusztráció, nem a konkrét kínálat.</span>
+  </div>
+  <div class="grid">
+    <article class="item">
+      <div class="ph"><img src="https://images.pexels.com/photos/6480707/pexels-photo-6480707.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Egyenes vonalú bőrkanapé nappaliban" width="800" height="533" loading="lazy"></div>
+      <h3>Egyenes kanapé</h3><p>Két-, három- vagy többszemélyes, falhoz.</p>
+      <button class="btn" type="button" data-pick="Egyenes kanapé">Ezt kérdezném</button>
+    </article>
+    <article class="item">
+      <div class="ph"><img src="https://images.pexels.com/photos/6908500/pexels-photo-6908500.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Íves kanapé" width="800" height="1106" loading="lazy"></div>
+      <h3>Sarok- vagy íves kanapé</h3><p>Nagyobb nappaliba, a szoba közepére is.</p>
+      <button class="btn" type="button" data-pick="Sarokkanapé">Ezt kérdezném</button>
+    </article>
+    <article class="item">
+      <div class="ph"><img src="https://images.pexels.com/photos/4352247/pexels-photo-4352247.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Kárpitos pihenőkanapé" width="800" height="1200" loading="lazy"></div>
+      <h3>Kanapéágy</h3><p>Nappalra ülőhely, vendégnek ágy.</p>
+      <button class="btn" type="button" data-pick="Kanapéágy">Ezt kérdezném</button>
+    </article>
+    <article class="item">
+      <div class="ph"><img src="https://images.pexels.com/photos/3965534/pexels-photo-3965534.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Kárpitos fotel takaróval" width="800" height="534" loading="lazy"></div>
+      <h3>Fotel és más bútor</h3><p>A kanapé mellé, vagy önállóan.</p>
+      <button class="btn" type="button" data-pick="Fotel / egyéb bútor">Ezt kérdezném</button>
+    </article>
+  </div>
+</section>
+
+<section class="sec ask" id="erdeklodes">
+  <div class="lead">
+    <span class="eyebrow">Érdeklődés</span>
+    <h2>Írja meg,<br><em>mit keres.</em></h2>
+    <p>Az üzenet az ön levelezőjében nyílik meg, kitöltve. Ha egyszerűbb, hívjon vagy küldjön SMS-t.</p>
+    <div class="chan">
+      <a href="tel:+36706061640">+36 70 606 1640 <span>Hívás</span></a>
+      <a id="sms" href="sms:+36706061640?body=J%C3%B3%20napot!%20Kanap%C3%A9%20%C3%BCgy%C3%A9ben%20%C3%ADrok.">SMS küldése <span>Kitöltve</span></a>
+      <button type="button" id="copy">mix.mobel@gmail.com <span>Másolás</span></button>
+    </div>
+  </div>
+  <form id="form" novalidate>
+    <div class="f w">
+      <span class="lbl" id="l-what">Mit keres?</span>
+      <div class="chips" role="group" aria-labelledby="l-what" id="chips">
+        <button type="button" aria-pressed="false">Egyenes kanapé</button>
+        <button type="button" aria-pressed="false">Sarokkanapé</button>
+        <button type="button" aria-pressed="false">Kanapéágy</button>
+        <button type="button" aria-pressed="false">Fotel / egyéb bútor</button>
+      </div>
+    </div>
+    <div class="f"><label for="nev">Név</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" required></div>
+    <div class="f"><label for="tel">Telefon</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></div>
+    <div class="f w"><label for="meret">Méret, szín, stílus</label><input id="meret" name="meret" enterkeyhint="next" placeholder="pl. 240 cm, sötét bársony"></div>
+    <div class="f w"><label for="uz">Üzenet</label><textarea id="uz" name="uz" enterkeyhint="send"></textarea></div>
+    <div class="send">
+      <small>A levél a mix.mobel@gmail.com címre megy, az ön levelezőjéből.</small>
+      <button class="btn fill" type="submit">Levél megírása
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </button>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div class="big">Bútor <i>Mix</i></div>
+  <div class="row">
+    <span>Kanapék és bútorok</span>
+    <a href="tel:+36706061640">+36 70 606 1640</a>
+    <a href="mailto:mix.mobel@gmail.com">mix.mobel@gmail.com</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200)};
+
+/* strip arrows */
+const strip=$('#strip');
+$$('.arrows button').forEach(b=>b.addEventListener('click',()=>{
+  const c=strip.querySelector('.card');strip.scrollBy({left:(c.offsetWidth+24)*+b.dataset.dir,behavior:'smooth'});
+}));
+/* dots on mobile */
+const cards=[...strip.children],dots=$('#dots');
+cards.forEach(()=>dots.appendChild(document.createElement('i')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const i=cards.indexOf(e.target);[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i))}})},{root:strip,threshold:[.6]});
+cards.forEach(c=>io.observe(c));dots.children[0].classList.add('on');
+
+/* chips */
+const chips=$$('#chips button');
+chips.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');buzz()}));
+const extra=$('#meret');
+function pick(v){
+  const ch=chips.find(b=>b.textContent===v);
+  if(ch){ch.setAttribute('aria-pressed','true')}
+  else if(!extra.value.includes(v)){extra.value=extra.value?extra.value+', '+v:v}
+  buzz();
+  $('#erdeklodes').scrollIntoView({behavior:'smooth'});
+  toast('Beírtuk: '+v);
+}
+$$('[data-pick]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();el.classList.add('tap');setTimeout(()=>el.classList.remove('tap'),300);pick(el.dataset.pick)}));
+
+/* enter -> next field */
+const fields=['#nev','#tel','#meret','#uz'].map($);
+fields.slice(0,3).forEach((f,i)=>f.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fields[i+1].focus()}}));
+
+/* sms body format for iOS */
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)){const s=$('#sms');s.href=s.href.replace('?body=','&body=')}
+
+/* copy email */
+$('#copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('mix.mobel@gmail.com');toast('E-mail-cím kimásolva')}catch(e){location.href='mailto:mix.mobel@gmail.com'}
+  buzz();
+});
+
+/* mailto */
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const what=chips.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent).join(', ');
+  const body=['Jó napot!','',
+    'Ezt keresem: '+(what||'-'),
+    'Méret, szín, stílus: '+(extra.value||'-'),
+    '',$('#uz').value,'',
+    'Név: '+$('#nev').value,
+    'Telefon: '+$('#tel').value].join('\n');
+  location.href='mailto:mix.mobel@gmail.com?subject='+encodeURIComponent('Érdeklődés: '+(what||'kanapé / bútor'))+'&body='+encodeURIComponent(body);
+});
+
+/* active nav via IO */
+const links=$$('.nav a');
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+['stilusok','formak','erdeklodes'].forEach(id=>so.observe(document.getElementById(id)));
+})();
+</script>
+</body>
+</html>

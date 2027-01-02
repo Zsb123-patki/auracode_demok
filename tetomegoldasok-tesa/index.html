@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tetőmegoldások – ács, tetőfedő, bádogos munkák</title>
+<meta name="description" content="Tetőfedés, tetőfelújítás, palatető-felújítás, bádogozás és ácsmunkák az ország egész területén. Ingyenes felmérés és árajánlat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f3f1;--ink:#272c31;--slate:#5d656d;--line:#c8cbce;--brick:#a9402c;--paper:#fbfbfa;--g:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:15px;line-height:1.45;font-stretch:100%}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{padding:0 var(--g)}
+#list,#ajanlat,#gyakorlat{scroll-margin-top:100px}
+.grid12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+.small{font-size:13px;letter-spacing:.01em}
+.up{text-transform:uppercase;letter-spacing:.06em}
+.mut{color:var(--slate)}
+
+/* fejléc */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .grid12{align-items:center;min-height:52px}
+.brand{grid-column:1/4;font-weight:600;font-stretch:75%;font-size:15px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.nav{grid-column:4/10;display:flex;gap:28px;list-style:none}
+.nav a{text-decoration:none;font-size:13px}
+.nav a:hover,.nav a.on{color:var(--brick)}
+.tel{grid-column:10/13;justify-self:end;font-size:13px;text-decoration:none;font-variant-numeric:tabular-nums}
+
+/* nyitó */
+.intro{padding-top:72px;padding-bottom:88px}
+.intro .meta{grid-column:1/4;align-self:end;display:grid;gap:14px}
+.intro h1{grid-column:4/13;font-weight:500;font-stretch:68%;font-size:76px;line-height:.98;letter-spacing:-.012em}
+.intro h1 em{font-style:normal;color:var(--brick)}
+.facts{margin-top:56px;border-top:1px solid var(--ink)}
+.facts .grid12>div{padding-top:12px}
+.facts .f1{grid-column:4/7}.facts .f2{grid-column:7/10}.facts .f3{grid-column:10/13}
+.facts h2{font-size:13px;font-weight:600}
+
+/* szűrősín */
+.rail{position:sticky;top:52px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.rail .grid12{min-height:46px;align-items:center}
+.rail .lab{grid-column:1/4}
+.chips{grid-column:4/13;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{font-size:13px;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;border-bottom:2px solid transparent}
+.chip[aria-pressed="true"]{border-color:var(--brick);color:var(--brick)}
+.chip:active{transform:translateY(1px)}
+.chip sup{font-size:10px;margin-left:3px;color:var(--slate)}
+
+/* index rács (postlist) */
+.list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--g);row-gap:56px;padding:40px 0 96px;align-items:start}
+.item{transition:opacity .25s}
+.item.dim{opacity:.18}
+.item.dim .ask{pointer-events:none}
+.vis{background:#dfe0e0;overflow:hidden}
+.vis img{width:100%;height:100%;object-fit:cover}
+.vis.l{aspect-ratio:4/3}.vis.p{aspect-ratio:3/4}.vis.s{aspect-ratio:1/1}
+.item:nth-child(1){grid-column:span 2}
+.item:nth-child(5){grid-column:span 2}
+.item:nth-child(8){grid-column:span 2}
+.item:nth-child(4),.item:nth-child(10){margin-top:120px}
+.item:nth-child(3),.item:nth-child(9){margin-top:40px}
+.cap{padding-top:10px;display:grid;gap:2px}
+.pm{display:flex;gap:8px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate)}
+.pm span+span{color:var(--ink)}
+.item h3{font-size:15px;font-weight:600;line-height:1.3}
+.sub{font-size:13px;color:var(--slate)}
+.txt{font-size:13px;max-width:34ch;margin-top:6px}
+.ask{display:inline-flex;align-items:center;gap:6px;font-size:13px;min-height:44px;justify-self:start;border-bottom:1px solid currentColor;padding:0;margin-top:2px;line-height:1;min-height:32px}
+.ask svg{width:14px;height:14px}
+.ask:hover{color:var(--brick)}
+.note{border-top:1px solid var(--ink)}
+.note .cap{padding-top:12px}
+.note h3{font-stretch:75%;font-size:22px;font-weight:500}
+.noimg{border-top:1px solid var(--line)}
+
+/* gyakorlat */
+.practice{border-top:1px solid var(--ink);padding-top:16px;padding-bottom:104px}
+.practice .lab{grid-column:1/4}
+.practice .lead{grid-column:4/10;font-stretch:75%;font-size:34px;font-weight:400;line-height:1.12}
+.practice .cols{grid-column:4/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:56px}
+.practice .cols h3{font-size:13px;font-weight:600;border-top:1px solid var(--line);padding-top:10px;margin-bottom:4px}
+.practice .cols p{font-size:13px}
+.kw{grid-column:4/13;margin-top:56px;font-size:13px;color:var(--slate);max-width:80ch}
+
+/* ajánlatkérés */
+.quote{background:var(--paper);border-top:1px solid var(--ink);padding-top:16px;padding-bottom:104px}
+.quote .lab{grid-column:1/4}
+.quote h2{grid-column:4/13;font-weight:500;font-stretch:68%;font-size:76px;line-height:.98;margin-bottom:56px}
+.contact{grid-column:1/4;display:grid;gap:18px;align-content:start;font-size:13px}
+.contact a{text-decoration:none;border-bottom:1px solid var(--line)}
+.ch{display:none}
+form{grid-column:4/13;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--g)}
+.fld{display:grid;border-top:1px solid var(--ink);padding:8px 0 18px}
+.fld.w{grid-column:1/-1}
+.fld label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate)}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:17px;border:0;background:transparent;padding:8px 0 4px;color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;outline:none;width:100%}
+.fld textarea{resize:vertical;min-height:96px}
+.fld:focus-within{border-color:var(--brick)}
+.fld:focus-within label{color:var(--brick)}
+.send{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--ink);padding-top:14px;gap:16px}
+.send p{font-size:13px;color:var(--slate);max-width:52ch}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--brick);color:#fff;min-height:48px;padding:0 22px;font-size:15px;font-weight:500;text-decoration:none}
+.btn svg{width:14px;height:14px}
+.btn:active{transform:translateY(1px);filter:brightness(.92)}
+
+footer{border-top:1px solid var(--line);padding-top:18px;padding-bottom:40px;font-size:11px;color:var(--slate)}
+footer .grid12>*{grid-column:span 4}
+footer .r{text-align:right}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:13px;padding:12px 16px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){
+  .intro h1,.quote h2{font-size:60px}
+  .list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .item:nth-child(4),.item:nth-child(10){margin-top:0}
+}
+@media (max-width:760px){
+  :root{--g:16px}
+  .grid12{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .brand{grid-column:1/2}.nav{display:none}.tel{grid-column:2/3}
+  .intro{padding-top:40px;padding-bottom:48px}
+  .intro .meta{grid-column:1/-1;order:2;margin-top:28px}
+  .intro h1{grid-column:1/-1;font-size:46px}
+  .facts{margin-top:36px}
+  .facts .grid12{grid-template-columns:minmax(0,1fr)}
+  .facts .f1,.facts .f2,.facts .f3{grid-column:1/-1;padding:12px 0;border-bottom:1px solid var(--line)}
+  .rail .lab{display:none}.chips{grid-column:1/-1;margin:0 calc(var(--g)*-1);padding:0 var(--g)}
+  .list{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:36px;padding-top:24px}
+  .item,.item:nth-child(n){grid-column:auto;margin-top:0}
+  .item:nth-child(1),.item:nth-child(5),.item:nth-child(8),.note,.noimg{grid-column:1/-1}
+  .item.dim{display:none}
+  .txt{max-width:none}
+  .practice .lab,.quote .lab,.practice .lead,.practice .cols,.kw,.quote h2,.contact,form{grid-column:1/-1}
+  .practice .lab,.quote .lab{margin-bottom:16px}
+  .practice .lead{font-size:26px}
+  .practice .cols{grid-template-columns:minmax(0,1fr);margin-top:32px}
+  .quote h2{font-size:46px;margin-bottom:28px}
+  .contact{margin-bottom:36px}
+  .ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  .ch a,.ch button{display:grid;justify-items:center;gap:6px;padding:14px 4px;font-size:12px;text-decoration:none;border:0;min-height:64px}
+  .ch>*+*{border-left:1px solid var(--line)!important}
+  .ch svg{width:16px;height:16px}
+  .ch :active{background:#ececea}
+  form{grid-template-columns:minmax(0,1fr)}
+  .send{flex-direction:column;align-items:stretch}
+  .btn{justify-content:center}
+  footer .grid12>*{grid-column:1/-1}footer .r{text-align:left;margin-top:6px}
+}
+@media (max-width:360px){
+  .intro h1,.quote h2{font-size:40px}
+  .list{grid-template-columns:minmax(0,1fr)}
+  .item,.item:nth-child(n){grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap grid12">
+    <a class="brand" href="#">Tetőmegoldások</a>
+    <ul class="nav">
+      <li><a href="#munkak">Munkák</a></li>
+      <li><a href="#gyakorlat">Rólunk</a></li>
+      <li><a href="#ajanlat">Ajánlatkérés</a></li>
+    </ul>
+    <a class="tel" href="tel:+36703507001">+36 70 350 7001</a>
+  </div>
+</header>
+
+<main>
+<section class="intro wrap">
+  <div class="grid12">
+    <div class="meta small mut">
+      <p>Ács, tetőfedő, bádogos</p>
+      <p>Erasmus Tools Kft.<br>2636 Tésa</p>
+    </div>
+    <h1>Tetőfedés, bádogozás és ácsmunka <em>az ország egész területén.</em></h1>
+  </div>
+  <div class="facts">
+    <div class="grid12">
+      <div class="f1"><h2>Családi és társasházak</h2><p class="small mut">Ipari és kereskedelmi épületek tetői is, számlaképesen.</p></div>
+      <div class="f2"><h2>Ingyenes felmérés</h2><p class="small mut">A felmérés és az árajánlat minden esetben díjmentes.</p></div>
+      <div class="f3"><h2>Rövid határidő</h2><p class="small mut">Palatetők felújítása akár rövid határidővel is.</p></div>
+    </div>
+  </div>
+</section>
+
+<nav class="rail" id="munkak" aria-label="Szűrés munkatípus szerint">
+  <div class="wrap grid12">
+    <p class="lab small mut">Szolgáltatások és munkák</p>
+    <div class="chips" role="group">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Mind</button>
+      <button class="chip" type="button" data-f="fedes" aria-pressed="false">Fedés<sup>3</sup></button>
+      <button class="chip" type="button" data-f="felujitas" aria-pressed="false">Felújítás<sup>2</sup></button>
+      <button class="chip" type="button" data-f="badogos" aria-pressed="false">Bádogos<sup>3</sup></button>
+      <button class="chip" type="button" data-f="acs" aria-pressed="false">Ács<sup>1</sup></button>
+    </div>
+  </div>
+</nav>
+
+<section class="wrap">
+  <div class="list" id="list">
+<article class="item" data-cat="fedes" id="sz-01"><div class="vis l"><img src="https://tetomegoldasok.hu/wp-content/uploads/2022/02/01-tetomegoldasok.hu_.jpg" alt="Referenciamunka, tetomegoldasok.hu" loading="lazy" width="800" height="600"></div><div class="cap"><p class="pm"><span>Szolgáltatás</span><span>01</span></p><h3>Tetőfedés cserepeslemezzel</h3><p class="sub">Fedés</p><p class="txt">Könnyű, gazdaságos, gyorsan szerelhető, sok színben elérhető.</p><button class="ask" type="button" data-w="Tetőfedés cserepeslemezzel"><span>Ezt kérem</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div></article>
+<article class="item" data-cat="felujitas" id="sz-04"><div class="vis p"><img src="https://tetomegoldasok.hu/wp-content/uploads/2022/02/04-tetomegoldasok.hu_.jpg" alt="Referenciamunka, tetomegoldasok.hu" loading="lazy" width="800" height="600"></div><div class="cap"><p class="pm"><span>Szolgáltatás</span><span>04</span></p><h3>Palatető felújítás</h3><p class="sub">Felújítás</p><p class="txt">A régi palára új fedőanyag kerül, vagy a pala cseréjével újul meg a tető.</p><button class="ask" type="button" data-w="Palatető felújítás"><span>Ezt kérem</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div></article>
+<article class="item note" data-cat="all"><div class="cap"><p class="pm"><span>Megjegyzés</span></p><h3>Felmérés</h3><p class="txt">A felmérés és az árajánlat minden esetben ingyenes, az ország egész területén.</p></div></article>
+<article class="item" data-cat="fedes" id="sz-02"><div class="vis s"><img src="https://tetomegoldasok.hu/wp-content/uploads/2022/02/06-tetomegoldasok.hu_.jpg" alt="Referenciamunka, tetomegoldasok.hu" loading="lazy" width="800" height="600"></div><div class="cap"><p class="pm"><span>Szolgáltatás</span><span>02</span></p><h3>Tetőfedés korcolt lemezzel</h3><p class="sub">Fedés</p><p class="txt">Állókorcos tetőpanel műemléki és egyházi épületekhez, új családi házakhoz, középületekhez.</p><button class="ask" type="button" data-w="Tetőfedés korcolt lemezzel"><span>Ezt kérem</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div></article>
+<article class="item" data-cat="badogos" id="sz-06"><div class="vis l"><img src="https://tetomegoldasok.hu/wp-content/uploads/2022/02/09-tetomegoldasok.hu_.jpg" alt="Referenciamunka, tetomegoldasok.hu" loading="lazy" width="800" height="600"></div><div class="cap"><p class="pm"><span>Szolgáltatás</span><span>06</span></p><h3>Ereszcsatorna szerelés</h3><p class="sub">Bádogos</p><p class="txt">Alumínium, réz és Lindab anyagokból, bármilyen méretben és színben.</p><button class="ask" type="button" data-w="Ereszcsatorna szerelés"><span>Ezt kérem</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div></article>
+<article class="item" data-cat="acs" id="sz-09"><div class="vis p"><img src="https://tetomegoldasok.hu/wp-content/uploads/2022/02/07-tetomegoldasok.hu_.jpg" alt="Referenciamunka, tetomegoldasok.hu" loading="lazy" width="800" height="600"></div><div class="cap"><p class="pm"><span>Szolgáltatás</span><span>09</span></p><h3>Ácsmunka, teraszok</h3><p class="sub">Ács</p><p class="txt">Tetőszerkezetek, teraszok, garázsok és más faszerkezetek tervezése és építése.</p><button class="ask" type="button" data-w="Ácsmunka, teraszok"><span>Ezt kérem</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div></article>
+<article class="item noimg" data-cat="felujitas" id="sz-05"><div class="cap"><p class="pm"><span>Szolgáltatás</span><span>05</span></p><h3>Tetőjavítás</h3><p class="sub">Felújítás</p><p class="txt">Megkeressük és felmérjük a hibát, mielőtt a beázás kárt tesz a födémben és a falakban.</p><button class="ask" type="button" data-w="Tetőjavítás"><span>Ezt kérem</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div></article>
+<article class="item" data-cat="fedes" id="sz-03"><div class="vis l"><img src="https://tetomegoldasok.hu/wp-content/uploads/2022/02/10-tetomegoldasok.hu_.jpg" alt="Referenciamunka, tetomegoldasok.hu" loading="lazy" width="800" height="600"></div><div class="cap"><p class="pm"><span>Szolgáltatás</span><span>03</span></p><h3>Tetőfedés cseréppel</h3><p class="sub">Fedés</p><p class="txt">A hagyományos tetőcserép időtálló, tartós megoldás az otthon védelmére.</p><button class="ask" type="button" data-w="Tetőfedés cseréppel"><span>Ezt kérem</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div></article>
+<article class="item note" data-cat="all"><div class="cap"><p class="pm"><span>Megjegyzés</span></p><h3>Határidő</h3><p class="txt">A határidő Önnek is és nekünk is fontos. Azt tartjuk, amit ígérünk.</p></div></article>
+<article class="item" data-cat="badogos" id="sz-07"><div class="vis s"><img src="https://tetomegoldasok.hu/wp-content/uploads/2022/02/11-tetomegoldasok.hu_.jpg" alt="Referenciamunka, tetomegoldasok.hu" loading="lazy" width="800" height="600"></div><div class="cap"><p class="pm"><span>Szolgáltatás</span><span>07</span></p><h3>Ereszcsatorna tisztítás</h3><p class="sub">Bádogos</p><p class="txt">A falevél és a gally eltömíti a járatokat; a rendszeres karbantartás megóvja az ereszt.</p><button class="ask" type="button" data-w="Ereszcsatorna tisztítás"><span>Ezt kérem</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div></article>
+<article class="item" data-cat="badogos" id="sz-08"><div class="vis p"><img src="https://tetomegoldasok.hu/wp-content/uploads/2022/02/12-tetomegoldasok.hu_.jpg" alt="Referenciamunka, tetomegoldasok.hu" loading="lazy" width="800" height="600"></div><div class="cap"><p class="pm"><span>Szolgáltatás</span><span>08</span></p><h3>Bádogozás</h3><p class="sub">Bádogos</p><p class="txt">Kéményszegély, vápa, ablakpárkány, orom-, eresz- és falszegély, hajlatbádog, lemezfedés.</p><button class="ask" type="button" data-w="Bádogozás"><span>Ezt kérem</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div></article>
+<article class="item photo" data-cat="all"><div class="vis s"><img src="https://tetomegoldasok.hu/wp-content/uploads/2022/02/13-tetomegoldasok.hu_.jpg" alt="Referenciamunka, tetomegoldasok.hu" loading="lazy" width="800" height="600"></div><div class="cap"><p class="pm"><span>Referencia</span><span>13</span></p></div></article>
+<article class="item photo" data-cat="all"><div class="vis s"><img src="https://tetomegoldasok.hu/wp-content/uploads/2022/02/14-tetomegoldasok.hu_.jpg" alt="Referenciamunka, tetomegoldasok.hu" loading="lazy" width="800" height="600"></div><div class="cap"><p class="pm"><span>Referencia</span><span>14</span></p></div></article>
+  </div>
+</section>
+
+<section class="practice wrap" id="gyakorlat">
+  <div class="grid12">
+    <p class="lab small up">Rólunk</p>
+    <p class="lead">Tetőfedő, ács és bádogos csapat, amely nemcsak jól működő, hanem szép, igényes és tartós szerkezeteket ad át.</p>
+    <div class="cols">
+      <div><h3>Tapasztalat</h3><p>Több mint 20 éve foglalkozunk tetőfedő, ács és bádogos munkákkal.</p></div>
+      <div><h3>Garancia</h3><p>Az elkészült munkákra akár 10 év garanciát vállalunk.</p></div>
+      <div><h3>Az ajánlat áll</h3><p>Azt az árat tartjuk, amit az ajánlatban közlünk Önnel.</p></div>
+    </div>
+    <p class="kw">Tetőfedés, tetőjavítás, tetőfelújítás, ácsmunkák, bádogosmunkák, cserepezés, tetőfestés, ereszcsatorna-szerelés, zsindelyezés, állókorcos tetőfedés, cserepes lemezek, lapos tető szigetelése, ereszcsatorna-tisztítás.</p>
+  </div>
+</section>
+
+<section class="quote wrap" id="ajanlat">
+  <div class="grid12">
+    <p class="lab small up">Ajánlatkérés</p>
+    <h2>Kérje ingyenes ajánlatunkat.</h2>
+    <div class="contact">
+      <div class="ch">
+        <a href="tel:+36703507001"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 1.8 3.4 2.3C2.6 2.6 2.2 3.5 2.4 4.3c1.3 4.6 4.7 8 9.3 9.3.8.2 1.7-.2 2-1l.5-1.8-3-1.6-1.4 1.4C8 9.8 6.2 8 5.4 6.2l1.4-1.4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Hívás</a>
+        <a id="sms" href="sms:+36703507001"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H6.5L3.5 13.5V11H2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>SMS</a>
+        <button type="button" id="copy"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 5V2H2v9h3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>E-mail másolása</button>
+      </div>
+      <p><span class="mut">Telefon</span><br><a href="tel:+36703507001">+36 70 350 7001</a></p>
+      <p><span class="mut">E-mail</span><br><a href="mailto:info@tetomegoldasok.hu">info@tetomegoldasok.hu</a></p>
+      <p><span class="mut">Cég</span><br>Erasmus Tools Kft.<br>2636 Tésa, Petőfi utca 16.</p>
+    </div>
+    <form id="f" novalidate>
+      <div class="fld"><label for="n">Név</label><input id="n" name="n" autocomplete="name" enterkeyhint="next" required></div>
+      <div class="fld"><label for="t">Telefonszám</label><input id="t" name="t" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></div>
+      <div class="fld"><label for="h">Település</label><input id="h" name="h" autocomplete="address-level2" enterkeyhint="next"></div>
+      <div class="fld"><label for="w">Munka típusa</label><select id="w" name="w"><option value="">Válasszon</option><option>Tetőfedés cserepeslemezzel</option><option>Tetőfedés korcolt lemezzel</option><option>Tetőfedés cseréppel</option><option>Palatető felújítás</option><option>Tetőjavítás</option><option>Ereszcsatorna szerelés</option><option>Ereszcsatorna tisztítás</option><option>Bádogozás</option><option>Ácsmunka, teraszok</option><option>Egyéb</option></select></div>
+      <div class="fld w"><label for="m">Üzenet</label><textarea id="m" name="m" enterkeyhint="send" placeholder="Pl. a tető mérete, a jelenlegi fedés, mikorra szeretné"></textarea></div>
+      <div class="send">
+        <p>A Küldés gomb megnyitja levelezőjét a kitöltött üzenettel, címzett: info@tetomegoldasok.hu.</p>
+        <button class="btn" type="submit">Küldés<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <div class="grid12">
+    <p>Tetőmegoldások · Erasmus Tools Kft.</p>
+    <p>Cégjegyzékszám: 13 09 203342 · Adószám: 27291308213</p>
+    <p class="r">www.tetomegoldasok.hu</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('on'),2200)};
+/* szűrő */
+$$('.chip').forEach(c=>c.addEventListener('click',()=>{
+  buzz();const f=c.dataset.f;
+  $$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c?'true':'false'));
+  $$('.item').forEach(i=>i.classList.toggle('dim',f!=='all'&&i.dataset.cat!==f));
+  if(window.matchMedia('(max-width:760px)').matches){$('#list').scrollIntoView({block:'start'})}
+}));
+/* Ezt kérem → ajánlatkérő */
+$$('.ask').forEach(b=>b.addEventListener('click',()=>{
+  buzz();const w=b.dataset.w,s=$('#w');[...s.options].forEach(o=>{if(o.text===w)s.value=o.text});
+  $('#ajanlat').scrollIntoView({block:'start'});setTimeout(()=>$('#n').focus({preventScroll:true}),500);
+  toast('Kiválasztva: '+w);
+}));
+/* Enter → következő mező */
+const order=['#n','#t','#h','#w','#m'];
+order.slice(0,3).forEach((s,i)=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$(order[i+1]).focus()}}));
+/* SMS szöveg */
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+const body=encodeURIComponent('Jó napot! Tetőmunkával kapcsolatban kérnék ajánlatot.');
+$('#sms').href='sms:+36703507001'+(ios?'&body=':'?body=')+body;
+/* e-mail másolás */
+$('#copy').addEventListener('click',async()=>{buzz();try{await navigator.clipboard.writeText('info@tetomegoldasok.hu');toast('E-mail-cím kimásolva')}catch(e){toast('info@tetomegoldasok.hu')}});
+/* mailto */
+$('#f').addEventListener('submit',e=>{
+  e.preventDefault();const v=s=>$(s).value.trim();
+  if(!v('#n')){$('#n').focus();toast('Kérjük, adja meg a nevét');return}
+  const subj='Ajánlatkérés'+(v('#w')?': '+v('#w'):'')+(v('#h')?' – '+v('#h'):'');
+  const txt=`Név: ${v('#n')}\nTelefon: ${v('#t')}\nTelepülés: ${v('#h')}\nMunka típusa: ${v('#w')}\n\n${v('#m')}`;
+  location.href='mailto:info@tetomegoldasok.hu?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(txt);
+});
+/* aktív menüpont */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){$$('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+['munkak','gyakorlat','ajanlat'].forEach(id=>io.observe(document.getElementById(id)));
+})();
+</script>
+</body>
+</html>

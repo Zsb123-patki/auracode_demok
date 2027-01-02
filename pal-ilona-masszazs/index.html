@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pál Ilona – masszázs</title>
+<meta name="description" content="Pál Ilona masszázs. Nyugodt, figyelmes kezelések előre egyeztetett időpontban.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Karla:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#ECE3D4;
+  --sand-2:#E2D6C2;
+  --olive:#474B2E;
+  --olive-deep:#373A22;
+  --clay:#A8613F;
+  --ink:#2B2721;
+  --ink-soft:#5E574C;
+  --light:#F4EEE3;
+  --line:rgba(43,39,33,.18);
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Karla",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--sand);color:var(--ink);font:400 15px/1.65 var(--sans);letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.label{font:500 12px/1.4 var(--sans);letter-spacing:.06em}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.01em}
+.link{display:inline-flex;align-items:center;gap:10px;font:500 14px/1 var(--sans);text-decoration:none;padding:14px 0;border-bottom:1px solid currentColor;min-height:44px}
+.link svg{width:14px;height:14px;flex:none;transition:transform .3s}
+.link:hover svg,.link:active svg{transform:translateX(4px)}
+
+/* fejléc */
+header{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px 40px;color:var(--light)}
+.brand{font:400 22px/1 var(--serif);text-decoration:none;letter-spacing:.01em}
+.brand em{font-style:italic}
+nav{display:flex;gap:28px;background:var(--light);color:var(--ink);padding:0 20px}
+nav a{font:500 13px/1 var(--sans);text-decoration:none;padding:12px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* hero: Aesop-féle vizuális csempe, 50/50 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:var(--hero-h,640px)}
+.hero__text{background:var(--olive);color:var(--light);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 40px 56px}
+.hero__text .label{opacity:.8;margin-bottom:22px}
+.hero h1{font-size:68px;line-height:1.02;max-width:9ch;margin-bottom:28px}
+.hero h1 em{font-style:italic}
+.hero p{max-width:36ch;color:rgba(244,238,227,.82);margin-bottom:26px}
+.hero__media{position:relative;overflow:hidden;background:var(--sand-2)}
+.hero__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* bevezető */
+.intro{padding:150px 40px 140px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.intro p{grid-column:2;font:300 34px/1.25 var(--serif);max-width:22ch}
+
+/* fókuszterületek – vízszintes sáv, mint a referencia termékkarusszele */
+.areas{padding:0 0 130px}
+.areas__head{display:flex;justify-content:space-between;align-items:flex-end;padding:0 40px 28px;border-bottom:1px solid var(--line);margin:0 40px 0;padding-left:0;padding-right:0}
+.areas__head h2{font-size:34px;line-height:1.1}
+.areas__head .label{color:var(--ink-soft)}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:36px 40px 0}
+.area figure{aspect-ratio:4/5;overflow:hidden;background:var(--sand-2);margin-bottom:18px}
+.area figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.area:hover figure img{transform:scale(1.03)}
+.area .label{color:var(--clay);margin-bottom:6px}
+.area h3{font-size:26px;line-height:1.15;margin-bottom:8px}
+.area p{color:var(--ink-soft);max-width:32ch}
+.area button{margin-top:10px;background:none;border:0;font:500 13px/1 var(--sans);color:var(--ink);display:inline-flex;align-items:center;gap:8px;padding:14px 0;cursor:pointer;min-height:44px;border-bottom:1px solid var(--line)}
+.area button svg{width:13px;height:13px}
+.area button:active{transform:translateY(1px)}
+.dots,.swipe{display:none}
+
+/* nagy kép + szöveg, fordítva */
+.tile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--sand-2)}
+.tile__media{aspect-ratio:1/1;overflow:hidden}
+.tile__media img{width:100%;height:100%;object-fit:cover}
+.tile__text{display:flex;flex-direction:column;justify-content:center;padding:60px 12%}
+.tile__text .label{color:var(--ink-soft);margin-bottom:18px}
+.tile__text h2{font-size:46px;line-height:1.05;margin-bottom:22px;max-width:12ch}
+.tile__text p{max-width:40ch;color:var(--ink-soft)}
+.steps{list-style:none;margin-top:30px;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps b{font:500 12px/1.6 var(--sans);letter-spacing:.06em;color:var(--clay)}
+
+/* időpontkérés */
+.book{padding:140px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.book h2{font-size:56px;line-height:1.02;max-width:9ch;margin-bottom:24px}
+.book h2 em{font-style:italic}
+.book__aside p{color:var(--ink-soft);max-width:34ch;margin-bottom:28px}
+.contact{list-style:none;border-top:1px solid var(--line);max-width:380px}
+.contact li{border-bottom:1px solid var(--line)}
+.contact a,.contact button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 0;min-height:52px;text-decoration:none;background:none;border:0;font:400 15px/1.4 var(--sans);color:var(--ink);cursor:pointer;text-align:left}
+.contact span{font:500 12px/1 var(--sans);letter-spacing:.06em;color:var(--ink-soft)}
+.contact svg{width:15px;height:15px;flex:none}
+.contact .sms{display:none}
+form{display:grid;gap:26px;align-content:start}
+.field label{display:block;margin-bottom:8px;color:var(--ink-soft)}
+.field input,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(43,39,33,.4);padding:10px 0 12px;font:400 17px/1.4 var(--sans);color:var(--ink);border-radius:0;outline:none}
+.field input:focus,.field textarea:focus{border-bottom-color:var(--clay)}
+.field textarea{resize:vertical;min-height:90px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer;position:relative}
+.chips input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(43,39,33,.3);font:500 13px/1 var(--sans);transition:background .2s,color .2s}
+.chips input:checked+span{background:var(--olive);color:var(--light);border-color:var(--olive)}
+.chips input:focus-visible+span{outline:2px solid var(--clay);outline-offset:2px}
+.send{justify-self:start;display:inline-flex;align-items:center;gap:12px;background:var(--clay);color:#fff;border:0;padding:0 28px;min-height:52px;font:500 14px/1 var(--sans);cursor:pointer;transition:background .2s}
+.send:hover{background:#94532F}
+.send:active{transform:translateY(1px)}
+.send svg{width:14px;height:14px}
+.note{font-size:13px;color:var(--ink-soft)}
+
+/* idézet-zárás, mint a referencia aljának mondata */
+.close{background:var(--olive-deep);color:var(--light);padding:130px 40px 50px;text-align:center}
+.close p{font:300 italic 40px/1.2 var(--serif);max-width:22ch;margin:0 auto 110px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(244,238,227,.2);padding-top:22px;font-size:13px;color:rgba(244,238,227,.7);text-align:left}
+.foot a{text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--light);padding:12px 18px;font:500 13px/1 var(--sans);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){
+  .hero h1{font-size:56px}
+}
+@media (max-width:820px){
+  header{position:static;background:var(--olive);padding:16px 20px}
+  nav{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .hero__media{order:-1;aspect-ratio:4/5}
+  .hero__text{padding:36px 20px 44px}
+  .hero h1{font-size:46px}
+  .intro{grid-template-columns:minmax(0,1fr);padding:90px 20px 80px;gap:18px}
+  .intro p{grid-column:1;font-size:28px}
+  .areas{padding-bottom:90px}
+  .areas__head{margin:0 20px}
+  .areas__head h2{font-size:28px}
+  .areas__head .label{display:none}
+  /* húzható kártyasáv */
+  .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;gap:14px;padding:28px 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .track::-webkit-scrollbar{display:none}
+  .area{flex:0 0 78%;scroll-snap-align:start}
+  .swipe{display:flex;align-items:center;gap:8px;color:var(--ink-soft);padding:0 20px}
+  .swipe svg{width:14px;height:14px}
+  .dots{display:flex;gap:8px;padding:18px 20px 10px}
+  .dots i{width:22px;height:2px;background:var(--line);transition:background .3s,width .3s}
+  .dots i.on{background:var(--ink);width:36px}
+  .tile{grid-template-columns:minmax(0,1fr)}
+  .tile__text{padding:48px 20px 60px}
+  .tile__text h2{font-size:36px}
+  .steps li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .book{grid-template-columns:minmax(0,1fr);padding:90px 20px;gap:56px}
+  .book h2{font-size:44px}
+  .contact .sms{display:block}
+  .close{padding:90px 20px 40px}
+  .close p{font-size:30px;margin-bottom:70px}
+}
+@media (max-width:360px){
+  .hero h1{font-size:40px}
+  .book h2{font-size:38px}
+  .area{flex-basis:84%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top">Pál Ilona <em>masszázs</em></a>
+  <nav>
+    <a href="#kezelesek">Kezelések</a>
+    <a href="#alkalom">Egy alkalom</a>
+    <a href="#idopont">Időpont</a>
+  </nav>
+</header>
+
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<section class="hero" id="top">
+  <div class="hero__text">
+    <span class="label">Masszázs, előre egyeztetett időpontban</span>
+    <h1>Idő, amikor <em>csak</em> pihen</h1>
+    <p>Nyugodt, figyelmes kezelés, ahol Ön mondja meg, hol fáj, mi feszül, és mire van szüksége.</p>
+    <a class="link" href="#idopont">Időpontot kérek
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg>
+    </a>
+  </div>
+  <div class="hero__media">
+    <img src="https://images.pexels.com/photos/29821658/pexels-photo-29821658.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Masszőr keze egy vendég hátán, törölközővel takarva" width="1400" height="2100" fetchpriority="high">
+  </div>
+</section>
+
+<section class="intro">
+  <p>A masszázs nem sietős szolgáltatás. Minden alkalom egy rövid beszélgetéssel kezdődik, és annyi ideig tart, amennyi jólesik.</p>
+</section>
+
+<section class="areas" id="kezelesek">
+  <div class="areas__head">
+    <h2>Ahol a feszültség ül</h2>
+    <span class="label">Egyeztetéskor választható</span>
+  </div>
+  <div class="track" id="track">
+    <article class="area">
+      <figure><img src="https://images.pexels.com/photos/6628701/pexels-photo-6628701.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Két kéz a hát közepén" width="900" height="1350" loading="lazy"></figure>
+      <span class="label">Hát</span>
+      <h3>Hát és derék</h3>
+      <p>Sok ülés, emelés vagy rossz alvás után ide gyűlik a legtöbb feszültség.</p>
+      <button type="button" data-area="Hát és derék">Ezt kérem <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+    </article>
+    <article class="area">
+      <figure><img src="https://images.pexels.com/photos/6628611/pexels-photo-6628611.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Masszázs a felső háton és vállon" width="900" height="600" loading="lazy"></figure>
+      <span class="label">Váll</span>
+      <h3>Nyak és váll</h3>
+      <p>Képernyő előtt töltött napok után a vállak lassan visszatalálnak a helyükre.</p>
+      <button type="button" data-area="Nyak és váll">Ezt kérem <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+    </article>
+    <article class="area">
+      <figure><img src="https://images.pexels.com/photos/38407788/pexels-photo-38407788.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Masszázs a hát alsó részén, puha törölközőn" width="900" height="600" loading="lazy"></figure>
+      <span class="label">Egész test</span>
+      <h3>Teljes test</h3>
+      <p>Hosszabb alkalom, amikor nem egy pont a cél, hanem az, hogy az egész test ellazuljon.</p>
+      <button type="button" data-area="Teljes test">Ezt kérem <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+    </article>
+    <article class="area">
+      <figure><img src="https://images.pexels.com/photos/6560285/pexels-photo-6560285.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Egymásra rakott sima kövek, mellettük csillagánizs" width="900" height="1350" loading="lazy"></figure>
+      <span class="label">Közösen</span>
+      <h3>Még nem tudom</h3>
+      <p>Írja le, mit érez, és az első alkalom elején együtt döntjük el, mire figyeljünk.</p>
+      <button type="button" data-area="Még nem tudom">Ezt kérem <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+    </article>
+  </div>
+  <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="swipe label"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg>Húzza oldalra</div>
+</section>
+
+<section class="tile" id="alkalom">
+  <div class="tile__media"><img src="https://images.pexels.com/photos/7796746/pexels-photo-7796746.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Fürdőkefe, olajos üvegek és szivacs bézs alapon" width="1400" height="2100" loading="lazy"></div>
+  <div class="tile__text">
+    <span class="label">Egy alkalom</span>
+    <h2>Lassan, a maga tempójában</h2>
+    <p>Nem kell felkészülnie semmire. Kényelmes ruhában érkezzen, a többit együtt intézzük.</p>
+    <ol class="steps">
+      <li><b>ÉRKEZÉS</b><span>Pár perc beszélgetés arról, hogy érzi magát, és hol érez fájdalmat.</span></li>
+      <li><b>KEZELÉS</b><span>A nyomás erősségét bármikor jelezheti, mindig Önhöz igazodik.</span></li>
+      <li><b>UTÁNA</b><span>Nem kell rögtön felkelnie. Egy pohár víz, pár csendes perc.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="book" id="idopont">
+  <div class="book__aside">
+    <h2>Kérjen <em>időpontot</em></h2>
+    <p>Írja meg, mikor érne rá, és Ilona visszajelez egy pontos időponttal. Ha egyszerűbb, hívja fel.</p>
+    <ul class="contact">
+      <li><a href="tel:+36203928878"><span>TELEFON</span>+36 20 392 8878</a></li>
+      <li class="sms"><a id="sms" href="sms:+36203928878"><span>SMS</span>Üzenet írása</a></li>
+      <li><button type="button" id="copy"><span>E-MAIL</span>pallona8@gmail.com
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="5" y="5" width="9" height="9"/><path d="M11 5V2H2v9h3"/></svg></button></li>
+    </ul>
+  </div>
+  <form id="form" novalidate>
+    <div class="field">
+      <label class="label" for="nev">Név</label>
+      <input id="nev" name="nev" autocomplete="name" enterkeyhint="next" required>
+    </div>
+    <div class="field">
+      <label class="label" for="tel">Telefonszám</label>
+      <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next">
+    </div>
+    <div class="field">
+      <span class="label" style="display:block;margin-bottom:10px;color:var(--ink-soft)">Mire figyeljünk?</span>
+      <div class="chips" id="chips">
+        <label><input type="checkbox" value="Hát és derék"><span>Hát és derék</span></label>
+        <label><input type="checkbox" value="Nyak és váll"><span>Nyak és váll</span></label>
+        <label><input type="checkbox" value="Teljes test"><span>Teljes test</span></label>
+        <label><input type="checkbox" value="Még nem tudom"><span>Még nem tudom</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label class="label" for="mikor">Mikor érne rá?</label>
+      <input id="mikor" name="mikor" placeholder="pl. hétköznap délután" enterkeyhint="next">
+    </div>
+    <div class="field">
+      <label class="label" for="uzenet">Üzenet (nem kötelező)</label>
+      <textarea id="uzenet" name="uzenet" enterkeyhint="send"></textarea>
+    </div>
+    <button class="send" type="submit">Kérés elküldése
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg>
+    </button>
+    <p class="note">A gomb megnyitja a levelezőjét egy előre megírt e-maillel.</p>
+  </form>
+</section>
+
+<footer class="close">
+  <p>Néha a legjobb, amit magáért tehet, hogy egy órára letesz mindent.</p>
+  <div class="foot">
+    <span>Pál Ilona masszázs</span>
+    <a href="tel:+36203928878">+36 20 392 8878</a>
+    <a href="mailto:pallona8@gmail.com">pallona8@gmail.com</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status">E-mail-cím másolva</div>
+
+<script>
+(function(){
+  const EMAIL='pallona8@gmail.com';
+  const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+  const toast=document.getElementById('toast');let tt;
+  const show=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)};
+
+  // lapozópöttyök a húzható sávhoz
+  const track=document.getElementById('track'),dots=[...document.querySelectorAll('#dots i')];
+  const cards=[...track.children];
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const i=cards.indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('on',i===j))}})},{root:track,threshold:[.6]});
+    cards.forEach(c=>io.observe(c));
+  }
+
+  // „Ezt kérem” – előtölti az űrlapot
+  const chips=[...document.querySelectorAll('#chips input')];
+  document.querySelectorAll('.area button').forEach(b=>b.addEventListener('click',()=>{
+    buzz();
+    chips.forEach(c=>{if(c.value===b.dataset.area)c.checked=true});
+    document.getElementById('idopont').scrollIntoView({behavior:'smooth'});
+    setTimeout(()=>document.getElementById('nev').focus({preventScroll:true}),600);
+  }));
+
+  // e-mail másolása
+  document.getElementById('copy').addEventListener('click',()=>{
+    buzz();
+    const ok=()=>show('E-mail-cím másolva');
+    if(navigator.clipboard)navigator.clipboard.writeText(EMAIL).then(ok,()=>location.href='mailto:'+EMAIL);
+    else location.href='mailto:'+EMAIL;
+  });
+
+  // előre kitöltött SMS
+  const sms=document.getElementById('sms');
+  const body=encodeURIComponent('Jó napot, Ilona! Masszázsra szeretnék időpontot kérni.');
+  sms.href='sms:+36203928878'+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&body=':'?body=')+body;
+
+  // Enter: következő mező
+  const f=document.getElementById('form');
+  const order=['nev','tel','mikor','uzenet'].map(id=>document.getElementById(id));
+  order.slice(0,3).forEach((el,i)=>el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();order[i+1].focus()}}));
+
+  f.addEventListener('submit',e=>{
+    e.preventDefault();buzz();
+    const nev=order[0].value.trim();
+    if(!nev){order[0].focus();show('Kérjük, adja meg a nevét');return}
+    const valasztott=chips.filter(c=>c.checked).map(c=>c.value).join(', ')||'–';
+    const txt=`Kedves Ilona!\n\nMasszázsra szeretnék időpontot kérni.\n\nNév: ${nev}\nTelefon: ${order[1].value||'–'}\nMire figyeljünk: ${valasztott}\nMikor érnék rá: ${order[2].value||'–'}\n\n${order[3].value}\n`;
+    location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Időpontkérés – '+nev)+'&body='+encodeURIComponent(txt);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bógó Anita – biztosításközvetítő</title>
+<meta name="description" content="Bógó Anita biztosításközvetítő: személyesen segítek eligazodni a biztosítások között – otthon, autó, család, utazás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16143a;
+  --indigo:#25216b;
+  --indigo-deep:#1a1750;
+  --coral:#ff6b57;
+  --coral-deep:#e85440;
+  --lilac:#eeedf6;
+  --lilac-2:#e2e0f0;
+  --muted:#5d5a7d;
+  --white:#fff;
+  --r:16px;
+  --pad:clamp(20px,4.5vw,64px);
+  --serif:"Gloock",Georgia,"Times New Roman",serif;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:17px;line-height:1.55;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.ico{width:16px;height:16px;flex:none}
+
+/* fejléc */
+.top{position:sticky;top:0;z-index:30;background:var(--white);border-bottom:1px solid var(--lilac-2)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
+.brand b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.01em}
+.brand small{font-size:13px;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:28px;font-size:15px}
+.nav a{text-decoration:none}
+.nav a:hover{color:var(--coral-deep)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .12s ease,background .2s ease}
+.btn:active{transform:scale(.97)}
+.btn-coral{background:var(--coral);color:var(--ink)}
+.btn-coral:hover{background:var(--coral-deep);color:var(--white)}
+.btn-line{border:1.5px solid var(--ink);min-height:44px;padding:0 18px;font-size:15px}
+.btn-line:hover{background:var(--ink);color:var(--white)}
+
+/* hero */
+.hero{padding:clamp(48px,8vw,104px) 0 0;text-align:center}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,7.4vw,96px);line-height:1;letter-spacing:-.025em;margin:0 auto;max-width:12ch}
+.hero h1 em{font-style:normal;color:var(--indigo)}
+.hero h1 .dot{color:var(--coral)}
+.hero p.lead{max-width:34em;margin:26px auto 0;color:var(--muted);font-size:clamp(17px,1.5vw,19px)}
+.hero .acts{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:34px}
+.tlink{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor;padding:6px 0}
+.hero-img{margin-top:clamp(44px,6vw,72px)}
+.hero-img img{width:100%;aspect-ratio:1200/542;object-fit:cover;object-position:center 60%;border-radius:var(--r)}
+.hero-img figcaption{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--muted);margin-top:12px;text-align:left}
+
+/* választó – az oldal fő ötlete */
+.sec{padding:clamp(72px,10vw,128px) 0}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,60px);line-height:1.04;letter-spacing:-.02em}
+.center{text-align:center}
+.sub{color:var(--muted);max-width:32em;margin:18px auto 0}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px}
+.tile{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--lilac);border-radius:var(--r);overflow:hidden;border:2px solid transparent;transition:border-color .2s ease,background .2s ease,transform .12s ease}
+.tile:active{transform:scale(.985)}
+.tile img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.tile .tx{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tile b{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.05}
+.tile span{font-size:15px;color:var(--muted)}
+.tile .chk{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:var(--white);display:grid;place-items:center;color:var(--indigo);transition:background .2s ease,color .2s ease}
+.tile .chk svg{width:16px;height:16px;opacity:0;transition:opacity .15s ease}
+.tile[aria-pressed="true"]{border-color:var(--indigo);background:var(--lilac-2)}
+.tile[aria-pressed="true"] .chk{background:var(--coral);color:var(--ink)}
+.tile[aria-pressed="true"] .chk svg{opacity:1}
+@media (hover:hover){.tile:hover{border-color:var(--lilac-2)}.tile[aria-pressed="true"]:hover{border-color:var(--indigo)}}
+.summary{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:36px;min-height:48px}
+.summary p{font-size:16px;color:var(--muted)}
+.summary p strong{color:var(--ink);font-weight:600}
+.dots,.swipe{display:none}
+
+/* hogyan dolgozom */
+.how{background:var(--lilac)}
+.how .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.how img{width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:var(--r)}
+.how ol{list-style:none;margin-top:44px;display:flex;flex-direction:column}
+.how li{border-top:1px solid #cfcce3;padding:24px 0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px}
+.how li:last-child{border-bottom:1px solid #cfcce3}
+.how li b{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral-deep);font-weight:600;padding-top:4px}
+.how li p{font-size:18px}
+.note{font-size:15px;color:var(--muted);margin-top:28px;max-width:30em}
+
+/* kapcsolat – sötét indigó sáv */
+.contact{background:var(--indigo);color:var(--white)}
+.contact .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,96px)}
+.contact .h2{color:var(--white)}
+.contact .sub{color:#c9c6ee;margin:20px 0 0}
+.chan{display:flex;flex-direction:column;margin-top:40px;border-top:1px solid rgba(255,255,255,.18)}
+.chan a,.chan button{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.18);text-decoration:none;text-align:left;width:100%;min-height:56px}
+.chan small{display:block;font-size:13px;color:#b6b2e6;letter-spacing:.06em;text-transform:uppercase}
+.chan span{font-size:19px;min-width:0;overflow-wrap:anywhere}
+.chan a:hover span,.chan button:hover span{color:var(--coral)}
+form{background:var(--white);color:var(--ink);border-radius:var(--r);padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f label,.f legend{font-size:14px;font-weight:600}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--lilac);border:1.5px solid transparent;border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--indigo);background:var(--white)}
+fieldset{border:0;grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--lilac-2);font-size:15px;font-weight:500;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.chips input:checked+span{background:var(--indigo);border-color:var(--indigo);color:var(--white)}
+.chips input:focus-visible+span{outline:2px solid var(--coral);outline-offset:2px}
+.send{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:6px}
+.send p{font-size:14px;color:var(--muted);max-width:26em}
+
+footer{background:var(--indigo-deep);color:#b6b2e6;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;padding-bottom:26px}
+
+/* toast és alsó sáv */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);background:var(--ink);color:var(--white);padding:12px 18px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.bar{display:none}
+
+@media (max-width:960px){
+  .pick{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .how .grid,.contact .grid{grid-template-columns:minmax(0,1fr)}
+  .how img{aspect-ratio:4/3}
+}
+@media (max-width:720px){
+  body{font-size:16px;padding-bottom:84px}
+  .nav a:not(.btn-line){display:none}
+  .nav{gap:10px}
+  .hero{text-align:left}
+  .hero h1{margin-left:0}
+  .hero p.lead{margin-left:0}
+  .hero .acts{justify-content:flex-start}
+  .hero-img{margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1)}
+  .hero-img img{aspect-ratio:327/260;border-radius:0}
+  .hero-img figcaption{padding:0 var(--pad)}
+  .center{text-align:left}
+  .sub{margin-left:0}
+  /* húzható választósáv */
+  .pick{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:40px calc(var(--pad)*-1) 0;padding:0 var(--pad) 4px;scroll-padding:0 var(--pad);scrollbar-width:none}
+  .pick::-webkit-scrollbar{display:none}
+  .tile{flex:0 0 78%;scroll-snap-align:start}
+  .tile img{aspect-ratio:4/3}
+  .dots{display:flex;gap:8px;margin-top:18px}
+  .dots i{width:8px;height:8px;border-radius:50%;background:var(--lilac-2);transition:background .2s ease,width .2s ease}
+  .dots i.on{background:var(--indigo);width:22px;border-radius:4px}
+  .swipe{display:flex;align-items:center;justify-content:space-between;margin-top:18px;font-size:14px;color:var(--muted)}
+  .swipe .r{display:flex;align-items:center;gap:6px}
+  .summary{justify-content:flex-start}
+  .summary .btn{display:none}
+  .how li{grid-template-columns:minmax(0,1fr);gap:6px}
+  form{grid-template-columns:minmax(0,1fr)}
+  .send .btn{display:none}
+  /* átalakuló alsó sáv */
+  .bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:var(--ink);color:var(--white);border-radius:18px;padding:6px;gap:6px;box-shadow:0 8px 24px rgba(22,20,58,.28)}
+  .bar .st{display:none;flex:1 1 auto;gap:6px}
+  .bar .st.on{display:flex}
+  .bar a,.bar button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:13px;font-weight:600;font-size:15px;text-decoration:none;padding:0 10px;white-space:nowrap}
+  .bar a:active,.bar button:active{transform:scale(.97)}
+  .bar .hot{background:var(--coral);color:var(--ink)}
+  .bar .info{flex:1 1 auto;display:flex;align-items:center;gap:10px;padding:0 10px;font-size:14px;color:#cfcdea;min-width:0}
+  .ring{width:34px;height:34px;flex:none}
+  .ring circle{fill:none;stroke-width:4}
+  .ring .bg{stroke:rgba(255,255,255,.18)}
+  .ring .fg{stroke:var(--coral);stroke-linecap:round;transition:stroke-dashoffset .3s ease;transform:rotate(-90deg);transform-origin:50% 50%}
+}
+@media (max-width:360px){
+  .brand small{display:none}
+  .btn-line{padding:0 14px}
+  .bar a,.bar button{font-size:14px;padding:0 8px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;left:0;top:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 3v9M4.5 8.5 8 12l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 16 16"><path d="M5.2 2.5 3.4 2.6c-.6 0-1 .5-1 1.1.3 5.4 4.6 9.7 10 10 .6 0 1.1-.4 1.1-1l.1-1.8c0-.4-.3-.8-.7-.9l-2.2-.6c-.4-.1-.8 0-1 .3l-.8 1c-1.5-.7-2.8-2-3.5-3.5l1-.8c.3-.3.4-.7.3-1L6.1 3.2c-.1-.4-.5-.7-.9-.7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 16 16"><path d="M2.5 3.5h11v7.5h-6l-3.5 2.5V11h-1.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5V3a.5.5 0 0 0-.5-.5H3a.5.5 0 0 0-.5.5v7c0 .3.2.5.5.5h.5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 16 16"><path d="M2 8h12M10.5 4.5 14 8l-3.5 3.5M5.5 4.5 2 8l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Bógó Anita – vissza a tetejére"><b>Bógó Anita</b><small>biztosításközvetítő</small></a>
+    <nav class="nav" aria-label="Fő menü">
+      <a href="#vedelem">Miben segítek</a>
+      <a href="#hogyan">Hogyan dolgozom</a>
+      <a class="btn btn-line" href="tel:+36303791274"><svg class="ico"><use href="#i-phone"/></svg>Hívás</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Biztosítás, amit <em>végre ért</em><span class="dot">.</span></h1>
+      <p class="lead">Személyesen segítek eligazodni a lehetőségek között, hogy olyan védelmet válasszon, ami valóban illik az életéhez – a döntés mindig az Öné marad.</p>
+      <div class="acts">
+        <a class="btn btn-coral" href="#vedelem">Mit szeretne védeni?<svg class="ico"><use href="#i-down"/></svg></a>
+        <a class="tlink" href="tel:+36303791274"><svg class="ico"><use href="#i-phone"/></svg>+36 30 379 1274</a>
+      </div>
+      <figure class="hero-img">
+        <img src="https://images.pexels.com/photos/1165981/pexels-photo-1165981.jpeg?auto=compress&cs=tinysrgb&w=1800" width="1800" height="1012" alt="Vidéki út zöld mezők között, derült égbolt alatt" fetchpriority="high">
+        <figcaption><span>Nyugodtabban indul útnak, ha tudja, mire számíthat.</span><span>Illusztráció</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="vedelem" aria-labelledby="vedelem-cim">
+    <div class="wrap">
+      <h2 class="h2 center" id="vedelem-cim">Mi az, amit védeni szeretne?</h2>
+      <p class="sub center">Jelölje be, ami most foglalkoztatja – akár többet is. A kérdését ezzel előre megírjuk, Önnek csak el kell küldenie.</p>
+
+      <div class="pick" id="pick">
+        <button class="tile" type="button" aria-pressed="false" data-v="Otthon">
+          <img src="https://images.pexels.com/photos/1396132/pexels-photo-1396132.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="600" alt="Családi ház alkonyatkor, kivilágított ablakokkal" loading="lazy">
+          <span class="chk" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+          <span class="tx"><b>Otthon</b><span>Lakás vagy ház, és ami benne van.</span></span>
+        </button>
+        <button class="tile" type="button" aria-pressed="false" data-v="Autó">
+          <img src="https://images.pexels.com/photos/2007142/pexels-photo-2007142.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="1350" alt="Autó kanyargós hegyi úton, havas csúcsok előtt" loading="lazy">
+          <span class="chk" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+          <span class="tx"><b>Autó</b><span>Kötelező és casco – mi a különbség?</span></span>
+        </button>
+        <button class="tile" type="button" aria-pressed="false" data-v="Család">
+          <img src="https://images.pexels.com/photos/1128318/pexels-photo-1128318.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="711" alt="Szülők biciklizni tanítják a kislányukat egy napsütéses parkban" loading="lazy">
+          <span class="chk" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+          <span class="tx"><b>Család</b><span>Élet- és balesetbiztosítás, a szeretteiért.</span></span>
+        </button>
+        <button class="tile" type="button" aria-pressed="false" data-v="Utazás">
+          <img src="https://images.pexels.com/photos/1008155/pexels-photo-1008155.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="599" alt="Utazó gurulós bőrönddel egy napfényes pályaudvaron" loading="lazy">
+          <span class="chk" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+          <span class="tx"><b>Utazás</b><span>Hogy külföldön se érje meglepetés.</span></span>
+        </button>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="swipe" aria-hidden="true"><span class="r"><svg class="ico"><use href="#i-swipe"/></svg>Húzza oldalra</span><span id="cnt">0 kiválasztva</span></div>
+
+      <div class="summary">
+        <p id="sumtext">Még nem jelölt be semmit – ez sem baj, kérdezni bármiről lehet.</p>
+        <a class="btn btn-coral" href="#kapcsolat" id="ask">Erről kérdeznék<svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec how" id="hogyan" aria-labelledby="hogyan-cim">
+    <div class="wrap grid">
+      <img src="https://images.pexels.com/photos/5699475/pexels-photo-5699475.jpeg?auto=compress&cs=tinysrgb&w=1200" width="1200" height="800" alt="Tanácsadó jegyzetel egy kötetlen beszélgetés közben" loading="lazy">
+      <div>
+        <h2 class="h2">Így dolgozom</h2>
+        <ol>
+          <li><b>Meghallgatom</b><p>Elmondja, mi fontos Önnek: mit szeretne védeni, mire van már biztosítása, és mennyit szánna rá.</p></li>
+          <li><b>Összevetem</b><p>Megnézem, milyen lehetőségek jöhetnek szóba, és miben különböznek egymástól.</p></li>
+          <li><b>Elmagyarázom</b><p>Közérthetően elmondom, mit fed le egy-egy megoldás, és mit nem. Ezután Ön dönt.</p></li>
+        </ol>
+        <p class="note">Ha már van biztosítása, azt is szívesen átnézzük együtt.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec contact" id="kapcsolat" aria-labelledby="kapcsolat-cim">
+    <div class="wrap grid">
+      <div>
+        <h2 class="h2" id="kapcsolat-cim">Beszéljünk arról, ami Önnek fontos.</h2>
+        <p class="sub">Írjon pár sort, vagy hívjon nyugodtan. Visszajelzek, és egyeztetünk egy időpontot.</p>
+        <div class="chan">
+          <a href="tel:+36303791274"><span><small>Telefon</small>+36 30 379 1274</span><svg class="ico"><use href="#i-phone"/></svg></a>
+          <a href="#" id="smslink"><span><small>SMS</small>Előre megírt üzenet</span><svg class="ico"><use href="#i-sms"/></svg></a>
+          <button type="button" id="copy"><span><small>E-mail – koppintásra másolja</small>heffenfrager.anita@gmail.com</span><svg class="ico"><use href="#i-copy"/></svg></button>
+        </div>
+      </div>
+
+      <form id="form" novalidate>
+        <div class="f"><label for="nev">Név</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" required></div>
+        <div class="f"><label for="tel">Telefon</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></div>
+        <div class="f full"><label for="email">E-mail</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next"></div>
+        <fieldset>
+          <legend>Miről szeretne beszélni?</legend>
+          <div class="chips" id="chips">
+            <label><input type="checkbox" value="Otthon"><span>Otthon</span></label>
+            <label><input type="checkbox" value="Autó"><span>Autó</span></label>
+            <label><input type="checkbox" value="Család"><span>Család</span></label>
+            <label><input type="checkbox" value="Utazás"><span>Utazás</span></label>
+            <label><input type="checkbox" value="Meglévő biztosítás átnézése"><span>Meglévő biztosítás átnézése</span></label>
+          </div>
+        </fieldset>
+        <div class="f full"><label for="msg">Üzenet</label><textarea id="msg" name="msg" enterkeyhint="enter" placeholder="Pl. most vettünk lakást, és nem tudom, mire érdemes figyelni."></textarea></div>
+        <div class="send">
+          <p>A Küldés gomb megnyitja a levelezőjét a kitöltött üzenettel.</p>
+          <button class="btn btn-coral" type="submit">Küldés<svg class="ico"><use href="#i-arrow"/></svg></button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Bógó Anita – biztosításközvetítő · +36 30 379 1274 · heffenfrager.anita@gmail.com</span>
+    <span>A fotók illusztrációk.</span>
+  </div>
+</footer>
+
+<nav class="bar" id="bar" aria-label="Gyors elérés">
+  <div class="st on" data-st="base">
+    <a href="tel:+36303791274"><svg class="ico"><use href="#i-phone"/></svg>Hívás</a>
+    <a class="hot" href="#vedelem">Mit védene?</a>
+  </div>
+  <div class="st" data-st="pick">
+    <span class="info" id="barinfo">Jelöljön be egy témát</span>
+    <a class="hot" href="#kapcsolat" id="barask">Kérdezek<svg class="ico"><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="st" data-st="form">
+    <span class="info"><svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" id="ringfg" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25"/></svg><span id="ringtx">Kitöltve: 0/3</span></span>
+    <button class="hot" type="button" id="barsend">Küldés</button>
+  </div>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const EMAIL='heffenfrager.anita@gmail.com',PHONE='+36303791274';
+  const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+  const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)};
+
+  /* választó */
+  const tiles=$$('.tile'),chips=$$('#chips input');
+  const chosen=()=>tiles.filter(t=>t.getAttribute('aria-pressed')==='true').map(t=>t.dataset.v);
+  const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' és '+a[a.length-1];
+  function sync(){
+    const c=chosen();
+    $('#sumtext').innerHTML=c.length?'Kiválasztva: <strong>'+list(c).toLowerCase().replace(/^./,m=>m.toUpperCase())+'</strong>':'Még nem jelölt be semmit – ez sem baj, kérdezni bármiről lehet.';
+    $('#cnt').textContent=c.length+' kiválasztva';
+    $('#barinfo').textContent=c.length?c.length+' téma kiválasztva':'Jelöljön be egy témát';
+    chips.forEach(ch=>{if(tiles.some(t=>t.dataset.v===ch.value))ch.checked=c.includes(ch.value)});
+    updateSms();
+  }
+  tiles.forEach(t=>t.addEventListener('click',()=>{t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')==='true'?'false':'true');buzz();sync()}));
+  chips.forEach(ch=>ch.addEventListener('change',()=>{const t=tiles.find(x=>x.dataset.v===ch.value);if(t)t.setAttribute('aria-pressed',ch.checked?'true':'false');sync();ring()}));
+  const goForm=e=>{e.preventDefault();sync();const m=$('#msg');if(!m.value&&chosen().length)m.value='Szeretnék tanácsot kérni a következőkről: '+list(chosen()).toLowerCase()+'.';$('#kapcsolat').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#nev').focus({preventScroll:true}),500);ring()};
+  $('#ask').addEventListener('click',goForm);$('#barask').addEventListener('click',goForm);
+
+  /* lapozópöttyök a húzható sávhoz */
+  const pick=$('#pick'),dots=$$('#dots i');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const i=tiles.indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('on',j===i))}})},{root:pick,threshold:[.6]});
+    tiles.forEach(t=>io.observe(t));
+  }
+
+  /* SMS, e-mail másolás */
+  const ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua);
+  function updateSms(){const c=chosen();const body='Jó napot, Anita! '+(c.length?'Tanácsot kérnék ezekről: '+list(c).toLowerCase()+'. ':'Biztosítással kapcsolatban kérnék tanácsot. ')+'Mikor kereshetem?';$('#smslink').href='sms:'+PHONE+(ios?'&':'?')+'body='+encodeURIComponent(body)}
+  updateSms();
+  $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);toast('E-mail-cím kimásolva')}catch(e){toast(EMAIL)}buzz()});
+
+  /* űrlap: Enter a következő mezőre, kitöltöttség, mailto */
+  const form=$('#form'),req=['#nev','#tel','#msg'].map(s=>$(s));
+  $$('#form input:not([type=checkbox])').forEach((el,i,arr)=>el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(arr[i+1]||$('#msg')).focus()}}));
+  function ring(){const n=req.filter(el=>el.value.trim()).length;$('#ringfg').style.strokeDashoffset=94.25*(1-n/3);$('#ringtx').textContent='Kitöltve: '+n+'/3'}
+  form.addEventListener('input',ring);
+  function send(){
+    const nev=$('#nev').value.trim();
+    if(!nev){toast('Kérem, adja meg a nevét');$('#nev').focus();return}
+    const temak=chips.filter(c=>c.checked).map(c=>c.value);
+    const txt='Kedves Anita!\n\n'+($('#msg').value.trim()||'Biztosítással kapcsolatban kérnék tanácsot.')+'\n\nTémák: '+(temak.join(', ')||'–')+'\nNév: '+nev+'\nTelefon: '+($('#tel').value.trim()||'–')+'\nE-mail: '+($('#email').value.trim()||'–');
+    location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Tanácsot kérnék'+(temak.length?' – '+temak.join(', '):''))+'&body='+encodeURIComponent(txt);
+    buzz();
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();send()});
+  $('#barsend').addEventListener('click',send);
+
+  /* átalakuló alsó sáv */
+  const states=$$('.bar .st'),set=n=>states.forEach(s=>s.classList.toggle('on',s.dataset.st===n));
+  const vis={vedelem:false,kapcsolat:false};
+  if('IntersectionObserver' in window){
+    const io2=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.id]=e.isIntersecting);set(vis.kapcsolat?'form':vis.vedelem?'pick':'base')},{rootMargin:'-35% 0px -35% 0px'});
+    io2.observe($('#vedelem'));io2.observe($('#kapcsolat'));
+  }
+})();
+</script>
+</body>
+</html>

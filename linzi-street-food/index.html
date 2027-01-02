@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linzi Street Food</title>
+<meta name="description" content="Linzi Street Food – utcai étel. Hívjon vagy írjon, és megmondjuk, hol talál.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111;
+  --paper:#fff;
+  --red:#e5361b;
+  --line:1.5px solid var(--ink);
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.ico{width:14px;height:14px;flex:none}
+
+/* ===== Hero: fotó-diptichon + szóvédjegy + táblázatos menü (referencia: Dimes) ===== */
+.hero{min-height:var(--hero-h,640px);display:flex;flex-direction:column;border-bottom:var(--line)}
+.dip{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:320px;border-bottom:var(--line)}
+.dip figure{position:relative;overflow:hidden;background:#eee}
+.dip figure+figure{border-left:var(--line)}
+.dip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dip figcaption{position:absolute;left:12px;bottom:10px;font:400 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;mix-blend-mode:difference}
+.mark{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:14px 20px 10px;border-bottom:var(--line)}
+.mark h1{font:800 clamp(64px,13.5vw,196px)/.78 var(--sans);letter-spacing:-.055em;margin-left:-.04em}
+.mark p{font:400 13px/1.35 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:right;padding-bottom:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cell{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 12px;font:500 14px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-align:center;border:0;background:transparent;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,transform .08s}
+.grid>.cell:nth-child(even){border-left:var(--line)}
+.grid>.cell:nth-child(n+3){border-top:var(--line)}
+.cell:hover{background:var(--ink);color:var(--paper)}
+.cell:active{transform:scale(.985)}
+.cell.hot{background:var(--red);color:#fff}
+.cell.hot:hover{background:var(--ink)}
+
+/* ===== Szekciók ===== */
+.wrap{padding:0 20px}
+.kicker{font:400 13px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.where{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:var(--line)}
+.where>div{padding:96px 20px 28px}
+.where>div+div{border-left:var(--line);display:flex;flex-direction:column;justify-content:flex-end}
+.big{font:800 clamp(40px,5.6vw,80px)/.95 var(--sans);letter-spacing:-.045em;margin-top:22px;max-width:11ch}
+.big em{font-style:normal;color:var(--red)}
+.lead{font-size:17px;max-width:34ch;margin-bottom:22px}
+.where .grid{border:var(--line)}
+
+.still{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-bottom:var(--line)}
+.still figure{border-right:var(--line);position:relative}
+.still img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.still figcaption{position:absolute;left:12px;bottom:10px;font:400 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#555}
+.still .txt{padding:28px 20px;display:flex;flex-direction:column;justify-content:flex-end;gap:28px}
+.still .txt p.big{max-width:13ch}
+
+/* ===== Űrlap: táblázatként ===== */
+.ask{border-bottom:var(--line)}
+.ask header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:28px 20px 22px;border-bottom:var(--line)}
+.ask h2{font:800 clamp(40px,5.6vw,80px)/.95 var(--sans);letter-spacing:-.045em}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:var(--line)}
+.topics label{position:relative}
+.topics label+label{border-left:var(--line)}
+.topics input{position:absolute;opacity:0;pointer-events:none}
+.topics span{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 8px;font:500 13px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:center;cursor:pointer}
+.topics input:checked+span{background:var(--red);color:#fff}
+.topics input:focus-visible+span{outline:2px solid var(--red);outline-offset:-4px}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.f{display:block;padding:14px 20px 12px}
+.f+.f{border-left:var(--line)}
+.f.full{grid-column:1/-1;border-left:0;border-top:var(--line)}
+.f small{display:block;font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.f input,.f textarea{width:100%;border:0;background:transparent;font:500 22px/1.3 var(--sans);letter-spacing:-.01em;color:var(--ink);outline:0;resize:none}
+.f textarea{min-height:96px}
+.f:focus-within small{color:var(--red)}
+.send{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;border:0;border-top:var(--line);background:var(--ink);color:#fff;font:500 15px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .15s,transform .08s}
+.send:hover{background:var(--red)}
+.send:active{transform:scale(.995)}
+
+footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+footer>*{min-height:52px;display:flex;align-items:center;padding:0 20px;font:400 13px/1.3 var(--mono);letter-spacing:.06em}
+footer>*+*{border-left:var(--line)}
+footer button{border:0;background:transparent;color:inherit;cursor:pointer;text-align:left}
+.note{padding:14px 20px 28px;font:400 11px/1.5 var(--mono);letter-spacing:.06em;color:#666;border-top:var(--line)}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);background:var(--ink);color:#fff;font:500 13px/1 var(--mono);letter-spacing:.08em;padding:14px 18px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:760px){
+  .mark{padding:12px 14px 8px}
+  .mark p{font-size:11px}
+  .cell{font-size:12px;letter-spacing:.1em;min-height:52px}
+  .where{grid-template-columns:minmax(0,1fr)}
+  .where>div{padding:56px 14px 24px}
+  .where>div+div{border-left:0;border-top:var(--line);padding-top:24px}
+  .still{grid-template-columns:minmax(0,1fr)}
+  .still figure{border-right:0;border-bottom:var(--line)}
+  .still img{aspect-ratio:4/3}
+  .still .txt{padding:24px 14px 28px}
+  .ask header{padding:24px 14px 18px;flex-direction:column;gap:10px}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .f{padding:14px 14px 12px}
+  .f+.f{border-left:0;border-top:var(--line)}
+  .topics span{font-size:11px;letter-spacing:.06em}
+  footer{grid-template-columns:minmax(0,1fr)}
+  footer>*+*{border-left:0;border-top:var(--line)}
+  footer>*{padding:0 14px}
+  .note{padding:14px 14px 28px}
+}
+</style>
+</head>
+<body id="top">
+
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+<header class="hero">
+  <div class="dip">
+    <figure>
+      <img src="https://images.pexels.com/photos/8880739/pexels-photo-8880739.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="2100" alt="Sült krumpli fehér papíron">
+      <figcaption>Illusztráció</figcaption>
+    </figure>
+    <figure>
+      <img src="https://images.pexels.com/photos/19469682/pexels-photo-19469682.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="2100" alt="Piros utcai büfékocsi télen">
+      <figcaption>Illusztráció</figcaption>
+    </figure>
+  </div>
+  <div class="mark">
+    <h1>Linzi</h1>
+    <p>Street<br>Food</p>
+  </div>
+  <nav class="grid" aria-label="Fő menü">
+    <a class="cell" href="#hol">Hol talál ma?</a>
+    <a class="cell hot" href="tel:+36308540924" data-buzz>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      Hívás
+    </a>
+    <a class="cell" href="#kerdes" data-topic="Rendezvény">Rendezvényre</a>
+    <a class="cell js-sms" href="sms:+36308540924" data-buzz>SMS</a>
+  </nav>
+</header>
+
+<main>
+  <section class="where" id="hol">
+    <div>
+      <p class="kicker">Hol talál ma?</p>
+      <h2 class="big">Kérdezzen meg, <em>hol vagyunk.</em></h2>
+    </div>
+    <div>
+      <p class="lead">Hogy hol és mikor talál minket, egy hívással vagy egy rövid üzenettel megtudja.</p>
+      <div class="grid">
+        <a class="cell hot" href="tel:+36308540924" data-buzz>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          +36 30 854 0924
+        </a>
+        <a class="cell js-sms" href="sms:+36308540924" data-buzz>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Üzenet
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="still">
+    <figure>
+      <img src="https://images.pexels.com/photos/4109273/pexels-photo-4109273.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="933" alt="Sült krumpli papírzacskóban, fehér háttéren" loading="lazy">
+      <figcaption>Illusztráció</figcaption>
+    </figure>
+    <div class="txt">
+      <p class="big">Utcai étel, egyszerűen.</p>
+      <p class="lead" style="margin:0">Ha csapatnak, családi napra vagy rendezvényre keres utcai ételt, írja meg, mikor és hová – és visszajelzünk, megoldható-e.</p>
+    </div>
+  </section>
+
+  <section class="ask" id="kerdes">
+    <header>
+      <h2>Írjon nekünk.</h2>
+      <p class="kicker">A levél az Ön levelezőjében nyílik meg</p>
+    </header>
+    <form id="form" novalidate>
+      <div class="topics" role="radiogroup" aria-label="Téma">
+        <label><input type="radio" name="tema" value="Hol vagytok ma?" checked><span>Hol talál?</span></label>
+        <label><input type="radio" name="tema" value="Rendezvény"><span>Rendezvény</span></label>
+        <label><input type="radio" name="tema" value="Egyéb"><span>Egyéb</span></label>
+      </div>
+      <div class="fields">
+        <label class="f"><small>Név</small><input name="nev" autocomplete="name" enterkeyhint="next" placeholder="Az Ön neve"></label>
+        <label class="f"><small>Telefon</small><input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="+36"></label>
+        <label class="f full"><small>Üzenet</small><textarea name="uzenet" enterkeyhint="send" placeholder="Mikor, hová, hány főre?"></textarea></label>
+      </div>
+      <button class="send" type="submit" data-buzz>
+        Levél megírása
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <a href="#top">Linzi Street Food</a>
+  <a href="tel:+36308540924">+36 30 854 0924</a>
+  <button type="button" id="copy" data-mail="roncsi22@gmail.com">roncsi22@gmail.com</button>
+</footer>
+<p class="note">A fotók illusztrációk, nem a Linzi Street Food saját képei.</p>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+  const PHONE='+36308540924',MAIL='roncsi22@gmail.com';
+  const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+  document.querySelectorAll('[data-buzz]').forEach(el=>el.addEventListener('click',buzz));
+
+  /* előre kitöltött SMS: iOS-en &body=, máshol ?body= */
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+  const body=encodeURIComponent('Jó napot! Hol találom ma a Linzi Street Foodot?');
+  document.querySelectorAll('.js-sms').forEach(a=>a.href='sms:'+PHONE+(ios?'&':'?')+'body='+body);
+
+  /* toast */
+  const t=document.getElementById('toast');let tm;
+  const toast=m=>{t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),2200)};
+
+  /* e-mail másolása */
+  document.getElementById('copy').addEventListener('click',async()=>{
+    buzz();
+    try{await navigator.clipboard.writeText(MAIL);toast('E-mail-cím kimásolva')}
+    catch(e){location.href='mailto:'+MAIL}
+  });
+
+  /* "Rendezvényre" a menüben: előtölti a témát */
+  const form=document.getElementById('form');
+  document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{
+    const r=form.querySelector('input[name="tema"][value="'+a.dataset.topic+'"]');if(r)r.checked=true;
+  }));
+
+  /* Enter: következő mező */
+  const order=[...form.querySelectorAll('input:not([type=radio]),textarea')];
+  order.forEach((el,i)=>el.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&el.tagName!=='TEXTAREA'){e.preventDefault();(order[i+1]||el).focus()}
+  }));
+
+  /* mailto */
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=n=>(form.elements[n].value||'').trim();
+    const tema=form.querySelector('input[name="tema"]:checked').value;
+    const txt='Jó napot!\n\n'+(v('uzenet')||'')+'\n\nTéma: '+tema+'\nNév: '+(v('nev')||'–')+'\nTelefon: '+(v('tel')||'–');
+    location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Linzi Street Food – '+tema)+'&body='+encodeURIComponent(txt);
+  });
+})();
+</script>
+</body>
+</html>

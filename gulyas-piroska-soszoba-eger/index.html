@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egyensúly-sziget – Gulyás Piroska · masszázs, parajdi sószoba, sótermékek · Eger</title>
+<meta name="description" content="Masszázs, parajdi sószoba és erdélyi sótermékek Egerben, a Régi Cifrakapu utca 18. alatt. Gulyás Piroska svéd masszőr.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --salt:#faf7f5;      /* sófehér alap */
+  --mist:#efe8e6;      /* halvány szürke-rózsa panel */
+  --pink:#f4d8cd;      /* sókristály rózsa */
+  --peach:#f2c3a7;     /* barack */
+  --lilac:#e3d6e4;     /* halvány lila */
+  --plum:#43263a;      /* mély barnás-lila: szöveg és fő gombok */
+  --plum-2:#5d3a52;
+  --ember:#b9573f;     /* kiemelés: apró címkék, aktív állapot */
+  --pad:clamp(18px,4.2vw,56px);
+  --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--salt);color:var(--plum);font:400 16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.serif{font-family:"Marcellus",Georgia,serif;font-weight:400}
+.lbl{font-size:12px;line-height:1.1;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.ico{width:14px;height:14px;flex:none}
+
+/* felső sáv */
+.ann{background:var(--plum);color:var(--pink);text-align:center;padding:8px var(--pad)}
+.ann .lbl{font-size:11px}
+
+/* fejléc */
+header{position:sticky;top:0;z-index:20;background:var(--salt);border-bottom:1px solid rgba(67,38,58,.14)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:60px}
+.hd nav{display:flex;gap:26px}
+.hd nav a{text-decoration:none}
+.brand{text-align:center;text-decoration:none;line-height:1}
+.brand b{display:block;font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:24px;letter-spacing:.01em}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-top:4px;opacity:.7}
+.hd .r{justify-self:end}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;background:var(--plum);color:var(--salt);text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;transition:background .2s,transform .1s}
+.btn:hover{background:var(--plum-2)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn.ghost{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 1px var(--plum)}
+.btn.ghost:hover{background:var(--plum);color:var(--salt)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);background:var(--pink)}
+.hero .txt{padding:clamp(48px,8vw,120px) var(--pad);display:flex;flex-direction:column;justify-content:center;gap:28px}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.04;letter-spacing:-.01em;max-width:11ch}
+.hero p{max-width:40ch;font-size:17px}
+.hero .lbl{color:var(--ember)}
+.hero .ph{position:relative;min-height:520px}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero .acts a.tl{font-size:15px;text-underline-offset:4px}
+
+/* bevezető mondat */
+.intro{padding-top:clamp(64px,9vw,128px);padding-bottom:clamp(36px,5vw,64px)}
+.intro h2{font-size:clamp(24px,3vw,36px);line-height:1.25;max-width:34ch}
+
+/* három terület – a kiemelt ötlet */
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 var(--pad) clamp(64px,9vw,120px);max-width:calc(var(--max) + 0px);margin:0 auto}
+.card{display:flex;flex-direction:column;border:0;text-align:left;position:relative;transition:transform .15s}
+.card .im{aspect-ratio:4/3.4;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:22px 22px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card:nth-child(1) .bd{background:var(--peach)}
+.card:nth-child(2) .bd{background:var(--lilac)}
+.card:nth-child(3) .bd{background:#fff}
+.card .lbl{color:var(--ember);font-size:11px;display:flex;align-items:center;gap:8px}
+.card h3{font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:30px;line-height:1.1}
+.card p{font-size:15px;max-width:36ch}
+.card .go{margin-top:auto;align-self:flex-start}
+.card[aria-pressed="true"] .go{background:var(--ember)}
+.card .chk{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:var(--salt);display:grid;place-items:center;opacity:0;transform:scale(.8);transition:.2s}
+.card[aria-pressed="true"] .chk{opacity:1;transform:none}
+.card .chk svg{width:16px;height:16px;color:var(--ember)}
+.dots,.swipe{display:none}
+
+/* bemutatkozás – osztott panel */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--mist)}
+.split .txt{padding:clamp(48px,7vw,96px) var(--pad);display:flex;flex-direction:column;gap:22px;justify-content:center}
+.split h2{font-size:clamp(34px,4.4vw,56px);line-height:1.05}
+.split p{max-width:42ch}
+.split .who{font-size:14px;opacity:.8}
+.split .ph{min-height:460px;position:relative}
+.split .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* a bolt – aszimmetrikus képhármas */
+.shop{padding-top:clamp(72px,10vw,136px);padding-bottom:clamp(72px,10vw,136px)}
+.shop h2{font-size:clamp(28px,3.2vw,40px);line-height:1.15}
+.shop .lead{max-width:62ch;margin-top:12px;font-size:15px}
+.trio{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr) minmax(0,.75fr);gap:12px;margin-top:36px;align-items:start}
+.trio figure{margin:0}
+.trio img{width:100%;object-fit:cover}
+.trio .a img{aspect-ratio:4/4.6}
+.trio .b img{aspect-ratio:1/1}
+.trio .c{margin-top:72px}
+.trio .c img{aspect-ratio:3/4}
+.trio figcaption{font-size:13px;margin-top:10px;max-width:34ch}
+.trio figcaption .lbl{display:block;color:var(--ember);font-size:10px;margin-bottom:6px}
+
+/* nyitvatartás – nagy serif lista */
+.hours{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--plum);color:var(--pink)}
+.hours .txt{padding:clamp(48px,7vw,96px) var(--pad)}
+.hours .lbl{color:var(--peach);margin-bottom:28px;display:block}
+.hours ul{list-style:none}
+.hours li{display:flex;justify-content:space-between;gap:20px;font-family:"Marcellus",Georgia,serif;font-size:clamp(24px,2.8vw,36px);line-height:1.5;border-bottom:1px solid rgba(244,216,205,.18);max-width:520px}
+.hours li span:last-child{font-family:"Red Hat Text",sans-serif;font-size:15px;align-self:center;letter-spacing:.04em}
+.hours li.today{color:#fff}
+.hours li.today span:first-child::after{content:"  ·  ma";font-size:.5em;letter-spacing:.12em;text-transform:uppercase;vertical-align:middle;color:var(--peach)}
+.hours .facts{margin-top:30px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 26px;opacity:.85}
+.hours .ph{position:relative;min-height:420px}
+.hours .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hours .addr{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hours .addr .btn{background:var(--pink);color:var(--plum)}
+
+/* időpontkérés */
+.book{padding-top:clamp(72px,10vw,136px);padding-bottom:clamp(72px,10vw,136px)}
+.book .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px)}
+.book h2{font-size:clamp(34px,4.4vw,56px);line-height:1.05}
+.book .side p{margin-top:18px;max-width:34ch}
+.ch{margin-top:28px;display:flex;flex-direction:column;border-top:1px solid rgba(67,38,58,.16)}
+.ch a,.ch button{display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid rgba(67,38,58,.16);text-decoration:none;text-align:left;font-size:16px}
+.ch svg{width:16px;height:16px;flex:none;color:var(--ember)}
+.ch small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 16px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+.f>span,.f legend{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+input,textarea,select{font:inherit;color:var(--plum);background:#fff;border:1px solid rgba(67,38,58,.25);border-radius:0;min-height:48px;padding:10px 14px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--ember);outline-offset:1px}
+fieldset{border:0;display:flex;flex-direction:column;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;border:0}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(67,38,58,.3);font-size:14px;cursor:pointer;background:#fff;transition:.15s}
+.chips input:checked+span{background:var(--plum);color:var(--salt);border-color:var(--plum)}
+.chips input:focus-visible+span{outline:2px solid var(--ember);outline-offset:2px}
+.note{font-size:13px;opacity:.75;grid-column:1/-1}
+
+footer{border-top:1px solid rgba(67,38,58,.14);padding:28px 0 40px;font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--plum);color:var(--salt);padding:12px 18px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .hd{grid-template-columns:auto 1fr auto}
+  .hd nav{display:none}
+  .brand{text-align:left}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero .ph{min-height:0;aspect-ratio:4/3.6;order:-1}
+  .hero .txt{padding:36px var(--pad) 44px;gap:22px}
+  /* húzható kártyasáv */
+  .wall{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 var(--pad) 8px;scroll-padding:0 var(--pad);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .wall::-webkit-scrollbar{display:none}
+  .card{flex:0 0 84%;scroll-snap-align:start}
+  .swipe{display:flex;align-items:center;gap:8px;padding:0 var(--pad);margin-bottom:14px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+  .swipe svg{width:14px;height:14px}
+  .dots{display:flex;justify-content:center;gap:12px;padding:16px 0 64px}
+  .dots i{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--plum);transition:.2s}
+  .dots i.on{background:var(--plum)}
+  .split,.hours{grid-template-columns:minmax(0,1fr)}
+  .split .ph{min-height:0;aspect-ratio:4/3;order:-1}
+  .hours .ph{display:none}
+  .trio{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .trio .a{grid-column:1/-1}
+  .trio .c{margin-top:40px}
+  .book .grid{grid-template-columns:minmax(0,1fr)}
+  form{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:420px){
+  .brand b{font-size:21px}
+  .hd .btn{padding:0 14px}
+  .card h3{font-size:27px}
+  .hours li{font-size:23px}
+}
+@media (hover:none){.card:active{transform:scale(.99)}}
+</style>
+</head>
+<body>
+
+<div class="ann"><span class="lbl">Hétfőtől péntekig, 14 órától · Eger, Régi Cifrakapu utca 18.</span></div>
+
+<header>
+  <div class="wrap hd">
+    <nav aria-label="Fő menü">
+      <a class="lbl" href="#teruletek">Kínálat</a>
+      <a class="lbl" href="#rolam">Rólam</a>
+      <a class="lbl" href="#nyitva">Nyitvatartás</a>
+    </nav>
+    <a class="brand" href="#top" aria-label="Egyensúly-sziget – vissza a tetejére"><b>Egyensúly-sziget</b><small>Gulyás Piroska · Eger</small></a>
+    <a class="btn r" href="#idopont">Időpont</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="txt">
+      <span class="lbl">Masszázs · parajdi sószoba · sótermékek</span>
+      <h1 class="serif">Egy kis sziget a hét közepén.</h1>
+      <p>Masszázs, egy parajdi sóval kirakott sószoba és erdélyi sótermékek – egy helyen, Egerben, a Régi Cifrakapu utcában.</p>
+      <div class="acts">
+        <a class="btn" href="#idopont">Időpontot kérek</a>
+        <a class="tl" href="#teruletek">Mit választhat?</a>
+      </div>
+    </div>
+    <div class="ph"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4bugjfd5vzW_KgJqNGbbPzliYoN5G-nl1nba6KYYFQ4VWfmO40CjfEeYaN6bap6C1h7uvKjjqEC-sK4g3Sr53uTP7KnOhYS_4FOeUNk7lgjdHkrnFpxTHY5v8zMKCsiV1QnLE_=w1600-h1200-k-no" width="1600" height="1067" alt="Gulyás Piroska a masszázsasztal mellett az Egyensúly-szigetben"></div>
+  </section>
+
+  <section class="intro wrap">
+    <h2 class="serif">Három dolog, egy ajtó mögött. Válassza ki, mire vágyik – a kártyára koppintva bekerül az időpontkérőbe.</h2>
+  </section>
+
+  <div class="swipe" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h11M9 4l4 4-4 4"/></svg>Húzza oldalra</div>
+  <section class="wall" id="teruletek" aria-label="A három terület">
+    <button class="card" type="button" data-t="Masszázs" aria-pressed="false">
+      <span class="chk" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3.2 3L13 5"/></svg></span>
+      <span class="im"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7alUWTIFTlT7alB-k4N12XLEZtk1SrReH_LU9Xg9JmXnVIm6hEcmmz89a6YDijRpyq5ukoDx5VPY0_kSP-eSblKp6N-hv8FOZp-zrViQvv5sd8bPC3B8ZOQemyNi40hDS_Jh_6=w1200-h1200-k-no" width="900" height="935" alt="Masszázs az Egyensúly-szigetben"></span>
+      <span class="bd">
+        <span class="lbl">01 · Kezelőszoba</span>
+        <h3>Masszázs</h3>
+        <p>Svéd masszázs és energetikai masszázs, hát, derék, nyak és váll, talp és arc. Gyertyázás és köpölyözés is.</p>
+        <span class="btn go">Ezt kérem</span>
+      </span>
+    </button>
+    <button class="card" type="button" data-t="Sószoba" aria-pressed="false">
+      <span class="chk" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3.2 3L13 5"/></svg></span>
+      <span class="im"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7pTyOMMzeUXCUIWLLpa8pe94vt5nDKbvBOFh3EJ44xTA-9dNp1OA--YU8J7loHWMoIAvZhlykUtpfURodqDp0KrrCaJOlz-ww2sHrB4mPXmvId20b9vfbQyjhxwEm7NzhIedYx=w1200-h1200-k-no" width="900" height="655" alt="A parajdi sószoba sótéglás fallal és sóval felszórt padlóval"></span>
+      <span class="bd">
+        <span class="lbl">02 · Parajdi só</span>
+        <h3>Sószoba</h3>
+        <p>Parajdi sótéglákból rakott fal, sóval felszórt padló. Egy csendes óra a hétköznapokból – a gyerekeknek is van mivel játszani a sóban.</p>
+        <span class="btn go">Ezt kérem</span>
+      </span>
+    </button>
+    <button class="card" type="button" data-t="Sótermékek" aria-pressed="false">
+      <span class="chk" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3.2 3L13 5"/></svg></span>
+      <span class="im"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4__0mtaQ2TSOmd0C6Vdgfzt7YQrHoPaSx6NMGYTRBbtMPg4oVL4fRx-WT2y0WYhiOSnHR1E_jv-zK1q-q68ERF6K_8GrH0Eds_wULXEKwPKLENPUKa_CdNGz0G0mFCwAUQc1K0RbTgKTsq=w1200-h1200-k-no" width="900" height="675" alt="Parajdi sómécsesek a polcon"></span>
+      <span class="bd">
+        <span class="lbl">03 · A polcról</span>
+        <h3>Sótermékek</h3>
+        <p>Erdélyi sótermékek: parajdi sómécsesek, sótömbök, krémek és ápolószerek. Kérdezze, mi van éppen a polcon.</p>
+        <span class="btn go">Ezt kérem</span>
+      </span>
+    </button>
+  </section>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+  <section class="split" id="rolam">
+    <div class="txt">
+      <span class="lbl" style="color:var(--ember)">Rólam</span>
+      <h2 class="serif">Az élet minőségével foglalkozom.</h2>
+      <p>Svéd masszőr és független életmód-tanácsadó vagyok. A termékeket, amelyeket ajánlok, évek óta magam is használom – így tudom, mit adok a kezébe.</p>
+      <p class="who">Gulyás Piroska</p>
+      <div><a class="btn ghost" href="#idopont">Írok Piroskának</a></div>
+    </div>
+    <div class="ph"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4Ekp1p_87wjGB-KwCMqH_4KNPjO2kKFs7NfZ87HQVzCJ5PUGppqXp3gUGXUw2rGkl1w1z0ivgjmrx12xgDKLuPxUNWK549Rv6ZuJ4ioMI30-yTGV6w1wLEltypjWeNp_XqvgIM=w1600-h1200-k-no" width="1600" height="1012" alt="A világos kezelőszoba masszázsasztallal"></div>
+  </section>
+
+  <section class="shop wrap" aria-labelledby="bolt">
+    <h2 id="bolt" class="serif">A sziget polcai</h2>
+    <p class="lead">A kezelőszoba mellett egy kis bolt: parajdi só sokféle formában, krémek és apró ajándékok. Ide masszázs nélkül is be lehet térni.</p>
+    <div class="trio">
+      <figure class="a"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6js0XueyhDyuPJJq8g11n4iec6-cDXFI5HKPBif4C6J0nfRnTtR89zjMF-SzPdNKPYggF52m1qfPG3zFtsqy3Cr_kSnCgOsoYtBYMfyschuQRPb64t0-FUlqHMrjz8R1oMENgv=w1600-h1200-k-no" width="1600" height="1068" alt="A bolt folyosója sótömbökkel és termékekkel"><figcaption><span class="lbl">A bejárat</span>Sótömbök és termékek a polcokon, mindjárt az ajtó után.</figcaption></figure>
+      <figure class="b"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb54hf7ECa9pF2VINQHa9iCjutLyZMei46RYBURE-AxQntpKknSu7NYuYCS_WidvV1YP9BoKl9Hpb11-d8Rg9taf8czAilxa4Trf6KLsSSyLqYyoXn4Wlr-HiMFh0LkW0oPmibnQbWlgcazw=w1000-h1000-k-no" width="1000" height="750" alt="Polc sótermékekkel és krémekkel"><figcaption><span class="lbl">Polcok</span>Sók, krémek, olajok.</figcaption></figure>
+      <figure class="c"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5Ohbma05-wSei0HVfBW5NHicfvT-qW8LieQIxz1mD2UmchrZjPZGix_iYoMgmzHph2l_T6BXHTnBCtvD1SgT04qyhQu-VjvpoQD4BdPnnUq6VAZugDhvoL0Rg_tvNhwMPe2wZDsA=w1000-h1000-k-no" width="1000" height="753" alt="Krémes tégelyek a polcon"><figcaption><span class="lbl">Ápolás</span>Krémek tégelyben – érdemes megkérdezni, melyik mire való.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="hours" id="nyitva">
+    <div class="txt">
+      <span class="lbl">Nyitvatartás</span>
+      <ul id="days">
+        <li data-d="1"><span>Hétfő</span><span>14:00–18:00</span></li>
+        <li data-d="2"><span>Kedd</span><span>14:00–18:00</span></li>
+        <li data-d="3"><span>Szerda</span><span>14:00–18:00</span></li>
+        <li data-d="4"><span>Csütörtök</span><span>14:00–19:00</span></li>
+        <li data-d="5"><span>Péntek</span><span>14:00–19:00</span></li>
+        <li data-d="6"><span>Szombat</span><span>Zárva</span></li>
+        <li data-d="0"><span>Vasárnap</span><span>Zárva</span></li>
+      </ul>
+      <div class="facts"><span>Fizetés készpénzben</span><span>Díjmentes utcai parkolás</span></div>
+      <div class="addr">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Eger%2C%20R%C3%A9gi%20Cifrakapu%20u.%2018" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>
+          Útvonal
+        </a>
+        <span>3300 Eger, Régi Cifrakapu u. 18.</span>
+      </div>
+    </div>
+    <div class="ph"><img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5z0ZpMvumaUGzKjyIOx2vHd3WT33Uim16N7mPA4lNcwx35O6WddFcTgbFaT6fBGCkR7n63JOMLTuYVHDidxumr9TDFjl0rmXqI0ayPtZSAqfcSYJagvlZ0ukkUUt45tFOjg_dRGA=w1400-h1400-k-no" width="1000" height="948" alt="A Régi Cifrakapu utca, ahol az Egyensúly-sziget található"></div>
+  </section>
+
+  <section class="book wrap" id="idopont">
+    <div class="grid">
+      <div class="side">
+        <h2 class="serif">Időpontkérés</h2>
+        <p>Írja meg, mit szeretne és mikor érne rá – Piroska visszajelez. Ha sietne, hívja vagy írjon SMS-t.</p>
+        <div class="ch">
+          <a href="tel:+36302677793"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 1.5h2l1 3-1.5 1a8 8 0 0 0 5.5 5.5l1-1.5 3 1v2a1.5 1.5 0 0 1-1.5 1.5A12 12 0 0 1 2 3a1.5 1.5 0 0 1 1.5-1.5z"/></svg><span><small>Hívás</small>+36 30 267 7793</span></a>
+          <a id="sms" href="sms:+36302677793"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h12v8H6l-3 3v-3H2z"/></svg><span><small>SMS – előre megírva</small>Időpontot kérnék</span></a>
+          <button type="button" id="copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9"/><path d="M11 5V2H2v9h3"/></svg><span><small>E-mail – koppintásra másolja</small>piroskagulyas1964@gmail.com</span></button>
+        </div>
+      </div>
+      <form id="f" novalidate>
+        <fieldset class="f full">
+          <legend>Mit szeretne?</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="t" value="Masszázs"><span>Masszázs</span></label>
+            <label><input type="checkbox" name="t" value="Sószoba"><span>Sószoba</span></label>
+            <label><input type="checkbox" name="t" value="Sótermékek"><span>Sótermékek</span></label>
+          </div>
+        </fieldset>
+        <label class="f"><span>Név</span><input name="nev" autocomplete="name" enterkeyhint="next" required></label>
+        <label class="f"><span>Telefon</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label>
+        <fieldset class="f full">
+          <legend>Melyik nap lenne jó?</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="nap" value="hétfő"><span>Hétfő</span></label>
+            <label><input type="checkbox" name="nap" value="kedd"><span>Kedd</span></label>
+            <label><input type="checkbox" name="nap" value="szerda"><span>Szerda</span></label>
+            <label><input type="checkbox" name="nap" value="csütörtök"><span>Csütörtök</span></label>
+            <label><input type="checkbox" name="nap" value="péntek"><span>Péntek</span></label>
+          </div>
+        </fieldset>
+        <label class="f full"><span>Megjegyzés</span><textarea name="msg" enterkeyhint="send" placeholder="Pl. hátmasszázsra gondoltam, inkább késő délután."></textarea></label>
+        <div class="f full"><button class="btn" type="submit">Elküldöm e-mailben</button></div>
+        <p class="note">A gomb megnyitja a levelezőjét egy kitöltött levéllel – csak el kell küldenie.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Egyensúly-sziget · Gulyás Piroska</span>
+    <span>3300 Eger, Régi Cifrakapu u. 18. · <a href="tel:+36302677793">+36 30 267 7793</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+  const EMAIL='piroskagulyas1964@gmail.com';
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+  const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)};
+  const form=$('#f');
+
+  /* kártya -> előtölti az időpontkérőt */
+  const sync=()=>{
+    const on=$$('#f input[name=t]:checked').map(i=>i.value);
+    $$('.card').forEach(c=>c.setAttribute('aria-pressed',on.includes(c.dataset.t)));
+    updSms();
+  };
+  $$('.card').forEach(c=>c.addEventListener('click',()=>{
+    const box=$(`#f input[name=t][value="${c.dataset.t}"]`);
+    const was=box.checked; box.checked=!was; sync(); buzz();
+    if(!was){toast(c.dataset.t+' – bekerült az időpontkérőbe');}
+  }));
+  $$('#f input[name=t]').forEach(i=>i.addEventListener('change',sync));
+
+  /* húzható sáv: pöttyök IntersectionObserverrel */
+  const wall=$('.wall'), dots=$$('.dots i');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=$$('.card').indexOf(e.target);dots.forEach((d,k)=>d.classList.toggle('on',k===i))}}),{root:wall,threshold:.6});
+    $$('.card').forEach(c=>io.observe(c));
+  }
+
+  /* mai nap kiemelése (budapesti idő szerint) */
+  try{
+    const wd=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Budapest',weekday:'short'}).format(new Date());
+    const n={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[wd];
+    const li=$(`#days li[data-d="${n}"]`); li&&li.classList.add('today');
+  }catch(e){}
+
+  /* SMS előre megírt szöveggel (iOS: &body=, máshol ?body=) */
+  const iOS=/iP(hone|ad|od)/.test(navigator.userAgent);
+  function updSms(){
+    const t=$$('#f input[name=t]:checked').map(i=>i.value.toLowerCase());
+    const body='Jó napot, Piroska! Időpontot kérnék'+(t.length?' ('+t.join(', ')+')':'')+'. Mikor lenne szabad hely?';
+    $('#sms').href='sms:+36302677793'+(iOS?'&':'?')+'body='+encodeURIComponent(body);
+  }
+  updSms();
+
+  /* e-mail másolása */
+  $('#copy').addEventListener('click',async()=>{
+    buzz();
+    try{await navigator.clipboard.writeText(EMAIL);toast('E-mail-cím kimásolva');}
+    catch(e){const r=document.createRange();r.selectNodeContents($('#copy span'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Jelölje ki és másolja: '+EMAIL);}
+  });
+
+  /* Enter -> következő mező */
+  const flds=$$('#f input[name=nev], #f input[name=tel]');
+  flds.forEach((el,i)=>el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(flds[i+1]||$('#f textarea')).focus()}}));
+
+  /* kitöltött mailto */
+  form.addEventListener('submit',e=>{
+    e.preventDefault(); buzz();
+    const v=n=>(form.elements[n]&&form.elements[n].value||'').trim();
+    const t=$$('#f input[name=t]:checked').map(i=>i.value);
+    const d=$$('#f input[name=nap]:checked').map(i=>i.value);
+    if(!v('nev')){form.elements.nev.focus();toast('Kérem, adja meg a nevét');return;}
+    const subj='Időpontkérés'+(t.length?' – '+t.join(', '):'');
+    const body=`Kedves Piroska!\n\nIdőpontot szeretnék kérni.\n\nMit szeretnék: ${t.join(', ')||'–'}\nJó napok: ${d.join(', ')||'bármelyik'}\nNév: ${v('nev')}\nTelefon: ${v('tel')||'–'}\n\n${v('msg')}\n\nKöszönöm!`;
+    location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

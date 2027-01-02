@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generációk Találkozása Egyesület – programok gyerekeknek és családoknak</title>
+<meta name="description" content="A Generációk Találkozása Egyesület élményalapú programjai gyerekeknek: Magyarság KicsiNagykövete, KicsiNagy Riporter és hamarosan induló programok.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Lexend+Deca:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kobalt:#2443c9;
+  --kobalt-deep:#172b85;
+  --sky:#e9eeff;
+  --sun:#ffc93c;
+  --tomato:#e8452c;
+  --ink:#1d2030;
+  --soft:#4a5068;
+  --line:#d7dcef;
+  --white:#fff;
+  --r:28px;
+  --pad:clamp(18px,4vw,48px);
+  --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Lexend Deca",system-ui,sans-serif;font-size:16px;line-height:1.55;color:var(--ink);background:var(--white);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Grandstander","Lexend Deca",sans-serif;font-weight:800;line-height:1.03;letter-spacing:-.01em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.ico{width:16px;height:16px;flex:0 0 16px;display:inline-block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:0;font:600 16px/1 "Lexend Deca",sans-serif;cursor:pointer;text-decoration:none;transition:transform .12s ease,background .2s ease}
+.btn:active{transform:translateY(2px)}
+.btn-sun{background:var(--sun);color:var(--ink)}
+.btn-sun:hover{background:#ffd666}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#000}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
+
+/* fejléc */
+.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px}
+.logo img{width:170px;height:auto}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{font-weight:600;font-size:16px;color:var(--kobalt);text-decoration:none}
+.nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.nav .btn{color:var(--ink)}
+
+/* hero: képmozaik */
+.hero{padding:22px 0 56px}
+.mosaic{display:grid;grid-template-columns:1fr 1.15fr 2.1fr;grid-template-rows:auto auto;gap:14px}
+.tile{border-radius:var(--r);overflow:hidden;position:relative;min-width:0}
+.tile img{width:100%;height:100%;object-fit:cover}
+.t-sun{background:var(--sun);padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.t-sun b{font-family:"Grandstander",sans-serif;font-size:26px;line-height:1.05;font-weight:800}
+.t-sun p{font-size:14px;color:#3a3420}
+.t-kobalt{background:var(--kobalt);color:#fff;padding:30px 28px;grid-row:span 1;display:flex;flex-direction:column;gap:18px}
+.t-kobalt h1{font-size:clamp(34px,3.6vw,48px)}
+.t-kobalt p{font-size:15px;color:#dfe5ff;max-width:30ch}
+.t-kobalt .acts{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.t-big{grid-row:span 1;aspect-ratio:3/2}
+.t-a{aspect-ratio:4/5}
+.t-b,.t-c,.t-d{aspect-ratio:4/3}
+.row2{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.15fr 1fr 1.1fr;gap:14px}
+.cap{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);font-size:12px;font-weight:600;padding:6px 10px;border-radius:0}
+
+/* panelek */
+.panel{background:var(--sky);border-radius:44px;padding:clamp(34px,5vw,72px) 0}
+.sec{padding:clamp(56px,8vw,104px) 0}
+.h2{font-size:clamp(38px,4.9vw,62px)}
+.lead{font-size:18px;color:var(--soft);max-width:58ch;margin-top:14px}
+
+/* naptár */
+.cal{display:grid;grid-template-columns:2.2fr 1fr;gap:28px;margin-top:34px;align-items:start}
+.cal h3{font-size:30px;margin-bottom:16px}
+.ev{display:grid;grid-template-columns:120px 1fr 150px;gap:20px;align-items:center;background:#fff;border-radius:18px;padding:18px 20px;margin-bottom:12px}
+.ev time{font-weight:600;font-size:15px;color:var(--kobalt);line-height:1.3}
+.ev time span{display:block;font-family:"Grandstander",sans-serif;font-size:30px;color:var(--ink);line-height:1}
+.ev h4{font-family:"Grandstander",sans-serif;font-size:22px;line-height:1.1;font-weight:700}
+.ev p{font-size:14px;color:var(--soft);margin-top:6px;display:flex;align-items:center;gap:6px}
+.ev .th{border-radius:12px;overflow:hidden;aspect-ratio:3/2;background:var(--line)}
+.ev .th img{width:100%;height:100%;object-fit:cover}
+.ev .th.badge{background:var(--sun);display:flex;align-items:center;justify-content:center}
+.ev .th.badge svg{width:46px;height:46px;color:var(--ink)}
+.ev .th.b-kob{background:var(--kobalt)}.ev .th.b-kob svg{color:#fff}
+.ev .th.b-tom{background:var(--tomato)}.ev .th.b-tom svg{color:#fff}
+.save{background:#fff;border-radius:22px;overflow:hidden}
+.save .ph{aspect-ratio:4/3}
+.save .ph img{width:100%;height:100%;object-fit:cover}
+.save .bd{padding:20px 22px 24px}
+.save .bd small{font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--tomato)}
+.save .bd b{display:block;font-family:"Grandstander",sans-serif;font-size:26px;line-height:1.08;margin:8px 0 10px}
+.save .bd p{font-size:14px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+
+/* programok bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
+.pc{border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;background:var(--ink);color:#fff;min-width:0}
+.pc .art{aspect-ratio:1/1;overflow:hidden}
+.pc .art img{width:100%;height:100%;object-fit:cover}
+.pc .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pc .st{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sun)}
+.pc .st.soon{color:#ffb4a6}
+.pc h3{font-size:24px}
+.pc p{font-size:14px;color:#c9cde0}
+.pc button{margin-top:auto;align-self:flex-start;min-height:44px;padding:0 16px;background:transparent;color:#fff;border:0;box-shadow:inset 0 0 0 2px #fff;font:600 14px/1 "Lexend Deca",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pc button:active{transform:translateY(2px)}
+.pc button[aria-pressed="true"]{background:var(--sun);color:var(--ink);box-shadow:none}
+.pc.lg{grid-column:span 2;grid-row:span 2}
+.pc.lg .art{aspect-ratio:auto;flex:1;min-height:280px}
+.pc.lg h3{font-size:36px}
+.pc.lg p{font-size:16px;max-width:46ch}
+.pc.join{background:var(--kobalt);justify-content:space-between}
+.pc.join .bd{justify-content:flex-start}
+.pc.join small{font-family:"Grandstander",sans-serif;font-size:18px;color:var(--sun)}
+.pc.join h3{font-size:30px}
+.pc.join p{color:#dfe5ff}
+.pc.join .btn{margin-top:auto}
+
+/* versenyfelépítés */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.stp{border-top:4px solid var(--kobalt);padding-top:16px}
+.stp:nth-child(2){border-color:var(--sun)}
+.stp:nth-child(3){border-color:var(--tomato)}
+.stp:nth-child(4){border-color:var(--ink)}
+.stp b{display:block;font-family:"Grandstander",sans-serif;font-size:22px;line-height:1.1;margin-bottom:8px}
+.stp p{font-size:15px;color:var(--soft)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.split .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.split .ph img{width:100%;height:100%;object-fit:cover}
+
+/* idézetek */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.q{background:#fff;border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:18px}
+.q p{font-size:16px;line-height:1.6}
+.q cite{font-style:normal;font-weight:600;font-size:14px;color:var(--kobalt);margin-top:auto}
+
+/* kapcsolat */
+.contact{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,5vw,72px);align-items:start}
+.facts{margin-top:26px;display:grid;gap:14px}
+.facts a,.facts div{display:flex;gap:12px;align-items:flex-start;text-decoration:none;font-size:16px}
+.facts .ico{margin-top:4px;color:var(--kobalt)}
+.facts small{display:block;font-size:13px;color:var(--soft)}
+.chan{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chan .btn{min-height:44px;padding:0 16px;font-size:15px}
+form{background:var(--sky);border-radius:var(--r);padding:clamp(22px,3vw,36px);display:grid;gap:16px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#fff;font-weight:600;font-size:14px;cursor:pointer;box-shadow:inset 0 0 0 2px #fff}
+.seg input:checked+span{background:var(--kobalt);color:#fff;box-shadow:none}
+.seg input:focus-visible+span{outline:3px solid var(--tomato);outline-offset:2px}
+.fl{display:grid;gap:6px;font-weight:600;font-size:14px}
+.fl input,.fl select,.fl textarea{font:400 16px/1.4 "Lexend Deca",sans-serif;padding:12px 14px;border:2px solid #fff;background:#fff;color:var(--ink);border-radius:0;width:100%;min-height:48px}
+.fl input:focus,.fl select:focus,.fl textarea:focus{border-color:var(--kobalt);outline:0}
+.fl textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fine{font-size:13px;color:var(--soft)}
+
+footer{background:var(--kobalt-deep);color:#dfe5ff;margin-top:clamp(56px,8vw,104px);padding:44px 0 110px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;font-size:14px}
+footer b{color:#fff;font-family:"Grandstander",sans-serif;font-size:22px;font-weight:800;display:block;margin-bottom:6px}
+
+/* mobil alsó sáv */
+.dock{display:none}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.swipe-hint{display:none}
+.dots{display:none}
+
+@media (max-width:1020px){
+  .mosaic{grid-template-columns:1fr 1fr}
+  .t-big{grid-column:1/-1;order:-1}
+  .row2{grid-template-columns:1fr 1fr}
+  .cal{grid-template-columns:minmax(0,1fr)}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .nav a:not(.btn){display:none}
+  .nav .btn{min-height:44px;padding:0 14px;font-size:14px}
+  .logo img{width:140px}
+  .top .wrap{min-height:64px}
+  .hero{padding:14px 0 40px}
+  .mosaic{grid-template-columns:minmax(0,1fr);gap:10px}
+  .t-big{order:0;aspect-ratio:4/3}
+  .t-kobalt{order:-1}
+  .t-sun{order:1}
+  .t-a{display:none}
+  .row2{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .row2 .tile{aspect-ratio:1/1}
+  .row2 .t-sun{grid-column:1/-1;aspect-ratio:auto}
+  .cap{display:none}
+  .panel{border-radius:28px}
+  .ev{grid-template-columns:84px minmax(0,1fr);gap:14px;padding:16px}
+  .ev .th,.ev .th.badge{display:none}
+  .ev time span{font-size:26px}
+  .ev h4{font-size:19px}
+  /* programok: húzható sáv */
+  .bento{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:26px calc(var(--pad)*-1) 0;padding:0 var(--pad) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .bento::-webkit-scrollbar{display:none}
+  .pc,.pc.lg{flex:0 0 82%;scroll-snap-align:start;scroll-margin-left:var(--pad)}
+  .pc.lg .art{flex:none;aspect-ratio:1/1;min-height:0}
+  .pc.lg h3{font-size:26px}
+  .pc.lg p{font-size:14px}
+  .swipe-hint{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);margin-top:16px}
+  .dots{display:flex;gap:8px;margin-top:12px}
+  .dots i{width:8px;height:8px;background:var(--line);border-radius:50%;transition:background .2s,width .2s}
+  .dots i.on{background:var(--kobalt);width:22px;border-radius:4px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .quotes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:26px calc(var(--pad)*-1) 0;padding:0 var(--pad) 6px;scrollbar-width:none}
+  .quotes::-webkit-scrollbar{display:none}
+  .q{flex:0 0 86%;scroll-snap-align:start;scroll-margin-left:var(--pad)}
+  .contact{grid-template-columns:minmax(0,1fr)}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .dock{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:var(--ink);gap:6px;padding:6px}
+  .dock a,.dock button{flex:1 1 auto;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#fff;text-decoration:none;font:600 14px/1 "Lexend Deca",sans-serif;background:transparent;border:0;padding:0 8px;cursor:pointer}
+  .dock .main{background:var(--sun);color:var(--ink)}
+  .dock .ring{width:22px;height:22px;flex:0 0 22px}
+  .dock [data-mode="form"]{display:none}
+  .dock.form [data-mode="form"]{display:inline-flex}
+  .dock.form [data-mode="page"]{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 3v9M4.5 8.5 8 12l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 16 16"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="6.5" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 16 16"><path d="M5.5 1.8 3.4 2.3c-.6.2-1 .7-1 1.4C2.6 9.5 6.5 13.4 12.3 13.6c.7 0 1.2-.4 1.4-1l.5-2.1-3-1.4-1.4 1.5C8 9.9 6.1 8 5.4 6.2l1.5-1.4L5.5 1.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><rect x="1.8" y="3.2" width="12.4" height="9.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m2.2 3.8 5.8 4.8 5.8-4.8" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 16 16"><path d="M2 3h12v8H6.5L3.5 13.5V11H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 5V2H2v9h3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 16 16"><path d="M1.5 8h13M11 4.5 14.5 8 11 11.5M5 4.5 1.5 8 5 11.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-atom" viewBox="0 0 48 48"><ellipse cx="24" cy="24" rx="19" ry="7.5" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(-60 24 24)" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="3.5" fill="currentColor"/></symbol>
+  <symbol id="i-boat" viewBox="0 0 48 48"><path d="M6 30h36l-5 9H11L6 30Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M14 30V20h20v10M20 20v-7h8v7" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M4 44c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 48 48"><path d="M7 20h34l-4 20H11L7 20Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M15 20c0-7 4-12 9-12s9 5 9 12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 26v8M24 26v8M30 26v8" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 48 48"><path d="M24 4 12 20h7L10 32h28l-9-12h7L24 4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 32v12" stroke="currentColor" stroke-width="3"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Generációk Találkozása Egyesület – vissza a tetejére">
+      <img src="https://wsrv.nl/?url=generacioktalalkozasa.hu/wp-content/uploads/2025/05/logo_black_transparent.png&w=440&output=webp" width="440" height="160" alt="Generációk Találkozása Egyesület">
+    </a>
+    <nav class="nav" aria-label="Fő menü">
+      <a href="#programok">Programok</a>
+      <a href="#naptar">Események</a>
+      <a href="#rolunk">Rólunk</a>
+      <a class="btn btn-sun" href="#kapcsolat">Jelentkezés</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Bemutatkozás">
+  <div class="wrap">
+    <div class="mosaic">
+      <div class="tile t-a">
+        <img src="https://wsrv.nl/?url=generacioktalalkozasa.hu/wp-content/uploads/2025/06/154_2054_kicsinagykovet2023.jpeg&w=700&output=webp&q=78" width="730" height="490" alt="KicsiNagykövet pólós diákok a program molinója előtt" loading="eager">
+      </div>
+      <div class="tile t-kobalt">
+        <h1>Hidat építünk a generációk között.</h1>
+        <p>Élményszerű találkozások gyerekeknek, fiataloknak, felnőtteknek és időseknek – magyar örökségünk és hagyományaink megőrzéséért.</p>
+        <div class="acts">
+          <a class="btn btn-sun" href="#programok">Programjaink <svg class="ico"><use href="#i-down"/></svg></a>
+          <a class="btn btn-line" style="box-shadow:inset 0 0 0 2px #fff;color:#fff" href="#kapcsolat" data-pre="Partnerség">Legyen partnerünk</a>
+        </div>
+      </div>
+      <div class="tile t-big">
+        <img src="https://wsrv.nl/?url=generacioktalalkozasa.hu/wp-content/uploads/2025/05/kisnagykovetek-413-of-419-scaled.jpg&w=1400&output=webp&q=78" width="1400" height="934" alt="KicsiNagykövetek csoportképe lufikkal egy múzeum lépcsőjén" fetchpriority="high">
+        <span class="cap">KicsiNagykövetek</span>
+      </div>
+      <div class="row2">
+        <div class="tile t-sun">
+          <b>Magyarság KicsiNagykövete</b>
+          <p>Országos tehetséggondozó program 10–12 éves, 4–6. osztályos diákoknak.</p>
+        </div>
+        <div class="tile t-b"><img src="https://wsrv.nl/?url=generacioktalalkozasa.hu/wp-content/uploads/2025/05/kisnagykovetek-256-of-419-scaled.jpg&w=700&output=webp&q=78" width="700" height="467" alt="Jelentkező gyerekek emelt kézzel egy vetélkedőn" loading="lazy"></div>
+        <div class="tile t-c"><img src="https://wsrv.nl/?url=generacioktalalkozasa.hu/wp-content/uploads/2025/06/20250426_103721-scaled.jpg&w=700&output=webp&q=78" width="700" height="525" alt="Diákok faültetésen egy domboldalon" loading="lazy"></div>
+        <div class="tile t-d"><img src="https://wsrv.nl/?url=generacioktalalkozasa.hu/wp-content/uploads/2025/06/Bacs-Kiskun-Varmegye-KicsiNagykovete-dijatado-unnepseg-19-scaled-1.jpg&w=700&output=webp&q=78" width="700" height="466" alt="Díjátadó ünnepség zöld lufikkal" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="naptar" aria-labelledby="naptar-c">
+  <div class="wrap">
+    <h2 class="h2" id="naptar-c">Mi történt nálunk?</h2>
+    <p class="lead">A KicsiNagykövet program eseményei a 2025-ös évadból – faültetéstől a családi napig, az ország sok pontján.</p>
+    <div class="cal">
+      <div>
+        <h3>A 2025-ös évad</h3>
+        <article class="ev">
+          <time datetime="2025-05-03"><span>05.03.</span>május</time>
+          <div><h4>Kicsi Nagykövet faültetés</h4><p><svg class="ico"><use href="#i-pin"/></svg>Gyöngyöspata</p></div>
+          <div class="th badge b-sun" aria-hidden="true"><svg><use href="#i-tree"/></svg></div>
+        </article>
+        <article class="ev">
+          <time datetime="2025-06-03"><span>06.03.</span>június</time>
+          <div><h4>Magyarország Kicsi Nagyköveteinek látogatása az ELI ALPS-ban</h4><p><svg class="ico"><use href="#i-pin"/></svg>Szeged</p></div>
+          <div class="th badge b-kob" aria-hidden="true"><svg><use href="#i-atom"/></svg></div>
+        </article>
+        <article class="ev">
+          <time datetime="2025-06-21"><span>06.21.</span>június</time>
+          <div><h4>Kicsi Nagykövet hajós családi nap</h4><p><svg class="ico"><use href="#i-pin"/></svg>Szentendre</p></div>
+          <div class="th badge b-tom" aria-hidden="true"><svg><use href="#i-boat"/></svg></div>
+        </article>
+        <article class="ev">
+          <time datetime="2025-07-05"><span>07.05.</span>július</time>
+          <div><h4>Részvétel a Hidegségi Stangli Fesztiválon</h4><p><svg class="ico"><use href="#i-pin"/></svg>Hidegség, Faluközpont</p></div>
+          <div class="th"><img src="https://wsrv.nl/?url=generacioktalalkozasa.hu/wp-content/uploads/2025/06/hidegseg.webp&w=320&output=webp&q=74" width="320" height="168" alt="" loading="lazy"></div>
+        </article>
+        <article class="ev">
+          <time datetime="2025-08-13"><span>08.13.</span>augusztus</time>
+          <div><h4>Kicsi Nagykövet Faültetési Piknik</h4><p><svg class="ico"><use href="#i-pin"/></svg>Győr-Moson-Sopron vármegye</p></div>
+          <div class="th badge b-kob" aria-hidden="true"><svg><use href="#i-tree"/></svg></div>
+        </article>
+        <article class="ev">
+          <time datetime="2025-08-22"><span>08.22.</span>augusztus 22–24.</time>
+          <div><h4>Kicsi Nagykövet Piknik</h4><p><svg class="ico"><use href="#i-pin"/></svg>Baranya vármegye</p></div>
+          <div class="th badge b-tom" aria-hidden="true"><svg><use href="#i-basket"/></svg></div>
+        </article>
+        <p class="note">A következő évad időpontjairól az egyesületnél érdeklődhet.</p>
+      </div>
+      <aside class="save" aria-label="Kiemelt esemény">
+        <div class="ph"><img src="https://wsrv.nl/?url=generacioktalalkozasa.hu/wp-content/uploads/2025/06/IMG_9647-1-1140x641-1.jpg&w=700&output=webp&q=78" width="700" height="394" alt="Diák KicsiNagykövet könyvvel" loading="lazy"></div>
+        <div class="bd">
+          <small>2025. szeptember 12.</small>
+          <b>Kicsi Nagykövet könyvbemutató</b>
+          <p>Az évad eseményei között könyvbemutató is szerepelt – a részletekről az egyesület ad tájékoztatást.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="programok" aria-labelledby="prog-c">
+  <div class="wrap">
+    <h2 class="h2" id="prog-c">Programjaink</h2>
+    <p class="lead">Két program fut jelenleg, és további három indul hamarosan. Válassza ki, melyik érdekli – a jelentkezőlapot előre kitöltjük.</p>
+    <div class="bento" id="bento">
+      <article class="pc lg">
+        <div class="art"><img src="https://wsrv.nl/?url=generacioktalalkozasa.hu/wp-content/uploads/2025/05/kisnagykovetek-256-of-419-1-scaled.jpg&w=1000&output=webp&q=78" width="1000" height="667" alt="KicsiNagykövet vetélkedő résztvevői" loading="lazy"></div>
+        <div class="bd">
+          <span class="st">Jelenleg fut</span>
+          <h3>Magyarság KicsiNagykövete</h3>
+          <p>Játékos, élményalapú feladatokon keresztül a diákok felfedezik magyar identitásukat, kulturális örökségüket és lakóhelyük értékeit.</p>
+          <button type="button" data-prog="Magyarság KicsiNagykövete" aria-pressed="false">Erre jelentkeznék <svg class="ico"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+      <article class="pc">
+        <div class="art"><img src="https://wsrv.nl/?url=generacioktalalkozasa.hu/wp-content/uploads/2025/06/riporter.png&w=560&output=webp&q=80" width="560" height="561" alt="KicsiNagy Riporter Program" loading="lazy"></div>
+        <div class="bd">
+          <span class="st">Jelenleg fut</span>
+          <h3>KicsiNagy Riporter</h3>
+          <button type="button" data-prog="KicsiNagy Riporter Program" aria-pressed="false">Érdekel <svg class="ico"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+      <article class="pc">
+        <div class="art"><img src="https://wsrv.nl/?url=generacioktalalkozasa.hu/wp-content/uploads/2025/06/eletmento.jpg&w=560&output=webp&q=80" width="560" height="549" alt="Kicsi Életmentő Program" loading="lazy"></div>
+        <div class="bd">
+          <span class="st soon">Hamarosan indul</span>
+          <h3>Kicsi Életmentő</h3>
+          <button type="button" data-prog="Kicsi Életmentő Program" aria-pressed="false">Szólnak, ha indul? <svg class="ico"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+      <article class="pc">
+        <div class="art"><img src="https://wsrv.nl/?url=generacioktalalkozasa.hu/wp-content/uploads/2025/06/informatikus.jpg&w=560&output=webp&q=80" width="560" height="559" alt="Kicsi Informatikus Program" loading="lazy"></div>
+        <div class="bd">
+          <span class="st soon">Hamarosan indul</span>
+          <h3>Kicsi Informatikus</h3>
+          <button type="button" data-prog="Kicsi Informatikus Program" aria-pressed="false">Szólnak, ha indul? <svg class="ico"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+      <article class="pc">
+        <div class="art"><img src="https://wsrv.nl/?url=generacioktalalkozasa.hu/wp-content/uploads/2025/06/tuzolto.jpg&w=560&output=webp&q=80" width="560" height="560" alt="Kicsi Tűzoltó Program" loading="lazy"></div>
+        <div class="bd">
+          <span class="st soon">Hamarosan indul</span>
+          <h3>Kicsi Tűzoltó</h3>
+          <button type="button" data-prog="Kicsi Tűzoltó Program" aria-pressed="false">Szólnak, ha indul? <svg class="ico"><use href="#i-arrow"/></svg></button>
+        </div>
+      </article>
+    </div>
+    <div class="swipe-hint"><svg class="ico"><use href="#i-swipe"/></svg>Húzza oldalra</div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" aria-labelledby="verseny-c">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2 class="h2" id="verseny-c">Így épül fel a KicsiNagykövet verseny</h2>
+        <p class="lead">Többfordulós, de nem a versengésről szól: a részvétel és a közös élmény a lényeg.</p>
+      </div>
+      <div class="ph"><img src="https://wsrv.nl/?url=generacioktalalkozasa.hu/wp-content/uploads/2025/05/KicsiNagykovetek7-scaled.jpg&w=1000&output=webp&q=78" width="1000" height="667" alt="KicsiNagykövet díjazottak csoportképe" loading="lazy"></div>
+    </div>
+    <div class="steps">
+      <div class="stp"><b>Online műveltségi teszt</b><p>Magyar történelem, irodalom és általános műveltség, a Redmenta felületén.</p></div>
+      <div class="stp"><b>Virtuális kaland</b><p>Kreatív feladatok – például bemutató, szófelhő, meseírás – a lakóhely értékeiről.</p></div>
+      <div class="stp"><b>Vármegyei döntők</b><p>Egyéni és csapatfeladatok; itt választják ki a vármegye KicsiNagykövetét és KicsiAttaséit.</p></div>
+      <div class="stp"><b>Országos döntő</b><p>A vármegyei győztesek a Magyarság KicsiNagykövete címért.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="rolunk" aria-labelledby="rolunk-c">
+  <div class="wrap">
+    <h2 class="h2" id="rolunk-c">Rólunk mondták</h2>
+    <p class="lead">A program ötletgazdája Strack Mária, aki a karantén idején álmodta meg a kezdeményezést. A verseny Szabolcs-Szatmár-Bereg megyében indult, azóta országos.</p>
+    <div class="quotes">
+      <figure class="q"><p>„A KicsiNagykövet kihívás szerintem abban tér el a legtöbb hagyományos tanulmányi versenytől, hogy élményalapú, kreatív, nem csak a lexikális tudásra épít. […] Nem is a versengés, hanem maga az élmény, a részvétel van a középpontban.”</p><cite>Burza Hajnalka, mentor</cite></figure>
+      <figure class="q"><p>„Igazi közösségek alakulnak a vetélkedőkön, a kapcsolatok megmaradnak, s ezekből a gyermekekből felépülhet egy egészséges társadalom, ahol összeadódnak a képességek és tehetségek.”</p><cite>W. Barna Erika</cite></figure>
+      <figure class="q"><p>„Ez a program több volt, mint egy másik szokott verseny, mert rengeteg értéket adott nekem. A játékos, izgalmas feladatok során megismertem önmagamat, a lakóhelyemet és környékét, a vármegyénket. Sok új barátot is szereztem.”</p><cite>Egy Kicsi Nagykövet</cite></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="kapcsolat" aria-labelledby="kap-c">
+  <div class="wrap contact">
+    <div>
+      <h2 class="h2" id="kap-c">Írjon nekünk</h2>
+      <p class="lead">Jelentkezne, partnerként csatlakozna, vagy csak kérdése van? Az üzenet az egyesület elnökéhez érkezik.</p>
+      <div class="facts">
+        <div><svg class="ico"><use href="#i-pin"/></svg><span>Generációk Találkozása Egyesület<small>1155 Budapest, Széchenyi út 55.</small></span></div>
+        <a href="tel:+36703863045"><svg class="ico"><use href="#i-phone"/></svg><span>+36 70 386 3045<small>Egyesület</small></span></a>
+        <a href="tel:+36707017873"><svg class="ico"><use href="#i-phone"/></svg><span>+36 70 701 7873<small>Strack Mária</small></span></a>
+        <a href="mailto:elnok@generacioktalalkozasa.hu"><svg class="ico"><use href="#i-mail"/></svg><span>elnok@generacioktalalkozasa.hu</span></a>
+      </div>
+      <div class="chan">
+        <a class="btn btn-ink" id="smsBtn" href="sms:+36707017873"><svg class="ico"><use href="#i-sms"/></svg>SMS-t írok</a>
+        <button class="btn btn-line" type="button" id="copyBtn"><svg class="ico"><use href="#i-copy"/></svg>E-mail-cím másolása</button>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <div class="seg" role="radiogroup" aria-label="Miben segíthetünk?">
+        <label><input type="radio" name="tema" value="Jelentkezés programra" checked><span>Jelentkezés</span></label>
+        <label><input type="radio" name="tema" value="Partnerség"><span>Partnerség</span></label>
+        <label><input type="radio" name="tema" value="Kérdés"><span>Kérdés</span></label>
+      </div>
+      <label class="fl">Program
+        <select name="prog" id="prog">
+          <option value="">Még nem tudom</option>
+          <option>Magyarság KicsiNagykövete</option>
+          <option>KicsiNagy Riporter Program</option>
+          <option>Kicsi Életmentő Program</option>
+          <option>Kicsi Informatikus Program</option>
+          <option>Kicsi Tűzoltó Program</option>
+        </select>
+      </label>
+      <div class="two">
+        <label class="fl">Név<input name="nev" autocomplete="name" enterkeyhint="next" required></label>
+        <label class="fl">Telefon<input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label>
+      </div>
+      <label class="fl">Település / iskola<input name="hely" autocomplete="address-level2" enterkeyhint="next"></label>
+      <label class="fl">Üzenet<textarea name="uzenet" enterkeyhint="done" placeholder="Pl. a gyermek évfolyama, kérdések…"></textarea></label>
+      <button class="btn btn-ink" type="submit">Levél megnyitása <svg class="ico"><use href="#i-arrow"/></svg></button>
+      <p class="fine">A gomb az e-mail-programját nyitja meg a kitöltött levéllel; az elküldése az Ön kezében marad.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Generációk Találkozása Egyesület</b>Magyar örökségünk és hagyományaink megőrzése a jövő nemzedékén keresztül.</div>
+    <div>1155 Budapest, Széchenyi út 55.<br>elnok@generacioktalalkozasa.hu</div>
+  </div>
+</footer>
+
+<nav class="dock" id="dock" aria-label="Gyors elérés">
+  <a href="tel:+36703863045" data-mode="page"><svg class="ico"><use href="#i-phone"/></svg>Hívás</a>
+  <a href="#programok" data-mode="page"><svg class="ico"><use href="#i-arrow"/></svg>Programok</a>
+  <a class="main" href="#kapcsolat" data-mode="page">Jelentkezés</a>
+  <span data-mode="form" style="flex:1 1 auto;align-items:center;justify-content:center;gap:8px;color:#fff;font-size:14px;font-weight:600">
+    <svg class="ring" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#4a5068" stroke-width="3"/><circle id="ringArc" cx="11" cy="11" r="9" fill="none" stroke="#ffc93c" stroke-width="3" stroke-dasharray="56.5" stroke-dashoffset="56.5" transform="rotate(-90 11 11)" style="transition:stroke-dashoffset .25s"/></svg>
+    <span id="ringTxt">0/3 kitöltve</span>
+  </span>
+  <button class="main" type="button" data-mode="form" id="dockSend">Küldés</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+  const EMAIL='elnok@generacioktalalkozasa.hu';
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const f=$('#f'), toast=$('#toast');
+  const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+  const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),2200)};
+  const go=()=>document.getElementById('kapcsolat').scrollIntoView({behavior:'smooth',block:'start'});
+
+  /* program → jelentkezőlap */
+  $$('[data-prog]').forEach(b=>b.addEventListener('click',()=>{
+    $$('[data-prog]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    $('#prog').value=b.dataset.prog;
+    f.tema[0].checked=true;
+    buzz();say(b.dataset.prog+' – bekerült a jelentkezőlapba');
+    setTimeout(go,350);upd();
+  }));
+  $$('[data-pre]').forEach(a=>a.addEventListener('click',()=>{const r=[...f.tema].find(x=>x.value===a.dataset.pre);if(r)r.checked=true;upd()}));
+
+  /* SMS előre kitöltve */
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+  const smsBody=()=>'Jó napot! Érdeklődnék a '+($('#prog').value||'Generációk Találkozása')+' programról.';
+  const setSms=()=>{$('#smsBtn').href='sms:+36707017873'+(ios?'&':'?')+'body='+encodeURIComponent(smsBody())};
+  setSms();
+
+  /* e-mail másolás */
+  $('#copyBtn').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(EMAIL);say('E-mail-cím kimásolva')}catch(e){say(EMAIL)}buzz();
+  });
+
+  /* Enter → következő mező */
+  const fields=[...f.querySelectorAll('input:not([type=radio]),select,textarea')];
+  fields.forEach((el,i)=>{if(el.tagName==='TEXTAREA')return;el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(fields[i+1]||el).focus()}})});
+
+  /* kitöltöttség */
+  const need=['nev','tel','hely'];
+  function upd(){
+    setSms();
+    const n=need.filter(k=>f[k].value.trim()).length;
+    const arc=$('#ringArc');if(arc)arc.style.strokeDashoffset=56.5*(1-n/need.length);
+    const t=$('#ringTxt');if(t)t.textContent=n+'/'+need.length+' kitöltve';
+  }
+  f.addEventListener('input',upd);f.addEventListener('change',upd);
+
+  function send(e){
+    if(e)e.preventDefault();
+    if(!f.nev.value.trim()){f.nev.focus();say('Kérjük, adja meg a nevét');return}
+    const tema=[...f.tema].find(x=>x.checked).value;
+    const subj=tema+(f.prog.value?' – '+f.prog.value:'');
+    const body=['Kedves Generációk Találkozása Egyesület!','',
+      'Téma: '+tema,'Program: '+(f.prog.value||'még nem tudom'),
+      'Név: '+f.nev.value,'Telefon: '+(f.tel.value||'–'),'Település / iskola: '+(f.hely.value||'–'),'',
+      f.uzenet.value||'','','Üdvözlettel:',f.nev.value].join('\n');
+    buzz();
+    location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  }
+  f.addEventListener('submit',send);
+  $('#dockSend').addEventListener('click',send);
+
+  /* alsó sáv: az űrlapnál átvált */
+  const dock=$('#dock');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es=>es.forEach(en=>dock.classList.toggle('form',en.isIntersecting)),{threshold:.25}).observe(f);
+  }
+
+  /* lapozópöttyök a programsávhoz */
+  const track=$('#bento'), dots=$('#dots'), cards=[...track.children];
+  cards.forEach((c,i)=>{const d=document.createElement('i');if(!i)d.className='on';dots.appendChild(d)});
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const i=cards.indexOf(en.target);[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i))}}),{root:track,threshold:.6});
+    cards.forEach(c=>io.observe(c));
+  }
+  upd();
+})();
+</script>
+</body>
+</html>

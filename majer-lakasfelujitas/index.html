@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Májer Lakásfelújítás – teljes körű lakásfelújítás</title>
+<meta name="description" content="Teljes körű lakásfelújítás a felméréstől a bontáson, burkoláson és festésen át az átadásig. Egy kapcsolattartó, átlátható sorrend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#fbfbf9;
+  --concrete:#e6e5e1;
+  --concrete-2:#d9d8d3;
+  --ink:#1c1d1b;
+  --mute:#76756f;
+  --line:#d3d1cb;
+  --terra:#b0674c;
+  --terra-d:#93523b;
+  --pad:clamp(16px,2.6vw,40px);
+  --gap:clamp(12px,1.6vw,24px);
+  --sans:"Host Grotesk","Helvetica Neue",Arial,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --head-h:60px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--white);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.ico{width:14px;height:14px;flex:none}
+.mono{font:400 11.5px/1.5 var(--mono);letter-spacing:.02em;text-transform:uppercase}
+.faded{color:var(--mute)}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+
+/* Fejléc */
+.top{position:sticky;top:0;z-index:20;height:var(--head-h);background:var(--white);border-bottom:1px solid var(--line)}
+.top .grid{height:100%;align-items:center}
+.logo{grid-column:1 / span 3;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.logo b{font:500 15px/1 var(--sans);letter-spacing:-.01em}
+.logo span{color:var(--mute)}
+.nav{grid-column:5 / span 5;display:flex;gap:28px}
+.nav a{position:relative;padding:8px 0}
+.nav a[aria-current="page"]{color:var(--ink)}
+.nav a[aria-current="page"]::before{content:"";position:absolute;left:-12px;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--terra)}
+.nav a:not([aria-current]){color:var(--mute)}
+.nav a:hover{color:var(--ink)}
+.top-tel{grid-column:10 / span 3;justify-self:end;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.menu-btn{display:none}
+.mnav{display:none}
+
+/* Gombok */
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 20px 0 16px;background:var(--ink);color:var(--white);border:0;cursor:pointer;font:500 15px/1 var(--sans);transition:background .2s,transform .1s}
+.btn i{width:8px;height:8px;background:var(--terra);flex:none}
+.btn:hover{background:#000}
+.btn:active,.tlink:active{transform:scale(.985)}
+.btn.t{background:var(--terra)}
+.btn.t i{background:var(--white)}
+.btn.t:hover{background:var(--terra-d)}
+.tlink{display:inline-flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid currentColor;font-weight:500}
+.tlink:hover{color:var(--terra)}
+
+/* Kezdőlap – hero: kis szöveg + nagy képblokk a rácson */
+.hero{min-height:calc(var(--hero-h,760px) - var(--head-h));padding-top:var(--gap);padding-bottom:var(--pad)}
+.hero .grid{min-height:calc(var(--hero-h,760px) - var(--head-h) - var(--gap) - var(--pad));row-gap:var(--gap)}
+.hero-text{grid-column:1 / span 4;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:8px 0 4px}
+.hero h1{font:400 clamp(34px,3.9vw,60px)/1.02 var(--sans);letter-spacing:-.035em;max-width:11ch;margin-top:22px}
+.hero-lead{max-width:34ch;margin-top:26px;color:#3c3d3a}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:32px}
+.hero-meta{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;border-top:1px solid var(--line);padding-top:14px}
+.hero-img{grid-column:5 / span 8;position:relative;min-height:380px;background:var(--concrete)}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.hero-img .cap{position:absolute;left:0;bottom:0;background:var(--white);padding:8px 12px 0 0}
+
+/* Szemlélet-blokk (a referencia intro-ritmusa) */
+.intro{padding-top:clamp(90px,11vw,170px);padding-bottom:clamp(50px,6vw,90px)}
+.intro .mono{grid-column:1 / span 3;padding-top:.6em}
+.intro-body{grid-column:5 / span 7}
+.intro h2{font:400 clamp(26px,2.9vw,44px)/1.15 var(--sans);letter-spacing:-.025em;max-width:22ch}
+.intro p{max-width:46ch;margin:22px 0 26px;color:#3c3d3a}
+
+/* Szakág-sáv */
+.strip{padding-bottom:clamp(90px,11vw,170px)}
+.strip-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.trade figure{background:var(--concrete);overflow:hidden}
+.trade img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover}
+.trade-info{display:flex;justify-content:space-between;gap:12px;margin-top:12px;align-items:baseline}
+.trade h3{font:500 16px/1.3 var(--sans);letter-spacing:-.005em}
+.strip-foot{display:none}
+
+/* Aszimmetrikus képpár */
+.pair{padding-bottom:clamp(40px,5vw,70px);align-items:end;row-gap:var(--gap)}
+.pair .a{grid-column:1 / span 7}
+.pair .b{grid-column:9 / span 4}
+.pair img{width:100%;height:auto;object-fit:cover}
+.pair .a img{aspect-ratio:7/5}
+.pair .b img{aspect-ratio:3/4}
+.pair figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+
+/* Kapcsolat-sáv */
+.band{background:var(--concrete);padding-top:clamp(60px,8vw,120px);padding-bottom:clamp(60px,8vw,120px);margin-top:clamp(50px,7vw,110px)}
+.band .mono{grid-column:1 / span 3;padding-top:.8em}
+.band-body{grid-column:5 / span 8}
+.band .big{display:inline-block;font:400 clamp(36px,6.6vw,104px)/1 var(--sans);letter-spacing:-.045em;white-space:nowrap}
+.band .big:hover{color:var(--terra)}
+.band p{max-width:44ch;margin:22px 0 28px;color:#3c3d3a}
+.band .row{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+
+/* Szolgáltatások */
+.p-head{padding-top:clamp(56px,8vw,120px);padding-bottom:clamp(44px,6vw,90px);row-gap:24px;align-items:end}
+.p-head .mono{grid-column:1 / -1;margin-bottom:18px}
+.p-head h1{grid-column:1 / span 7;font:400 clamp(40px,6.2vw,96px)/.98 var(--sans);letter-spacing:-.045em}
+.p-head p{grid-column:9 / span 4;color:#3c3d3a;max-width:38ch}
+.rail{display:none}
+.svc-list{border-top:1px solid var(--ink)}
+.svc{padding-top:28px;padding-bottom:32px;border-bottom:1px solid var(--line);row-gap:16px;scroll-margin-top:calc(var(--head-h) + 60px)}
+.svc .code{grid-column:1 / span 2;padding-top:.5em}
+.svc h2{grid-column:3 / span 3;font:400 clamp(22px,2vw,30px)/1.15 var(--sans);letter-spacing:-.02em}
+.svc-body{grid-column:6 / span 4;color:#3c3d3a}
+.svc-body ul{list-style:none;margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.svc-body li{color:var(--mute)}
+.svc-side{grid-column:10 / span 3;display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+.svc-side img{width:100%;max-width:220px;aspect-ratio:4/3;height:auto;object-fit:cover}
+.want{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;border-bottom:1px solid var(--ink);background:none;cursor:pointer;font:500 14px/1 var(--sans)}
+.want:hover{color:var(--terra);border-color:var(--terra)}
+.svc-note{padding-top:40px;padding-bottom:20px}
+.svc-note p{grid-column:3 / span 7;color:var(--mute);max-width:60ch}
+
+/* Rólunk */
+.about{padding-top:clamp(56px,8vw,120px);padding-bottom:clamp(60px,8vw,120px);align-items:start;row-gap:40px}
+.about-img{grid-column:1 / span 5;position:sticky;top:calc(var(--head-h) + 24px)}
+.about-img img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 40%}
+.about-img figcaption{margin-top:10px}
+.about-text{grid-column:7 / span 6}
+.about-text h1{font:400 clamp(40px,5.6vw,88px)/.98 var(--sans);letter-spacing:-.045em;margin:18px 0 36px}
+.about-text .lead{font:400 clamp(20px,1.8vw,26px)/1.35 var(--sans);letter-spacing:-.015em;max-width:30ch}
+.about-text p.body{max-width:52ch;margin-top:22px;color:#3c3d3a}
+.princ{margin-top:64px;border-top:1px solid var(--ink)}
+.princ div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,4fr);gap:var(--gap);padding:20px 0;border-bottom:1px solid var(--line)}
+.princ h3{font:500 16px/1.35 var(--sans)}
+.princ p{color:#3c3d3a}
+
+/* Kapcsolat */
+.contact{padding-top:clamp(56px,8vw,120px);padding-bottom:clamp(60px,8vw,120px);row-gap:56px}
+.c-left{grid-column:1 / span 5}
+.c-left h1{font:400 clamp(40px,5.6vw,88px)/.98 var(--sans);letter-spacing:-.045em;margin:18px 0 28px}
+.c-left p{max-width:38ch;color:#3c3d3a}
+.chan{margin-top:44px;border-top:1px solid var(--ink)}
+.chan a,.chan button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:60px;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
+.chan strong{font:400 clamp(18px,1.6vw,22px)/1.2 var(--sans);letter-spacing:-.01em;word-break:break-word}
+.chan a:hover strong,.chan button:hover strong{color:var(--terra)}
+.chan .sms{display:none}
+.c-form{grid-column:7 / span 6}
+.f-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
+.field label,.legend{color:var(--mute)}
+.field input,.field textarea{width:100%;font:400 17px/1.4 var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:10px 0;min-height:46px}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:0;border-bottom-color:var(--terra);box-shadow:0 1px 0 var(--terra)}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap);margin:8px 0 26px}
+.checks label{display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--line);cursor:pointer}
+.checks input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:1px solid var(--ink);flex:none;margin:0;display:grid;place-content:center;cursor:pointer}
+.checks input:checked{background:var(--terra);border-color:var(--terra)}
+.checks input:checked::after{content:"";width:6px;height:6px;background:var(--white)}
+.f-foot{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:8px}
+.f-foot small{color:var(--mute);max-width:36ch;font-size:13px}
+
+/* Lábléc */
+footer{border-top:1px solid var(--line);padding-top:28px;padding-bottom:36px}
+footer .grid{row-gap:14px}
+footer .f1{grid-column:1 / span 4}
+footer .f2{grid-column:5 / span 4}
+footer .f3{grid-column:9 / span 4;justify-self:end;text-align:right}
+footer a:hover{color:var(--terra)}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--white);padding:12px 16px;font:400 12px/1.4 var(--mono);pointer-events:none;transition:opacity .2s,transform .2s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Tablet */
+@media (max-width:1020px){
+  .nav{grid-column:4 / span 6;gap:20px}
+  .hero-text{grid-column:1 / span 5}
+  .hero-img{grid-column:6 / span 7}
+  .svc h2{grid-column:3 / span 4}
+  .svc-body{grid-column:7 / span 6}
+  .svc-side{grid-column:7 / span 6;flex-direction:row;align-items:center;justify-content:space-between}
+  .svc-side img{display:none}
+}
+
+/* Mobil */
+@media (max-width:760px){
+  :root{--head-h:56px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .grid > *{grid-column:1 / -1 !important}
+  .nav,.top-tel{display:none}
+  .top .grid{grid-template-columns:minmax(0,1fr) auto}
+  .logo{grid-column:auto !important}
+  .menu-btn{grid-column:auto !important;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 0 0 12px;border:0;background:none;cursor:pointer}
+  .menu-btn i{width:8px;height:8px;background:var(--ink);transition:background .2s}
+  .menu-btn[aria-expanded="true"] i{background:var(--terra)}
+  .mnav{position:fixed;left:0;right:0;top:var(--head-h);z-index:19;background:var(--white);border-bottom:1px solid var(--ink);padding:8px var(--pad) 18px}
+  .mnav.open{display:block}
+  .mnav a{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid var(--line);font:400 24px/1 var(--sans);letter-spacing:-.02em}
+  .mnav a[aria-current="page"]{color:var(--terra)}
+  .mnav .mono{display:block;margin-top:16px}
+
+  .hero{min-height:0;padding-top:20px}
+  .hero .grid{min-height:0}
+  .hero-text{gap:28px}
+  .hero h1{font-size:clamp(34px,10.4vw,46px);margin-top:16px}
+  .hero-lead{margin-top:18px}
+  .hero-cta{margin-top:24px}
+  .hero-cta .btn{flex:1 1 auto;justify-content:space-between}
+  .hero-img{min-height:0;aspect-ratio:4/5;order:-1}
+  .hero-text{order:0}
+
+  .intro{padding-top:80px}
+  .intro .mono{margin-bottom:18px}
+
+  /* húzható sáv */
+  .strip{padding-left:0;padding-right:0}
+  .strip-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 var(--pad);scroll-padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .strip-track::-webkit-scrollbar{display:none}
+  .trade{flex:0 0 78%;scroll-snap-align:start}
+  .strip-foot{display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad) 0}
+  .dots{display:flex;gap:8px}
+  .dots span{width:18px;height:2px;background:var(--line);transition:background .2s}
+  .dots span.on{background:var(--terra)}
+
+  .pair .b{width:62%;justify-self:end}
+
+  .band .big{font-size:clamp(30px,10vw,44px)}
+  .band .row .btn{flex:1 1 auto;justify-content:space-between}
+
+  .p-head .mono{margin-bottom:0}
+  /* ragadós témasín */
+  .rail{display:flex;position:sticky;top:var(--head-h);z-index:10;background:var(--white);border-bottom:1px solid var(--line);overflow-x:auto;gap:0;padding:0 var(--pad);scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail button{flex:none;min-height:46px;padding:0 14px;border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;white-space:nowrap;font:400 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.02em;color:var(--mute)}
+  .rail button:first-child{padding-left:0}
+  .rail button.on{color:var(--ink);border-bottom-color:var(--terra)}
+  .svc-list{border-top:0}
+  .svc .code{padding-top:0}
+  .svc-side{flex-direction:row;justify-content:flex-start}
+
+  .about-img{position:static}
+  .princ div{grid-template-columns:minmax(0,1fr);gap:6px}
+
+  .chan .sms{display:flex}
+  .f-row,.checks{grid-template-columns:minmax(0,1fr)}
+  .f-foot .btn{width:100%;justify-content:space-between}
+
+  footer .f3{justify-self:start;text-align:left}
+}
+@media (max-width:360px){
+  .logo span{display:none}
+}
+</style>
+</head>
+<body>
+
+<script>
+{const r=document.documentElement;let w=0;window.__heroH=(force)=>{if(!force&&innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};window.__heroH();addEventListener('resize',()=>window.__heroH())}
+</script>
+
+<header class="top">
+  <div class="grid wrap">
+    <a class="logo" href="#/" aria-label="Májer Lakásfelújítás – kezdőlap"><b>Májer</b><span class="mono">Lakásfelújítás</span></a>
+    <nav class="nav mono" aria-label="Fő navigáció">
+      <a href="#/">Kezdőlap</a>
+      <a href="#/szolgaltatasok">Szolgáltatások</a>
+      <a href="#/rolunk">Rólunk</a>
+      <a href="#/kapcsolat">Kapcsolat</a>
+    </nav>
+    <a class="top-tel mono" href="tel:+36205109659">+36 20 510 9659</a>
+    <button class="menu-btn mono" type="button" aria-expanded="false" aria-controls="mnav"><span>Menü</span><i aria-hidden="true"></i></button>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Mobil navigáció">
+  <a href="#/">Kezdőlap</a>
+  <a href="#/szolgaltatasok">Szolgáltatások</a>
+  <a href="#/rolunk">Rólunk</a>
+  <a href="#/kapcsolat">Kapcsolat</a>
+  <a class="mono faded" href="tel:+36205109659">Hívás: +36 20 510 9659</a>
+</nav>
+
+<main id="app"></main>
+
+<footer class="wrap">
+  <div class="grid mono">
+    <div class="f1">Májer Lakásfelújítás<br><span class="faded">Teljes körű lakásfelújítás</span></div>
+    <div class="f2"><a href="tel:+36205109659">+36 20 510 9659</a><br><a href="mailto:majerkrisutian76@gmail.com">majerkrisutian76@gmail.com</a></div>
+    <div class="f3 faded">A képek illusztrációk</div>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<!-- Kezdőlap -->
+<template id="t-home">
+  <section class="hero wrap">
+    <div class="grid">
+      <div class="hero-text">
+        <div>
+          <p class="mono faded">Teljes körű lakásfelújítás</p>
+          <h1>Egy lakás, egy terv, egy felelős.</h1>
+          <p class="hero-lead">Bontástól a festésig minden szakág egy kézben: Önnek egyetlen emberrel kell egyeztetnie, a munkák pedig jó sorrendben követik egymást.</p>
+          <div class="hero-cta">
+            <a class="btn t" href="#/kapcsolat">Felmérést kérek <i aria-hidden="true"></i></a>
+            <a class="tlink" href="tel:+36205109659">+36 20 510 9659</a>
+          </div>
+        </div>
+        <dl class="hero-meta mono">
+          <dt class="faded">Munka</dt><dd>Lakások teljes felújítása</dd>
+          <dt class="faded">Kezdés</dt><dd>Helyszíni felméréssel</dd>
+          <dt class="faded">Kapcsolat</dt><dd>Májer Krisztián</dd>
+        </dl>
+      </div>
+      <figure class="hero-img">
+        <img src="https://images.pexels.com/photos/8146156/pexels-photo-8146156.jpeg?auto=compress&cs=tinysrgb&w=1600" width="1600" height="1067" alt="Világos, üres szoba fehér falakkal, nagy ablakokkal és fa padlóval" fetchpriority="high">
+        <figcaption class="cap mono faded">Illusztráció</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="intro wrap">
+    <div class="grid">
+      <p class="mono faded">Szemlélet</p>
+      <div class="intro-body">
+        <h2>A jó felújítás nem a burkolásnál kezdődik, hanem a sorrendnél.</h2>
+        <p>Előbb a bontás és a vezetékek, aztán a falak és az aljzat, végül a burkolat és a festés. Ha ez egy kézben van, nem kell szakemberek között közvetítenie, és a munkák nem akadályozzák egymást.</p>
+        <a class="tlink" href="#/szolgaltatasok">Szakágak <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip wrap" aria-label="Szakágak">
+    <div class="strip-track">
+      <a class="trade" href="#/szolgaltatasok/bontas">
+        <figure><img src="https://images.pexels.com/photos/7937304/pexels-photo-7937304.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="1350" alt="Lakás szerkezetkész állapotban, csupasz falakkal és ajtónyílásokkal" loading="lazy"></figure>
+        <div class="trade-info"><h3>Bontás és előkészítés</h3><span class="mono faded">Illusztráció</span></div>
+      </a>
+      <a class="trade" href="#/szolgaltatasok/gipszkarton">
+        <figure><img src="https://images.pexels.com/photos/5691622/pexels-photo-5691622.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="1350" alt="Fal glettelése simítóval, közeli kép" loading="lazy"></figure>
+        <div class="trade-info"><h3>Falak, glett, gipszkarton</h3><span class="mono faded">Illusztráció</span></div>
+      </a>
+      <a class="trade" href="#/szolgaltatasok/burkolas">
+        <figure><img src="https://images.pexels.com/photos/34992780/pexels-photo-34992780.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="1350" alt="Világos, letisztult fürdőszoba zuhanyfallal" loading="lazy"></figure>
+        <div class="trade-info"><h3>Burkolás, fürdőszoba</h3><span class="mono faded">Illusztráció</span></div>
+      </a>
+    </div>
+    <div class="strip-foot"><span class="mono faded">Húzza oldalra</span><div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div></div>
+  </section>
+
+  <section class="pair grid wrap">
+    <figure class="a">
+      <img src="https://images.pexels.com/photos/5691495/pexels-photo-5691495.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="933" alt="Felújítás alatt álló világos szoba új laminált padlóval" loading="lazy">
+      <figcaption class="mono faded"><span>Felújítás közben</span><span>Illusztráció</span></figcaption>
+    </figure>
+    <figure class="b">
+      <img src="https://images.pexels.com/photos/5691533/pexels-photo-5691533.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="1350" alt="Ajtónyílás egy felújítás alatt álló lakásban" loading="lazy">
+      <figcaption class="mono faded"><span>Átjárás</span><span>Illusztráció</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="intro wrap">
+    <div class="grid">
+      <p class="mono faded">Egy kapcsolattartó</p>
+      <div class="intro-body">
+        <h2>Kérdése van? Egy embert hív, aki az egész munkát látja.</h2>
+        <p>A felmérésen átbeszéljük, mi készüljön el, milyen sorrendben, és mire kell figyelni az anyagválasztásnál.</p>
+        <a class="tlink" href="#/rolunk">Rólunk <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wrap">
+    <div class="grid">
+      <p class="mono faded">Felmérés</p>
+      <div class="band-body">
+        <a class="big" href="tel:+36205109659">+36 20 510 9659</a>
+        <p>Hívjon, vagy írja meg röviden, mit szeretne felújítani. Visszahívom, és egyeztetünk egy helyszíni felmérést.</p>
+        <div class="row">
+          <a class="btn" href="#/kapcsolat">Ajánlatkérés <i aria-hidden="true"></i></a>
+          <a class="tlink" href="mailto:majerkrisutian76@gmail.com">majerkrisutian76@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<!-- Szolgáltatások -->
+<template id="t-szolgaltatasok">
+  <section class="p-head grid wrap">
+    <p class="mono faded">Szolgáltatások</p>
+    <h1>Minden, ami egy lakás felújításához kell.</h1>
+    <p>A teljes körű felújítás szokásos szakágai, egy kézben összehangolva. Válassza ki, melyikre van szüksége, és az ajánlatkérőbe már be is kerül.</p>
+  </section>
+
+  <div class="rail" role="tablist" aria-label="Ugrás szakágra">
+    <button type="button" data-go="felmeres">Felmérés</button>
+    <button type="button" data-go="bontas">Bontás</button>
+    <button type="button" data-go="komuves">Kőműves</button>
+    <button type="button" data-go="gipszkarton">Gipszkarton</button>
+    <button type="button" data-go="burkolas">Burkolás</button>
+    <button type="button" data-go="festes">Festés</button>
+    <button type="button" data-go="gepeszet">Gépészet</button>
+  </div>
+
+  <div class="svc-list wrap">
+    <article class="svc grid" id="felmeres">
+      <p class="code mono faded">Sz / Felmérés</p>
+      <h2>Felmérés és ütemezés</h2>
+      <div class="svc-body"><p>Helyszíni bejárás, a kívánt munkák összegyűjtése, és a szakágak sorrendjének megtervezése, hogy a felújítás ne akadjon el félúton.</p>
+        <ul class="mono"><li>Bejárás</li><li>Munkák listája</li><li>Sorrend</li><li>Anyagok egyeztetése</li></ul></div>
+      <div class="svc-side"><button class="want" type="button" data-want="Felmérés és ütemezés">Ezt kérem <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+    </article>
+    <article class="svc grid" id="bontas">
+      <p class="code mono faded">Sz / Bontás</p>
+      <h2>Bontás és előkészítés</h2>
+      <div class="svc-body"><p>Régi burkolatok, szaniterek és szükség esetén válaszfalak bontása, a megmaradó részek védelme, a törmelék kezelése.</p>
+        <ul class="mono"><li>Burkolatbontás</li><li>Falbontás</li><li>Takarás</li><li>Törmelék</li></ul></div>
+      <div class="svc-side"><img src="https://images.pexels.com/photos/7937304/pexels-photo-7937304.jpeg?auto=compress&cs=tinysrgb&w=600" width="600" height="900" alt="Szerkezetkész lakás belső tere" loading="lazy"><button class="want" type="button" data-want="Bontás és előkészítés">Ezt kérem <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+    </article>
+    <article class="svc grid" id="komuves">
+      <p class="code mono faded">Sz / Kőműves</p>
+      <h2>Kőműves munkák</h2>
+      <div class="svc-body"><p>Falazás, vakolás, javítások és aljzatkészítés: ezekre épül minden későbbi réteg, ezért itt dől el a végeredmény nagy része.</p>
+        <ul class="mono"><li>Falazás</li><li>Vakolás</li><li>Aljzat</li><li>Javítások</li></ul></div>
+      <div class="svc-side"><img src="https://images.pexels.com/photos/5691606/pexels-photo-5691606.jpeg?auto=compress&cs=tinysrgb&w=600" width="600" height="900" alt="Vakolat simítása glettvassal" loading="lazy"><button class="want" type="button" data-want="Kőműves munkák">Ezt kérem <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+    </article>
+    <article class="svc grid" id="gipszkarton">
+      <p class="code mono faded">Sz / Gipszkarton</p>
+      <h2>Gipszkarton és glettelés</h2>
+      <div class="svc-body"><p>Álmennyezet, előtétfal, új térelválasztás, és sík, festésre kész falfelületek.</p>
+        <ul class="mono"><li>Álmennyezet</li><li>Előtétfal</li><li>Válaszfal</li><li>Glett</li></ul></div>
+      <div class="svc-side"><img src="https://images.pexels.com/photos/5691622/pexels-photo-5691622.jpeg?auto=compress&cs=tinysrgb&w=600" width="600" height="900" alt="Fal glettelése" loading="lazy"><button class="want" type="button" data-want="Gipszkarton és glettelés">Ezt kérem <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+    </article>
+    <article class="svc grid" id="burkolas">
+      <p class="code mono faded">Sz / Burkolás</p>
+      <h2>Burkolás</h2>
+      <div class="svc-body"><p>Fürdőszoba, konyha, előszoba és szobák: hideg- és melegburkolatok lerakása az előkészített aljzatra és falakra.</p>
+        <ul class="mono"><li>Fürdőszoba</li><li>Konyha</li><li>Járólap</li><li>Padló</li></ul></div>
+      <div class="svc-side"><img src="https://images.pexels.com/photos/29181495/pexels-photo-29181495.jpeg?auto=compress&cs=tinysrgb&w=600" width="600" height="400" alt="Fehér csempe felrakása folyamatban" loading="lazy"><button class="want" type="button" data-want="Burkolás">Ezt kérem <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+    </article>
+    <article class="svc grid" id="festes">
+      <p class="code mono faded">Sz / Festés</p>
+      <h2>Festés</h2>
+      <div class="svc-body"><p>Alapozás és festés: az utolsó réteg, ami a lakás összképét adja.</p>
+        <ul class="mono"><li>Alapozás</li><li>Falfestés</li><li>Mennyezet</li></ul></div>
+      <div class="svc-side"><img src="https://images.pexels.com/photos/5691596/pexels-photo-5691596.jpeg?auto=compress&cs=tinysrgb&w=600" width="600" height="900" alt="Fehér fal simítása" loading="lazy"><button class="want" type="button" data-want="Festés">Ezt kérem <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+    </article>
+    <article class="svc grid" id="gepeszet">
+      <p class="code mono faded">Sz / Gépészet</p>
+      <h2>Víz, fűtés, villany</h2>
+      <div class="svc-body"><p>A vezetékek cseréje és áthelyezése a teljes körű felújítás része. Ezek idejét a többi munkához igazítjuk, hogy a falak csak egyszer nyíljanak meg.</p>
+        <ul class="mono"><li>Vízvezeték</li><li>Fűtés</li><li>Villany</li></ul></div>
+      <div class="svc-side"><button class="want" type="button" data-want="Víz, fűtés, villany">Ezt kérem <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+    </article>
+  </div>
+  <div class="svc-note grid wrap"><p>A pontos munkák köre és a kivitelezés részletei a helyszíni felmérésen derülnek ki. A képek illusztrációk.</p></div>
+</template>
+
+<!-- Rólunk -->
+<template id="t-rolunk">
+  <section class="about grid wrap">
+    <figure class="about-img">
+      <img src="https://images.pexels.com/photos/5691527/pexels-photo-5691527.jpeg?auto=compress&cs=tinysrgb&w=1200" width="1200" height="1800" alt="Nyitott ajtó egy felújítás alatt álló világos lakásban" loading="lazy">
+      <figcaption class="mono faded">Illusztráció</figcaption>
+    </figure>
+    <div class="about-text">
+      <p class="mono faded">Rólunk</p>
+      <h1>Májer Krisztián</h1>
+      <p class="lead">Teljes körű lakásfelújítással foglalkozom: a felméréstől az utolsó festékrétegig.</p>
+      <p class="body">Egy felújításnál a legtöbb gondot nem egy-egy munka okozza, hanem az, ami a munkák között történik: ki mikor jön, mi készül el előbb, és ki felel azért, ha valami csúszik. Ezért a teljes folyamatot egy kézben tartom, és Ön végig ugyanazzal az emberrel beszél.</p>
+      <p class="body">Letisztult, időtálló megoldásokat szeretek, ahol a részletek rendben vannak: egyenes falak, pontos illesztések, tiszta átadás.</p>
+      <div class="princ">
+        <div><h3>Egy kapcsolattartó</h3><p>Kérdéssel, változtatással egy számot kell hívnia.</p></div>
+        <div><h3>Átgondolt sorrend</h3><p>A szakágak egymásra épülnek, így nem kell semmit kétszer megcsinálni.</p></div>
+        <div><h3>Egyeztetett döntések</h3><p>Anyagot, megoldást és változtatást előre megbeszélünk.</p></div>
+      </div>
+      <div class="hero-cta" style="margin-top:44px">
+        <a class="btn t" href="#/kapcsolat">Felmérést kérek <i aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+</template>
+
+<!-- Kapcsolat -->
+<template id="t-kapcsolat">
+  <section class="contact grid wrap">
+    <div class="c-left">
+      <p class="mono faded">Kapcsolat</p>
+      <h1>Kezdjük egy felméréssel.</h1>
+      <p>Írja meg, mit szeretne felújítani, vagy hívjon. A pontos ajánlathoz a helyszínen nézzük meg a lakást.</p>
+      <div class="chan">
+        <a href="tel:+36205109659"><span><span class="mono faded">Telefon</span><br><strong>+36 20 510 9659</strong></span><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="sms" id="sms" href="sms:+36205109659"><span><span class="mono faded">SMS</span><br><strong>Üzenet előre megírva</strong></span><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <button type="button" id="copy"><span><span class="mono faded">E-mail · koppintásra másolja</span><br><strong>majerkrisutian76@gmail.com</strong></span><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="8" height="8"/><path d="M3 10V3h7"/></svg></button>
+      </div>
+    </div>
+    <form class="c-form" id="form" novalidate>
+      <div class="f-row">
+        <div class="field"><label class="mono" for="f-nev">Név</label><input id="f-nev" name="nev" autocomplete="name" enterkeyhint="next" required></div>
+        <div class="field"><label class="mono" for="f-tel">Telefon</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required></div>
+      </div>
+      <div class="f-row">
+        <div class="field"><label class="mono" for="f-hely">Település</label><input id="f-hely" name="hely" autocomplete="address-level2" enterkeyhint="next"></div>
+        <div class="field"><label class="mono" for="f-m2">Alapterület (m², ha tudja)</label><input id="f-m2" name="m2" inputmode="numeric" enterkeyhint="next"></div>
+      </div>
+      <p class="legend mono">Milyen munkák?</p>
+      <div class="checks">
+        <label><input type="checkbox" name="munka" value="Felmérés és ütemezés">Felmérés és ütemezés</label>
+        <label><input type="checkbox" name="munka" value="Bontás és előkészítés">Bontás és előkészítés</label>
+        <label><input type="checkbox" name="munka" value="Kőműves munkák">Kőműves munkák</label>
+        <label><input type="checkbox" name="munka" value="Gipszkarton és glettelés">Gipszkarton és glettelés</label>
+        <label><input type="checkbox" name="munka" value="Burkolás">Burkolás</label>
+        <label><input type="checkbox" name="munka" value="Festés">Festés</label>
+        <label><input type="checkbox" name="munka" value="Víz, fűtés, villany">Víz, fűtés, villany</label>
+        <label><input type="checkbox" name="munka" value="Teljes felújítás">Teljes felújítás</label>
+      </div>
+      <div class="field"><label class="mono" for="f-msg">Üzenet</label><textarea id="f-msg" name="msg" enterkeyhint="send" placeholder="Pl. panellakás, fürdőszoba és konyha felújítása"></textarea></div>
+      <div class="f-foot">
+        <button class="btn t" type="submit">Ajánlatkérés küldése <i aria-hidden="true"></i></button>
+        <small>A küldés megnyitja az e-mail programját a kitöltött levéllel.</small>
+      </div>
+    </form>
+  </section>
+</template>
+
+<script>
+(()=>{
+const app=document.getElementById('app');
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+const EMAIL='majerkrisutian76@gmail.com';
+const routes={
+  '':{t:'t-home',title:'Májer Lakásfelújítás – teljes körű lakásfelújítás'},
+  'szolgaltatasok':{t:'t-szolgaltatasok',title:'Szolgáltatások – Májer Lakásfelújítás'},
+  'rolunk':{t:'t-rolunk',title:'Rólunk – Májer Lakásfelújítás'},
+  'kapcsolat':{t:'t-kapcsolat',title:'Kapcsolat – Májer Lakásfelújítás'}
+};
+let pending=[];
+let observers=[];
+const toastEl=document.querySelector('.toast');let tt;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)};
+const buzz=()=>{if(navigator.vibrate)navigator.vibrate(8)};
+
+const menuBtn=document.querySelector('.menu-btn'),mnav=document.getElementById('mnav');
+const closeMenu=()=>{mnav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')};
+menuBtn.addEventListener('click',()=>{const o=!mnav.classList.contains('open');mnav.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',String(o));buzz()});
+
+function render(){
+  const raw=location.hash.replace(/^#\/?/,'');
+  const [page,sub]=raw.split('/');
+  const r=routes[page]||routes[''];
+  const key=routes[page]?page:'';
+  observers.forEach(o=>o.disconnect());observers=[];
+  app.innerHTML='';
+  app.appendChild(document.getElementById(r.t).content.cloneNode(true));
+  document.title=r.title;
+  document.querySelectorAll('.nav a,.mnav a[href^="#/"]').forEach(a=>{
+    const k=a.getAttribute('href').replace(/^#\/?/,'');
+    if(k===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  closeMenu();
+  window.__heroH(true);
+  window.scrollTo(0,0);
+  if(key==='')initHome();
+  if(key==='szolgaltatasok')initSvc(sub);
+  if(key==='kapcsolat')initContact();
+}
+
+function initHome(){
+  const track=app.querySelector('.strip-track'),dots=app.querySelectorAll('.dots span');
+  if(!track)return;
+  const items=[...track.children];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const i=items.indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('on',j===i))}})},{root:track,threshold:[.6]});
+  items.forEach(i=>io.observe(i));observers.push(io);
+}
+
+function initSvc(sub){
+  const rail=app.querySelector('.rail');
+  const btns=[...rail.querySelectorAll('button')];
+  const go=id=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})};
+  btns.forEach(b=>b.addEventListener('click',()=>{go(b.dataset.go);buzz()}));
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){btns.forEach(b=>{const on=b.dataset.go===e.target.id;b.classList.toggle('on',on);if(on&&getComputedStyle(rail).display!=='none')rail.scrollTo({left:b.offsetLeft-16,behavior:'smooth'})})}})},{rootMargin:'-45% 0px -50% 0px'});
+  app.querySelectorAll('.svc').forEach(s=>io.observe(s));observers.push(io);
+  app.querySelectorAll('[data-want]').forEach(b=>b.addEventListener('click',()=>{pending=[b.dataset.want];buzz();location.hash='#/kapcsolat'}));
+  if(sub)requestAnimationFrame(()=>{const el=document.getElementById(sub);if(el)window.scrollTo(0,el.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(el).scrollMarginTop)||0))});
+}
+
+function initContact(){
+  const form=document.getElementById('form');
+  if(pending.length){form.querySelectorAll('input[name=munka]').forEach(c=>{if(pending.includes(c.value))c.checked=true});toast('Kijelölve: '+pending.join(', '));pending=[]}
+  const sms=document.getElementById('sms');
+  const body='Jó napot! Lakásfelújítással kapcsolatban keresem, kérem hívjon vissza.';
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
+  sms.href='sms:+36205109659'+(ios?'&':'?')+'body='+encodeURIComponent(body);
+  document.getElementById('copy').addEventListener('click',()=>{
+    const done=()=>{toast('E-mail-cím másolva');buzz()};
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(EMAIL).then(done,()=>{location.href='mailto:'+EMAIL});
+    else{const t=document.createElement('textarea');t.value=EMAIL;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){location.href='mailto:'+EMAIL}t.remove()}
+  });
+  const inputs=[...form.querySelectorAll('input:not([type=checkbox])')];
+  inputs.forEach((inp,i)=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const n=inputs[i+1]||form.querySelector('textarea');n.focus()}}));
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const f=new FormData(form);
+    if(!f.get('nev')||!f.get('tel')){toast('Kérjük, adja meg nevét és telefonszámát');(f.get('nev')?form.tel:form.nev).focus();return}
+    const munkak=f.getAll('munka').join(', ')||'–';
+    const text=`Név: ${f.get('nev')}\nTelefon: ${f.get('tel')}\nTelepülés: ${f.get('hely')||'–'}\nAlapterület: ${f.get('m2')||'–'}\nMunkák: ${munkak}\n\n${f.get('msg')||''}`;
+    location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Ajánlatkérés – lakásfelújítás')+'&body='+encodeURIComponent(text);
+  });
+}
+
+addEventListener('hashchange',render);
+render();
+})();
+</script>
+</body>
+</html>

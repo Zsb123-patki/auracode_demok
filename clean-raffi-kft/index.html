@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Raffi Kft. – takarítás és bontás</title>
+<meta name="description" content="Clean Raffi Kft.: takarítás és bontási munkák. Kérjen ajánlatot telefonon vagy e-mailben.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2a4a;--navy-2:#163a63;--aqua:#bdeee4;--aqua-2:#dff7f1;--sky:#eef8ff;
+  --lemon:#e9f24a;--ink:#0f2a4a;--muted:#4b6180;--white:#fff;
+  --r:28px;--pad:clamp(18px,4vw,48px);
+  --f:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--f);color:var(--ink);background:var(--white);font-size:17px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.ico{width:16px;height:16px;flex:none}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid #e3ecf5}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:50%;background:var(--aqua);box-shadow:inset -7px 0 0 var(--navy)}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px var(--f);text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--navy);color:var(--white)}
+.btn-lemon{background:var(--lemon);color:var(--navy)}
+.btn-ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+/* hero */
+.hero{min-height:var(--hero-h,640px);max-height:none;padding:20px 0 28px;display:flex}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;width:100%}
+.hero-text{background:var(--aqua);border-radius:var(--r);padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;transition:background .35s,color .35s}
+.kick{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(46px,7.4vw,104px);line-height:.94;letter-spacing:-.045em;font-weight:800}
+h1 em{font-style:normal;display:inline-block;background:var(--lemon);color:var(--navy);padding:0 .14em;border-radius:.18em}
+.hero-lead{font-size:19px;max-width:30em;color:inherit;opacity:.85}
+.switch{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--white);border-radius:999px;padding:5px;width:max-content;max-width:100%;position:relative}
+.switch button{position:relative;z-index:1;border:0;background:transparent;font:600 16px var(--f);color:var(--navy);min-height:46px;padding:0 26px;border-radius:999px;cursor:pointer}
+.switch .knob{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--navy);transition:transform .3s cubic-bezier(.3,.7,.2,1)}
+.switch button[aria-pressed=true]{color:var(--white)}
+body.demo .switch .knob{transform:translateX(100%)}
+.hero-media{border-radius:var(--r);overflow:hidden;position:relative;background:var(--sky)}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.hero-media .b{opacity:0}
+body.demo .hero-media .a{opacity:0}
+body.demo .hero-media .b{opacity:1}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+body.demo .hero-text{background:var(--navy);color:var(--white)}
+body.demo .hero-text .btn-dark{background:var(--lemon);color:var(--navy)}
+/* services */
+.sec{padding:clamp(72px,10vw,130px) 0}
+.sec-head{text-align:center;max-width:760px;margin:0 auto clamp(36px,5vw,64px)}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:1;letter-spacing:-.035em;font-weight:700}
+.sec-head p{margin-top:16px;color:var(--muted);font-size:18px}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.line{border-radius:var(--r);padding:clamp(26px,3.6vw,44px);display:flex;flex-direction:column;gap:26px;min-width:0}
+.line.c{background:var(--aqua-2)}
+.line.d{background:var(--navy);color:var(--white)}
+.line-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.line h3{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;line-height:1;font-weight:700}
+.line .tag{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.line .ph{border-radius:20px;overflow:hidden;aspect-ratio:16/10}
+.line .ph img{width:100%;height:100%;object-fit:cover}
+.items{list-style:none;display:grid;gap:0}
+.items li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-top:1px solid rgba(15,42,74,.14)}
+.line.d .items li{border-color:rgba(255,255,255,.18)}
+.items span{font-size:18px;font-weight:500}
+.ask{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:0;font:600 14px var(--f);cursor:pointer;background:var(--navy);color:var(--white)}
+.line.d .ask{background:var(--lemon);color:var(--navy)}
+.ask:active{transform:scale(.96)}
+.dots{display:none}
+/* promise */
+.promise{background:var(--sky)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.p{background:var(--white);border-radius:var(--r);padding:34px 30px;min-width:0}
+.p .ic{width:52px;height:52px;border-radius:16px;background:var(--aqua);display:grid;place-items:center;margin-bottom:26px}
+.p .ic svg{width:24px;height:24px}
+.p h3{font-size:24px;letter-spacing:-.02em;line-height:1.15;margin-bottom:10px}
+.p p{color:var(--muted)}
+/* gallery strip */
+.strip{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;margin-top:20px}
+.strip figure{border-radius:var(--r);overflow:hidden;aspect-ratio:16/11;min-width:0}
+.strip img{width:100%;height:100%;object-fit:cover}
+.note{font-size:13px;color:var(--muted);margin-top:14px;text-align:center}
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px}
+.c-left{background:var(--lemon);border-radius:var(--r);padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-width:0}
+.c-left h2{font-size:clamp(38px,5vw,68px)}
+.chan{display:grid;gap:10px}
+.chan a,.chan button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 22px;border-radius:18px;background:var(--white);text-decoration:none;font:600 17px var(--f);color:var(--navy);border:0;cursor:pointer;width:100%;text-align:left;word-break:break-all}
+.chan small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.form{background:var(--aqua-2);border-radius:var(--r);padding:clamp(28px,4vw,52px);display:grid;gap:16px;min-width:0}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.form input,.form select,.form textarea{font:500 17px var(--f);color:var(--navy);background:var(--white);border:2px solid transparent;border-radius:16px;padding:14px 16px;min-height:52px;width:100%;outline:none}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--navy)}
+.form textarea{min-height:130px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form .btn{justify-self:start}
+.form .hint{font-size:13px;color:var(--muted)}
+footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--navy);color:var(--white);padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mbar{display:none}
+@media (max-width:900px){
+  .nav ul{display:none}
+  .hero{padding:12px 0 20px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:12px}
+  .hero-media{min-height:220px}
+  .lines{grid-template-columns:minmax(0,1fr)}
+  .pgrid{grid-template-columns:minmax(0,1fr)}
+  .strip{grid-template-columns:minmax(0,1fr);gap:12px}
+  .contact .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .nav .btn{display:none}
+  .hero-text{gap:28px;padding:26px 22px}
+  .hero-lead{font-size:17px}
+  .switch{width:100%}
+  .switch button{padding:0 10px}
+  .hero-cta .btn{flex:1 1 auto}
+  /* húzható kártyasáv az ígéretekhez */
+  .pgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scrollbar-width:none}
+  .pgrid::-webkit-scrollbar{display:none}
+  .p{flex:0 0 82%;scroll-snap-align:start}
+  .dots{display:flex;justify-content:center;gap:8px;margin-top:18px;align-items:center}
+  .dots i{width:8px;height:8px;border-radius:50%;background:#c6d3e2;transition:.2s}
+  .dots i.on{background:var(--navy);width:22px;border-radius:8px}
+  .dots span{font-size:13px;color:var(--muted);margin-left:10px}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .form .btn{justify-self:stretch}
+  /* alsó sáv mobil csatornákkal */
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--navy);border-radius:999px;padding:6px;gap:6px}
+  .mbar a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;color:var(--white);text-decoration:none;font-weight:600;font-size:15px;padding:0 10px}
+  .mbar a.hl{background:var(--lemon);color:var(--navy)}
+  footer{padding-bottom:110px}
+  .toast{bottom:84px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Clean Raffi</a>
+    <ul>
+      <li><a href="#szolgaltatasok">Szolgáltatások</a></li>
+      <li><a href="#hogyan">Hogyan dolgozunk</a></li>
+      <li><a href="#ajanlat">Ajánlatkérés</a></li>
+    </ul>
+    <a class="btn btn-dark" href="tel:+36305643682">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      +36 30 564 3682</a>
+  </div>
+</header>
+
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',Math.max(560,Math.min(innerHeight-68,860))+'px')};set();addEventListener('resize',set)}
+</script>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="switch" role="group" aria-label="Szolgáltatás választása">
+        <span class="knob"></span>
+        <button type="button" aria-pressed="true" data-mode="clean">Takarítás</button>
+        <button type="button" aria-pressed="false" data-mode="demo">Bontás</button>
+      </div>
+      <div>
+        <p class="kick" id="kick">Clean Raffi Kft.</p>
+        <h1 id="h1" style="margin-top:14px">Ragyogó <em>tisztaság</em>, minden sarokban.</h1>
+      </div>
+      <div style="display:grid;gap:22px">
+        <p class="hero-lead" id="lead">Lakások, irodák és házak takarítása. Mondja el, mire van szüksége, és ajánlatot küldünk.</p>
+        <div class="hero-cta">
+          <a class="btn btn-dark" href="#ajanlat" id="heroBtn">Ajánlatot kérek
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img class="a" src="https://images.pexels.com/photos/4239146/pexels-photo-4239146.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Kesztyűs kéz szivaccsal tükröt tisztít" width="1400" height="933">
+      <img class="b" src="https://images.pexels.com/photos/3990359/pexels-photo-3990359.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Kibontott, felújítás előtti szoba létrákkal" width="1400" height="933" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="szolgaltatasok">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Két szakma, egy csapat.</h2>
+      <p>Kitakarítunk, és ha kell, előtte bontunk is. Válassza ki, mire van szüksége, és az ajánlatkérő már ki is töltődik.</p>
+    </div>
+    <div class="lines">
+      <article class="line c" id="takaritas">
+        <div class="line-top"><h3>Takarítás</h3><span class="tag">Tiszta lap</span></div>
+        <div class="ph"><img src="https://images.pexels.com/photos/4107120/pexels-photo-4107120.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Takarítókesztyű és szórófejes flakon" width="1000" height="1500" loading="lazy"></div>
+        <ul class="items">
+          <li><span>Lakástakarítás</span><button class="ask" data-s="Lakástakarítás">Ezt kérem</button></li>
+          <li><span>Irodatakarítás</span><button class="ask" data-s="Irodatakarítás">Ezt kérem</button></li>
+          <li><span>Takarítás felújítás vagy bontás után</span><button class="ask" data-s="Takarítás felújítás/bontás után">Ezt kérem</button></li>
+          <li><span>Költözés előtti és utáni takarítás</span><button class="ask" data-s="Költözéses takarítás">Ezt kérem</button></li>
+        </ul>
+      </article>
+      <article class="line d" id="bontas">
+        <div class="line-top"><h3>Bontás</h3><span class="tag">Helyet csinálunk</span></div>
+        <div class="ph"><img src="https://images.pexels.com/photos/3990359/pexels-photo-3990359.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Felújítás előtti, kibontott helyiség" width="1000" height="667" loading="lazy"></div>
+        <ul class="items">
+          <li><span>Belső bontási munkák</span><button class="ask" data-s="Belső bontás">Ezt kérem</button></li>
+          <li><span>Burkolat és válaszfal bontása</span><button class="ask" data-s="Burkolat/válaszfal bontása">Ezt kérem</button></li>
+          <li><span>Bontás, majd takarítás egyben</span><button class="ask" data-s="Bontás + takarítás">Ezt kérem</button></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec promise" id="hogyan">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Így dolgozunk.</h2>
+      <p>Egyszerűen, hogy Önnek ne legyen vele dolga.</p>
+    </div>
+    <div class="pgrid" id="pgrid">
+      <div class="p"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f2a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Elmondja, mit szeretne</h3><p>Telefonon, SMS-ben vagy e-mailben, ahogy Önnek kényelmes.</p></div>
+      <div class="p"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f2a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div><h3>Ajánlatot kap</h3><p>A munka alapján egyeztetjük az időpontot és a részleteket.</p></div>
+      <div class="p"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f2a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h3>Tiszta helyet kap vissza</h3><p>Bontás után sem marad Önre a takarítás: egy csapat, egy kézben.</p></div>
+    </div>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i><span>Húzza oldalra</span></div>
+    <div class="strip">
+      <figure><img src="https://images.pexels.com/photos/4239091/pexels-photo-4239091.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Zuhanyfal lehúzása ablakmosó lehúzóval" width="1400" height="2100" loading="lazy" style="object-position:50% 40%"></figure>
+      <figure><img src="https://images.pexels.com/photos/4108715/pexels-photo-4108715.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Seprű és lapát parkettán" width="800" height="533" loading="lazy"></figure>
+    </div>
+    <p class="note">Illusztráció (Pexels).</p>
+  </div>
+</section>
+
+<section class="sec contact" id="ajanlat">
+  <div class="wrap">
+    <div class="c-left">
+      <h2>Kérjen ajánlatot.</h2>
+      <div class="chan">
+        <a href="tel:+36305643682"><span><small>Hívjon</small>+36 30 564 3682</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a id="smsLink" href="sms:+36305643682"><span><small>Írjon SMS-t</small>Előre megírt üzenettel</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button type="button" id="copyMail"><span><small>E-mail cím másolása</small>lraffael299@gmail.com</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+      </div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <label>Mire van szüksége?
+        <select id="f-s">
+          <option>Lakástakarítás</option><option>Irodatakarítás</option><option>Takarítás felújítás/bontás után</option><option>Költözéses takarítás</option>
+          <option>Belső bontás</option><option>Burkolat/válaszfal bontása</option><option>Bontás + takarítás</option><option>Egyéb</option>
+        </select></label>
+      <div class="row2">
+        <label>Név<input id="f-n" autocomplete="name" enterkeyhint="next" required></label>
+        <label>Telefonszám<input id="f-t" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label>
+      </div>
+      <label>Település<input id="f-c" autocomplete="address-level2" enterkeyhint="next"></label>
+      <label>Röviden a munkáról<textarea id="f-m" enterkeyhint="done" placeholder="Pl. 2 szobás lakás, felújítás utáni takarítás"></textarea></label>
+      <button class="btn btn-dark" type="submit">Ajánlatkérés küldése
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="hint">A gomb megnyitja a levelezőjét a kitöltött üzenettel.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>Clean Raffi Kft. · takarítás és bontás</span><span><a href="tel:+36305643682">+36 30 564 3682</a> · <a href="mailto:lraffael299@gmail.com">lraffael299@gmail.com</a></span></div>
+</footer>
+
+<nav class="mbar" aria-label="Gyors kapcsolat">
+  <a href="tel:+36305643682"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Hívás</a>
+  <a id="smsBar" href="sms:+36305643682"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>SMS</a>
+  <a class="hl" href="#ajanlat">Ajánlat</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)};
+const copy={
+  clean:{h:'Ragyogó <em>tisztaság</em>, minden sarokban.',l:'Lakások, irodák és házak takarítása. Mondja el, mire van szüksége, és ajánlatot küldünk.',s:'Lakástakarítás'},
+  demo:{h:'Bontunk, <em>takarítunk</em>, átadjuk.',l:'Belső bontási munkák, utána takarítással együtt. Mondja el, mire van szüksége, és ajánlatot küldünk.',s:'Belső bontás'}
+};
+let mode='clean';
+$$('.switch button').forEach(b=>b.addEventListener('click',()=>{
+  mode=b.dataset.mode;buzz();
+  document.body.classList.toggle('demo',mode==='demo');
+  $$('.switch button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#h1').innerHTML=copy[mode].h;$('#lead').textContent=copy[mode].l;
+  $('#f-s').value=copy[mode].s;
+}));
+const sel=$('#f-s');
+$$('.ask').forEach(b=>b.addEventListener('click',()=>{
+  sel.value=b.dataset.s;buzz();
+  $('#ajanlat').scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(()=>$('#f-n').focus({preventScroll:true}),600);
+  toast('Kiválasztva: '+b.dataset.s);
+}));
+const smsBody='Jó napot! Ajánlatot szeretnék kérni takarításra/bontásra.';
+const sep=/iPad|iPhone|iPod/.test(navigator.userAgent)?'&':'?';
+['#smsLink','#smsBar'].forEach(id=>$(id).href='sms:+36305643682'+sep+'body='+encodeURIComponent(smsBody));
+$('#copyMail').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('lraffael299@gmail.com');toast('E-mail cím kimásolva')}catch(e){location.href='mailto:lraffael299@gmail.com'}
+  buzz();
+});
+const fields=['#f-n','#f-t','#f-c'];
+fields.forEach((id,i)=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$(fields[i+1]||'#f-m').focus()}}));
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim();
+  const body=`Szolgáltatás: ${v('#f-s')}\nNév: ${v('#f-n')}\nTelefon: ${v('#f-t')}\nTelepülés: ${v('#f-c')}\n\n${v('#f-m')}`;
+  location.href='mailto:lraffael299@gmail.com?subject='+encodeURIComponent('Ajánlatkérés: '+v('#f-s'))+'&body='+encodeURIComponent(body);
+});
+const g=$('#pgrid'),dots=$$('#dots i');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const i=[...g.children].indexOf(en.target);dots.forEach((d,k)=>d.classList.toggle('on',k===i))}}),{root:g,threshold:.6});
+  [...g.children].forEach(c=>io.observe(c));
+}
+})();
+</script>
+</body>
+</html>

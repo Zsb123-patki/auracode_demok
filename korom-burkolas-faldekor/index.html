@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korom Burkolás & Faldekor – faldekor-anyagok, burkolás, festés</title>
+<meta name="description" content="Dekorpanelek, díszlécek, stukkóelemek, dekorfestékek és tapéták – és ha kéri, a burkolást és a festést is elvégezzük.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ox:#5b1a24;      /* ökörvér */
+  --ox2:#46121b;
+  --sand:#e9dfcf;    /* homok */
+  --sand2:#d8c8ad;
+  --paper:#f5f0e7;
+  --ink:#141112;     /* fekete */
+  --mid:#6a6060;
+  --line:rgba(20,17,18,.16);
+  --serif:"Marcellus","Tenor Sans",Georgia,serif;
+  --sans:"Albert Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(18px,3.6vw,52px);
+  --gap:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.wrap{padding-left:var(--pad);padding-right:var(--pad);max-width:1480px;margin:0 auto}
+.ico{width:14px;height:14px;flex:0 0 14px;display:inline-block}
+/* type scale: 5 sizes */
+.t-xl{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7.4vw,112px);line-height:.98;letter-spacing:-.01em}
+.t-l{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,52px);line-height:1.06}
+.t-m{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.7vw,24px);line-height:1.25}
+.t-b{font-size:17px;line-height:1.6}
+.t-s{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.muted{color:var(--mid)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 26px;background:var(--ox);color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;transition:background .2s,transform .1s}
+.btn:hover{background:var(--ox2)}
+.btn:active{transform:scale(.98)}
+.btn--ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:#fff}
+.btn--light{background:var(--sand);color:var(--ink)}
+.btn--light:hover{background:#fff}
+.lnk{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;border-bottom:1px solid currentColor}
+.lnk:active{opacity:.7}
+
+/* announcement */
+.ann{background:var(--ink);color:var(--sand);font-size:13px}
+.ann .wrap{display:flex;justify-content:space-between;align-items:center;min-height:38px;gap:16px}
+.ann a{border-bottom:1px solid rgba(233,223,207,.4)}
+.ann .r{display:flex;gap:24px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+.hd .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:72px;gap:16px}
+.nav{display:flex;gap:30px}
+.nav a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding:12px 0;border-bottom:1px solid transparent}
+.nav a.on{border-bottom-color:var(--ox);color:var(--ox)}
+.logo{text-align:center;line-height:1}
+.logo b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:.22em;padding-left:.22em}
+.logo span{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;margin-top:6px;color:var(--mid)}
+.hd-r{display:flex;justify-content:flex-end;align-items:center;gap:22px}
+.cartbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.cartbtn .n{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;background:var(--ink);color:#fff;font-size:12px;letter-spacing:0}
+.cartbtn .n.has{background:var(--ox)}
+.cartbtn .ico{width:18px;height:18px;flex-basis:18px}
+.menubtn{display:none;min-height:44px;min-width:44px;align-items:center;justify-content:flex-start}
+.menubtn .ico{width:22px;height:22px;flex-basis:22px}
+.mnav{display:none}
+
+/* HERO: material board */
+.hero{background:var(--sand);min-height:min(calc(var(--hero-h,760px) - 110px),820px);display:flex}
+.hero .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);width:100%;padding-top:clamp(40px,6vw,84px);padding-bottom:clamp(40px,6vw,84px)}
+.hero-t{grid-column:1/span 5;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.hero-t .t-xl{margin-top:22px}
+.hero-t .t-xl em{font-style:normal;color:var(--ox)}
+.hero-t p{max-width:30em;margin-top:26px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;margin-top:34px}
+.board{grid-column:7/span 6;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:var(--gap);min-height:480px}
+.sw{position:relative;overflow:hidden;background:var(--sand2);display:block}
+.sw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.sw:hover img{transform:scale(1.03)}
+.sw:first-child{grid-row:1/span 2}
+.sw figcaption{position:absolute;left:0;bottom:0;background:var(--paper);padding:12px 16px 11px;display:flex;gap:14px;align-items:baseline}
+.sw figcaption i{font-style:normal;font-size:12px;color:var(--mid)}
+.sw figcaption span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+
+/* sections */
+.sec{padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(64px,8vw,120px)}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(28px,3.5vw,48px)}
+.sec-h .t-s{display:block;margin-bottom:14px}
+
+/* categories on oxblood */
+.cats{background:var(--ox);color:var(--sand)}
+.cats .t-s{color:var(--sand2)}
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.cat{display:block}
+.cat .im{aspect-ratio:4/5;overflow:hidden;background:var(--ox2)}
+.cat .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.cat:hover .im img{transform:scale(1.03)}
+.cat .cap{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px}
+.cat .cap .ico{transition:transform .2s}
+.cat:hover .cap .ico{transform:translateX(4px)}
+.dots{display:none}
+.hint{display:none}
+
+/* product grid */
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px var(--gap)}
+.pc{display:block}
+.pc .im{aspect-ratio:1/1;overflow:hidden;background:var(--sand)}
+.pc .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pc:hover .im img{transform:scale(1.03)}
+.pc .meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px;align-items:baseline}
+.pc .c{font-size:12px;color:var(--mid);margin-top:2px}
+.pc .pr{font-size:13px;color:var(--ox);white-space:nowrap}
+
+/* heading + image pair (reference rhythm) */
+.pair{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:center}
+.pair .im{grid-column:1/span 6;aspect-ratio:1/1;overflow:hidden}
+.pair .im img{width:100%;height:100%;object-fit:cover}
+.pair .tx{grid-column:7/span 6;padding-left:16.666%}
+.pair.rev .im{grid-column:7/span 6;order:2}
+.pair.rev .tx{grid-column:1/span 6;order:1;padding-left:0;padding-right:16.666%}
+.pair .tx p{margin-top:18px}
+.pair .tx .lnk,.pair .tx .btn{margin-top:32px}
+.pair + .pair{margin-top:clamp(64px,8vw,120px)}
+
+/* products page */
+.ph{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(24px,3vw,40px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:end}
+.ph h1{grid-column:1/span 7}
+.ph p{grid-column:9/span 4}
+.tabs{position:sticky;top:73px;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:32px;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:52px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;border-bottom:2px solid transparent;color:var(--mid)}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--ox)}
+.note{font-size:13px;color:var(--mid);margin-top:48px;max-width:46em}
+
+/* product detail */
+.pd{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);padding-top:clamp(28px,3vw,48px);padding-bottom:clamp(64px,8vw,120px)}
+.pd .gal{grid-column:1/span 7;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+.pd .gal .main{aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
+.pd .gal .main img{width:100%;height:100%;object-fit:cover}
+.pd .info{grid-column:9/span 4;position:sticky;top:110px;align-self:start}
+.crumb{font-size:12px;color:var(--mid);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.crumb a{border-bottom:1px solid var(--line)}
+.pd h1{margin:10px 0 18px}
+.pd .price{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:28px 0}
+.pd .price b{font-weight:500;color:var(--ox)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--ink);height:48px}
+.qty button{width:44px;height:46px;display:grid;place-items:center}
+.qty button:active{background:var(--sand)}
+.qty input{width:44px;text-align:center;border:0;background:transparent;-moz-appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none}
+.buy{display:flex;gap:12px;flex-wrap:wrap}
+.buy .btn{flex:1 1 auto;justify-content:center}
+.specs{margin-top:36px;border-top:1px solid var(--line)}
+.specs div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.specs dt{color:var(--mid)}
+.pd .help{margin-top:28px;font-size:14px;color:var(--mid)}
+.pd .help a{color:var(--ink);border-bottom:1px solid var(--line)}
+
+/* cart */
+.cart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);padding-top:clamp(28px,3vw,48px);padding-bottom:clamp(64px,8vw,120px)}
+.cart .list{grid-column:1/span 7}
+.cart .side{grid-column:9/span 4;align-self:start;background:var(--sand);padding:28px}
+.ci{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
+.ci:first-child{border-top:1px solid var(--line)}
+.ci img{width:96px;height:96px;object-fit:cover}
+.ci .c{font-size:12px;color:var(--mid)}
+.ci .rm{font-size:12px;color:var(--mid);border-bottom:1px solid var(--line);min-height:32px;margin-top:6px}
+.ci .qty{height:40px}.ci .qty button{height:38px;width:38px}.ci .qty input{width:36px}
+.empty{padding:40px 0;border-top:1px solid var(--line)}
+.side .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(20,17,18,.12);font-size:14px}
+.side .btn{width:100%;justify-content:center;margin-top:22px}
+.steps{display:flex;gap:28px;margin-bottom:30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.steps span{color:var(--mid);padding-bottom:8px;border-bottom:1px solid transparent}
+.steps span.on{color:var(--ink);border-bottom-color:var(--ox)}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:8px}
+.form input,.form textarea,.form select{width:100%;min-height:48px;padding:12px 14px;border:1px solid rgba(20,17,18,.35);background:#fff;border-radius:0;font-size:16px}
+.form textarea{min-height:120px;resize:vertical}
+.form input:focus,.form textarea:focus,.form select:focus{outline:2px solid var(--ox);outline-offset:-1px}
+.radio{display:flex;gap:10px;flex-wrap:wrap}
+.radio label{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border:1px solid rgba(20,17,18,.35);background:#fff;text-transform:none;letter-spacing:0;font-size:15px;font-weight:400;margin:0;cursor:pointer}
+.radio input{width:auto;min-height:0;accent-color:var(--ox)}
+.demo-note{margin-top:22px;padding:18px 20px;background:var(--ink);color:var(--sand);font-size:14px}
+.done{padding:28px;border:1px solid var(--ox);margin-top:24px}
+
+/* services page */
+.sv-hero{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px);border-bottom:1px solid var(--line)}
+.sv-hero .t-xl{max-width:11em}
+.sv-hero .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin-top:40px}
+.sv-hero .row p{grid-column:7/span 5}
+.sv-list{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.sv{grid-column:span 6}
+.sv .im{aspect-ratio:4/5;overflow:hidden}
+.sv .im img{width:100%;height:100%;object-fit:cover}
+.sv .n{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px;border-top:1px solid var(--ink);padding-top:14px}
+.sv ul{list-style:none;margin-top:18px;border-top:1px solid var(--line)}
+.sv li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sv .btn{margin-top:26px}
+.combo{background:var(--ink);color:var(--sand)}
+.combo .pair .tx p{color:rgba(233,223,207,.8)}
+
+/* contact page */
+.ct{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(64px,8vw,120px)}
+.ct .l{grid-column:1/span 5}
+.ct .r{grid-column:7/span 6}
+.chan{margin-top:40px;border-top:1px solid var(--line)}
+.chan a,.chan button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:64px;border-bottom:1px solid var(--line);text-align:left;gap:16px}
+.chan small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.chan b{font-weight:400;font-family:var(--serif);font-size:22px}
+.chan a:active,.chan button:active{background:var(--sand)}
+
+/* footer */
+.ft{background:var(--ink);color:var(--sand);padding-top:clamp(56px,7vw,96px);padding-bottom:32px}
+.ft-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.ft-top .big{grid-column:1/span 6}
+.ft-top .col{grid-column:span 2;font-size:14px}
+.ft-top .col .t-s{color:var(--sand2);display:block;margin-bottom:14px;font-size:11px}
+.ft-top .col a{display:block;padding:4px 0}
+.ft-b{display:flex;justify-content:space-between;gap:16px;margin-top:64px;padding-top:20px;border-top:1px solid rgba(233,223,207,.2);font-size:12px;color:rgba(233,223,207,.6)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--sand);padding:14px 20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- tablet ---------- */
+@media (max-width:1020px){
+  .board{grid-column:6/span 7}
+  .hero-t{grid-column:1/span 5}
+  .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pd .info,.cart .side{grid-column:8/span 5}
+  .pd .gal,.cart .list{grid-column:1/span 7}
+}
+/* ---------- mobile ---------- */
+@media (max-width:760px){
+  :root{--gap:12px}
+  .ann .r{display:none}
+  .ann .wrap{justify-content:center;text-align:center}
+  .hd .wrap{min-height:62px;grid-template-columns:auto 1fr auto}
+  .nav{display:none}
+  .menubtn{display:inline-flex}
+  .logo b{font-size:22px}
+  .logo span{font-size:9px}
+  .cartbtn .lbl{display:none}
+  .mnav{display:block;position:fixed;left:0;right:0;top:100px;bottom:0;background:var(--paper);z-index:29;padding:12px var(--pad) 40px;transform:translateX(-100%);transition:transform .25s;overflow:auto}
+  .mnav.on{transform:none}
+  .mnav a{display:flex;justify-content:space-between;align-items:center;min-height:64px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:28px}
+  .mnav .c{margin-top:28px;font-size:14px;color:var(--mid)}
+  .hero{min-height:0}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:32px;padding-bottom:28px;gap:32px}
+  .hero-t,.board{grid-column:1/-1}
+  .hero-t .t-xl{font-size:clamp(44px,13vw,60px)}
+  .hero-t{gap:0}
+  .board{min-height:0;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto}
+  .sw:first-child{aspect-ratio:auto}
+  .sw:not(:first-child){aspect-ratio:1/1}
+  .sw figcaption{padding:8px 10px}
+  .sw figcaption i{display:none}
+  .sw figcaption span{font-size:10px;letter-spacing:.1em}
+  .sec-h{flex-direction:column;align-items:flex-start}
+  .pc .meta{flex-direction:column;gap:6px}
+  /* swipe strips */
+  .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad) * -1);padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-left:var(--pad)}
+  .strip::-webkit-scrollbar{display:none}
+  .strip > *{flex:0 0 74%;scroll-snap-align:start}
+  .strip::after{content:'';flex:0 0 1px}
+  .strip.pgrid > *{flex-basis:64%}
+  .dots{display:flex;gap:8px;margin-top:22px;align-items:center}
+  .dots i{width:22px;height:2px;background:currentColor;opacity:.25;transition:opacity .2s,width .2s}
+  .dots i.on{opacity:1;width:36px}
+  .hint{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+  .pgrid:not(.strip){grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}
+  .pair,.ph,.pd,.cart,.sv-list,.ct,.ft-top,.sv-hero .row{grid-template-columns:minmax(0,1fr)}
+  .pair .im,.pair .tx,.pair.rev .im,.pair.rev .tx{grid-column:1/-1;order:0;padding:0}
+  .pair .tx{margin-top:8px}
+  .ph h1,.ph p,.pd .gal,.pd .info,.cart .list,.cart .side,.sv,.ct .l,.ct .r,.ft-top .big,.ft-top .col,.sv-hero .row p{grid-column:1/-1}
+  .tabs{top:63px}
+  .tabs .wrap{gap:24px}
+  .pd .info{position:static}
+  .pd .gal .main{aspect-ratio:1/1;margin:0 calc(var(--pad) * -1)}
+  .sv + .sv{margin-top:48px}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .cart .side{padding:22px;margin:0 calc(var(--pad) * -1)}
+  .ci{grid-template-columns:72px minmax(0,1fr);gap:14px}
+  .ci img{width:72px;height:72px}
+  .ci .qty{grid-column:2;justify-self:start}
+  .ft-top .col{margin-top:20px}
+  .ft-b{flex-direction:column}
+}
+@media (max-width:360px){
+  .logo b{letter-spacing:.14em;font-size:20px}
+  .btn{padding:0 18px}
+  .steps{gap:16px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arr" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 20 20"><path d="M4 6.5h12l-1 11H5l-1-11zM7 6.5V5a3 3 0 0 1 6 0v1.5" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 22 22"><path d="M2 7h18M2 15h12" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 22 22"><path d="M4 4l14 14M18 4L4 18" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 16 16"><path d="M3 8h10" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 16 16"><path d="M1 8h14M11 4l4 4-4 4M5 4L1 8l4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+</svg>
+
+<div class="ann"><div class="wrap">
+  <span>Faldekor-anyagok – és ha kéri, a burkolást és a festést is elvégezzük.</span>
+  <span class="r"><a href="tel:+36303835322">+36 30 383 5322</a></span>
+</div></div>
+
+<header class="hd"><div class="wrap">
+  <div style="display:flex;align-items:center">
+    <button class="menubtn" id="menubtn" aria-label="Menü" aria-expanded="false"><svg class="ico"><use href="#i-menu"/></svg></button>
+    <nav class="nav" aria-label="Fő menü">
+      <a href="#/termekek" data-nav="termekek">Termékek</a>
+      <a href="#/szolgaltatasok" data-nav="szolgaltatasok">Kivitelezés</a>
+      <a href="#/kapcsolat" data-nav="kapcsolat">Kapcsolat</a>
+    </nav>
+  </div>
+  <a class="logo" href="#/" aria-label="Korom – kezdőlap"><b>KOROM</b><span>burkolás · festés · faldekor</span></a>
+  <div class="hd-r">
+    <a class="cartbtn" href="#/kosar" data-nav="kosar"><span class="lbl">Kosár</span><svg class="ico"><use href="#i-bag"/></svg><span class="n" id="cartn">0</span></a>
+  </div>
+</div></header>
+
+<nav class="mnav" id="mnav" aria-label="Mobil menü">
+  <a href="#/">Kezdőlap<svg class="ico"><use href="#i-arr"/></svg></a>
+  <a href="#/termekek">Termékek<svg class="ico"><use href="#i-arr"/></svg></a>
+  <a href="#/szolgaltatasok">Kivitelezés<svg class="ico"><use href="#i-arr"/></svg></a>
+  <a href="#/kapcsolat">Kapcsolat<svg class="ico"><use href="#i-arr"/></svg></a>
+  <a href="#/kosar">Kosár<svg class="ico"><use href="#i-arr"/></svg></a>
+  <p class="c">+36 30 383 5322<br>koromkrisztian78@gmail.com</p>
+</nav>
+
+<script>
+{const r=document.documentElement;let w=0;window.setHeroH=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};setHeroH();addEventListener('resize',setHeroH)}
+</script>
+<main id="app"></main>
+
+<footer class="ft"><div class="wrap">
+  <div class="ft-top">
+    <div class="big"><p class="t-l">Anyag és kivitelezés,<br>egy kézből.</p></div>
+    <div class="col"><span class="t-s">Bolt</span><a href="#/termekek">Összes termék</a><a href="#/termekek/panel">Dekorpanelek</a><a href="#/termekek/lec">Díszlécek, stukkó</a><a href="#/termekek/festek">Dekorfestékek</a><a href="#/termekek/tapeta">Tapéták</a></div>
+    <div class="col"><span class="t-s">Kivitelezés</span><a href="#/szolgaltatasok">Burkolás</a><a href="#/szolgaltatasok">Festés</a><a href="#/szolgaltatasok">Faldekor felrakása</a></div>
+    <div class="col"><span class="t-s">Elérhetőség</span><a href="tel:+36303835322">+36 30 383 5322</a><a href="mailto:koromkrisztian78@gmail.com" style="word-break:break-all">koromkrisztian78@gmail.com</a></div>
+  </div>
+  <div class="ft-b"><span>© Korom Burkolás &amp; Faldekor</span><span>A termékfotók illusztrációk.</span></div>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const IMG=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1400`;
+const PHONE='+36303835322', PHONE_H='+36 30 383 5322', MAIL='koromkrisztian78@gmail.com';
+const CATS={
+  panel:{n:'Dekorpanelek',d:'Lamellás és kazettás falpanelek nappaliba, hálóba, előszobába.',img:6908566},
+  lec:{n:'Díszlécek és stukkó',d:'Fal- és mennyezeti díszlécek, díszítőelemek klasszikus és modern terekbe.',img:8092457},
+  festek:{n:'Dekorfestékek',d:'Stukkó-, mész- és betonhatású felületek, anyagszerű falakhoz.',img:39836710},
+  tapeta:{n:'Tapéták',d:'Mintás és dombornyomott tapéták egy falra vagy a teljes szobába.',img:36214622}
+};
+const P=[
+  {id:'lamellas-fa-panel',cat:'panel',n:'Lamellás fa hatású falpanel',img:6908566,s:'Függőleges lamellák meleg fa tónusban.',d:'Függőleges lamellás falburkolat, amely tagolja és melegebbé teszi a teret. Hangsúlyos falra, tévé mögé vagy előszobába ajánljuk.',sp:[['Felhasználás','beltéri falak'],['Felület','fa hatású lamella'],['Felrakás','kérésre vállaljuk']]},
+  {id:'kazettas-falpanel',cat:'panel',n:'Kazettás falburkolás díszléccel',img:38868022,s:'Keretes falmezők, festhető felülettel.',d:'Díszlécekből kialakított keretes falmezők, amelyek a falszínnel együtt festhetők. Klasszikus és letisztult belsőbe egyaránt illik.',sp:[['Felhasználás','beltéri falak'],['Felület','festhető'],['Felrakás','kérésre vállaljuk']]},
+  {id:'fali-dislec',cat:'lec',n:'Fali díszléc',img:8092457,s:'Keretezéshez és falmezők kialakításához.',d:'Vékony profilú fali díszléc falmezők, keretek és osztások kialakításához. Festés után a fallal egybeolvad, csak a fény-árnyék rajzolata marad.',sp:[['Felhasználás','beltéri falak'],['Felület','festhető'],['Felrakás','kérésre vállaljuk']]},
+  {id:'mennyezeti-dislec',cat:'lec',n:'Mennyezeti díszléc',img:3616770,s:'Lezárja a fal és a mennyezet találkozását.',d:'A fal és a mennyezet találkozását lezáró díszléc, amely rendezettebbé és magasabbnak mutatja a teret.',sp:[['Felhasználás','fal–mennyezet csatlakozás'],['Felület','festhető'],['Felrakás','kérésre vállaljuk']]},
+  {id:'stukko-diszitoelem',cat:'lec',n:'Stukkó díszítőelemek',img:36639796,s:'Rozetták, sarokelemek, ornamentika.',d:'Klasszikus díszítőelemek mennyezetre és falra: rozetták, sarok- és keretelemek. Régi polgári lakásba vagy hangsúlyos, elegáns terekbe.',sp:[['Felhasználás','fal és mennyezet'],['Stílus','klasszikus'],['Felrakás','kérésre vállaljuk']]},
+  {id:'velencei-stukko',cat:'festek',n:'Dekorfesték – stukkó hatás',img:39836710,s:'Mélységgel csillogó, simított felület.',d:'Simítva felhordott dekorfelület, amelyben a rétegek mélységet és finom fényjátékot adnak. A színt Önnel együtt választjuk ki.',sp:[['Felhasználás','beltéri falak'],['Hatás','simított stukkó'],['Felhordás','kérésre vállaljuk']]},
+  {id:'beton-hatas',cat:'festek',n:'Dekorfesték – beton- és mészhatás',img:20536225,s:'Matt, anyagszerű, nyugodt felület.',d:'Matt, finoman mintázott felület, amely beton- vagy mészhatást ad festett falon. Letisztult, modern terekbe ajánljuk.',sp:[['Felhasználás','beltéri falak'],['Hatás','beton / mész'],['Felhordás','kérésre vállaljuk']]},
+  {id:'mintas-tapeta',cat:'tapeta',n:'Mintás, dombornyomott tapéta',img:36214622,s:'Növényi és ornamentális minták.',d:'Dombornyomott, mintás tapéták egy hangsúlyos falra vagy a teljes szobába. A mintát és a színt mintadarabok alapján választhatja ki.',sp:[['Felhasználás','beltéri falak'],['Felület','dombornyomott'],['Tapétázás','kérésre vállaljuk']]}
+];
+const PRICE='Érdeklődjön';
+const $=s=>document.querySelector(s);
+const app=$('#app');
+let cart=[]; // memóriában, tárolás nélkül
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)};
+const arr='<svg class="ico"><use href="#i-arr"/></svg>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function cartCount(){return cart.reduce((a,b)=>a+b.q,0)}
+function updCart(){const n=cartCount(),el=$('#cartn');el.textContent=n;el.classList.toggle('has',n>0)}
+function addCart(id,q){const it=cart.find(x=>x.id===id);if(it)it.q+=q;else cart.push({id,q});updCart();buzz();toast('Kosárba tettük: '+P.find(p=>p.id===id).n)}
+
+function card(p){return `<a class="pc" href="#/termek/${p.id}"><div class="im"><img src="${IMG(p.img)}" alt="${esc(p.n)}" width="700" height="700" loading="lazy"></div><div class="meta"><div><div class="t-b" style="font-size:16px;line-height:1.35">${p.n}</div><div class="c">${CATS[p.cat].n}</div></div><span class="pr">${PRICE}</span></div></a>`}
+
+function dotsFor(id,n,light){return `<div class="dots" id="${id}" ${light?'style="color:var(--sand)"':''}>${Array.from({length:n},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}<span class="hint"><svg class="ico"><use href="#i-swipe"/></svg>Húzza oldalra</span></div>`}
+function bindStrip(strip,dots){
+  if(!strip||!dots)return;
+  const items=[...strip.children],ds=[...dots.querySelectorAll('i')];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const i=items.indexOf(e.target);ds.forEach((d,j)=>d.classList.toggle('on',j===i))}})},{root:strip,threshold:[.6]});
+  items.forEach(i=>io.observe(i));
+}
+
+/* ---------- pages ---------- */
+const pages={
+home(){
+  document.title='Korom Burkolás & Faldekor – faldekor-anyagok, burkolás, festés';
+  const pick=['kazettas-falpanel','mennyezeti-dislec','beton-hatas','stukko-diszitoelem'].map(id=>P.find(p=>p.id===id));
+  app.innerHTML=`
+  <section class="hero"><div class="wrap">
+    <div class="hero-t">
+      <div>
+        <span class="t-s muted">Faldekor-kereskedés és kivitelezés</span>
+        <h1 class="t-xl">A fal is <em>anyag.</em></h1>
+        <p class="t-b">Dekorpanelek, díszlécek, stukkóelemek, dekorfestékek és tapéták – kiválasztjuk együtt, és ha kéri, fel is rakjuk. A burkolást és a festést ugyanígy vállaljuk.</p>
+        <div class="hero-cta"><a class="btn" href="#/termekek">Termékek${arr}</a><a class="lnk" href="#/szolgaltatasok">Kivitelezést kérek</a></div>
+      </div>
+    </div>
+    <div class="board">
+      <a class="sw" href="#/termekek/festek"><img src="${IMG(39836710)}" alt="Stukkó hatású dekorfelület közelről" width="900" height="1100"><figcaption><i>01</i><span>Dekorfesték</span></figcaption></a>
+      <a class="sw" href="#/termekek/panel"><img src="${IMG(6908566)}" alt="Lamellás fa falpanel" width="700" height="700"><figcaption><i>02</i><span>Dekorpanel</span></figcaption></a>
+      <a class="sw" href="#/termekek/lec"><img src="${IMG(36639796)}" alt="Klasszikus stukkó díszítés" width="700" height="700"><figcaption><i>03</i><span>Stukkó</span></figcaption></a>
+    </div>
+  </div></section>
+
+  <section class="sec cats"><div class="wrap">
+    <div class="sec-h"><div><span class="t-s">Kategóriák</span><h2 class="t-l">Válasszon anyagot</h2></div></div>
+    <div class="cat-grid strip" id="catstrip">
+      ${Object.entries(CATS).map(([k,c])=>`<a class="cat" href="#/termekek/${k}"><div class="im"><img src="${IMG(c.img)}" alt="${c.n}" width="800" height="1000" loading="lazy"></div><div class="cap"><span class="t-m">${c.n}</span>${arr}</div></a>`).join('')}
+    </div>
+    ${dotsFor('catdots',4,true)}
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-h"><div><span class="t-s muted">Válogatás</span><h2 class="t-l">Kedvelt darabok</h2></div><a class="lnk" href="#/termekek">Összes termék${arr}</a></div>
+    <div class="pgrid strip" id="pstrip">${pick.map(card).join('')}</div>
+    ${dotsFor('pdots',4)}
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="pair">
+      <div class="im"><img src="${IMG(36698782)}" alt="Kazettás falburkolás egy nappaliban" width="900" height="900" loading="lazy"></div>
+      <div class="tx"><span class="t-s muted">Kivitelezés</span><h2 class="t-l" style="margin-top:14px">Megveszi – vagy fel is rakjuk.</h2><p class="t-b muted">Nem kell külön szakembert keresnie: a díszlécet, a panelt, a tapétát és a dekorfestéket mi is felrakjuk. Emellett hagyományos burkolást és festést is vállalunk.</p><a class="lnk" href="#/szolgaltatasok">Burkolás és festés${arr}</a></div>
+    </div>
+    <div class="pair rev">
+      <div class="im"><img src="${IMG(12998745)}" alt="Homokszínű, simított falfelület közelről" width="900" height="900" loading="lazy"></div>
+      <div class="tx"><span class="t-s muted">Tanácsadás</span><h2 class="t-l" style="margin-top:14px">Nem biztos benne, mi illik a falára?</h2><p class="t-b muted">Írja meg, milyen helyiségről van szó, és küldjön róla egy fotót. Segítünk anyagot, színt és mintát választani.</p><a class="btn btn--ghost" href="#/kapcsolat">Kérdezek${arr}</a></div>
+    </div>
+  </div></section>`;
+  bindStrip($('#catstrip'),$('#catdots'));bindStrip($('#pstrip'),$('#pdots'));
+},
+list(cat){
+  const c=CATS[cat];
+  document.title=(c?c.n:'Termékek')+' – Korom Burkolás & Faldekor';
+  const items=c?P.filter(p=>p.cat===cat):P;
+  app.innerHTML=`
+  <div class="wrap ph"><h1 class="t-xl">${c?c.n:'Termékek'}</h1><p class="t-b muted">${c?c.d:'Faldekor-anyagok válogatása. Az árakat hamarosan feltöltjük – addig kérjen ajánlatot a kosárból vagy telefonon.'}</p></div>
+  <div class="tabs"><div class="wrap" role="tablist">
+    <button data-c="" class="${c?'':'on'}">Összes</button>
+    ${Object.entries(CATS).map(([k,v])=>`<button data-c="${k}" class="${k===cat?'on':''}">${v.n}</button>`).join('')}
+  </div></div>
+  <section class="sec" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap">
+    <div class="pgrid">${items.map(card).join('')}</div>
+    <p class="note">Az árak feltöltés alatt állnak. Tegye kosárba, amit szeretne, és a mennyiség alapján visszaigazoljuk az árat és az elérhetőséget.</p>
+  </div></section>`;
+  app.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{buzz();location.hash=b.dataset.c?'#/termekek/'+b.dataset.c:'#/termekek'}));
+  const on=app.querySelector('.tabs button.on');on&&on.scrollIntoView({inline:'center',block:'nearest'});
+  scrollTo(0,0);
+},
+product(id){
+  const p=P.find(x=>x.id===id);if(!p)return pages.notfound();
+  document.title=p.n+' – Korom Burkolás & Faldekor';
+  const rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id).concat(P.filter(x=>x.cat!==p.cat)).slice(0,4);
+  app.innerHTML=`
+  <div class="wrap pd">
+    <div class="gal"><div class="main"><img src="${IMG(p.img)}" alt="${esc(p.n)}" width="1000" height="1250"></div></div>
+    <div class="info">
+      <div class="crumb"><a href="#/termekek">Termékek</a><span>/</span><a href="#/termekek/${p.cat}">${CATS[p.cat].n}</a></div>
+      <span class="t-s muted">${CATS[p.cat].n}</span>
+      <h1 class="t-l">${p.n}</h1>
+      <p class="t-b muted">${p.d}</p>
+      <div class="price"><span class="t-s">Ár</span><b>${PRICE}</b></div>
+      <div class="buy">
+        <div class="qty"><button type="button" data-d="-1" aria-label="Kevesebb"><svg class="ico"><use href="#i-minus"/></svg></button><input id="q" type="number" inputmode="numeric" min="1" value="1" aria-label="Mennyiség"><button type="button" data-d="1" aria-label="Több"><svg class="ico"><use href="#i-plus"/></svg></button></div>
+        <button class="btn" id="add">Kosárba${arr}</button>
+      </div>
+      <dl class="specs">${p.sp.map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}</dl>
+      <p class="help">Kérdése van a termékről? <a href="tel:${PHONE}">Hívjon</a> vagy <a href="#/kapcsolat" data-pre="${esc(p.n)}">írjon nekünk</a>.</p>
+    </div>
+  </div>
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sec-h"><h2 class="t-l">Ehhez is illik</h2></div>
+    <div class="pgrid strip" id="rstrip">${rel.map(card).join('')}</div>${dotsFor('rdots',rel.length)}
+  </div></section>`;
+  const q=$('#q');
+  app.querySelectorAll('.qty button').forEach(b=>b.addEventListener('click',()=>{q.value=Math.max(1,(+q.value||1)+ +b.dataset.d);buzz()}));
+  $('#add').addEventListener('click',()=>addCart(p.id,Math.max(1,+q.value||1)));
+  app.querySelector('[data-pre]').addEventListener('click',e=>{prefill='Érdeklődnék a következő termékről: '+e.currentTarget.dataset.pre});
+  bindStrip($('#rstrip'),$('#rdots'));
+},
+cart(step){
+  document.title=(step==='penztar'&&cart.length?'Pénztár':'Kosár')+' – Korom Burkolás & Faldekor';
+  const rows=cart.map(it=>{const p=P.find(x=>x.id===it.id);return `<div class="ci"><a href="#/termek/${p.id}"><img src="${IMG(p.img)}" alt="" width="96" height="96"></a><div><a href="#/termek/${p.id}" class="t-b" style="font-size:16px">${p.n}</a><div class="c">${CATS[p.cat].n} · ${PRICE}</div><button class="rm" data-rm="${p.id}">Eltávolítás</button></div><div class="qty"><button data-id="${p.id}" data-d="-1" aria-label="Kevesebb"><svg class="ico"><use href="#i-minus"/></svg></button><input value="${it.q}" readonly aria-label="Mennyiség"><button data-id="${p.id}" data-d="1" aria-label="Több"><svg class="ico"><use href="#i-plus"/></svg></button></div></div>`}).join('');
+  const n=cartCount();
+  const co=step==='penztar'&&n>0;
+  app.innerHTML=`
+  <div class="wrap ph"><h1 class="t-xl">${co?'Pénztár':'Kosár'}</h1><p class="t-b muted">${n?n+' tétel a kosárban.':'A kosár üres.'}</p></div>
+  <div class="wrap cart">
+    <div class="list">
+      <div class="steps"><span class="${co?'':'on'}">1 · Kosár</span><span class="${co?'on':''}">2 · Adatok</span></div>
+      ${co?checkoutForm():(n?rows:`<div class="empty"><p class="t-m">Még nem tett semmit a kosárba.</p><a class="btn" style="margin-top:24px" href="#/termekek">Termékek${arr}</a></div>`)}
+    </div>
+    ${n?`<aside class="side">
+      <p class="t-m">Összesítő</p>
+      <div class="row"><span>Tételek</span><span>${n} db</span></div>
+      <div class="row"><span>Végösszeg</span><span>${PRICE}</span></div>
+      <p style="font-size:13px;margin-top:14px" class="muted">Az árakat és a szállítás módját a rendelés után visszaigazoljuk. Fizetni csak a visszaigazolás után kell.</p>
+      ${co?'':`<a class="btn" href="#/kosar/penztar">Tovább a pénztárhoz${arr}</a>`}
+    </aside>`:''}
+  </div>`;
+  app.querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',()=>{cart=cart.filter(x=>x.id!==b.dataset.rm);updCart();buzz();pages.cart()}));
+  app.querySelectorAll('.ci .qty button').forEach(b=>b.addEventListener('click',()=>{const it=cart.find(x=>x.id===b.dataset.id);it.q+= +b.dataset.d;if(it.q<1)cart=cart.filter(x=>x!==it);updCart();buzz();pages.cart()}));
+  if(co)bindCheckout();
+},
+services(){
+  document.title='Burkolás és festés – Korom Burkolás & Faldekor';
+  app.innerHTML=`
+  <section class="wrap sv-hero"><span class="t-s muted">Kivitelezés</span><h1 class="t-xl" style="margin-top:20px">Burkolás, festés, faldekor – felrakva.</h1>
+    <div class="row"><p class="t-b muted">A boltban kiválasztott anyagot fel is rakjuk, de hagyományos burkolást és festést is vállalunk. Írja meg, mit szeretne, és egyeztetünk egy felmérést.</p></div></section>
+  <section class="sec"><div class="wrap sv-list">
+    <article class="sv" id="burkolas"><div class="im"><img src="${IMG(8293686)}" alt="Falicsempe illesztése konyhában" width="900" height="1125" loading="lazy"></div>
+      <div class="n"><h2 class="t-l">Burkolás</h2><span class="t-s muted">01</span></div>
+      <ul><li>Fal- és padlóburkolás</li><li>Fürdőszoba és konyha</li><li>Burkolat cseréje, javítása</li></ul>
+      <a class="btn" href="#/kapcsolat" data-pre="Burkolás">Ezt kérem${arr}</a></article>
+    <article class="sv" id="festes"><div class="im"><img src="${IMG(5691694)}" alt="Fal festése hengerrel" width="900" height="1125" loading="lazy"></div>
+      <div class="n"><h2 class="t-l">Festés</h2><span class="t-s muted">02</span></div>
+      <ul><li>Lakások, helyiségek festése</li><li>Dekorfestékes felületek</li><li>Tapétázás</li></ul>
+      <a class="btn" href="#/kapcsolat" data-pre="Festés">Ezt kérem${arr}</a></article>
+  </div></section>
+  <section class="sec combo"><div class="wrap">
+    <div class="pair rev">
+      <div class="im"><img src="${IMG(8092457)}" alt="Díszlécekkel tagolt fehér fal" width="900" height="900" loading="lazy"></div>
+      <div class="tx"><span class="t-s" style="color:var(--sand2)">Faldekor felrakása</span><h2 class="t-l" style="margin-top:14px">A díszlécet is mi tesszük fel.</h2><p class="t-b">Panelek, díszlécek, stukkóelemek és tapéták felrakása – a nálunk vásárolt anyagokkal. Így az anyag és a munka egy kézben marad.</p><a class="btn btn--light" href="#/kapcsolat" data-pre="Faldekor felrakása">Ajánlatot kérek${arr}</a></div>
+    </div>
+  </div></section>`;
+  app.querySelectorAll('[data-pre]').forEach(a=>a.addEventListener('click',()=>{prefill='Ajánlatot kérnék: '+a.dataset.pre+'.'}));
+},
+contact(){
+  document.title='Kapcsolat – Korom Burkolás & Faldekor';
+  const sms=/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?';
+  app.innerHTML=`
+  <div class="wrap ct">
+    <div class="l">
+      <span class="t-s muted">Kapcsolat</span>
+      <h1 class="t-xl" style="margin-top:20px">Beszéljünk a faláról.</h1>
+      <p class="t-b muted" style="margin-top:24px">Termékről, felrakásról, burkolásról vagy festésről kérdezne? Hívjon, vagy írjon – ha tud, küldjön fotót a helyiségről is.</p>
+      <div class="chan">
+        <a href="tel:${PHONE}"><span><small>Hívás</small><b>${PHONE_H}</b></span>${arr}</a>
+        <a href="sms:${PHONE}${sms}body=${encodeURIComponent('Jó napot! Faldekor / kivitelezés ügyében keresem. ')}"><span><small>SMS</small><b>Üzenet küldése</b></span>${arr}</a>
+        <button type="button" id="copym"><span><small>E-mail – koppintson a másoláshoz</small><b style="word-break:break-all">${MAIL}</b></span>${arr}</button>
+      </div>
+    </div>
+    <div class="r">
+      <form class="form" id="cf" novalidate>
+        <div><label for="cn">Név</label><input id="cn" autocomplete="name" enterkeyhint="next" required></div>
+        <div><label for="cp">Telefon</label><input id="cp" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></div>
+        <div class="full"><label for="ce">E-mail</label><input id="ce" type="email" inputmode="email" autocomplete="email" enterkeyhint="next"></div>
+        <div class="full"><label>Miről van szó?</label><div class="radio">
+          <label><input type="radio" name="t" value="Termék" checked>Termék</label>
+          <label><input type="radio" name="t" value="Burkolás">Burkolás</label>
+          <label><input type="radio" name="t" value="Festés">Festés</label>
+          <label><input type="radio" name="t" value="Faldekor felrakása">Felrakás</label></div></div>
+        <div class="full"><label for="cm">Üzenet</label><textarea id="cm" enterkeyhint="send" placeholder="Helyiség, méret, elképzelés…"></textarea></div>
+        <div class="full"><button class="btn" type="submit">Üzenet küldése${arr}</button><p style="font-size:13px;margin-top:12px" class="muted">A gomb megnyitja a levelezőjét a kitöltött üzenettel.</p></div>
+      </form>
+    </div>
+  </div>`;
+  if(prefill){$('#cm').value=prefill+' ';const v=['Burkolás','Festés','Faldekor felrakása'].find(x=>prefill.includes(x));if(v)app.querySelector(`input[name=t][value="${v}"]`).checked=true;prefill=''}
+  $('#copym').addEventListener('click',()=>{buzz();(navigator.clipboard?navigator.clipboard.writeText(MAIL):Promise.reject()).then(()=>toast('E-mail-cím kimásolva')).catch(()=>{location.href='mailto:'+MAIL})});
+  enterNext($('#cf'));
+  $('#cf').addEventListener('submit',e=>{e.preventDefault();const t=app.querySelector('input[name=t]:checked').value;
+    const body=`Név: ${$('#cn').value}\nTelefon: ${$('#cp').value}\nE-mail: ${$('#ce').value}\nTéma: ${t}\n\n${$('#cm').value}`;
+    location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Érdeklődés a weboldalról – '+t)}&body=${encodeURIComponent(body)}`});
+},
+notfound(){document.title='Nem található – Korom';app.innerHTML=`<div class="wrap ph"><h1 class="t-xl">Ez az oldal nem található.</h1><p><a class="btn" href="#/">Kezdőlap${arr}</a></p></div>`}
+};
+let prefill='';
+
+function checkoutForm(){return `
+  <form class="form" id="of" novalidate>
+    <div><label for="on">Név</label><input id="on" autocomplete="name" enterkeyhint="next" required></div>
+    <div><label for="op">Telefon</label><input id="op" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required></div>
+    <div class="full"><label for="oe">E-mail</label><input id="oe" type="email" inputmode="email" autocomplete="email" enterkeyhint="next"></div>
+    <div class="full"><label>Átvétel</label><div class="radio"><label><input type="radio" name="d" value="Szállítás" checked>Szállítás</label><label><input type="radio" name="d" value="Egyeztetett átvétel">Egyeztetett átvétel</label><label><input type="radio" name="d" value="Felrakással együtt">Felrakással együtt</label></div></div>
+    <div class="full"><label for="oa">Cím</label><input id="oa" autocomplete="street-address" enterkeyhint="next"></div>
+    <div class="full"><label for="om">Megjegyzés</label><textarea id="om" enterkeyhint="done" placeholder="Méretek, színek, kérdések…"></textarea></div>
+    <div class="full"><button class="btn" type="submit">Rendelés leadása${arr}</button>
+      <p class="demo-note">A demóban a rendelés nem kerül elküldésre.</p></div>
+  </form><div id="odone"></div>`}
+function bindCheckout(){
+  const f=$('#of');enterNext(f);
+  f.addEventListener('submit',e=>{e.preventDefault();buzz();
+    const list=cart.map(it=>`- ${P.find(p=>p.id===it.id).n}: ${it.q} db`).join('\n');
+    const body=`Rendelés / árajánlatkérés\n\n${list}\n\nNév: ${$('#on').value}\nTelefon: ${$('#op').value}\nE-mail: ${$('#oe').value}\nÁtvétel: ${f.querySelector('input[name=d]:checked').value}\nCím: ${$('#oa').value}\n\n${$('#om').value}`;
+    $('#odone').innerHTML=`<div class="done"><p class="t-m">Köszönjük! Ez egy bemutató oldal.</p><p class="t-b muted" style="margin-top:10px">A demóban a rendelés nem kerül elküldésre. A kész webshopban itt érkezne a visszaigazolás. Addig e-mailben is elküldheti a kosár tartalmát.</p><a class="lnk" style="margin-top:18px" href="mailto:${MAIL}?subject=${encodeURIComponent('Rendelés / árajánlatkérés')}&body=${encodeURIComponent(body)}">Kosár küldése e-mailben${arr}</a></div>`;
+    $('#odone').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+}
+function enterNext(form){const f=[...form.querySelectorAll('input:not([type=radio]),textarea')];f.forEach((el,i)=>{if(el.tagName==='INPUT')el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(f[i+1]||el).focus()}})})}
+
+/* ---------- router ---------- */
+function route(){
+  const h=location.hash.replace(/^#\/?/,'');const [a,b]=h.split('/');
+  closeMenu();
+  if(!a)pages.home();
+  else if(a==='termekek')pages.list(b&&CATS[b]?b:'');
+  else if(a==='termek')pages.product(b);
+  else if(a==='kosar')pages.cart(b);
+  else if(a==='szolgaltatasok')pages.services();
+  else if(a==='kapcsolat')pages.contact();
+  else pages.notfound();
+  const key=a==='termek'?'termekek':a;
+  document.querySelectorAll('[data-nav]').forEach(n=>n.classList.toggle('on',n.dataset.nav===key));
+  scrollTo(0,0);
+  setHeroH();
+}
+const mb=$('#menubtn'),mn=$('#mnav');
+function closeMenu(){mn.classList.remove('on');mb.setAttribute('aria-expanded','false');mb.innerHTML='<svg class="ico"><use href="#i-menu"/></svg>'}
+mb.addEventListener('click',()=>{const o=!mn.classList.contains('on');mn.style.top=document.querySelector('.hd').getBoundingClientRect().bottom+'px';mn.classList.toggle('on',o);mb.setAttribute('aria-expanded',o);mb.innerHTML=`<svg class="ico"><use href="#i-${o?'x':'menu'}"/></svg>`;buzz()});
+mn.addEventListener('click',e=>{if(e.target.closest('a')&&e.target.closest('a').getAttribute('href')===location.hash)closeMenu()});
+addEventListener('hashchange',route);
+updCart();route();
+</script>
+</body>
+</html>

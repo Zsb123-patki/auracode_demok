@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pongor Tünde – hangfürdő</title>
+<meta name="description" content="Tematikus és személyes hangfürdő Pongor Tündével. Időpont egyeztetése telefonon vagy e-mailben.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#15122a;      /* alap */
+  --plum:#221c3b;       /* panelek */
+  --plum-2:#2c2550;
+  --text:#ece5d8;
+  --muted:#b7aec4;
+  --gold:#d8c193;       /* kiemelés */
+  --line:rgba(236,229,216,.22);
+  --pad:30px;
+  --serif:"Gilda Display","Times New Roman",serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--text);font:300 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.label{font:500 11px/1.6 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.wrap{padding:0 var(--pad)}
+
+/* fejléc */
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px var(--pad)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:34px;height:34px;flex:none;color:var(--gold)}
+.brand b{display:block;font:500 15px/1.1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.brand small{display:block;font:400 11px/1.4 var(--sans);letter-spacing:.52em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+nav{display:flex;gap:34px}
+nav a{text-decoration:none;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:14px 0;color:var(--muted)}
+nav a:hover{color:var(--text)}
+
+/* hero: keretbe tett kép, mint a referencián */
+.hero{position:relative;margin:0 var(--pad);height:640px;background:#0e0c1d}
+.hero .img{position:absolute;inset:0;overflow:hidden}
+.hero .img img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:.62}
+.hero .img::after{content:"";position:absolute;inset:0;background:rgba(21,18,42,.42)}
+.hero .sub{color:var(--text)!important;text-shadow:0 1px 12px rgba(10,8,24,.8)}
+.hero h1{position:absolute;left:56px;top:50%;transform:translateY(-50%);font:400 72px/1.16 var(--serif);letter-spacing:.01em;max-width:9.5em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .sub{position:absolute;left:58px;bottom:44px;max-width:30em;color:var(--muted);font-size:17px}
+.rings{position:absolute;right:28px;top:50%;width:0;height:0;pointer-events:none}
+.rings span{position:absolute;left:0;top:0;border:1px solid var(--gold);border-radius:50%;transform:translate(-50%,-50%);opacity:.22}
+.rings span:nth-child(1){width:190px;height:190px;opacity:.38}
+.rings span:nth-child(2){width:300px;height:300px}
+.rings span:nth-child(3){width:430px;height:430px;opacity:.14}
+.rings span:nth-child(4){width:580px;height:580px;opacity:.08}
+@media (prefers-reduced-motion:no-preference){
+  .rings span{animation:breathe 7s ease-in-out infinite}
+  .rings span:nth-child(2){animation-delay:.9s}
+  .rings span:nth-child(3){animation-delay:1.8s}
+  .rings span:nth-child(4){animation-delay:2.7s}
+  @keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.06);border-color:var(--text)}}
+}
+.disc{position:absolute;right:0;top:50%;transform:translate(25%,-50%);width:112px;height:112px;border-radius:50%;background:var(--gold);color:var(--night);display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font:500 12px/1.35 var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:transform .2s}
+.disc:active{transform:translate(25%,-50%) scale(.95)}
+
+/* bevezető: szöveg balra, kép jobbra */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;padding:110px calc(var(--pad) + 26px) 110px}
+.intro p{max-width:27em;margin-bottom:18px}
+.intro p.lead{font-weight:400;color:var(--text)}
+.intro .note{color:var(--muted);font-size:13px;letter-spacing:.02em}
+.intro figure{justify-self:end;width:100%;max-width:470px}
+.intro figure img{aspect-ratio:4/5;object-fit:cover;width:100%;height:auto}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 24px;border:1px solid var(--text);border-radius:999px;background:none;color:var(--text);text-decoration:none;font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,transform .1s}
+.pill svg{width:14px;height:14px}
+.pill:hover{background:var(--text);color:var(--night)}
+.pill:active{transform:scale(.97)}
+
+/* kijelentés-panel */
+.statement{margin:0 var(--pad);background:var(--plum);padding:64px 56px 48px}
+.statement h2{font:400 46px/1.34 var(--serif);max-width:20em;margin:20px 0 40px}
+.statement mark{background:rgba(216,193,147,.16);color:inherit;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.statement .row{display:flex;justify-content:flex-end}
+
+/* alkalmak */
+.kinds{padding:110px var(--pad) 40px}
+.kinds .head{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:0 26px 34px;border-bottom:1px solid var(--line)}
+.kinds .head h2{font:400 46px/1.2 var(--serif)}
+.track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.kind{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:32px;padding:40px 26px;border-bottom:1px solid var(--line)}
+.kind + .kind{border-left:1px solid var(--line)}
+.kind img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.kind h3{font:400 30px/1.2 var(--serif);margin:12px 0 14px}
+.kind p{color:var(--muted);margin-bottom:24px;max-width:24em}
+.swipe-hint,.dots{display:none}
+
+/* időpontkérés */
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;padding:110px calc(var(--pad) + 26px)}
+.contact h2{font:400 46px/1.2 var(--serif);margin:16px 0 22px}
+.contact .side p{color:var(--muted);max-width:24em;margin-bottom:28px}
+.chan{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.chan a,.chan button{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);text-decoration:none;font:400 17px/1.3 var(--sans);text-align:left;cursor:pointer;width:100%}
+.chan small{display:block;font:500 11px/1.6 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.chan svg{width:16px;height:16px;flex:none;color:var(--gold)}
+.chan .sms{display:none}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px;align-content:start}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font:500 11px/1.6 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+input,select,textarea{font:300 17px/1.4 var(--sans);color:var(--text);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;min-height:44px;width:100%;-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23d8c193' stroke-width='1.4'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;background-size:14px}
+select option{background:var(--night)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--gold)}
+.send{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.send small{color:var(--muted);font-size:13px;max-width:26em}
+.btn-gold{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 28px;border:0;border-radius:999px;background:var(--gold);color:var(--night);font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:transform .1s}
+.btn-gold svg{width:14px;height:14px}
+.btn-gold:active{transform:scale(.97)}
+
+/* lábléc */
+footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:40px;align-items:end;padding:48px var(--pad) 36px;border-top:1px solid var(--line);margin:0 var(--pad)}
+footer .mark{width:96px;height:96px;color:var(--gold)}
+footer p{color:var(--muted);font-size:13px}
+footer .links{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+footer .links a{text-decoration:none;font:500 11px/2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--gold);color:var(--night);padding:12px 20px;border-radius:999px;font:500 13px/1.2 var(--sans);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* tablet */
+@media (max-width:980px){
+  nav{display:none}
+  .hero h1{font-size:56px;left:40px}
+  .hero .sub{left:42px;max-width:22em}
+  .intro,.contact{gap:44px;padding-left:var(--pad);padding-right:var(--pad)}
+  .kind{grid-template-columns:minmax(0,1fr);gap:22px}
+}
+
+/* mobil */
+@media (max-width:700px){
+  :root{--pad:16px}
+  body{font-size:16px}
+  header{padding:16px var(--pad)}
+  .brand b{font-size:13px}
+  .brand small{letter-spacing:.4em}
+  .hero{height:560px;margin:0 var(--pad)}
+  .hero h1{font-size:44px;left:22px;right:22px;top:auto;bottom:150px;transform:none}
+  .hero .sub{left:22px;right:22px;bottom:28px;font-size:15px}
+  .rings{right:62px;top:86px}
+  .rings span:nth-child(1){width:140px;height:140px}
+  .rings span:nth-child(2){width:220px;height:220px}
+  .rings span:nth-child(3){width:310px;height:310px}
+  .rings span:nth-child(4){display:none}
+  .disc{right:16px;top:40px;transform:none;width:92px;height:92px;font-size:11px}
+  .disc:active{transform:scale(.95)}
+
+  .intro{grid-template-columns:minmax(0,1fr);gap:36px;padding:72px var(--pad)}
+  .intro figure{justify-self:stretch;width:auto;max-width:none;order:-1;margin-left:28%}
+  .statement{padding:40px 22px 30px}
+  .statement h2{font-size:30px;margin:16px 0 28px}
+
+  .kinds{padding:76px 0 20px}
+  .kinds .head{padding:0 var(--pad) 22px;margin:0 var(--pad)}
+  .kinds .head h2{font-size:30px}
+  .kinds .head .pill{display:none}
+  .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:26px var(--pad) 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .track::-webkit-scrollbar{display:none}
+  .kind{flex:0 0 84%;scroll-snap-align:start;padding:0;border:0;gap:18px}
+  .kind + .kind{border:0}
+  .kind img{aspect-ratio:4/3}
+  .kind h3{font-size:30px}
+  .swipe-hint{display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad) 0;color:var(--muted)}
+  .swipe-hint span{display:inline-flex;align-items:center;gap:8px}
+  .swipe-hint svg{width:14px;height:14px}
+  .dots{display:flex;gap:8px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s}
+  .dots i.on{background:var(--gold)}
+
+  .contact{grid-template-columns:minmax(0,1fr);gap:48px;padding:76px var(--pad)}
+  .contact h2{font-size:30px}
+  .chan .sms{display:flex}
+  form{grid-template-columns:minmax(0,1fr);gap:22px}
+  .send{flex-direction:column;align-items:stretch}
+  .btn-gold{justify-content:center}
+  footer{grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;padding:36px 0 28px}
+  footer .links{align-items:flex-start}
+  footer .mark{width:64px;height:64px}
+}
+@media (max-width:360px){
+  .hero h1{font-size:38px}
+  .statement h2{font-size:27px}
+}
+</style>
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="24" cy="24" r="4"/><path d="M14 24a10 10 0 0 1 20 0M8 24a16 16 0 0 1 32 0M2 24a22 22 0 0 1 44 0"/><path d="M14 24a10 10 0 0 0 20 0" opacity=".45"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v10M4 9l4 4 4-4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5.5 2.5 4 2 2.5 3.5c0 5.5 4.5 10 10 10L14 12l-.5-1.5-2.5-1-1.2 1.2a7 7 0 0 1-3.5-3.5L7.5 6 6.5 3.5z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="5" width="8.5" height="8.5" rx="1"/><path d="M11 5V2.5H2.5V11H5"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M10 4l4 4-4 4M6 4 2 8l4 4"/></symbol>
+</svg>
+
+<header>
+  <a class="brand" href="#top" aria-label="Pongor Tünde – hangfürdő, vissza a tetejére">
+    <svg><use href="#i-mark"/></svg>
+    <span><b>Pongor Tünde</b><small>hangfürdő</small></span>
+  </a>
+  <nav aria-label="Fő menü">
+    <a href="#hangfurdo">A hangfürdő</a>
+    <a href="#alkalmak">Alkalmak</a>
+    <a href="#idopont">Időpont</a>
+  </nav>
+</header>
+
+<section class="hero" aria-label="Bevezető">
+  <div class="img"><img src="https://images.pexels.com/photos/6914822/pexels-photo-6914822.jpeg?auto=compress&cs=tinysrgb&w=1800" width="1800" height="1200" alt="Hangtálas pihenés egy félhomályos teremben (illusztráció)"><div class="rings" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+  <h1>Csend, ami <em>megszólal.</em></h1>
+  <p class="sub">Tematikus és személyes hangfürdő Pongor Tündével. Időpontot telefonon vagy e-mailben egyeztetünk.</p>
+  <a class="disc" href="#idopont">Időpont</a>
+</section>
+
+<section class="intro" id="hangfurdo">
+  <div>
+    <p class="label" style="margin-bottom:26px;color:var(--gold)">A hangfürdőről</p>
+    <p class="lead">A hangfürdő egy nyugodt, kényelmes pihenés: fekve vagy ülve, a hangok közé merülve.</p>
+    <p>Nem kell hozzá semmit tudni, és nem kell teljesíteni sem. Csak megérkezni, lelassulni, és figyelni arra, amit a hangok elindítanak.</p>
+    <p>Az alkalmak témájáról és a részletekről szívesen mesélek, ha érdeklődik.</p>
+    <p class="note">A hangfürdő pihenés és élmény, nem helyettesít orvosi kezelést.</p>
+    <a class="pill" href="#alkalmak" style="margin-top:14px">Az alkalmak <svg><use href="#i-down"/></svg></a>
+  </div>
+  <figure>
+    <img src="https://images.pexels.com/photos/8391314/pexels-photo-8391314.jpeg?auto=compress&cs=tinysrgb&w=1000" width="1000" height="1250" alt="Kéz egy megszólaltatott hangtálon (illusztráció)" loading="lazy">
+  </figure>
+</section>
+
+<section class="statement" aria-label="Gondolat">
+  <p class="label" style="color:var(--gold)">Mire jó egy óra csend?</p>
+  <h2>Egy alkalom, amikor <mark>nem kell sehova sietni,</mark> semmit sem kell megoldani – csak <mark>hallgatni,</mark> és hagyni, hogy a nap zaja <mark>elcsendesedjen.</mark></h2>
+  <div class="row"><a class="pill" href="#idopont">Időpontot kérek <svg><use href="#i-arrow"/></svg></a></div>
+</section>
+
+<section class="kinds" id="alkalmak">
+  <div class="head">
+    <div>
+      <p class="label" style="color:var(--gold);margin-bottom:12px">Alkalmak</p>
+      <h2>Kettő közül választhat</h2>
+    </div>
+  </div>
+  <div class="track" id="track">
+    <article class="kind" data-kind="Tematikus hangfürdő">
+      <img src="https://images.pexels.com/photos/6998217/pexels-photo-6998217.jpeg?auto=compress&cs=tinysrgb&w=800" width="800" height="1067" alt="Hangtál megszólaltatása pihenés közben (illusztráció)" loading="lazy">
+      <div>
+        <p class="label">01 · Tematikus</p>
+        <h3>Tematikus hangfürdő</h3>
+        <p>Egy-egy téma köré épülő alkalom. Az aktuális témákról és időpontokról érdeklődjön telefonon vagy e-mailben.</p>
+        <button class="pill pick" type="button">Ezt kérem <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </article>
+    <article class="kind" data-kind="Személyes hangfürdő">
+      <img src="https://images.pexels.com/photos/3544322/pexels-photo-3544322.jpeg?auto=compress&cs=tinysrgb&w=800" width="800" height="1200" alt="Hangtál és ütő két kézben (illusztráció)" loading="lazy">
+      <div>
+        <p class="label">02 · Személyes</p>
+        <h3>Személyes hangfürdő</h3>
+        <p>Egyéni alkalom, csak Önnek. Az időpontot és a részleteket előre, személyesen egyeztetjük.</p>
+        <button class="pill pick" type="button">Ezt kérem <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </article>
+  </div>
+  <div class="swipe-hint"><span><svg><use href="#i-swipe"/></svg><span class="label">Húzza oldalra</span></span><div class="dots" id="dots"><i class="on"></i><i></i></div></div>
+</section>
+
+<section class="contact" id="idopont">
+  <div class="side">
+    <p class="label" style="color:var(--gold)">Időpont</p>
+    <h2>Kérjen időpontot</h2>
+    <p>Írja meg, melyik alkalom érdekli, és mikor lenne jó Önnek. Hamarosan jelentkezem.</p>
+    <div class="chan">
+      <a href="tel:+36203658728"><span><small>Telefon</small>+36 20 365 8728</span><svg><use href="#i-phone"/></svg></a>
+      <a class="sms" id="sms" href="sms:+36203658728"><span><small>SMS</small>Megírt üzenet küldése</span><svg><use href="#i-chat"/></svg></a>
+      <button type="button" id="copy"><span><small>E-mail – koppintásra másolja</small>pongitundi@gmail.com</span><svg><use href="#i-copy"/></svg></button>
+    </div>
+  </div>
+  <form id="form" novalidate>
+    <div class="field"><label for="nev">Név</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" required></div>
+    <div class="field"><label for="tel">Telefon</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></div>
+    <div class="field"><label for="alkalom">Alkalom</label>
+      <select id="alkalom" name="alkalom">
+        <option>Még nem tudom</option>
+        <option>Tematikus hangfürdő</option>
+        <option>Személyes hangfürdő</option>
+      </select>
+    </div>
+    <div class="field"><label for="mikor">Mikor lenne jó?</label><input id="mikor" name="mikor" placeholder="Pl. hétköznap este" enterkeyhint="next"></div>
+    <div class="field full"><label for="uzenet">Üzenet</label><textarea id="uzenet" name="uzenet" enterkeyhint="done" placeholder="Bármi, amit előre tudnom érdemes"></textarea></div>
+    <div class="send">
+      <small>A gomb megnyitja a levelezőjét egy kitöltött üzenettel, amit Ön küld el.</small>
+      <button class="btn-gold" type="submit">Üzenet megírása <svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </form>
+</section>
+
+<footer>
+  <svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>
+  <p>Pongor Tünde – hangfürdő<br>+36 20 365 8728 · pongitundi@gmail.com<br>A fotók illusztrációk.</p>
+  <div class="links"><a href="#hangfurdo">A hangfürdő</a><a href="#alkalmak">Alkalmak</a><a href="#idopont">Időpont</a></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s), EMAIL='pongitundi@gmail.com', PHONE='+36203658728';
+  const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+  const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)};
+
+  /* „Ezt kérem” → előtölti az űrlapot */
+  document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{
+    const k=b.closest('.kind').dataset.kind; $('#alkalom').value=k; buzz(); updSms();
+    $('#idopont').scrollIntoView({behavior:'smooth'}); setTimeout(()=>$('#nev').focus({preventScroll:true}),600);
+  }));
+
+  /* lapozópöttyök */
+  const track=$('#track'), dots=[...document.querySelectorAll('#dots i')];
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=[...track.children].indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('on',i===j))}}),{root:track,threshold:.6});
+    [...track.children].forEach(c=>io.observe(c));
+  }
+
+  /* SMS előre megírt szöveggel */
+  const smsBody=()=>'Kedves Tünde! Hangfürdő iránt érdeklődöm'+($('#alkalom').value!=='Még nem tudom'?' ('+$('#alkalom').value.toLowerCase()+')':'')+'. ';
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+  function updSms(){$('#sms').href='sms:'+PHONE+(ios?'&':'?')+'body='+encodeURIComponent(smsBody())}
+  updSms(); $('#alkalom').addEventListener('change',updSms);
+
+  /* e-mail másolása */
+  $('#copy').addEventListener('click',async()=>{
+    buzz();
+    try{await navigator.clipboard.writeText(EMAIL);toast('E-mail-cím kimásolva')}
+    catch(e){location.href='mailto:'+EMAIL}
+  });
+
+  /* Enter → következő mező */
+  const order=['#nev','#tel','#alkalom','#mikor','#uzenet'].map(s=>$(s));
+  order.forEach((el,i)=>el.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&el.tagName!=='TEXTAREA'){e.preventDefault();order[i+1]&&order[i+1].focus()}
+  }));
+
+  /* kitöltött levél */
+  $('#form').addEventListener('submit',e=>{
+    e.preventDefault(); buzz();
+    const v=s=>$(s).value.trim();
+    if(!v('#nev')){toast('Kérem, adja meg a nevét');$('#nev').focus();return}
+    const body=`Kedves Tünde!\n\nHangfürdőre szeretnék időpontot kérni.\n\nNév: ${v('#nev')}\nTelefon: ${v('#tel')||'–'}\nAlkalom: ${v('#alkalom')}\nMikor lenne jó: ${v('#mikor')||'–'}\n\n${v('#uzenet')}\n`;
+    location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Időpontkérés – '+v('#alkalom'))+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

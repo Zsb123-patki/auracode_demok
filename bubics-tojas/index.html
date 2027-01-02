@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubics tojás – friss tojás házhozszállítással</title>
+<meta name="description" content="Tojás közvetlenül a termelőtől, házhozszállítással. Rendelés telefonon, SMS-ben vagy e-mailben: Bubics István.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#bfe3f7;
+  --sky-2:#e6f4fc;
+  --ink:#10283f;
+  --ink-soft:#3c5367;
+  --yolk:#ffc21a;
+  --yolk-2:#ffe08a;
+  --grass:#2c8a3c;
+  --grass-deep:#1f6a2c;
+  --white:#ffffff;
+  --pad:clamp(20px,5vw,64px);
+  --f1:clamp(52px,9.4vw,128px);
+  --f2:clamp(32px,4.4vw,56px);
+  --f3:clamp(19px,1.7vw,23px);
+  --f4:17px;
+  --f5:13px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"Gabarito",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:var(--f4);line-height:1.5;color:var(--ink);background:var(--white);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.ico{width:16px;height:16px;flex:none;display:inline-block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+
+/* fejléc – tömör háttér, nincs blur */
+.top{position:sticky;top:0;z-index:20;background:var(--sky);border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.logo svg{width:26px;height:32px}
+.top nav{display:flex;gap:28px;font-weight:500;font-size:var(--f5);text-transform:uppercase;letter-spacing:.08em}
+.top nav a{text-decoration:none;padding:10px 0}
+.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.tel{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:var(--white);font-weight:700;font-size:15px;text-decoration:none;transition:transform .12s}
+.tel:active{transform:translateY(2px)}
+
+/* hero – középre zárt nagy cím, alul ívelt kép (a referencia íve fordítva) */
+.hero{background:var(--sky);text-align:center;padding:clamp(56px,9vw,120px) 0 0;position:relative}
+.kicker{font-size:var(--f5);font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+.hero h1{font-size:var(--f1);line-height:.92;letter-spacing:-.035em;font-weight:900;margin:22px auto 0;max-width:11ch}
+.hero h1 .u{position:relative;display:inline-block;white-space:nowrap}
+.hero h1 .u svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.32em;z-index:-1}
+.hero h1 .u{z-index:0}
+.hero p.lead{font-size:var(--f3);max-width:34ch;margin:26px auto 0;color:var(--ink-soft)}
+.hero .ctas{display:flex;justify-content:center;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid var(--ink);font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;background:var(--grass);color:var(--white);box-shadow:0 4px 0 var(--ink);transition:transform .12s, box-shadow .12s}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
+.btn.ghost{background:var(--white);color:var(--ink)}
+.hero-pic{margin-top:clamp(48px,7vw,88px);position:relative}
+.hero-pic img{width:100%;aspect-ratio:2.6/1;object-fit:cover;height:auto;clip-path:ellipse(75% 100% at 50% 100%)}
+.hero-pic figcaption{position:absolute;right:var(--pad);bottom:14px;font-size:12px;color:var(--white);background:rgba(16,40,63,.55);padding:3px 8px;border-radius:4px}
+
+/* bemutatkozó keret: kézzel rajzolt kontúr, döntött fotó csipesszel */
+.intro{padding:clamp(72px,10vw,140px) 0}
+.frame{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(28px,5vw,64px)}
+.frame>svg.border{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.polaroid{position:relative;background:var(--white);padding:12px 12px 44px;box-shadow:0 2px 0 rgba(16,40,63,.12),0 18px 30px -18px rgba(16,40,63,.45);transform:rotate(-3deg)}
+.polaroid img{aspect-ratio:4/5;object-fit:cover;width:100%;height:auto}
+.polaroid .cap{position:absolute;left:14px;bottom:12px;font-size:var(--f5);color:var(--ink-soft)}
+.clip{position:absolute;top:-22px;right:26px;width:22px;height:54px;color:var(--grass)}
+.intro h2{font-size:var(--f2);line-height:1.04;letter-spacing:-.02em;font-weight:800}
+.intro h2 em{font-style:normal;background:var(--yolk-2);padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.intro p{font-size:var(--f3);color:var(--ink-soft);margin-top:20px;max-width:40ch}
+.intro .btn{margin-top:30px}
+
+/* zöld sáv három döntött lappal */
+.how{background:var(--grass);color:var(--white);padding:clamp(72px,9vw,120px) 0}
+.how h2{font-size:var(--f2);line-height:1.04;letter-spacing:-.02em;font-weight:800;max-width:16ch}
+.how .sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.how .sub p{font-size:var(--f3);max-width:36ch;opacity:.92}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(48px,6vw,80px)}
+.card{color:var(--ink)}
+.card .polaroid{padding:10px 10px 10px}
+.card:nth-child(1) .polaroid{transform:rotate(-2.5deg)}
+.card:nth-child(2) .polaroid{transform:rotate(1.8deg) translateY(-14px)}
+.card:nth-child(3) .polaroid{transform:rotate(-1deg) translateY(8px)}
+.card .polaroid img{aspect-ratio:1/1}
+.card h3{color:var(--white);font-size:26px;line-height:1.1;font-weight:800;margin-top:28px;letter-spacing:-.01em}
+.card p{color:#e5f3e7;margin-top:8px;max-width:30ch}
+.dots,.swipe{display:none}
+
+/* rendelés-összeállító – a fő ötlet */
+.order{background:var(--yolk);padding:clamp(72px,9vw,128px) 0}
+.order .head{text-align:center;max-width:720px;margin:0 auto}
+.order h2{font-size:var(--f2);line-height:1.04;letter-spacing:-.02em;font-weight:900}
+.order .head p{font-size:var(--f3);margin-top:16px;color:#4a3a07}
+.builder{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:clamp(40px,5vw,64px);align-items:start}
+.panel{background:var(--white);border:2px solid var(--ink);border-radius:24px;padding:clamp(20px,3vw,36px);box-shadow:0 6px 0 var(--ink)}
+fieldset{border:0;margin-bottom:26px}
+legend,.lbl{font-size:var(--f5);font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.opt span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;font-weight:600;cursor:pointer;transition:transform .12s, background .12s;user-select:none}
+.opt span:active{transform:translateY(2px)}
+.opt input:checked+span{background:var(--ink);color:var(--white)}
+.opt input:focus-visible+span{outline:3px solid var(--grass);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.field{display:block;margin-bottom:14px}
+.field input,.field textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--sky-2);border:2px solid transparent;border-radius:14px;padding:13px 14px;min-height:50px;outline:none;transition:border-color .12s}
+.field input:focus,.field textarea:focus{border-color:var(--ink);background:var(--white)}
+.field textarea{min-height:96px;resize:vertical}
+/* cetli-előnézet */
+.note{position:sticky;top:88px;background:var(--white);border:2px solid var(--ink);border-radius:6px;padding:28px 24px 24px;transform:rotate(1.2deg);box-shadow:0 6px 0 var(--ink)}
+.note .pin{position:absolute;top:-14px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--grass);border:2px solid var(--ink)}
+.note pre{font-family:inherit;white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.55;min-height:180px;background:repeating-linear-gradient(transparent 0 23.8px,#d6ecf8 23.8px 24.8px);}
+.note .send{display:grid;gap:10px;margin-top:22px}
+.note .send .btn{width:100%}
+.note small{display:block;margin-top:12px;font-size:var(--f5);color:var(--ink-soft)}
+
+/* kapcsolat */
+.contact{padding:clamp(72px,9vw,120px) 0;background:var(--sky)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.contact h2{font-size:var(--f1);line-height:.92;letter-spacing:-.035em;font-weight:900}
+.ways{display:grid;gap:0;border-top:2px solid var(--ink)}
+.way{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;border-bottom:2px solid var(--ink);text-decoration:none;font-size:var(--f3);font-weight:700;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;cursor:pointer;padding:0 4px}
+.way>span{min-width:0;overflow-wrap:anywhere}
+.way small{display:block;font-size:var(--f5);font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft)}
+.way .ico{width:22px;height:22px}
+.way:active{transform:translateY(1px)}
+footer{background:var(--ink);color:#c7d6e3;font-size:var(--f5);padding:22px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--white);padding:12px 18px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .frame{grid-template-columns:minmax(0,1fr)}
+  .frame .polaroid{max-width:340px;margin:0 auto}
+  .how .sub{grid-template-columns:minmax(0,1fr);gap:16px}
+  .builder{grid-template-columns:minmax(0,1fr)}
+  .note{position:relative;top:auto}
+  .contact .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .tel .t{display:none}
+  .tel{padding:0 14px}
+  .hero-pic img{aspect-ratio:1.5/1}
+  /* húzható lapok */
+  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);padding:18px var(--pad) 8px;scroll-padding:0 var(--pad);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .card{flex:0 0 78%;scroll-snap-align:start}
+  .card:nth-child(n) .polaroid{transform:rotate(-1.5deg)}
+  .dots{display:flex;gap:8px;justify-content:center;margin-top:22px}
+  .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .2s,width .2s}
+  .dots i.on{background:var(--white);width:22px;border-radius:5px}
+  .swipe{display:flex;align-items:center;justify-content:center;gap:6px;font-size:var(--f5);margin-top:10px;opacity:.85}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .panel{border-radius:20px}
+  .way{font-size:18px}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Bubics tojás – vissza a tetejére">
+      <svg viewBox="0 0 26 32" aria-hidden="true"><path d="M13 1.5C6.8 1.5 1.5 11.4 1.5 19A11.5 11.5 0 0 0 24.5 19C24.5 11.4 19.2 1.5 13 1.5Z" fill="#ffc21a" stroke="#10283f" stroke-width="2.2"/></svg>
+      Bubics tojás
+    </a>
+    <nav aria-label="Fő menü">
+      <a href="#bemutatkozas">Bemutatkozás</a>
+      <a href="#hogyan">Hogyan működik</a>
+      <a href="#rendeles">Rendelés</a>
+    </nav>
+    <a class="tel" href="tel:+36303489170" aria-label="Hívás: +36 30 348 9170">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      <span class="t">+36 30 348 9170</span>
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">Tojás a termelőtől</div>
+    <h1>Friss tojás, egyenesen <span class="u">a házhoz.<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20C60 8 140 6 296 14" stroke="#ffc21a" stroke-width="16" fill="none" stroke-linecap="round"/></svg></span></h1>
+    <p class="lead">Bubics István vagyok, tojást termelek, és házhoz is viszem. Írja meg, mennyit és milyen gyakran kér, a többit egyeztetjük.</p>
+    <div class="ctas">
+      <a class="btn" href="#rendeles">Rendelést állítok össze
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
+      </a>
+    </div>
+  </div>
+  <figure class="hero-pic">
+    <img src="https://images.pexels.com/photos/2985167/pexels-photo-2985167.jpeg?auto=compress&cs=tinysrgb&w=1800" width="1800" height="1200" alt="Barna tojások fehér tojástartóban">
+    <figcaption>Illusztráció</figcaption>
+  </figure>
+</section>
+
+<section class="intro" id="bemutatkozas">
+  <div class="wrap">
+    <div class="frame">
+      <svg class="border" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M6 10 L994 4 M996 6 L990 494 M993 492 L8 496 M10 498 L4 8" stroke="#10283f" stroke-width="3" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="polaroid">
+        <svg class="clip" viewBox="0 0 22 54" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M15 20V8a4 4 0 0 0-8 0v34a6 6 0 0 0 12 0V14"/></svg>
+        <img src="https://images.pexels.com/photos/58902/pexels-photo-58902.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="1125" alt="Fehér tyúk a fűben" loading="lazy">
+        <span class="cap">Illusztráció</span>
+      </div>
+      <div>
+        <h2>Nem a boltból: a <em>termelőtől</em> kerül az asztalára.</h2>
+        <p>Tojástermeléssel foglalkozom, és a tojást házhoz szállítom. Közvetlenül tőlem rendel, a mennyiséget és az időpontot pedig személyesen egyeztetjük.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="hogyan">
+  <div class="wrap">
+    <div class="sub">
+      <h2>Így jut el Önhöz a tojás</h2>
+      <p>Három egyszerű dolog, és utána már csak ki kell nyitni az ajtót.</p>
+    </div>
+    <div class="cards" id="cards">
+      <article class="card">
+        <div class="polaroid"><img src="https://images.pexels.com/photos/2134246/pexels-photo-2134246.jpeg?auto=compress&cs=tinysrgb&w=800" width="800" height="800" alt="Tyúk csibékkel az udvaron" loading="lazy"></div>
+        <h3>Megírja, mennyit kér</h3>
+        <p>Telefonon, SMS-ben vagy az alábbi rendelőlappal – ahogy Önnek kényelmes.</p>
+      </article>
+      <article class="card">
+        <div class="polaroid"><img src="https://images.pexels.com/photos/600615/pexels-photo-600615.jpeg?auto=compress&cs=tinysrgb&w=800" width="800" height="800" alt="Barna tojások tojástartóban" loading="lazy"></div>
+        <h3>Egyeztetjük a napot</h3>
+        <p>Egyszeri alkalomra vagy rendszeresen – megbeszéljük, mikor és hová vigyem.</p>
+      </article>
+      <article class="card">
+        <div class="polaroid"><img src="https://images.pexels.com/photos/824635/pexels-photo-824635.jpeg?auto=compress&cs=tinysrgb&w=800" width="800" height="800" alt="Főtt tojás pirítóson" loading="lazy"></div>
+        <h3>Házhoz viszem</h3>
+        <p>A megbeszélt címre szállítom, Önnek nem kell érte elmennie.</p>
+      </article>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <div class="swipe" aria-hidden="true">
+      Húzza oldalra
+      <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="rendeles">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">Rendelőlap</div>
+      <h2>Állítsa össze, és egy koppintással elküldi.</h2>
+      <p>Válasszon, írja be a címet – a cetlin rögtön látja az üzenetet, ami SMS-ben vagy e-mailben megy.</p>
+    </div>
+    <div class="builder">
+      <form class="panel" id="f" autocomplete="on" novalidate>
+        <fieldset>
+          <legend>Mennyi tojásra lenne szüksége?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="menny" value="néhány darab"><span>Néhány darab</span></label>
+            <label class="opt"><input type="radio" name="menny" value="egy-két tálca"><span>Egy-két tálca</span></label>
+            <label class="opt"><input type="radio" name="menny" value="nagyobb tétel"><span>Nagyobb tétel</span></label>
+            <label class="opt"><input type="radio" name="menny" value="még nem tudom, egyeztessük"><span>Még nem tudom</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Milyen gyakran?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="gyak" value="egyszeri alkalom"><span>Egyszer</span></label>
+            <label class="opt"><input type="radio" name="gyak" value="hetente"><span>Hetente</span></label>
+            <label class="opt"><input type="radio" name="gyak" value="kéthetente"><span>Kéthetente</span></label>
+            <label class="opt"><input type="radio" name="gyak" value="megbeszéljük"><span>Megbeszéljük</span></label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <label class="field"><span class="lbl">Név</span><input name="nev" autocomplete="name" enterkeyhint="next" placeholder="Az Ön neve"></label>
+          <label class="field"><span class="lbl">Telefon</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="+36 …"></label>
+        </div>
+        <label class="field"><span class="lbl">Szállítási cím</span><input name="cim" autocomplete="street-address" enterkeyhint="next" placeholder="Település, utca, házszám"></label>
+        <label class="field"><span class="lbl">Megjegyzés</span><textarea name="megj" enterkeyhint="done" placeholder="Pl. melyik napszak jó, kapucsengő"></textarea></label>
+      </form>
+
+      <aside class="note" aria-live="polite">
+        <span class="pin" aria-hidden="true"></span>
+        <span class="lbl">Az üzenet, ami elmegy</span>
+        <pre id="preview"></pre>
+        <div class="send">
+          <a class="btn" id="sms" href="sms:+36303489170">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Küldés SMS-ben
+          </a>
+          <a class="btn ghost" id="mail" href="mailto:bubicsistvan176@gmail.com">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+            Küldés e-mailben
+          </a>
+        </div>
+        <small>A gomb a telefon saját üzenetküldőjét nyitja meg, kitöltve. Az árat és a szállítás napját visszaírásban egyeztetjük.</small>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kapcsolat">
+  <div class="wrap">
+    <h2>Kérdése van? Szóljon.</h2>
+    <div class="ways">
+      <a class="way" href="tel:+36303489170"><span><small>Hívás</small>+36 30 348 9170</span>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+      <button class="way" type="button" id="copy"><span><small>E-mail – koppintásra másolja</small>bubicsistvan176@gmail.com</span>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Bubics tojás – Bubics István, tojástermelés és házhozszállítás</span>
+    <span>A fotók illusztrációk.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var TEL='+36303489170', MAIL='bubicsistvan176@gmail.com';
+  var f=document.getElementById('f'), pre=document.getElementById('preview');
+  var sms=document.getElementById('sms'), mail=document.getElementById('mail');
+  var buzz=function(){ if(navigator.vibrate) navigator.vibrate(8); };
+  function val(n){ var el=f.elements[n]; if(!el) return ''; if(el.length!==undefined && !el.tagName){ for(var i=0;i<el.length;i++) if(el[i].checked) return el[i].value; return ''; } return (el.value||'').trim(); }
+  function text(){
+    var l=['Jó napot, István!','','Tojást szeretnék rendelni.'];
+    l.push('Mennyiség: '+(val('menny')||'…'));
+    l.push('Gyakoriság: '+(val('gyak')||'…'));
+    l.push('Cím: '+(val('cim')||'…'));
+    if(val('megj')) l.push('Megjegyzés: '+val('megj'));
+    l.push('');
+    l.push((val('nev')||'[név]')+(val('tel')?', '+val('tel'):''));
+    return l.join('\n');
+  }
+  var iOS=/iP(hone|ad|od)/.test(navigator.userAgent);
+  function update(){
+    var t=text(); pre.textContent=t;
+    sms.href='sms:'+TEL+(iOS?'&':'?')+'body='+encodeURIComponent(t);
+    mail.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Tojásrendelés'+(val('nev')?' – '+val('nev'):''))+'&body='+encodeURIComponent(t);
+  }
+  f.addEventListener('input',update); f.addEventListener('change',function(e){ if(e.target.type==='radio') buzz(); update(); });
+  update();
+  /* Enter: következő mező */
+  var order=[].slice.call(f.querySelectorAll('input:not([type=radio]),textarea'));
+  order.forEach(function(el,i){ el.addEventListener('keydown',function(e){ if(e.key==='Enter' && el.tagName!=='TEXTAREA'){ e.preventDefault(); var n=order[i+1]; if(n) n.focus(); } }); });
+  [sms,mail].forEach(function(b){ b.addEventListener('click',buzz); });
+
+  /* e-mail másolása */
+  var toast=document.getElementById('toast'), tt;
+  function say(m){ toast.textContent=m; toast.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){ toast.classList.remove('on'); },2000); }
+  document.getElementById('copy').addEventListener('click',function(){
+    buzz();
+    var ok=function(){ say('E-mail-cím kimásolva'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(MAIL).then(ok,function(){ location.href='mailto:'+MAIL; }); }
+    else { location.href='mailto:'+MAIL; }
+  });
+
+  /* lapozópöttyök a húzható sávhoz */
+  var track=document.getElementById('cards'), dots=[].slice.call(document.querySelectorAll('#dots i'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && e.intersectionRatio>.6){ var i=[].indexOf.call(track.children,e.target); dots.forEach(function(d,j){ d.classList.toggle('on',i===j); }); } }); },{root:track,threshold:[.6]});
+    [].forEach.call(track.children,function(c){ io.observe(c); });
+  }
+})();
+</script>
+</body>
+</html>

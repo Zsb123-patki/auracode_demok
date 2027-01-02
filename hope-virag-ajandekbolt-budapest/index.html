@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hope Virág-Ajándékbolt – virágbolt Budapesten, a Gazda utcában</title>
+<meta name="description" content="Csokrok, kerti és cserepes növények, lakásdekoráció és ajándékok. Hope Virág-Ajándékbolt, Budapest, Gazda u. 1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2a24;--forest:#1f3a2e;--blush:#f4ebe7;--mute:#6f7772;--line:#e3dcd8;--rose:#b4505f;--pad:clamp(18px,4vw,60px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 16px/1.6 Jost,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.ic{width:14px;height:14px;flex:none}
+.up{text-transform:uppercase;letter-spacing:.2em;font-size:12px;font-weight:500}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:400}
+
+.notice{background:var(--forest);color:#fff;text-align:center;padding:9px var(--pad)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px var(--pad)}
+.bar nav{display:flex;gap:28px}
+.bar nav a{padding:8px 0}
+.bar nav a:hover,.bar .r a:hover{color:var(--rose)}
+.logo{text-align:center;font:400 30px/1 "Bodoni Moda",Georgia,serif;letter-spacing:.08em;text-transform:uppercase}
+.logo small{display:block;font:500 10px/1 Jost,sans-serif;letter-spacing:.36em;margin-top:6px;color:var(--mute)}
+.bar .r{display:flex;justify-content:flex-end}
+.bar .r a{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+
+.hero{position:relative;height:calc(var(--hero-h,760px) * .78);min-height:460px;overflow:hidden;background:var(--blush)}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero-box{position:absolute;left:50%;bottom:clamp(24px,5vw,64px);transform:translateX(-50%);width:min(560px,calc(100% - 2*var(--pad)));background:#fff;text-align:center;padding:clamp(24px,3.4vw,44px)}
+.hero-box h1{font-size:clamp(30px,3.6vw,50px);line-height:1.08;text-transform:uppercase;letter-spacing:.04em}
+.hero-box p{margin:14px auto 22px;color:var(--mute);max-width:380px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 28px;background:var(--forest);color:#fff;border:0;cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.line{background:transparent;color:var(--forest);border:1px solid var(--forest)}
+
+.sec{padding:clamp(64px,9vw,128px) var(--pad)}
+.center{text-align:center}
+.h2{font-size:clamp(26px,3vw,40px);line-height:1.15;text-transform:uppercase;letter-spacing:.06em}
+.lede{max-width:640px;margin:18px auto 0;color:var(--mute);font-size:17px}
+
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);margin-top:clamp(36px,5vw,64px)}
+.cat{text-align:center}
+.cat figure{overflow:hidden;background:var(--blush)}
+.cat img{width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;transition:transform .7s}
+.cat:hover img{transform:scale(1.04)}
+.cat h3{margin-top:18px;font-size:22px;text-transform:uppercase;letter-spacing:.08em}
+.cat span{display:inline-block;margin-top:8px;border-bottom:1px solid currentColor;padding-bottom:2px}
+
+.quote{background:var(--blush)}
+.stars{display:flex;justify-content:center;gap:4px;color:var(--rose);margin-bottom:20px}
+.stars svg{width:16px;height:16px}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,64px);margin-top:clamp(36px,5vw,56px)}
+.qs blockquote{text-align:center}
+.qs p{font:italic 400 clamp(20px,1.8vw,25px)/1.4 "Bodoni Moda",Georgia,serif}
+.qs cite{display:block;margin-top:16px;font-style:normal;color:var(--mute)}
+.src{display:block;text-align:center;margin-top:40px;color:var(--mute);font-size:14px}
+.src a{border-bottom:1px solid currentColor}
+
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(140px,16vw,240px);gap:10px;margin-top:clamp(36px,5vw,56px)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal img:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal img:nth-child(4){grid-column:span 2;grid-row:span 2}
+.gal img:nth-child(2),.gal img:nth-child(3),.gal img:nth-child(5),.gal img:nth-child(6){grid-column:span 2}
+.ghint{display:none}
+
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.visit>div{padding:clamp(48px,7vw,104px) var(--pad)}
+.visit>div+div{border-left:1px solid var(--line)}
+.visit h2{font-size:clamp(28px,3vw,42px);text-transform:uppercase;letter-spacing:.05em;margin-bottom:24px}
+.hours{list-style:none;max-width:420px}
+.hours li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.hours li.today{color:var(--forest);font-weight:500}
+.hours li.today span:first-child::after{content:" – ma";color:var(--rose);font-weight:400}
+.addr{font:400 22px/1.4 "Bodoni Moda",Georgia,serif;margin-bottom:20px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.info{margin-top:28px;color:var(--mute);font-size:15px}
+.info b{color:var(--ink);font-weight:500}
+
+footer{background:var(--forest);color:#dfe7e2;padding:40px var(--pad);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+footer .logo{font-size:22px;text-align:left;color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:12px 18px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mbar{display:none}
+
+@media (max-width:900px){
+ .bar{grid-template-columns:auto 1fr;gap:12px}
+ .bar nav{display:none}
+ .logo{text-align:left}
+ .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .qs{grid-template-columns:minmax(0,1fr)}
+ .visit{grid-template-columns:minmax(0,1fr)}
+ .visit>div+div{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+ .notice{display:none}
+ .bar .r a span{display:none}
+ .logo{font-size:24px}
+ .hero{min-height:420px}
+ .hero-box h1{font-size:28px}
+ .cats{gap:18px 10px}
+ .cat h3{font-size:17px}
+ /* swipe gallery */
+ .gwrap{margin:clamp(36px,5vw,56px) calc(var(--pad)*-1) 0}
+ .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding:0 var(--pad);scroll-padding:0 var(--pad);margin-top:0;scrollbar-width:none}
+ .gal::-webkit-scrollbar{display:none}
+ .gal img,.gal img:nth-child(n){flex:0 0 78%;height:auto;aspect-ratio:4/5;scroll-snap-align:start;display:block}
+ .ghint{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad) 0;color:var(--mute);font-size:13px}
+ .ghint b{font-weight:500;color:var(--ink)}
+ .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(29,42,36,.14);align-items:center;gap:10px;padding:8px 8px 8px 16px}
+ .mbar .st{flex:1 1 auto;min-width:0;font-size:14px;line-height:1.3}
+ .mbar .st b{display:block;font-weight:500;color:var(--forest)}
+ .mbar .st.closed b{color:var(--rose)}
+ .mbar a{flex:none;min-height:46px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;background:var(--forest);color:#fff}
+ .mbar a:active{transform:scale(.97)}
+ footer{padding-bottom:96px}
+ .toast{bottom:88px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="tel" viewBox="0 0 16 16"><path d="M5.2 1.8 3 2.4c-.7.2-1.1.9-1 1.6.6 5 4 8.4 9 9 .7.1 1.4-.3 1.6-1l.6-2.2-3-1.4-1.3 1.3C7.3 9.1 6.9 8.7 6.3 7.1l1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+ <symbol id="pin" viewBox="0 0 16 16"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="6.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+ <symbol id="star" viewBox="0 0 16 16"><path d="m8 1.5 2 4.3 4.6.5-3.4 3.1 1 4.6L8 11.7 3.8 14l1-4.6L1.4 6.3 6 5.8z" fill="currentColor"/></symbol>
+ <symbol id="cpy" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 3V2H2v9h1" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+</svg>
+
+<header>
+ <div class="bar">
+  <nav class="up"><a href="#kinalat">Kínálat</a><a href="#kepek">Képek</a><a href="#latogatas">Nyitvatartás</a></nav>
+  <a href="#" class="logo">Hope<small>Virág · Ajándék</small></a>
+  <div class="r up"><a href="tel:+36302904928"><svg class="ic"><use href="#tel"/></svg><span>+36 30 290 4928</span></a></div>
+ </div>
+</header>
+
+<main>
+<script>
+{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--hero-h',innerHeight+'px')};set();addEventListener('resize',set)}
+</script>
+ <section class="hero">
+  <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6AnjONioVYbFeb5e7UobxQRXuSXBwoLtjlSiq1-DuPtWbWZtkkA7P60pWOKfC-6R3Ldii24qoA6alvaPH0Mee8LvI2luRCpz8qERHdOp38tbnpbF0DfkagH0vcLaM74ZNCusOjTA=w1920-h1080-k-no" alt="Hope Virág-Ajándékbolt" width="1920" height="1080">
+  <div class="hero-box">
+   <h1>Virág minden alkalomra</h1>
+   <p>Csokrok, növények, lakásdekoráció és ajándék – a Gazda utcában, kedves kiszolgálással.</p>
+   <a class="btn" href="tel:+36302904928"><svg class="ic"><use href="#tel"/></svg>Csokor rendelése telefonon</a>
+  </div>
+ </section>
+
+ <section class="sec center" id="kinalat">
+  <p class="up" style="color:var(--rose)">A bolt kínálata</p>
+  <h2 class="h2" style="margin-top:14px">Csokrok, növények, ajándékok</h2>
+  <div class="cats">
+   <a class="cat" href="#latogatas"><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb45nnZRIVDF-I3pR_h6JgOwW-_ptZ_NmQJeryDfl_Ptk_LtxYLQuaXS84OTTTaBN_oqHyaRv_PGAQ7J2XQGIAcOAZE9YeMKfydF7i_M61No_gvP0xVt6HhQG_5s9GepSYvzTFkgpg=w1920-h1080-k-no" alt="Csokor a Hope virágboltból" width="600" height="800" loading="lazy"></figure><h3>Csokrok</h3><span class="up">Rendelés</span></a>
+   <a class="cat" href="#latogatas"><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4kzHrTjXFZCkwSBffTfuIhyyoCJLDLOfksvGfrz4iXItUTA6oQlyP8ZXQ34o97-sC1837k0QXUDwuUAV1ySA5w_Gwsz83E5Zg6NJg79cplCazFGQg_YuObG1MeOsglnOfHCCqpvROe4T0=w1920-h1080-k-no" alt="Növények a Hope virágboltban" width="600" height="800" loading="lazy"></figure><h3>Kerti növények</h3><span class="up">Látogatás</span></a>
+   <a class="cat" href="#latogatas"><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5wIlx-jzXq2hIrMulO_G3E7IAuoqw8oGu2u9ArjCt43y5RJn61tOjXtgaN25q8xPStCCX1ZHwaGhXs-CCkv9i7cCG3mXIdkXG0kAg_vfFViNtIfXNrVB5-n6usMbGnPXFGiKwZIg=w1920-h1080-k-no" alt="Lakásdekoráció a Hope virágboltban" width="600" height="800" loading="lazy"></figure><h3>Lakásdekoráció</h3><span class="up">Látogatás</span></a>
+   <a class="cat" href="#latogatas"><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb676mltX7TdsEc8RtDS7KXk8YHPb6QoYRxN7SaRHuzyaGo1G5l0ec3I5iaaPYxJYEHAdMIHvMuSrntcaMonH4r6ihgHgzOAWqUIcVzQQpi8rqZU1lfoWEOtwS6ynpQczF-hhtVAI-ENO5P4=w1920-h1080-k-no" alt="Ajándékok a Hope boltban" width="600" height="800" loading="lazy"></figure><h3>Ajándékok</h3><span class="up">Látogatás</span></a>
+  </div>
+ </section>
+
+ <section class="sec center quote">
+  <div class="stars" aria-label="5 csillag"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+  <h2 class="h2">4,9 csillag a Google‑on</h2>
+  <p class="lede">29 értékelés alapján. Néhány vásárlói vélemény:</p>
+  <div class="qs">
+   <blockquote><p>„A környék legcsodálatosabb virágboltja! Ízléses lakásdekorációk, hatalmas választék kerti növényekben.”</p><cite class="up">Fruzsina Á.-V.</cite></blockquote>
+   <blockquote><p>„Csodás emberek, szuper hangulatos bolt, minőségi termékekkel!”</p><cite class="up">Gabriella Á.</cite></blockquote>
+   <blockquote><p>„Legjobb virágbolt! Kedves kiszolgálás évek óta.”</p><cite class="up">Ákos D.</cite></blockquote>
+  </div>
+  <span class="src">Forrás: <a href="https://www.google.com/maps/search/?api=1&query=Hope%20Vir%C3%A1g-Aj%C3%A1nd%C3%A9kbolt&query_place_id=ChIJ84rHwhHZQUcRR8PYU3uuHYE" target="_blank" rel="noopener">Google Térkép</a></span>
+ </section>
+
+ <section class="sec center" id="kepek">
+  <h2 class="h2">A boltból</h2>
+  <div class="gwrap">
+   <div class="gal" id="gal">
+    <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4kT7H0jdS2ZoAwcdBHaoW0SfUajE6ai1HRpOzbZJ_xQ_Q2lxQgBx12A8J61S7jgnIjiRwFs308fW-rYDq3zI_t29Iu8K5p_edyyaK19KpHo_HL80o_gCK2qBULRIxpjgVrT7ms=w1920-h1080-k-no" alt="Hope Virág-Ajándékbolt – fotó" width="900" height="900" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5Ub3QFZrWWTMn6aH_YFQ2D5D78-7y_tqbdEce2-JGtUUrKQnO2AhX_ylbefg5c1KQLQaHaIohQZNIMpoHPMFnsxzPoN4-cLcjv1luthv08oorUe5WX_DwttAK4xQNTlQPt1lK_3-nelqg=w1920-h1080-k-no" alt="Hope Virág-Ajándékbolt – fotó" width="900" height="600" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6F_MC5EQNTUoNSoaQBQ9rMl2ebvh967n9ly7ZoA92GaFcQ9693tTkfjM6zqXK6BePIUJT7xFkHthVhMjYYc9cK9PPR8ag-34tK-bS2qIZJuqY95OHFG0WjgpooLQ7dIrC63AEMjpGqJNU=w1920-h1080-k-no" alt="Hope Virág-Ajándékbolt – fotó" width="900" height="600" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6E8MNmJAbr_Qs63t2pkT18RuNZ9CPVa02YTsyfmnWZOfmwq80TTyRW_utfBt2PDAFIPcjNNJ099Yt5bMEjChxsNvzCfSb5rUCrsJ6XsbHP5NphrBcXOdzdNARqNM-7LKgFuMS6=w1920-h1080-k-no" alt="Hope Virág-Ajándékbolt – fotó" width="900" height="900" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7Qv_IX1B_doXLfkRH2HyN88xiaKywNxBvBlqXQgMa5srdccfgP0j9_s7-PhZ2fxKMUqKKAkIwjtoqJIaUKJwxGzjnYuFJBclSlMICSbLysGyPxSeQHzwAhxPKYewJhRrTGrklp5pYw_3w=w1920-h1080-k-no" alt="Hope Virág-Ajándékbolt – fotó" width="900" height="600" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb45GMrVurmHXTAvj6TIAVsp5kmFcxx8Woe5K2213hn7dr8knu_cVPnBTLGP-JCJgxSFmnxy3xvGwRJEj_7YRk_z0WolmTENd5YtyMWWDVD_MYEflGNCLG521oYkdUwMDjsDOd_EmQ=w1920-h1080-k-no" alt="Hope Virág-Ajándékbolt – fotó" width="900" height="600" loading="lazy">
+    <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb49gDD9-r-sjyJtL8FR0Pd0E5qZ-q6mlR6PkylqQKs4tfAPtrZ706lg3HG9CQC_kgMqv6CkhgacovsFI-by64iCAejZEMgAhywcx7vUbg4J040oq7Y1uEacGcZJyNOMSa-4o8PzyO3Pt9JC=w1920-h1080-k-no" alt="Hope Virág-Ajándékbolt – fotó" width="900" height="600" loading="lazy">
+   </div>
+   <div class="ghint"><span>Húzza oldalra</span><span><b id="gn">1</b> / 7</span></div>
+  </div>
+ </section>
+
+ <section class="visit" id="latogatas">
+  <div>
+   <h2>Nyitvatartás</h2>
+   <ul class="hours" id="hours">
+    <li data-d="1"><span>Hétfő</span><span>10:00–18:00</span></li>
+    <li data-d="2"><span>Kedd</span><span>10:00–18:00</span></li>
+    <li data-d="3"><span>Szerda</span><span>10:00–18:00</span></li>
+    <li data-d="4"><span>Csütörtök</span><span>10:00–18:00</span></li>
+    <li data-d="5"><span>Péntek</span><span>Zárva</span></li>
+    <li data-d="6"><span>Szombat</span><span>10:00–15:00</span></li>
+    <li data-d="0"><span>Vasárnap</span><span>10:00–13:00</span></li>
+   </ul>
+  </div>
+  <div>
+   <h2>Látogasson el</h2>
+   <p class="addr">1028 Budapest,<br>Gazda utca 1.</p>
+   <p><a href="tel:+36302904928">+36 30 290 4928</a><br><a href="mailto:liandra39@gmail.com">liandra39@gmail.com</a></p>
+   <div class="acts">
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Hope%20Vir%C3%A1g-Aj%C3%A1nd%C3%A9kbolt&query_place_id=ChIJ84rHwhHZQUcRR8PYU3uuHYE" target="_blank" rel="noopener"><svg class="ic"><use href="#pin"/></svg>Útvonal</a>
+    <button class="btn line" type="button" id="copy"><svg class="ic"><use href="#cpy"/></svg>Cím másolása</button>
+   </div>
+   <p class="info"><b>Fizetés:</b> bankkártyával és mobillal is.</p>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <span class="logo">Hope</span>
+ <span>Hope Virág-Ajándékbolt · 1028 Budapest, Gazda u. 1. · +36 30 290 4928</span>
+</footer>
+
+<div class="mbar"><div class="st" id="st"><b>Nyitvatartás</b><span>Gazda u. 1.</span></div><a href="tel:+36302904928"><svg class="ic"><use href="#tel"/></svg>Hívás</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)};
+// today + open status (budapest time)
+{const H={1:[10,18],2:[10,18],3:[10,18],4:[10,18],5:null,6:[10,15],0:[10,13]};
+ let d,h;try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Budapest',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());const wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};d=wd[p.find(x=>x.type==='weekday').value];h=+p.find(x=>x.type==='hour').value+(+p.find(x=>x.type==='minute').value)/60}catch(e){const n=new Date();d=n.getDay();h=n.getHours()+n.getMinutes()/60}
+ const li=$(`#hours li[data-d="${d}"]`);if(li)li.classList.add('today');
+ const t=H[d],st=$('#st');if(t&&h>=t[0]&&h<t[1]){st.innerHTML=`<b>Most nyitva</b><span>ma ${t[1]}:00-ig</span>`}else{st.classList.add('closed');let n=d,k=0;do{n=(n+1)%7;k++}while(!H[n]&&k<7);const nm=['vasárnap','hétfőn','kedden','szerdán','csütörtökön','pénteken','szombaton'][n];const tt=t&&h<t[0]?`ma ${t[0]}:00-kor`:`${k===1?'holnap':nm} ${H[n][0]}:00-kor`;st.innerHTML=`<b>Most zárva</b><span>nyit ${tt}</span>`}}
+// gallery counter
+{const g=$('#gal');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('#gn').textContent=[...g.children].indexOf(e.target)+1}),{root:g,threshold:.6});[...g.children].forEach(c=>io.observe(c))}
+$('#copy').addEventListener('click',async()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){};try{await navigator.clipboard.writeText('1028 Budapest, Gazda utca 1.');toast('Cím kimásolva')}catch(e){toast('1028 Budapest, Gazda utca 1.')}});
+</script>
+</body>
+</html>

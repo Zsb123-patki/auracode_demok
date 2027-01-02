@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báthori Gabriella fodrász – női, férfi és gyermek fodrászat</title>
+<meta name="description" content="Báthori Gabriella fodrász: női, férfi és gyermek hajvágás, frizura. Időpont telefonon vagy SMS-ben: +36 30 207 8899.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fffdf8;
+  --ink:#1b1a17;
+  --red:#e5432f;
+  --butter:#ffe08a;
+  --teal:#135e63;
+  --line:#1b1a17;
+  --pad:clamp(16px,3.2vw,40px);
+  --gap:clamp(8px,1vw,14px);
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans)}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.wrap{padding:0 var(--pad)}
+
+/* fejléc */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--pad)}
+.brand{text-decoration:none;font-family:var(--serif);font-size:28px;line-height:1}
+.brand i{color:var(--red)}
+.nav{display:flex;align-items:center;gap:26px;font-size:15px}
+.nav a{text-decoration:none}
+.nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .12s ease,background-color .15s ease}
+.btn svg{width:14px;height:14px;flex:none}
+.btn:active{transform:scale(.97)}
+.btn--red{background:var(--red);border-color:var(--red);color:#fff}
+.btn--red:hover{background:#cf3523}
+.btn--ink{background:var(--ink);color:var(--paper)}
+.btn--ink:hover{background:#000}
+.btn--ghost:hover{background:var(--butter)}
+
+/* hero – színes mozaik */
+.mosaic{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto;gap:var(--gap);padding:0 var(--pad)}
+.tile{border-radius:22px;overflow:hidden;position:relative}
+.hello{background:var(--butter);padding:clamp(26px,4.4vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;grid-row:span 2;min-height:560px}
+.hello h1{font-size:clamp(56px,8.2vw,124px);line-height:.92}
+.hello h1 em{color:var(--red)}
+.hello .lead{font-size:18px;max-width:30em}
+.hello .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo--a{aspect-ratio:4/3}
+.whom{background:var(--teal);color:var(--paper);padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.whom p{font-family:var(--serif);font-size:clamp(32px,3.2vw,48px);line-height:1}
+.whom small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+
+/* üzenet – a jegyzet */
+.note{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:var(--gap);padding:var(--gap) var(--pad) 0}
+.note .stamp{background:var(--red);color:#fff;border-radius:22px;padding:clamp(26px,4vw,56px);display:flex;align-items:flex-end}
+.note .stamp p{font-family:var(--serif);font-style:italic;font-size:clamp(56px,7vw,104px);line-height:.9}
+.note .text{border:1.5px solid var(--line);border-radius:22px;padding:clamp(26px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.note .text p{font-size:18px;max-width:34em}
+.note .text p.big{font-family:var(--serif);font-size:clamp(32px,3vw,44px);line-height:1.08}
+
+/* szekciófej */
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:clamp(64px,9vw,120px) var(--pad) 26px}
+.head h2{font-size:clamp(56px,7vw,104px);line-height:.92}
+.head p{font-size:15px;max-width:26em}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+
+/* kártyák: Nőknek / Férfiaknak / Gyerekeknek */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);padding:0 var(--pad)}
+.card{border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.card .body{padding:26px 26px 28px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card h3{font-size:clamp(40px,3.6vw,56px);line-height:.95}
+.card p{font-size:15px}
+.card .btn{align-self:flex-start;margin-top:auto}
+.c-red{background:var(--red);color:#fff}
+.c-red .btn{border-color:#fff;background:transparent;color:#fff}
+.c-red .btn:hover{background:#fff;color:var(--red)}
+.c-teal{background:var(--teal);color:var(--paper)}
+.c-teal .btn{border-color:var(--paper);background:transparent;color:var(--paper)}
+.c-teal .btn:hover{background:var(--paper);color:var(--teal)}
+.c-butter{background:var(--butter)}
+.c-butter .btn{background:transparent}
+.c-butter .btn:hover{background:var(--ink);color:var(--butter)}
+.dots,.swipe{display:none}
+
+/* időpontkérés */
+.book{margin:clamp(64px,9vw,120px) var(--pad) 0;background:var(--teal);color:var(--paper);border-radius:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);padding:clamp(28px,5vw,72px)}
+.book h2{font-size:clamp(56px,7vw,104px);line-height:.92}
+.book h2 em{color:var(--butter)}
+.book .intro{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.book .intro p{font-size:18px;max-width:28em}
+.form{display:flex;flex-direction:column;gap:22px}
+.field{display:flex;flex-direction:column;gap:10px}
+.field>span{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.choice{display:flex;flex-wrap:wrap;gap:8px}
+.choice button{min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--paper);background:transparent;color:var(--paper);font:500 15px/1 var(--sans);cursor:pointer;transition:transform .12s ease}
+.choice button:active{transform:scale(.97)}
+.choice button[aria-pressed="true"]{background:var(--butter);border-color:var(--butter);color:var(--ink)}
+.form input{width:100%;min-height:52px;border:0;border-bottom:1.5px solid rgba(255,253,248,.55);background:transparent;color:var(--paper);font:400 18px/1.3 var(--sans);padding:8px 0;border-radius:0}
+.form input::placeholder{color:rgba(255,253,248,.6)}
+.form input:focus{outline:none;border-bottom-color:var(--butter)}
+.preview{background:var(--paper);color:var(--ink);border-radius:16px;padding:18px 20px;font-size:15px;position:relative}
+.preview .kicker{display:block;margin-bottom:6px;opacity:.6}
+.send{display:flex;flex-wrap:wrap;gap:10px}
+.book .btn--ghost{background:transparent;border-color:var(--paper);color:var(--paper)}
+.book .btn--ghost:hover{background:var(--paper);color:var(--teal)}
+
+/* elérhetőség */
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);padding:var(--gap) var(--pad) 0}
+.contact a,.contact button{display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:200px;padding:26px;border-radius:22px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;text-align:left;font:inherit;cursor:pointer;transition:background-color .15s ease,transform .12s ease}
+.contact a:hover,.contact button:hover{background:var(--butter)}
+.contact a:active,.contact button:active{transform:scale(.985)}
+.contact strong{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.6vw,38px);line-height:1.05;overflow-wrap:anywhere}
+.contact .lab{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.contact .lab svg{width:16px;height:16px}
+
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:56px var(--pad) 40px;font-size:12px;letter-spacing:.04em}
+.foot .brand{font-size:22px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* alsó sáv (csak mobilon) */
+.dock{display:none}
+
+@media (max-width:900px){
+  .nav a:not(.btn){display:none}
+  .mosaic{grid-template-columns:minmax(0,1fr)}
+  .hello{grid-row:auto;min-height:0;gap:28px}
+  .photo--a{aspect-ratio:16/11}
+  .note{grid-template-columns:minmax(0,1fr)}
+  .note .stamp{min-height:0;padding:26px 26px 22px}
+  .head{flex-direction:column;align-items:flex-start;gap:14px}
+  .book{grid-template-columns:minmax(0,1fr)}
+  .contact{grid-template-columns:minmax(0,1fr)}
+  .contact a,.contact button{min-height:0;gap:20px}
+}
+
+@media (max-width:700px){
+  body{padding-bottom:92px}
+  .top{padding:14px var(--pad)}
+  .brand{font-size:24px}
+  .top .btn{display:none}
+  .hello{padding:28px 22px 24px}
+  .hello .lead{font-size:16px}
+  .note .text{padding:24px 22px}
+  .note .text p{font-size:16px}
+  /* húzható kártyasáv */
+  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 var(--pad);scroll-padding:0 var(--pad);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .card{flex:0 0 84%;scroll-snap-align:start}
+  .card img{aspect-ratio:1/1}
+  .card .body{padding:22px}
+  .under{display:flex;align-items:center;justify-content:space-between;padding:16px var(--pad) 0}
+  .dots{display:flex;gap:8px}
+  .dots button{width:28px;height:28px;padding:0;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+  .dots button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);transition:background-color .2s ease,width .2s ease}
+  .dots button[aria-current="true"]::before{background:var(--ink);width:24px;border-radius:6px}
+  .swipe{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .swipe svg{width:14px;height:14px}
+  .book{margin-left:var(--pad);margin-right:var(--pad);padding:28px 22px}
+  .book .intro p{font-size:16px}
+  .book .send{display:none}
+  /* átalakuló alsó sáv */
+  .dock{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;gap:8px;padding:8px;background:var(--ink);border-radius:999px}
+  .dock a{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 12px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;color:var(--paper);white-space:nowrap;transition:transform .12s ease,background-color .2s ease}
+  .dock a:active{transform:scale(.97)}
+  .dock a svg{width:16px;height:16px;flex:none}
+  .dock .d-sms{background:var(--red)}
+  .dock .d-send{display:none;background:var(--butter);color:var(--ink)}
+  .dock.is-book .d-call,.dock.is-book .d-sms{display:none}
+  .dock.is-book .d-send{display:flex}
+}
+@media (min-width:701px){.under{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="Báthori Gabriella fodrász – az oldal tetejére">Báthori Gabriella <i>fodrász</i></a>
+  <nav class="nav" aria-label="Főmenü">
+    <a href="#kinek">Kinek</a>
+    <a href="#idopont">Időpont</a>
+    <a href="#elerhetoseg">Elérhetőség</a>
+    <a class="btn btn--red" href="#idopont">Időpontot kérek</a>
+  </nav>
+</header>
+
+<main>
+  <section class="mosaic" aria-label="Bemutatkozás">
+    <div class="tile hello">
+      <h1>Jó hajnap<br>az <em>egész</em><br>családnak.</h1>
+      <div>
+        <p class="lead">Női, férfi és gyermek fodrászat egy helyen. Vágás, igazítás, frizura – nyugodt tempóban, úgy, ahogy Önnek jól áll.</p>
+        <div class="row" style="margin-top:22px">
+          <a class="btn btn--ink" href="#idopont">Időpontot kérek
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="btn btn--ghost" href="tel:+36302078899">+36 30 207 8899</a>
+        </div>
+      </div>
+    </div>
+    <div class="tile photo photo--a">
+      <img src="https://images.pexels.com/photos/7440129/pexels-photo-7440129.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="933" alt="Mosolygó vendég hajszárítás közben egy világos fodrászszalonban">
+    </div>
+    <div class="tile whom">
+      <small>Nőknek · Férfiaknak · Gyerekeknek</small>
+      <p>Mindenkinek jut egy kényelmes szék.</p>
+    </div>
+  </section>
+
+  <section class="note" aria-label="Pár szó Gabriellától">
+    <div class="stamp"><p>Üdvözlöm!</p></div>
+    <div class="text">
+      <p class="big">Báthori Gabriella vagyok, fodrász.</p>
+      <p>Hölgyeket, urakat és gyerekeket egyaránt szeretettel várok. Ha még nem tudja pontosan, milyen frizurát szeretne, semmi gond: a székben közösen kitaláljuk.</p>
+    </div>
+  </section>
+
+  <section id="kinek" aria-labelledby="kinek-cim">
+    <div class="head">
+      <h2 id="kinek-cim">Kinek vág<br>Gabriella?</h2>
+      <p>Válassza ki, kinek kér időpontot – a gomb előre kitölti az üzenetet, Önnek csak el kell küldenie.</p>
+    </div>
+    <div class="cards" id="cards">
+      <article class="card c-red" data-for="Nő">
+        <img src="https://images.pexels.com/photos/3356170/pexels-photo-3356170.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="1050" alt="Hosszú, sötét haj vágása ollóval" loading="lazy">
+        <div class="body">
+          <h3>Nőknek</h3>
+          <p>Vágás, igazítás, alkalmi és hétköznapi frizura. Hozza el nyugodtan a kedvenc képét, abból is kiindulhatunk.</p>
+          <button class="btn" type="button" data-pick="Nő">Ezt kérem</button>
+        </div>
+      </article>
+      <article class="card c-teal" data-for="Férfi">
+        <img src="https://images.pexels.com/photos/7447127/pexels-photo-7447127.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="933" alt="Mosolygó férfi vendég frissen vágott hajjal" loading="lazy">
+        <div class="body">
+          <h3>Férfiaknak</h3>
+          <p>Klasszikus és modern férfi hajvágás, rendbetétel két alkalom között. Gyorsan, pontosan, kapkodás nélkül.</p>
+          <button class="btn" type="button" data-pick="Férfi">Ezt kérem</button>
+        </div>
+      </article>
+      <article class="card c-butter" data-for="Gyerek">
+        <img src="https://images.pexels.com/photos/7697670/pexels-photo-7697670.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="933" alt="Nevető kisfiú a fodrászszékben" loading="lazy">
+        <div class="body">
+          <h3>Gyerekeknek</h3>
+          <p>Türelmes, barátságos gyerekhajvágás. Az első alkalom is lehet jó élmény – a szülő végig ott lehet mellette.</p>
+          <button class="btn" type="button" data-pick="Gyerek">Ezt kérem</button>
+        </div>
+      </article>
+    </div>
+    <div class="under">
+      <div class="dots" id="dots" role="tablist" aria-label="Kártyák">
+        <button type="button" aria-label="Nőknek" aria-current="true"></button>
+        <button type="button" aria-label="Férfiaknak"></button>
+        <button type="button" aria-label="Gyerekeknek"></button>
+      </div>
+      <span class="swipe">Húzza oldalra
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+    </div>
+  </section>
+
+  <section class="book" id="idopont" aria-labelledby="idopont-cim">
+    <div class="intro">
+      <h2 id="idopont-cim">Kérjen<br><em>időpontot</em><br>SMS-ben.</h2>
+      <p>Töltse ki a pár mezőt, és az üzenet már készen áll a telefonján. Gabriella visszaírja, mikor tudja fogadni.</p>
+    </div>
+    <form class="form" id="form" onsubmit="return false" novalidate>
+      <div class="field">
+        <span id="kinek-lab">Kinek szól az időpont?</span>
+        <div class="choice" role="group" aria-labelledby="kinek-lab">
+          <button type="button" data-who="Nő" aria-pressed="true">Nő</button>
+          <button type="button" data-who="Férfi" aria-pressed="false">Férfi</button>
+          <button type="button" data-who="Gyerek" aria-pressed="false">Gyerek</button>
+        </div>
+      </div>
+      <label class="field">
+        <span>Az Ön neve</span>
+        <input id="nev" name="name" type="text" autocomplete="name" enterkeyhint="next" placeholder="pl. Kovács Anna">
+      </label>
+      <label class="field">
+        <span>Mikor lenne jó?</span>
+        <input id="mikor" name="when" type="text" autocomplete="off" enterkeyhint="done" placeholder="pl. jövő kedd délután">
+      </label>
+      <div class="preview" aria-live="polite"><span class="kicker">Az üzenet</span><span id="msg"></span></div>
+      <div class="send">
+        <a class="btn btn--red" id="smsBtn" href="#">SMS küldése
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn btn--ghost" id="mailBtn" href="#">Inkább e-mailben</a>
+      </div>
+    </form>
+  </section>
+
+  <section class="contact" id="elerhetoseg" aria-label="Elérhetőség" style="padding-top:clamp(64px,9vw,120px)">
+    <a href="tel:+36302078899">
+      <span class="lab">Hívjon
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5.5 2.5 3 3c0 6 4 10 10 10l.5-2.5-3-1.5-1.5 1.5c-1.5-.7-2.8-2-3.5-3.5L7 5.5z"/></svg></span>
+      <strong>+36 30 207 8899</strong>
+    </a>
+    <a id="mailCard" href="mailto:mesterfodrasz71@gmail.com">
+      <span class="lab">Írjon e-mailt
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1"/><path d="m2.5 4 5.5 4.5L13.5 4"/></svg></span>
+      <strong>mesterfodrasz71<br>@gmail.com</strong>
+    </a>
+    <button type="button" id="copyBtn">
+      <span class="lab">E-mail-cím másolása
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1"/><path d="M3 10.5V3a.5.5 0 0 1 .5-.5H11"/></svg></span>
+      <strong>Egy koppintás, és már másolva.</strong>
+    </button>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="#">Báthori Gabriella <i style="color:var(--red)">fodrász</i></a>
+  <span>Időpont egyeztetéssel</span>
+</footer>
+
+<nav class="dock" id="dock" aria-label="Gyors elérés">
+  <a class="d-call" href="tel:+36302078899">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5.5 2.5 3 3c0 6 4 10 10 10l.5-2.5-3-1.5-1.5 1.5c-1.5-.7-2.8-2-3.5-3.5L7 5.5z"/></svg>Hívás</a>
+  <a class="d-sms" href="#idopont">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>Időpontkérés</a>
+  <a class="d-send" id="dockSend" href="#">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg><span id="dockLabel">SMS küldése</span></a>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+  const PHONE='+36302078899', MAIL='mesterfodrasz71@gmail.com';
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  let who='Nő';
+  const label={'Nő':'női hajvágásra/frizurára','Férfi':'férfi hajvágásra','Gyerek':'gyermek hajvágásra'};
+
+  function text(){
+    const n=$('#nev').value.trim(), m=$('#mikor').value.trim();
+    return 'Jó napot, Gabriella! Szeretnék időpontot kérni '+label[who]+'.'+(m?' Nekem '+m+' lenne jó.':'')+(n?' Köszönöm: '+n:' Köszönöm!');
+  }
+  function update(){
+    const t=text();
+    $('#msg').textContent=t;
+    const sms='sms:'+PHONE+(ios?'&':'?')+'body='+encodeURIComponent(t);
+    $('#smsBtn').href=sms; $('#dockSend').href=sms;
+    $('#mailBtn').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Időpontkérés – '+who)+'&body='+encodeURIComponent(t);
+    $('#dockLabel').textContent='SMS küldése · '+who;
+  }
+  function setWho(w){
+    who=w;
+    $$('.choice button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===w));
+    update();
+  }
+  $$('.choice button').forEach(b=>b.addEventListener('click',()=>{buzz();setWho(b.dataset.who)}));
+  $$('[data-pick]').forEach(b=>b.addEventListener('click',()=>{
+    buzz();setWho(b.dataset.pick);
+    $('#idopont').scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+  $('#nev').addEventListener('input',update);
+  $('#mikor').addEventListener('input',update);
+  $('#nev').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#mikor').focus()}});
+  $('#mikor').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+  $('#mailCard').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Időpontkérés')+'&body='+encodeURIComponent('Jó napot, Gabriella!\n\nSzeretnék időpontot kérni.\n\nKöszönöm!');
+  update();
+
+  // e-mail-cím másolása
+  const toast=$('#toast');let tt;
+  const show=s=>{toast.textContent=s;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)};
+  $('#copyBtn').addEventListener('click',async()=>{
+    buzz();
+    try{await navigator.clipboard.writeText(MAIL);show('E-mail-cím kimásolva')}
+    catch(e){show(MAIL)}
+  });
+
+  // kártyasáv pöttyei
+  const track=$('#cards'), cards=$$('.card'), dots=$$('#dots button');
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting){const i=cards.indexOf(e.target);dots.forEach((d,j)=>d.setAttribute('aria-current',i===j))}});
+  },{root:track,threshold:.6});
+  cards.forEach(c=>io.observe(c));
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{track.scrollTo({left:cards[i].offsetLeft-track.offsetLeft-parseFloat(getComputedStyle(track).paddingLeft),behavior:'smooth'})}));
+
+  // átalakuló alsó sáv
+  const dock=$('#dock');
+  new IntersectionObserver(es=>es.forEach(e=>dock.classList.toggle('is-book',e.isIntersecting)),{threshold:.25}).observe($('#idopont'));
+})();
+</script>
+</body>
+</html>

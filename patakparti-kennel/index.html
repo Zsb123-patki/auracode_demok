@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patakparti kennel – kutyatenyésztés</title>
+<meta name="description" content="Patakparti kennel – kutyatenyésztés. Várólista és érdeklődés telefonon, SMS-ben vagy e-mailben.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300&family=Geist:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --bg:#eceeed;      /* hideg világos szürke */
+  --fog:#d5d9d7;     /* ködszürke */
+  --line:#2d322f;
+  --ink:#2d322f;
+  --soft:#69706b;
+  --moss:#4b5b3d;    /* mohazöld – csak CTA és aktív állapot */
+  --pad:16px;
+  --serif:"Spectral",Georgia,"Times New Roman",serif;
+  --sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 13px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+
+/* fejléc: ritkított szóvédjegy + apró linkek, mint a referencia */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;align-items:center;gap:40px;padding:18px var(--pad) 16px}
+.mark{font:400 13px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:28px}
+.top nav a{text-decoration:none;font-size:11px;color:var(--soft)}
+.top nav a:hover,.top nav a.on{color:var(--ink)}
+.top .call{margin-left:auto;font-size:11px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.ico{width:13px;height:13px;flex:none}
+
+/* nyitás: nagy üres tér, egyetlen mondat */
+.open{padding:150px var(--pad) 96px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.open h1{grid-column:3/span 8;margin:0;font:300 54px/1.12 var(--serif);letter-spacing:-.01em}
+.open h1 i{font-style:italic;color:var(--soft)}
+.open p{grid-column:3/span 4;margin:36px 0 0;font:400 15px/1.6 var(--serif)}
+.open .go{grid-column:3/span 4;margin-top:28px;justify-self:start}
+
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;background:var(--moss);color:#f1f3ef;border:0;text-decoration:none;font:500 12px/1 var(--sans);letter-spacing:.04em;cursor:pointer;transition:transform .12s}
+.btn:active{transform:translateY(1px) scale(.985)}
+
+/* indexsor vonallal, mint a referencia „Results / Sort by” sora */
+.index{border-top:1px solid var(--line);padding:14px var(--pad);display:flex;gap:48px;font-size:11px}
+.index span:first-child{color:var(--soft)}
+.index .r{margin-left:auto;color:var(--soft)}
+
+/* széles, nyugodt kép */
+.band{padding:0 var(--pad)}
+.band img{width:100%;aspect-ratio:21/8;object-fit:cover;object-position:50% 22%;height:auto}
+.cap{display:flex;gap:6px;flex-direction:column;padding:10px 0 0;font-size:11px}
+.cap b{font:600 13px/1.3 var(--serif)}
+.cap em{font-style:normal;color:var(--soft)}
+
+/* indexrács: változó képméretek, alul igazítva */
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:56px 16px;align-items:end;padding:120px var(--pad) 40px}
+.grid figure{margin:0}
+.grid .a{grid-column:2/span 2}
+.grid .b{grid-column:4/span 1}
+.grid .c{grid-column:5/span 2}
+.grid .a img{aspect-ratio:4/5;object-fit:cover}
+.grid .b img{aspect-ratio:3/4;object-fit:cover}
+.grid .c img{aspect-ratio:4/3;object-fit:cover}
+.note{padding:0 var(--pad) 120px;font-size:11px;color:var(--soft);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.note span{grid-column:2/span 4}
+.dots{display:none}
+
+/* a kennelről */
+.about{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding:72px var(--pad) 120px}
+.about h2,.wait h2{grid-column:1/span 2;margin:0;font:400 11px/1.5 var(--sans);color:var(--soft)}
+.about p{grid-column:3/span 6;margin:0;font:300 30px/1.3 var(--serif)}
+
+/* várólista */
+.wait{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding:72px var(--pad) 120px}
+.wait form{grid-column:3/span 6;display:grid;gap:28px}
+.wait .lead{margin:0;font:300 30px/1.3 var(--serif)}
+.f{display:grid;gap:6px}
+.f label,.f legend{font-size:11px;color:var(--soft);padding:0}
+.f input,.f textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 0;font:400 17px/1.4 var(--serif);border-radius:0;outline:none}
+.f input:focus,.f textarea:focus{border-bottom-color:var(--moss);box-shadow:0 1px 0 var(--moss)}
+.f textarea{min-height:88px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+fieldset.f{border:0;margin:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{position:relative;display:inline-flex}
+.chips input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);font-size:12px;color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.chips input:checked+span{background:var(--moss);border-color:var(--moss);color:#f1f3ef}
+.chips input:focus-visible+span{outline:2px solid var(--moss);outline-offset:2px}
+.send{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.send small{font-size:11px;color:var(--soft)}
+
+/* kapcsolat */
+.contact{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.contact a,.contact button{display:flex;flex-direction:column;gap:8px;padding:28px var(--pad) 32px;text-decoration:none;background:none;border:0;border-right:1px solid var(--line);text-align:left;cursor:pointer;min-height:44px}
+.contact > :last-child{border-right:0}
+.contact small{font-size:11px;color:var(--soft);display:flex;align-items:center;gap:8px}
+.contact b{font:400 20px/1.25 var(--serif);overflow-wrap:anywhere}
+.contact a:hover b,.contact button:hover b{color:var(--moss)}
+
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);background:var(--ink);color:#eef0ee;font-size:12px;padding:12px 18px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .open h1{grid-column:1/-1;font-size:44px}
+  .open p,.open .go{grid-column:1/span 9}
+  .about p,.wait form{grid-column:1/-1}
+  .about h2,.wait h2{grid-column:1/-1}
+}
+@media (max-width:640px){
+  :root{--pad:14px}
+  .top{gap:16px;padding:12px var(--pad)}
+  .top nav{display:none}
+  .mark{font-size:12px;letter-spacing:.36em}
+  .open{padding:96px var(--pad) 64px;grid-template-columns:minmax(0,1fr)}
+  .open h1{font-size:36px;grid-column:1}
+  .open p,.open .go{grid-column:1}
+  .index{gap:20px}
+  .index .hide{display:none}
+  .band img{aspect-ratio:4/5}
+  /* mobilon húzható képsáv számlálóval és pöttyökkel */
+  .grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:64px var(--pad) 12px;scrollbar-width:none;align-items:flex-end;scroll-padding:0 var(--pad)}
+  .grid::-webkit-scrollbar{display:none}
+  .grid figure{flex:0 0 82%;scroll-snap-align:start}
+  .grid .a img,.grid .b img,.grid .c img{aspect-ratio:4/5}
+  .dots{display:flex;align-items:center;gap:8px;padding:6px var(--pad) 0;font-size:11px;color:var(--soft)}
+  .dots i{width:6px;height:6px;border-radius:50%;background:var(--fog);transition:background .2s}
+  .dots i.on{background:var(--moss)}
+  .dots .hint{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+  .note{grid-template-columns:minmax(0,1fr);padding:14px var(--pad) 80px}
+  .note span{grid-column:1}
+  .about,.wait{grid-template-columns:minmax(0,1fr);padding:48px var(--pad) 80px}
+  .about p,.wait .lead{font-size:24px}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .contact{grid-template-columns:minmax(0,1fr)}
+  .contact a,.contact button{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;justify-content:space-between;padding:18px var(--pad)}
+  .contact > :last-child{border-bottom:0}
+  .contact b{font-size:17px;text-align:right}
+  .contact #copy{flex-direction:column;align-items:flex-start;gap:6px}
+  .contact #copy b{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="Patakparti – vissza a tetejére">Patakparti</a>
+  <nav aria-label="Fő menü">
+    <a href="#kennel">A kennel</a>
+    <a href="#varolista">Várólista</a>
+    <a href="#kapcsolat">Kapcsolat</a>
+  </nav>
+  <a class="call" href="tel:+36705316979"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3.2 1.8h2.6l1.3 3.3-1.6 1a8 8 0 0 0 4.4 4.4l1-1.6 3.3 1.3v2.6c0 .7-.6 1.3-1.3 1.3A11.9 11.9 0 0 1 1.9 3.1c0-.7.6-1.3 1.3-1.3z"/></svg>+36 70 531 6979</a>
+</header>
+
+<main id="top">
+  <section class="open" aria-label="Bemutatkozás">
+    <h1>Kutyák a patak partjáról, <i>türelemmel</i> és figyelemmel.</h1>
+    <p>A Patakparti kennel kutyatenyésztéssel foglalkozik. Ha kölyköt szeretne, vagy csak kérdezne, iratkozzon fel a várólistára, és felvesszük Önnel a kapcsolatot.</p>
+    <a class="btn go" href="#varolista" data-buzz>Feliratkozom a várólistára <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+  </section>
+
+  <div class="index">
+    <span>Patakparti kennel</span>
+    <span class="hide">Kutyatenyésztés</span>
+    <span class="r">Tenke Jánosné</span>
+  </div>
+
+  <div class="band">
+    <img src="https://images.pexels.com/photos/29356708/pexels-photo-29356708.jpeg?auto=compress&cs=tinysrgb&w=1800" width="1800" height="1200" alt="Ködös patakpart mohás kövekkel" fetchpriority="high">
+    <div class="cap"><b>A patak partján</b><em>Illusztráció</em></div>
+  </div>
+
+  <div class="grid" id="sav" aria-label="Képek">
+    <figure class="a"><img src="https://images.pexels.com/photos/1254140/pexels-photo-1254140.jpeg?auto=compress&cs=tinysrgb&w=1100" width="1100" height="733" alt="Kutya ül egy erdei ösvényen" loading="lazy"><figcaption class="cap"><span>(01)</span><b>Séta az erdőben</b></figcaption></figure>
+    <figure class="b"><img src="https://images.pexels.com/photos/1458916/pexels-photo-1458916.jpeg?auto=compress&cs=tinysrgb&w=800" width="800" height="1000" alt="Fekete-fehér kölyökkutya világos háttér előtt" loading="lazy"><figcaption class="cap"><span>(02)</span><b>Az első hetek</b></figcaption></figure>
+    <figure class="c"><img src="https://images.pexels.com/photos/54199/pexels-photo-54199.jpeg?auto=compress&cs=tinysrgb&w=1100" width="1100" height="733" alt="Kutya a havas udvaron" loading="lazy"><figcaption class="cap"><span>(03)</span><b>Télen is kint</b></figcaption></figure>
+  </div>
+  <div class="dots" aria-hidden="true"><span id="cnt">01 / 03</span><i class="on"></i><i></i><i></i><span class="hint">Húzza oldalra <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></span></div>
+  <p class="note"><span>A fotók illusztrációk. Ide kerülnek majd a kennel saját képei.</span></p>
+
+  <section class="about" id="kennel">
+    <h2>A kennel</h2>
+    <p>Kérdezzen bátran a szülőkről, a kölykök neveléséről és az átadásról. Minden kérdésre személyesen válaszolunk, telefonon vagy e-mailben.</p>
+  </section>
+
+  <section class="wait" id="varolista">
+    <h2>Várólista</h2>
+    <form id="form" novalidate>
+      <p class="lead">Írja meg, mit keres. Ha van hír, Önt is értesítjük.</p>
+      <div class="two">
+        <div class="f"><label for="nev">Név</label><input id="nev" name="nev" autocomplete="name" enterkeyhint="next" required></div>
+        <div class="f"><label for="tel">Telefon</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></div>
+      </div>
+      <div class="f"><label for="mail">E-mail</label><input id="mail" name="mail" type="email" inputmode="email" autocomplete="email" enterkeyhint="next"></div>
+      <fieldset class="f">
+        <legend>Mikorra?</legend>
+        <div class="chips">
+          <label><input type="radio" name="mikor" value="Minél előbb"><span>Minél előbb</span></label>
+          <label><input type="radio" name="mikor" value="Néhány hónapon belül"><span>Néhány hónapon belül</span></label>
+          <label><input type="radio" name="mikor" value="Egyelőre csak érdeklődöm" checked><span>Csak érdeklődöm</span></label>
+        </div>
+      </fieldset>
+      <div class="f"><label for="uzenet">Üzenet (milyen kutyát keres, milyen otthonba kerülne)</label><textarea id="uzenet" name="uzenet" enterkeyhint="done"></textarea></div>
+      <div class="send">
+        <button class="btn" type="submit" data-buzz>Feliratkozom <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></button>
+        <small>A küldés megnyitja a levelezőjét, kitöltött levéllel.</small>
+      </div>
+    </form>
+  </section>
+
+  <section class="contact" id="kapcsolat" aria-label="Kapcsolat">
+    <a href="tel:+36705316979" data-buzz><small><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3.2 1.8h2.6l1.3 3.3-1.6 1a8 8 0 0 0 4.4 4.4l1-1.6 3.3 1.3v2.6c0 .7-.6 1.3-1.3 1.3A11.9 11.9 0 0 1 1.9 3.1c0-.7.6-1.3 1.3-1.3z"/></svg>Hívás</small><b>+36 70 531 6979</b></a>
+    <a id="sms" href="sms:+36705316979" data-buzz><small><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 3h12v8H6l-3 2.5V11H2z"/></svg>SMS</small><b>Üzenet a várólistáról</b></a>
+    <button id="copy" type="button" data-mail="patakparti.kiraly@gmail.com"><small><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="9" height="9"/><path d="M11 5V2H2v9h3"/></svg>E-mail – koppintásra másolja</small><b>patakparti.kiraly@gmail.com</b></button>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+  const EMAIL='patakparti.kiraly@gmail.com', PHONE='+36705316979';
+  const $=s=>document.querySelector(s);
+  const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+  document.querySelectorAll('[data-buzz]').forEach(el=>el.addEventListener('click',buzz));
+
+  const toast=$('#toast');let tt;
+  const say=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2200)};
+
+  /* előre kitöltött SMS (iOS: &body=, máshol ?body=) */
+  const body=encodeURIComponent('Jó napot! Szeretnék feliratkozni a Patakparti kennel várólistájára.');
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+  $('#sms').href='sms:'+PHONE+(ios?'&':'?')+'body='+body;
+
+  /* e-mail másolása visszajelzéssel */
+  $('#copy').addEventListener('click',async()=>{
+    buzz();
+    try{await navigator.clipboard.writeText(EMAIL);say('E-mail-cím kimásolva')}
+    catch(e){location.href='mailto:'+EMAIL}
+  });
+
+  /* Enterre a következő mezőre */
+  const fields=[...document.querySelectorAll('#form input:not([type=radio])')];
+  fields.forEach((f,i)=>f.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){e.preventDefault();(fields[i+1]||$('#uzenet')).focus()}
+  }));
+
+  /* kitöltött mailto */
+  $('#form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=n=>($('#'+n).value||'').trim();
+    if(!v('nev')){$('#nev').focus();say('Kérjük, adja meg a nevét');return}
+    const mikor=(document.querySelector('input[name=mikor]:checked')||{}).value||'';
+    const txt=`Kedves Patakparti kennel!\n\nSzeretnék feliratkozni a várólistára.\n\nNév: ${v('nev')}\nTelefon: ${v('tel')||'-'}\nE-mail: ${v('mail')||'-'}\nMikorra: ${mikor}\n\n${v('uzenet')}\n`;
+    location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Várólista – '+v('nev'))+'&body='+encodeURIComponent(txt);
+  });
+
+  /* mobil képsáv: számláló és pöttyök IntersectionObserverrel */
+  const sav=$('#sav'),dots=[...document.querySelectorAll('.dots i')],cnt=$('#cnt');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.6){
+      const i=[...sav.children].indexOf(en.target);
+      dots.forEach((d,k)=>d.classList.toggle('on',k===i));cnt.textContent='0'+(i+1)+' / 03';
+    }})},{root:sav,threshold:[.6]});
+    [...sav.children].forEach(c=>io.observe(c));
+    /* aktív menüpont */
+    const links=[...document.querySelectorAll('.top nav a')];
+    const io2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+    ['kennel','varolista','kapcsolat'].forEach(id=>io2.observe(document.getElementById(id)));
+  }
+})();
+</script>
+</body>
+</html>
